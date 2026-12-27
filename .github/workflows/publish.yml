@@ -118,15 +118,16 @@ jobs:
         shell: pwsh
         run: ./scripts/verify-compliance.ps1
 
-      - name: Restore Strong Name private key for official release signing
+      - name: Verify or restore Strong-Name keypair (Standard 2A with optional SNK_KEY override)
         env:
           SNK_KEY: ${{ secrets.SNK_KEY }}
         run: |
-          if [ -z "$SNK_KEY" ]; then
-            echo "::error::SNK_KEY secret is required for official NuGet release full signing."
+          if [ -n "$SNK_KEY" ]; then
+            printf '%s' "$SNK_KEY" | tr -d '\n\r ' | base64 --decode > EricksonLopez.snk
+          elif [ ! -f "EricksonLopez.snk" ]; then
+            echo "::error::Missing EricksonLopez.snk in repository root."
             exit 1
           fi
-          printf '%s' "$SNK_KEY" | tr -d '\n\r ' | base64 --decode > EricksonLopez.snk
           echo "PublicSign=false" >> "$GITHUB_ENV"
 
       - name: Restore
@@ -181,11 +182,15 @@ jobs:
           echo "Packed packages:"
           ls -la ./nupkgs/
 
-      - name: Shred temporary Strong Name key from runner disk
+      - name: Shred temporary Strong Name key override from runner disk
         if: always()
+        env:
+          SNK_KEY: ${{ secrets.SNK_KEY }}
         run: |
-          shred -u -z EricksonLopez.snk 2>/dev/null || rm -f EricksonLopez.snk
-          git checkout -- EricksonLopez.snk
+          if [ -n "$SNK_KEY" ]; then
+            shred -u -z EricksonLopez.snk 2>/dev/null || rm -f EricksonLopez.snk
+            git checkout -- EricksonLopez.snk
+          fi
 
       - name: Upload packed NuGet artifacts
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
