@@ -1,5 +1,4 @@
 // Copyright © Erickson Lopez. MIT License.
-using EricksonLopez.SqlBuilder.Abstractions.Nodes;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -11,6 +10,7 @@ using Dapper;
 using EricksonLopez.Pagination;
 using EricksonLopez.Pagination.Abstractions;
 using EricksonLopez.SqlBuilder;
+using EricksonLopez.SqlBuilder.Abstractions.Nodes;
 using EricksonLopez.SqlBuilder.Dapper;
 using EricksonLopez.SqlBuilder.Sqlite;
 using Microsoft.Data.Sqlite;
@@ -30,11 +30,11 @@ public class DapperPaginationExtensionsTests
 
         var sql = "INSERT INTO Users (Id, Name) VALUES (@Id, @Name)";
         var users = Enumerable.Range(1, 25).Select(i => new { Id = i, Name = $"User {i}" }).ToList();
-        
+
         await connection.ExecuteAsync(sql, users);
 
         DapperExtensions.RegisterCompiler<SqliteConnection>(() => new SqliteCompiler());
-        
+
         return connection;
     }
 
@@ -71,7 +71,7 @@ public class DapperPaginationExtensionsTests
         paged.HasNextPage.Should().BeTrue();
         paged.HasPreviousPage.Should().BeTrue();
     }
-    
+
     [Fact]
     public async Task QueryPagedAsync_WithExpressionSelect_ReturnsCorrectMetadata()
     {
@@ -121,7 +121,7 @@ public class DapperPaginationExtensionsTests
         // Assert
         paged.TotalCount.Should().Be(25);
     }
-    
+
     [Fact]
     public async Task QueryPagedAsync_WithoutCount_HasNextPage_EvaluatesTrue()
     {
@@ -173,7 +173,7 @@ public class DapperPaginationExtensionsTests
         var users = Enumerable.Range(1, 10).Select(i => new { Id = i, Name = $"User {i}" }).ToList();
         await connection.ExecuteAsync("INSERT INTO Users (Id, Name) VALUES (@Id, @Name)", users);
         DapperExtensions.RegisterCompiler<SqliteConnection>(() => new SqliteCompiler());
-        
+
         var query = new SelectQuery<User>().From("Users").OrderBy(u => u.Id);
         var parameters = PaginationParameters.Create(page: 1, pageSize: 10);
 
@@ -197,7 +197,7 @@ public class DapperPaginationExtensionsTests
             .OrderBy($"Name DESC")
             .Limit(10)
             .Offset(5);
-            
+
         var parameters = PaginationParameters.Create(page: 2, pageSize: 10);
 
         var executedStatements = new List<string>();
@@ -221,7 +221,7 @@ public class DapperPaginationExtensionsTests
 
         // Assert
         paged.TotalCount.Should().Be(25);
-        
+
         var countQuery = executedStatements.FirstOrDefault(s => s.Contains("COUNT(*)"));
         countQuery.Should().NotBeNull();
         countQuery.Should().NotContain("ORDER BY");
@@ -353,6 +353,44 @@ public class DapperPaginationExtensionsTests
         var countQuery = executedStatements.FirstOrDefault(s => s.Contains("COUNT(*)"));
         countQuery.Should().NotBeNull();
         countQuery.Should().NotContain("ORDER BY");
+    }
+
+    [Fact]
+    public async Task QueryPagedAsync_ScalarSubqueryAndOffsetBoundaries_KillAllDapperPaginationMutants()
+    {
+        using var connection = await GetOpenConnectionAsync();
+
+        // L49: ScalarSubquerySelectNode is stripped in COUNT(*) query when countTotal=true
+        var sub = new SelectQuery<User>().From("Users").Select("Id");
+        var queryWithSub = new SelectQuery<User>().From("Users").Select(sub, "sub_id");
+        var executedStatements = new List<string>();
+        using var listener = new System.Diagnostics.ActivityListener
+        {
+            ShouldListenTo = s => s.Name == SqlBuilderDiagnostics.SourceName,
+            Sample = (ref System.Diagnostics.ActivityCreationOptions<System.Diagnostics.ActivityContext> _) => System.Diagnostics.ActivitySamplingResult.AllData,
+            ActivityStopped = activity =>
+            {
+                var stmt = activity.TagObjects.FirstOrDefault(t => t.Key == "db.statement").Value?.ToString();
+                if (stmt != null) executedStatements.Add(stmt);
+            }
+        };
+        System.Diagnostics.ActivitySource.AddActivityListener(listener);
+
+        var pagedSub = await connection.QueryPagedAsync(queryWithSub, PaginationParameters.Create(1, 5), countTotal: true);
+        pagedSub.TotalCount.Should().Be(25);
+        var countStmt = executedStatements.First(s => s.Contains("COUNT(*)"));
+        countStmt.Should().NotContain("sub_id");
+
+        // L72-74 (countTotal: true): offsetLong <= int.MaxValue succeeds; offsetLong > int.MaxValue throws with message
+        var validBoundary = await connection.QueryPagedAsync(new SelectQuery<User>().From("Users"), PaginationParameters.Create(1, 5), countTotal: true);
+        validBoundary.TotalCount.Should().Be(25);
+
+        Func<Task> overflowCountTrue = () => connection.QueryPagedAsync(new SelectQuery<User>().From("Users"), PaginationParameters.Create(int.MaxValue, 2), countTotal: true);
+        await overflowCountTrue.Should().ThrowAsync<ArgumentOutOfRangeException>().WithMessage("*Int32.MaxValue*");
+
+        // L87, L89 (countTotal: false): offsetLong > int.MaxValue throws ArgumentOutOfRangeException
+        Func<Task> overflowCountFalse = () => connection.QueryPagedAsync(new SelectQuery<User>().From("Users"), PaginationParameters.Create(int.MaxValue, 2), countTotal: false);
+        await overflowCountFalse.Should().ThrowAsync<ArgumentOutOfRangeException>().WithMessage("*Int32.MaxValue*");
     }
 }
 

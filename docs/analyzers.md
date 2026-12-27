@@ -22,7 +22,7 @@ The package ships with 24 compile-time analyzers categorized across safety, secu
 | [**ESQL010**](#esql010--like-leading-wildcard) | `LikeWildcardAnalyzer` | Warning | Performance | `LIKE '%...'` leading wildcard prevents B-tree index seek (non-sargable) |
 | [**ESQL011**](#esql011--sqlraw-unsafe-string-overload) | `RawStringOverloadAnalyzer` | Warning | Security | `Sql.Raw(string)` called with dynamic non-constant variable; use `FormattableString` |
 | [**ESQL012**](#esql012--retry-pipeline-inside-transaction) | `RetryInsideTransactionAnalyzer` | Warning | Correctness | Polly resilience retry pipeline executes inside active transaction (corruption risk) |
-| [**ESQL020**](#esql020--dialect-specific-api-incompatible-compiler) | `DialectSpecificOverloadAnalyzer` | Warning | Correctness | Dialect-specific API called with incompatible compiler (e.g. `CrossApply` on MySQL) |
+| [**ESQL020**](#esql020--dialect-specific-api--incompatible-compiler) | `DialectSpecificOverloadAnalyzer` | Warning | Correctness | Dialect-specific API called with incompatible compiler (e.g. `CrossApply` on MySQL) |
 | [**ESQL021**](#esql021--sqlentity-without-source-generator) | `MissingSourceGeneratorAnalyzer` | Warning | Usage | `[SqlEntity]` model defined without `SourceGenerators` analyzer configured in project |
 | [**ESQL022**](#esql022--type-mapping-registration) | `TypeMapRegistrationAnalyzer` | Warning | Usage | Type mapping registration issue in custom type handlers |
 | [**ESQL023**](#esql023--synchronous-sql-call-on-ui-thread) | `SyncOnUiThreadAnalyzer` | Warning | Performance | Synchronous SQL execution detected on a UI synchronization context |
@@ -126,6 +126,48 @@ Sql.Update<Customer>()
    .Where(c => c.Id == customerId)
    .Build(compiler);
 ```
+
+---
+
+### ESQL004 — Query Performance Concern
+
+- **Severity:** Warning
+- **Category:** Performance
+- **Diagnostic ID:** `ESQL004`
+- **Trigger:** Calling `.ToString()`, `.ToUpper()`, or `.ToLower()` inside `.Where()` or `.Having()` predicate lambdas, which prevents native SQL index utilization or fails SQL translation.
+- **Compliant:** Prefer direct equality comparisons or database-friendly `string` operators (`.StartsWith(...)` / collation-aware comparisons).
+
+---
+
+### ESQL005 — Dapper Compiler Misconfiguration
+
+- **Severity:** Info (`DapperCompilerAnalyzer`) / Error (`SqlEntityGenerator`)
+- **Category:** Usage
+- **Diagnostic ID:** `ESQL005`
+- **Trigger:**
+  1. `DapperCompilerAnalyzer`: Invoking `DapperExtensions.Query*` without an explicit dialect compiler registration.
+  2. `SqlEntityGenerator` (`EricksonLopez.SqlBuilder.SourceGenerators`): Annotating a non-`partial` class or record with `[SqlEntity]` (both currently emit diagnostic ID `ESQL005`; preserved for snapshot compatibility).
+- **Compliant:** Call `DapperExtensions.RegisterCompiler(...)` or pass an `ISqlCompiler` instance, and declare `[SqlEntity]` models as `public partial class` / `public partial record`.
+
+---
+
+### ESQL006 — Missing ON Condition in JOIN
+
+- **Severity:** Warning
+- **Category:** Correctness
+- **Diagnostic ID:** `ESQL006`
+- **Trigger:** Joining two tables via `.Join`, `.InnerJoin`, `.LeftJoin`, or `.RightJoin` where the compared key properties have incompatible CLR types (for example, `int` vs `long` or `Guid` vs `string`).
+- **Compliant:** Align foreign key and primary key property types across joined `[SqlEntity]` models.
+
+---
+
+### ESQL007 — Missing Index Hint
+
+- **Severity:** Warning
+- **Category:** Performance
+- **Diagnostic ID:** `ESQL007`
+- **Trigger:** `.OrderBy(...)`, `.OrderByDescending(...)`, `.ThenBy(...)`, or `.ThenByDescending(...)` references an entity property without an `[Indexed]` annotation.
+- **Compliant:** Annotate frequently sorted columns with `[Indexed]` to document index coverage and satisfy the analyzer.
 
 ---
 
@@ -254,6 +296,36 @@ await pipeline.ExecuteAsync(async token =>
 
 ---
 
+### ESQL022 — Type Mapping Registration
+
+- **Severity:** Info
+- **Category:** Usage
+- **Diagnostic ID:** `ESQL022`
+- **Trigger:** Calling `SqlMapper.AddTypeMap(...)` at startup where custom Dapper type handler registrations should be verified for all custom domain value types.
+- **Compliant:** Register custom type handlers centrally at application startup or prefer Native AOT `IDataReaderMapper<T>` via `EricksonLopez.SqlBuilder.Aot`.
+
+---
+
+### ESQL023 — Synchronous SQL Call on UI Thread
+
+- **Severity:** Warning
+- **Category:** Performance
+- **Diagnostic ID:** `ESQL023`
+- **Trigger:** Calling synchronous `ConnectionSqlExtensions` execution methods (`ToResult`, `ToPagedList`, `ToStream`) instead of their asynchronous counterparts.
+- **Compliant:** Use `ToResultAsync`, `ToPagedListAsync`, and `ToStreamAsync` with `CancellationToken`.
+
+---
+
+### ESQL024 — Cartesian Join Detection
+
+- **Severity:** Warning
+- **Category:** Correctness
+- **Diagnostic ID:** `ESQL024`
+- **Trigger:** `RawJoin` or a join clause omits or supplies an empty/whitespace `ON` condition (intentional `CROSS JOIN` methods are excluded).
+- **Compliant:** Provide an explicit join predicate or call `.CrossJoin(...)` when a Cartesian product is genuinely intended.
+
+---
+
 ### ESQL025 — SqlKata Migration Hint
 
 - **Severity:** Info
@@ -299,6 +371,26 @@ await pipeline.ExecuteAsync(async token =>
 - **Diagnostic ID:** `SQL0003`
 - **Trigger:** Query omitting `.Select(...)` clause, resulting in `SELECT *`.
 - **Compliant:** Project explicit columns via `.Select(u => new { u.Id, u.Name })`.
+
+---
+
+### SQL0004 — Redundant WHERE Condition
+
+- **Severity:** Info
+- **Category:** Maintainability
+- **Diagnostic ID:** `SQL0004`
+- **Trigger:** Raw `Where`, `And`, or `Or` clauses containing tautological literal predicates such as `"1=1"`, `"true=true"`, or `"0=0"`.
+- **Compliant:** Omit tautological conditions and compose predicates conditionally with strongly-typed `.Where(...)` calls.
+
+---
+
+### SQL0009 — Missing Column Reference
+
+- **Severity:** Warning
+- **Category:** Usage
+- **Diagnostic ID:** `SQL0009`
+- **Trigger:** `.Select`, `.OrderBy`, `.OrderByDescending`, or `.GroupBy` references a column string or property not mapped on the target `[SqlEntity]` model.
+- **Compliant:** Reference valid mapped properties or `[Column("...")]` names declared on the target entity.
 
 ---
 

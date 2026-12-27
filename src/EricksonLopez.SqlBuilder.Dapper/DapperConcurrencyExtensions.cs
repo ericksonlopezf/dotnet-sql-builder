@@ -29,7 +29,7 @@ public static class DapperConcurrencyExtensions
     /// <returns>
     /// A task representing the asynchronous operation. The task result contains the number of rows affected (always &gt;= 1 on success).
     /// </returns>
-    /// <exception cref="EricksonLopez.SqlBuilder.Abstractions.DbConcurrencyException">Zero rows are affected, indicating a concurrency conflict</exception>
+    /// <exception cref="EricksonLopez.SqlBuilder.Abstractions.DbConcurrencyException">Zero rows are affected, indicating a concurrency conflict.</exception>
     /// <example>
     /// <code>
     /// await connection.ExecuteWithConcurrencyCheckAsync&lt;User&gt;(
@@ -76,7 +76,7 @@ public static class DapperConcurrencyExtensions
     /// <returns>
     /// A task representing the asynchronous operation. The task result contains the number of rows affected (always &gt;= 1 on success).
     /// </returns>
-    /// <exception cref="EricksonLopez.SqlBuilder.Abstractions.DbConcurrencyException">Zero rows are affected, indicating a concurrency conflict</exception>
+    /// <exception cref="EricksonLopez.SqlBuilder.Abstractions.DbConcurrencyException">Zero rows are affected, indicating a concurrency conflict.</exception>
     public static Task<int> ExecuteWithConcurrencyCheckAsync<T>(
         this IDbConnection connection,
         EricksonLopez.SqlBuilder.Abstractions.ISqlQuery query,

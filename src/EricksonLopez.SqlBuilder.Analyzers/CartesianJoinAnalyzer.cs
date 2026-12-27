@@ -28,7 +28,8 @@ namespace EricksonLopez.SqlBuilder.Analyzers
         private const string Category = "Correctness";
 
         private static readonly DiagnosticDescriptor Rule = new DiagnosticDescriptor(
-            DiagnosticId, Title, MessageFormat, Category, DiagnosticSeverity.Warning, isEnabledByDefault: true, description: Description);
+            DiagnosticId, Title, MessageFormat, Category, DiagnosticSeverity.Warning, isEnabledByDefault: true, description: Description,
+            helpLinkUri: "https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/analyzers.md#esql024--cartesian-join-detection");
 
         /// <inheritdoc/>
         public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics => ImmutableArray.Create(Rule);
@@ -44,11 +45,11 @@ namespace EricksonLopez.SqlBuilder.Analyzers
         private void AnalyzeNode(SyntaxNodeAnalysisContext context)
         {
             var invocation = (InvocationExpressionSyntax)context.Node;
-            
+
             if (invocation.Expression is MemberAccessExpressionSyntax memberAccess)
             {
                 var methodName = memberAccess.Name.Identifier.Text;
-                
+
                 if (methodName == "RawJoin")
                 {
                     if (invocation.ArgumentList.Arguments.Count > 0)
@@ -95,12 +96,12 @@ namespace EricksonLopez.SqlBuilder.Analyzers
         private static void CheckRawJoinCondition(SyntaxNodeAnalysisContext context, InvocationExpressionSyntax invocation, string text)
         {
             if (string.IsNullOrWhiteSpace(text)) return;
-            
+
             var upper = text.ToUpperInvariant();
-            
+
             if (upper.Contains("CROSS JOIN")) return;
-            
-            if (!upper.Contains(" ON ") && !upper.EndsWith(" ON"))
+
+            if (!upper.Contains(" ON ") && !upper.EndsWith(" ON", StringComparison.Ordinal))
             {
                 var diagnostic = Diagnostic.Create(Rule, invocation.GetLocation(), "RawJoin");
                 context.ReportDiagnostic(diagnostic);

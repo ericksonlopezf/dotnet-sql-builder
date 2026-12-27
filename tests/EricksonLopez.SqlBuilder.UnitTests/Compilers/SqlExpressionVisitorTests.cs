@@ -1,11 +1,11 @@
 // Copyright © Erickson Lopez. MIT License.
-using EricksonLopez.SqlBuilder.Abstractions.Nodes;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Linq.Expressions;
 using System.Text;
 using AwesomeAssertions;
+using EricksonLopez.SqlBuilder.Abstractions.Nodes;
 using EricksonLopez.SqlBuilder.Testing;
 using Xunit;
 
@@ -107,7 +107,7 @@ public class SqlExpressionVisitorTests
         sql.Should().Be("id IN (@p0, @p1, @p2)");
         pm.GetParameters()["p0"].Should().Be(1);
     }
-    
+
     [Fact]
     public void MethodCall_ListContains_Empty_ParsesToSelect1Where1Eq0()
     {
@@ -159,14 +159,14 @@ public class SqlExpressionVisitorTests
     }
 
     [Fact]
-    public void UnsupportedNodeType_ThrowsException()
+    public void UnsupportedNodeType_ValidInput_ThrowsException()
     {
         System.Action act = () => Parse(x => x.Id == (x.IsActive ? 1 : 0));
         act.Should().Throw<System.NotSupportedException>();
     }
 
     [Fact]
-    public void ClosureArrayEvaluate_EvaluatesSuccessfully()
+    public void ClosureArrayEvaluate_ValidInput_EvaluatesSuccessfully()
     {
         var sb = new System.Text.StringBuilder();
         var pm = new ParameterManager();
@@ -192,9 +192,9 @@ public class SqlExpressionVisitorTests
         var pm = new ParameterManager();
         var parser = new SqlExpressionVisitor(sb, pm, null);
         var filter = new DummyFilter { Value = 5 };
-        
+
         System.Linq.Expressions.Expression<System.Func<DummyEntity, bool>> expr = x => x.Id == filter.GetValueWithArg(10);
-        
+
         parser.Parse(expr);
         sb.ToString().Should().Be("(id = @p0)");
         pm.GetParameters().Values.Should().Contain(15);
@@ -208,7 +208,7 @@ public class SqlExpressionVisitorTests
         var parser = new SqlExpressionVisitor(sb, pm, null);
         List<int> list = null!;
         System.Linq.Expressions.Expression<System.Func<DummyEntity, bool>> expr = x => list.Contains(x.Id);
-        
+
         parser.Parse(expr);
         sb.ToString().Should().Be("1=0");
     }
@@ -221,7 +221,7 @@ public class SqlExpressionVisitorTests
         var parser = new SqlExpressionVisitor(sb, pm, null);
         int[] arr = null!;
         System.Linq.Expressions.Expression<System.Func<DummyEntity, bool>> expr = x => arr.Contains(x.Id);
-        
+
         parser.Parse(expr);
         sb.ToString().Should().Be("1=0");
     }
@@ -232,10 +232,10 @@ public class SqlExpressionVisitorTests
         var sb = new System.Text.StringBuilder();
         var pm = new ParameterManager();
         var parser = new SqlExpressionVisitor(sb, pm, null);
-        
+
         int v = 2;
-        System.Linq.Expressions.Expression<System.Func<DummyEntity, bool>> expr = x => new[] { v }.Contains(x.Id); 
-        
+        System.Linq.Expressions.Expression<System.Func<DummyEntity, bool>> expr = x => new[] { v }.Contains(x.Id);
+
         parser.Parse(expr);
         sb.ToString().Should().Be("id IN (@p0)");
     }
@@ -247,15 +247,15 @@ public class SqlExpressionVisitorTests
         var sb = new System.Text.StringBuilder();
         var pm = new ParameterManager();
         var parser = new SqlExpressionVisitor(sb, pm, null);
-        
+
         System.Linq.Expressions.Expression<System.Func<DummyEntity, bool>> expr = x => x.Id == 1; // Unused, we replace the body
         var powerExpr = System.Linq.Expressions.Expression.MakeBinary(System.Linq.Expressions.ExpressionType.Power, System.Linq.Expressions.Expression.Constant(2.0), System.Linq.Expressions.Expression.Constant(3.0), false, typeof(System.Math).GetMethod("Pow"));
         expr = System.Linq.Expressions.Expression.Lambda<System.Func<DummyEntity, bool>>(System.Linq.Expressions.Expression.Equal(powerExpr, System.Linq.Expressions.Expression.Constant(1.0)), expr.Parameters); // '+' is ExpressionType.Add, which is unsupported.
-        
+
         var act = () => parser.Parse(expr);
         act.Should().Throw<System.NotSupportedException>().WithMessage("Operator Power is not supported.");
     }
-    
+
     [Fact]
     public void NativeAotSafe_ThrowsExpectedMessage_ForUnsupportedNodeType()
     {
@@ -266,7 +266,7 @@ public class SqlExpressionVisitorTests
     }
 
     [Fact]
-    public void ConvertChecked_ParsesSuccessfully()
+    public void ConvertChecked_ValidInput_ParsesSuccessfully()
     {
         var (sql, _) = Parse(x => x.Id == checked((int)2.5));
         sql.Should().Be("(id = @p0)");
@@ -279,7 +279,7 @@ public class SqlExpressionVisitorTests
         var pm = new ParameterManager();
         var parser = new SqlExpressionVisitor(sb, pm, null);
         var block = System.Linq.Expressions.Expression.Block(System.Linq.Expressions.Expression.Constant(1));
-        
+
         System.Action act = () => parser.Parse(block);
         act.Should().Throw<System.NotSupportedException>();
     }
@@ -291,7 +291,7 @@ public class SqlExpressionVisitorTests
         var pm = new ParameterManager();
         var parser = new SqlExpressionVisitor(sb, pm, c => $"\"{c}\"");
         System.Linq.Expressions.Expression<System.Func<DummyEntity, bool>> expr = x => x.Id == 1;
-        
+
         parser.Parse(expr);
         sb.ToString().Should().Be("(\"id\" = @p0)");
     }
@@ -303,7 +303,7 @@ public class SqlExpressionVisitorTests
         var pm = new ParameterManager();
         var parser = new SqlExpressionVisitor(sb, pm, null);
         System.Linq.Expressions.Expression<System.Func<DummyEntity, bool>> expr = x => x.Id >= 1 || x.Id < 5 || x.Id <= 10;
-        
+
         parser.Parse(expr);
         sb.ToString().Should().Be("(((id >= @p0) OR (id < @p1)) OR (id <= @p2))");
     }
@@ -314,7 +314,7 @@ public class SqlExpressionVisitorTests
         var sb = new System.Text.StringBuilder();
         var pm = new ParameterManager();
         var parser = new SqlExpressionVisitor(sb, pm, null);
-        
+
         parser.Parse(null!); // should hit node == null early exit
         sb.ToString().Should().Be(string.Empty);
     }
@@ -337,7 +337,7 @@ public class SqlExpressionVisitorTests
         var sb = new System.Text.StringBuilder();
         var pm = new ParameterManager();
         var parser = new SqlExpressionVisitor(sb, pm, null);
-        
+
         Expression<Func<DummyEntity, bool>> expr = expressionType switch
         {
             "x => x.Id + 1 == 2" => x => x.Id + 1 == 2,
@@ -352,7 +352,7 @@ public class SqlExpressionVisitorTests
             "x => (x.Id >> 1) == 0" => x => (x.Id >> 1) == 0,
             _ => throw new Exception("Unknown expression")
         };
-        
+
         parser.Parse(expr.Body);
         sb.ToString().Should().Be(expectedSql);
     }

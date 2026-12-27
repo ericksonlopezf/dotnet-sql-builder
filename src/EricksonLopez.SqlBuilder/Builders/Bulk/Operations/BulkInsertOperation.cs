@@ -22,6 +22,12 @@ internal sealed class BulkInsertOperation<T> : IBulkOperation<T> where T : IStat
         _batchSize = batchSize;
     }
 
+    internal IEnumerable<T> Entities => _entities;
+
+    internal List<IColumnSelectionRule<T>> Rules => _rules;
+
+    internal int BatchSize => _batchSize;
+
     public BulkSqlResult Build(ISqlRenderer dialect)
     {
         return dialect.RenderBulkInsert(_entities, _rules, _batchSize);

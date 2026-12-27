@@ -8,8 +8,8 @@
 - **Phase:** Phase 1
 - **Package(s):** All AOT-compatible `.csproj` projects in `src/`
 - **Priority:** P1
-- **Current State:** `PLANNED`
-- **Target Version:** `v1.2.0`
+- **Current State:** `COMPLETED`
+- **Target Version:** `v1.2.0` (consolidated in `v3.0.0`)
 - **ADR Reference:** [ADR-013](../decisions/adr-013-aot-guarantees.md)
 - **Dependencies:** None
 - **Architecture Decision:** Declare `<IsAotCompatible>true</IsAotCompatible>` and `<EnableTrimAnalyzer>true</EnableTrimAnalyzer>` on all reflection-free packages.
@@ -33,10 +33,10 @@ Enable the .NET SDK trim and AOT analyzers at compile-time across all packages d
 * Individual package `.csproj` files do not declare AOT capability.
 
 ### Tests
-* Core unit tests and architecture tests pass under .NET 8, 9, and 10.
+* Core unit tests and architecture tests pass under .NET 10 LTS.
 
 ### Documentation
-* Documented in `aot-audit.md` and `technical-debt.md` (TD-002).
+* Documented in [`aot-audit.md`](../aot-audit.md) (historical TD-002 resolved in `v3.0.0`).
 
 ---
 
@@ -73,7 +73,7 @@ None (MSBuild property change only).
 - [x] **CP-03 Implementation:** Apply properties to the AOT-compatible project files.
 - [x] **CP-04 Build & Analyzer Validation:** Verify `dotnet build` passes with zero trim/AOT warnings.
 - [x] **CP-05 NativeAOT Verification:** Validate with `PublishAot=true` test.
-- [x] **CP-06 Documentation:** Update `technical-debt.md` and `aot-roadmap.md`.
+- [x] **CP-06 Documentation:** Synchronize [`aot-audit.md`](../aot-audit.md) and retire legacy planning registers.
 - [x] **CP-07 Final Validation:** Mark `P1-F001` as `COMPLETED` in `IMPLEMENTATION-index.md`.
 
 ---
@@ -102,7 +102,7 @@ None (MSBuild property change only).
 
 1. `<IsAotCompatible>true</IsAotCompatible>` is present in all AOT package files.
 2. `<IsAotCompatible>false</IsAotCompatible>` is documented/configured for `EricksonLopez.SqlBuilder.Dapper`, `EricksonLopez.SqlBuilder.Dapper.MultiMap`, and `EricksonLopez.SqlBuilder.Dapper.Resilience`.
-3. Solution builds cleanly with 0 compilation errors across .NET 8, 9, 10.
+3. Solution builds cleanly with 0 compilation errors on .NET 10 LTS (`net10.0`).
 
 ---
 

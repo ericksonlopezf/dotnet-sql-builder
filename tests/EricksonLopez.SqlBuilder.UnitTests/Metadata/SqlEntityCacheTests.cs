@@ -65,9 +65,7 @@ namespace EricksonLopez.SqlBuilder.UnitTests
         public class EntityNullPropMapField : ISqlEntity
         {
             public static readonly string TableName = "table";
-#pragma warning disable CS8625
-            public static readonly IReadOnlyDictionary<string, string> PropertyMap = null;
-#pragma warning restore CS8625
+            public static readonly IReadOnlyDictionary<string, string>? PropertyMap;
             public string GetTableName() => TableName;
             public string[] GetColumnNames() => new[] { "id" };
             public string[] GetIndexedColumns() => Array.Empty<string>();

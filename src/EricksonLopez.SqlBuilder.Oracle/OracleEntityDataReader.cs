@@ -82,8 +82,6 @@ internal sealed class OracleEntityDataReader<T> : IDataReader where T : IStaticE
         return T.IsNull(entity, _activeColumnIndices[i]);
     }
 
-    // ─── IDataReader contract (minimal implementation for OracleBulkCopy) ────────
-
     /// <inheritdoc />
     public int Depth => 0;
     /// <inheritdoc />
@@ -98,12 +96,10 @@ internal sealed class OracleEntityDataReader<T> : IDataReader where T : IStaticE
     /// <inheritdoc />
     public void Dispose() => Close();
 
-    // ─── Unsupported members ─────────────────────────────────────────────
-
     /// <inheritdoc />
     public string GetDataTypeName(int i) => throw new NotSupportedException();
     /// <inheritdoc />
-    [UnconditionalSuppressMessage("Trimming", "IL2093", Justification = "IDataRecord.GetFieldType returns object.")]
+    [return: DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicProperties | DynamicallyAccessedMemberTypes.PublicFields)]
     public Type GetFieldType(int i) => typeof(object);
     /// <inheritdoc />
     public bool GetBoolean(int i) => GetValue(i) is bool b ? b : Convert.ToBoolean(GetValue(i), System.Globalization.CultureInfo.InvariantCulture);

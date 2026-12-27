@@ -1,12 +1,8 @@
 ﻿# EricksonLopez.SqlBuilder.Sqlite
 
-[![Build Status](https://github.com/ericksonlopezf/dotnet-sql-builder/actions/workflows/ci.yml/badge.svg)](https://github.com/ericksonlopezf/dotnet-sql-builder/actions/workflows/ci.yml)
-[![NuGet Version](https://img.shields.io/nuget/v/EricksonLopez.SqlBuilder.Sqlite.svg)](https://www.nuget.org/packages/EricksonLopez.SqlBuilder.Sqlite/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../../LICENSE)
-[![NativeAOT Ready](https://img.shields.io/badge/NativeAOT-Supported-brightgreen.svg)](../../docs/architecture.md)
-[![Target Frameworks](https://img.shields.io/badge/.NET-net8.0%20%7C%20net9.0%20%7C%20net10.0-blue.svg)](https://dotnet.microsoft.com)
+Lightweight SQLite dialect compiler with double-quote identifier escaping, `LIMIT/OFFSET` pagination, `RETURNING`, `ON CONFLICT` upsert support, and `CASE WHEN` `NULLS FIRST`/`LAST` emulation on `.NET 10 LTS` (`net10.0`), compiled with `<IsAotCompatible>true</IsAotCompatible>`.
 
-Lightweight, high-performance SQLite dialect compiler optimized for embedded databases, edge computing, and local integration testing.
+> **Full Ecosystem Documentation:** [Repository README](https://github.com/ericksonlopezf/dotnet-sql-builder#readme) | [Official Docs](https://github.com/ericksonlopezf/dotnet-sql-builder/tree/main/docs) | [Web Portal](https://ericksonlopez.dev/sql-builder)
 
 ## Installation
 
@@ -14,19 +10,38 @@ Lightweight, high-performance SQLite dialect compiler optimized for embedded dat
 dotnet add package EricksonLopez.SqlBuilder.Sqlite
 ```
 
-## Features
+## Quick Start
 
-- 🚀 **Zero Reflection**: Designed for maximum throughput without runtime reflection overhead.
-- ⚡ **NativeAOT Compliant**: 100% compatible with Native AOT compilation and trimming.
-- 🛡️ **Secure by Default**: Injection immunity through strict parameterization.
-- 🔄 **NULLS Emulation**: Deterministic `CASE WHEN` emulation for `NULLS FIRST` and `NULLS LAST`.
+```csharp
+using System;
+using EricksonLopez.SqlBuilder;
+using EricksonLopez.SqlBuilder.Abstractions;
+using EricksonLopez.SqlBuilder.Annotations;
+using EricksonLopez.SqlBuilder.Sqlite;
 
-## Documentation & Resources
+var compiler = new SqliteCompiler();
 
-- [Architecture Guide](../../docs/architecture.md)
-- [Cookbook](../../docs/cookbook.md)
-- [API Reference](../../docs/api-reference.md)
+var query = Sql.From<SessionRecord>()
+    .Where(s => !s.IsRevoked)
+    .OrderByDescending(s => s.ExpiresAtUtc)
+    .Limit(100);
 
-## License
+SqlResult compiled = compiler.Compile(query);
+Console.WriteLine(compiled.Sql);
 
-This project is licensed under the [MIT License](../../LICENSE).
+[SqlEntity("sessions")]
+public sealed partial class SessionRecord
+{
+    [DatabaseGenerated]
+    public long Id { get; set; }
+    public bool IsRevoked { get; set; }
+    public DateTimeOffset ExpiresAtUtc { get; set; }
+}
+```
+
+## Key Types & Capabilities
+
+| Type / Extension | Responsibility | Native AOT |
+|---|---|---|
+| `SqliteCompiler` | SQLite AST compiler supporting `RETURNING`, `ON CONFLICT`, and `NULLS` emulation | ✅ (`Raw` / `AotRenderer` trim-safe; LINQ AST uses `[RequiresDynamicCode]`) |
+| `SqliteRenderer` | Zero-reflection bulk `INSERT`, `UPDATE`, `MERGE`, `UPSERT`, and `INSERT IGNORE` renderer | ✅ |

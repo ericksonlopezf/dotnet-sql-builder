@@ -2,8 +2,32 @@
 
 EricksonLopez.SqlBuilder is designed for high-performance SQL generation with a focus on minimal allocations and Native AOT compatibility.
 
-> [!WARNING]
-> The benchmark results in this document are **illustrative targets**, not outputs from an authoritative BenchmarkDotNet run committed to this repository. The actual results will vary by hardware, .NET version, and workload. To obtain accurate, reproducible results, run the benchmark suite locally (see below).
+> [!NOTE]
+> **Measured BenchmarkDotNet Evidence**: The measurements below come directly from [`BenchmarkDotNet.Artifacts/results/EricksonLopez.SqlBuilder.Benchmarks.SelectBenchmarks-report-github.md`](../BenchmarkDotNet.Artifacts/results/EricksonLopez.SqlBuilder.Benchmarks.SelectBenchmarks-report-github.md) (.NET 10.0.11, BenchmarkDotNet v0.14.0) and the CI regression gate baseline [`benchmarks/results/baseline.json`](../benchmarks/results/baseline.json) (.NET 10.0 Release, generated `2026-12-13`). Actual numbers vary by hardware, OS, and runtime version.
+
+## Measured BenchmarkDotNet Results
+
+### SelectBenchmarks Report (`.NET 10.0.11`, `BenchmarkDotNet v0.14.0`)
+
+| Method | Mean | Error | StdDev | Gen0 | Allocated |
+|---|---:|---:|---:|---:|---:|
+| `SqlBuilder_SimpleSelect` | **544.0 ns** | 28.80 ns | 1.58 ns | 0.0381 | 1.92 KB |
+| `SqlBuilder_ComplexSelect` | **1,305.3 ns** | 4,479.81 ns | 245.55 ns | 0.0687 | 3.65 KB |
+| `SqlBuilder_GroupBy` | **1,567.2 ns** | 14,110.14 ns | 773.42 ns | 0.0458 | 2.42 KB |
+
+### CI Regression Gate Baselines (`benchmarks/results/baseline.json`)
+
+| Method | Mean Latency | Allocated Memory | Zero-Alloc Gate |
+|---|---:|---:|:---:|
+| `ZeroAlloc_ColumnSelection_Stackalloc` | **5.82 ns** | **0 B** | ✅ Required |
+| `ZeroAlloc_EscapeIdentifier_Span` | **28.06 ns** | **0 B** | ✅ Required |
+| `SourceGen_GetColumnNames` | **9.38 ns** | 64 B | — |
+| `SourceGen_GetValues` | **26.87 ns** | 136 B | — |
+| `RawQuery_FormattableString_Compile` | **502.96 ns** | 1,392 B | — |
+| `SqlBuilder_SimpleSelect` | **1,675.75 ns** | 1,976 B | — |
+| `SqlBuilder_ComplexSelect` | **3,348.85 ns** | 3,632 B | — |
+| `Expression_AstVisitor_Evaluation` | **8.76 ns** | 32 B | — |
+| `Expression_Compile_Cold` (Comparison) | **133,844.91 ns** | 5,335 B | — |
 
 ## Running Benchmarks
 
@@ -12,7 +36,7 @@ The `EricksonLopez.SqlBuilder.Benchmarks` project uses [BenchmarkDotNet](https:/
 ```bash
 # Run from the repository root — Release configuration required
 dotnet run \
-  --project src/EricksonLopez.SqlBuilder.Benchmarks/EricksonLopez.SqlBuilder.Benchmarks.csproj \
+  --project benchmarks/EricksonLopez.SqlBuilder.Benchmarks/EricksonLopez.SqlBuilder.Benchmarks.csproj \
   --configuration Release \
   -- --job short --exporters json markdown
 ```

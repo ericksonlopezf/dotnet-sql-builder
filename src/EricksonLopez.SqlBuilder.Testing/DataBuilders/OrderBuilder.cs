@@ -12,13 +12,12 @@ public sealed class OrderBuilder
     private int _id = 1;
     private int _customerId = 1;
     private string _status = "pending";
-    private string? _notes = null;
     private decimal _totalAmount = 150.00m;
     private decimal _taxAmount = 15.00m;
     private decimal _discountAmount = 0m;
     private string _currency = "USD";
     private DateTime _createdAt = new(2025, 1, 1, 12, 0, 0, DateTimeKind.Utc);
-    private bool _isDeleted = false;
+    private bool _isDeleted;
 
     /// <summary>
     /// Creates a new instance of the <see cref="OrderBuilder"/> class.
@@ -77,7 +76,7 @@ public sealed class OrderBuilder
         Id = _id,
         CustomerId = _customerId,
         Status = _status,
-        Notes = _notes,
+        Notes = null,
         TotalAmount = _totalAmount,
         TaxAmount = _taxAmount,
         DiscountAmount = _discountAmount,

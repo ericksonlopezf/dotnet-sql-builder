@@ -12,7 +12,7 @@ internal sealed class CompilationContext : IDisposable
     /// Gets the string builder used to accumulate the SQL statement.
     /// </summary>
     public StringBuilder Sql { get; }
-    
+
     /// <summary>
     /// Gets the parameter manager responsible for holding SQL parameters.
     /// </summary>
@@ -28,12 +28,18 @@ internal sealed class CompilationContext : IDisposable
         Parameters = parameters;
     }
 
+    private bool _disposed;
+
     /// <summary>
     /// Releases the resources used by this instance.
     /// </summary>
     public void Dispose()
     {
-        StringBuilderPool.Return(Sql);
+        if (!_disposed)
+        {
+            _disposed = true;
+            StringBuilderPool.Return(Sql);
+        }
     }
 }
 

@@ -23,7 +23,7 @@ namespace EricksonLopez.SqlBuilder.Testing.Infrastructure;
 public abstract class CrudTestsBase<TFixture> : IClassFixture<TFixture> where TFixture : DatabaseFixture
 {
     /// <summary>Gets the database fixture that provides connections and compiler for these tests.</summary>
-    protected readonly TFixture Fixture;
+    protected TFixture Fixture { get; }
 
     /// <summary>
     /// Initializes a new instance of <see cref="CrudTestsBase{TFixture}"/> with the specified fixture.
@@ -122,7 +122,7 @@ public abstract class CrudTestsBase<TFixture> : IClassFixture<TFixture> where TF
         var query = Sql.From<Customer>();
         var compiler = Fixture.CreateCompiler();
         var compiled = compiler.Compile(query);
-        
+
         var count = await global::Dapper.SqlMapper.QuerySingleAsync<int>(conn, $"SELECT COUNT(*) FROM ({compiled.Sql}) t", compiled.Parameters);
         count.Should().BeGreaterThan(0);
     }

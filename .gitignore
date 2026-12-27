@@ -92,16 +92,13 @@ secrets.json
 *.p12
 
 # ==============================================================================
-# Temporary, Scratch & Audit Files
+# Temporary & Scratch Files
 # ==============================================================================
 *.tmp
 *.bak
 *.swp
 *~
 scratch*/
-scratch_*
-audit-reports/
-AUDIT.md
 
 # ==============================================================================
 # Operating System Files
@@ -121,3 +118,8 @@ $RECYCLE.BIN/
 # Linux
 .directory
 .Trash-*
+
+# Verify snapshot test scratch files
+*.received.txt
+*.received.*
+src/**/*.verified.txt

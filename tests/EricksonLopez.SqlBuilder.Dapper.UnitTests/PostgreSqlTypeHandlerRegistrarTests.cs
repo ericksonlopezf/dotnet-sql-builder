@@ -11,7 +11,7 @@ public class PostgreSqlTypeHandlerRegistrarTests
     private class DummyDto2 { }
 
     [Fact]
-    public void RegisterJsonbHandler_CanBeCalled()
+    public void RegisterJsonbHandler_ValidHandler_CanBeCalled()
     {
         // Act
         var ex = Record.Exception(() => PostgreSqlTypeHandlerRegistrar.RegisterJsonbHandler<DummyDto1>());
@@ -21,7 +21,7 @@ public class PostgreSqlTypeHandlerRegistrarTests
     }
 
     [Fact]
-    public void RegisterJsonbHandlers_CanBeCalledForMultiple()
+    public void RegisterJsonbHandlers_ValidHandler_CanBeCalledForMultiple()
     {
         // Act
         var ex = Record.Exception(() => PostgreSqlTypeHandlerRegistrar.RegisterJsonbHandlers(

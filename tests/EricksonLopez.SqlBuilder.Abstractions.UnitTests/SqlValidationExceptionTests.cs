@@ -1,8 +1,8 @@
 // Copyright © Erickson Lopez. MIT License.
-using EricksonLopez.SqlBuilder.Abstractions.Nodes;
 using System;
 using AwesomeAssertions;
 using EricksonLopez.SqlBuilder.Abstractions.Exceptions;
+using EricksonLopez.SqlBuilder.Abstractions.Nodes;
 using Xunit;
 
 namespace EricksonLopez.SqlBuilder.Abstractions.UnitTests;

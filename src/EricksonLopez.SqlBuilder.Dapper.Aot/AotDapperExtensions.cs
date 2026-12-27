@@ -12,7 +12,7 @@ namespace EricksonLopez.SqlBuilder.Dapper.Aot;
 
 /// <summary>
 /// Provides extension methods on <see cref="IDbConnection"/> for zero-reflection, NativeAOT-compatible SQL execution
-/// seamlessly integrated with source-generated entity parsers and pre-compiled <see cref="SqlResult"/>.
+/// integrated with source-generated entity parsers and pre-compiled <see cref="SqlResult"/> instances.
 /// </summary>
 public static class AotDapperExtensions
 {
@@ -27,7 +27,7 @@ public static class AotDapperExtensions
     /// <param name="commandTimeout">The command timeout in seconds.</param>
     /// <param name="cancellationToken">A token that can be used to cancel the asynchronous operation.</param>
     /// <returns>A task representing the asynchronous operation. The task result contains a read-only list of mapped <typeparamref name="T"/> instances.</returns>
-    /// <exception cref="ArgumentNullException"><paramref name="connection"/>, <paramref name="result"/>, or <paramref name="mapper"/> is <see langword="null"/></exception>
+    /// <exception cref="ArgumentNullException"><paramref name="connection"/>, <paramref name="result"/>, or <paramref name="mapper"/> is <see langword="null"/>.</exception>
     public static Task<IReadOnlyList<T>> AotQueryAsync<T>(
         this IDbConnection connection,
         SqlResult result,
@@ -54,8 +54,8 @@ public static class AotDapperExtensions
     /// <param name="commandTimeout">The command timeout in seconds.</param>
     /// <param name="cancellationToken">A token that can be used to cancel the asynchronous operation.</param>
     /// <returns>A task representing the asynchronous operation. The task result contains the first mapped <typeparamref name="T"/> instance, or <see langword="default"/> if empty.</returns>
-    /// <exception cref="ArgumentNullException"><paramref name="connection"/>, <paramref name="result"/>, or <paramref name="mapper"/> is <see langword="null"/></exception>
-    public static async Task<T?> AotQueryFirstOrDefaultAsync<T>(
+    /// <exception cref="ArgumentNullException"><paramref name="connection"/>, <paramref name="result"/>, or <paramref name="mapper"/> is <see langword="null"/>.</exception>
+    public static Task<T?> AotQueryFirstOrDefaultAsync<T>(
         this IDbConnection connection,
         SqlResult result,
         Func<IDataReader, T> mapper,
@@ -63,8 +63,11 @@ public static class AotDapperExtensions
         int commandTimeout = 30,
         CancellationToken cancellationToken = default)
     {
-        var list = await AotQueryAsync(connection, result, mapper, transaction, commandTimeout, cancellationToken).ConfigureAwait(false);
-        return list.Count > 0 ? list[0] : default;
+        ArgumentNullException.ThrowIfNull(connection);
+        ArgumentNullException.ThrowIfNull(result);
+        ArgumentNullException.ThrowIfNull(mapper);
+
+        return AotQueryExecutor.QueryFirstOrDefaultUnconstrainedAsync(connection, result, mapper, transaction, commandTimeout, cancellationToken);
     }
 
     /// <summary>
@@ -76,7 +79,7 @@ public static class AotDapperExtensions
     /// <param name="commandTimeout">The command timeout in seconds.</param>
     /// <param name="cancellationToken">A token that can be used to cancel the asynchronous operation.</param>
     /// <returns>A task representing the asynchronous operation. The task result contains the number of rows affected.</returns>
-    /// <exception cref="ArgumentNullException"><paramref name="connection"/> or <paramref name="result"/> is <see langword="null"/></exception>
+    /// <exception cref="ArgumentNullException"><paramref name="connection"/> or <paramref name="result"/> is <see langword="null"/>.</exception>
     public static Task<int> AotExecuteAsync(
         this IDbConnection connection,
         SqlResult result,
@@ -100,7 +103,7 @@ public static class AotDapperExtensions
     /// <param name="commandTimeout">The command timeout in seconds.</param>
     /// <param name="cancellationToken">A token that can be used to cancel the asynchronous operation.</param>
     /// <returns>A task representing the asynchronous operation. The task result contains the scalar result converted to <typeparamref name="T"/>, or <see langword="default"/>.</returns>
-    /// <exception cref="ArgumentNullException"><paramref name="connection"/> or <paramref name="result"/> is <see langword="null"/></exception>
+    /// <exception cref="ArgumentNullException"><paramref name="connection"/> or <paramref name="result"/> is <see langword="null"/>.</exception>
     public static Task<T?> AotExecuteScalarAsync<T>(
         this IDbConnection connection,
         SqlResult result,
@@ -126,7 +129,7 @@ public static class AotDapperExtensions
     /// <param name="commandTimeout">The command timeout in seconds.</param>
     /// <param name="cancellationToken">A token that can be used to cancel the asynchronous operation.</param>
     /// <returns>A task representing the asynchronous operation. The task result contains a read-only list of mapped <typeparamref name="T"/> instances.</returns>
-    /// <exception cref="ArgumentNullException"><paramref name="connection"/>, <paramref name="query"/>, <paramref name="compiler"/>, or <paramref name="mapper"/> is <see langword="null"/></exception>
+    /// <exception cref="ArgumentNullException"><paramref name="connection"/>, <paramref name="query"/>, <paramref name="compiler"/>, or <paramref name="mapper"/> is <see langword="null"/>.</exception>
     [RequiresDynamicCode("Compiling ISqlQuery uses dynamic code generation when evaluating typed LINQ expressions. Use pre-compiled SqlResult overloads for strict NativeAOT paths.")]
     [RequiresUnreferencedCode("Compiling ISqlQuery accesses member metadata that may be trimmed. Use pre-compiled SqlResult overloads for strict NativeAOT paths.")]
     public static Task<IReadOnlyList<T>> AotQueryAsync<T>(
@@ -159,10 +162,10 @@ public static class AotDapperExtensions
     /// <param name="commandTimeout">The command timeout in seconds.</param>
     /// <param name="cancellationToken">A token that can be used to cancel the asynchronous operation.</param>
     /// <returns>A task representing the asynchronous operation. The task result contains the first mapped <typeparamref name="T"/> instance, or <see langword="default"/> if empty.</returns>
-    /// <exception cref="ArgumentNullException"><paramref name="connection"/>, <paramref name="query"/>, <paramref name="compiler"/>, or <paramref name="mapper"/> is <see langword="null"/></exception>
+    /// <exception cref="ArgumentNullException"><paramref name="connection"/>, <paramref name="query"/>, <paramref name="compiler"/>, or <paramref name="mapper"/> is <see langword="null"/>.</exception>
     [RequiresDynamicCode("Compiling ISqlQuery uses dynamic code generation when evaluating typed LINQ expressions. Use pre-compiled SqlResult overloads for strict NativeAOT paths.")]
     [RequiresUnreferencedCode("Compiling ISqlQuery accesses member metadata that may be trimmed. Use pre-compiled SqlResult overloads for strict NativeAOT paths.")]
-    public static async Task<T?> AotQueryFirstOrDefaultAsync<T>(
+    public static Task<T?> AotQueryFirstOrDefaultAsync<T>(
         this IDbConnection connection,
         ISqlQuery query,
         ISqlCompiler compiler,
@@ -171,8 +174,13 @@ public static class AotDapperExtensions
         int commandTimeout = 30,
         CancellationToken cancellationToken = default)
     {
-        var list = await AotQueryAsync(connection, query, compiler, mapper, transaction, commandTimeout, cancellationToken).ConfigureAwait(false);
-        return list.Count > 0 ? list[0] : default;
+        ArgumentNullException.ThrowIfNull(connection);
+        ArgumentNullException.ThrowIfNull(query);
+        ArgumentNullException.ThrowIfNull(compiler);
+        ArgumentNullException.ThrowIfNull(mapper);
+
+        var compiled = compiler.Compile(query);
+        return AotQueryExecutor.QueryFirstOrDefaultUnconstrainedAsync(connection, compiled, mapper, transaction, commandTimeout, cancellationToken);
     }
 
     /// <summary>
@@ -185,7 +193,7 @@ public static class AotDapperExtensions
     /// <param name="commandTimeout">The command timeout in seconds.</param>
     /// <param name="cancellationToken">A token that can be used to cancel the asynchronous operation.</param>
     /// <returns>A task representing the asynchronous operation. The task result contains the number of rows affected.</returns>
-    /// <exception cref="ArgumentNullException"><paramref name="connection"/>, <paramref name="query"/>, or <paramref name="compiler"/> is <see langword="null"/></exception>
+    /// <exception cref="ArgumentNullException"><paramref name="connection"/>, <paramref name="query"/>, or <paramref name="compiler"/> is <see langword="null"/>.</exception>
     [RequiresDynamicCode("Compiling ISqlQuery uses dynamic code generation when evaluating typed LINQ expressions. Use pre-compiled SqlResult overloads for strict NativeAOT paths.")]
     [RequiresUnreferencedCode("Compiling ISqlQuery accesses member metadata that may be trimmed. Use pre-compiled SqlResult overloads for strict NativeAOT paths.")]
     public static Task<int> AotExecuteAsync(
@@ -215,7 +223,7 @@ public static class AotDapperExtensions
     /// <param name="commandTimeout">The command timeout in seconds.</param>
     /// <param name="cancellationToken">A token that can be used to cancel the asynchronous operation.</param>
     /// <returns>A task representing the asynchronous operation. The task result contains the scalar result converted to <typeparamref name="T"/>, or <see langword="default"/>.</returns>
-    /// <exception cref="ArgumentNullException"><paramref name="connection"/>, <paramref name="query"/>, or <paramref name="compiler"/> is <see langword="null"/></exception>
+    /// <exception cref="ArgumentNullException"><paramref name="connection"/>, <paramref name="query"/>, or <paramref name="compiler"/> is <see langword="null"/>.</exception>
     [RequiresDynamicCode("Compiling ISqlQuery uses dynamic code generation when evaluating typed LINQ expressions. Use pre-compiled SqlResult overloads for strict NativeAOT paths.")]
     [RequiresUnreferencedCode("Compiling ISqlQuery accesses member metadata that may be trimmed. Use pre-compiled SqlResult overloads for strict NativeAOT paths.")]
     public static Task<T?> AotExecuteScalarAsync<T>(

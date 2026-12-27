@@ -4,6 +4,6 @@ using Xunit;
 namespace EricksonLopez.SqlBuilder.MySql.IntegrationTests;
 
 [CollectionDefinition("MySqlCollection")]
-public class MySqlCollection : ICollectionFixture<MySqlFixture>
+public class MySqlFixtureGroup : ICollectionFixture<MySqlFixture>
 {
 }

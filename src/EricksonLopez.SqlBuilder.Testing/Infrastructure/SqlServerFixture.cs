@@ -22,8 +22,7 @@ namespace EricksonLopez.SqlBuilder.Testing.Infrastructure;
 /// </remarks>
 public sealed class SqlServerFixture : DatabaseFixture
 {
-    private readonly MsSqlContainer _container = new MsSqlBuilder()
-        .WithImage("mcr.microsoft.com/mssql/server:2022-latest")
+    private readonly MsSqlContainer _container = new MsSqlBuilder("mcr.microsoft.com/mssql/server:2022-latest")
         .WithPassword("Test@1234!")
         .WithCleanUp(true)
         .Build();

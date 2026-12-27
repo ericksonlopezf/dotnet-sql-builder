@@ -1,3 +1,4 @@
+# Copyright © Erickson Lopez. MIT License.
 services:
   oracle:
     image: gvenzl/oracle-free:23-slim-faststart

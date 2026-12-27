@@ -18,7 +18,6 @@
 // ║    • ROWNUM / ROW_NUMBER() analytics                                         ║
 // ║    • Dual-table arithmetic                                                   ║
 // ╚══════════════════════════════════════════════════════════════════════════════╝
-// ─── ANSI Colors ─────────────────────────────────────────────────────────────
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -31,8 +30,8 @@ using EricksonLopez.SqlBuilder.Oracle;
 using EricksonLopez.SqlBuilder.Playgrounds.Oracle;
 using Oracle.ManagedDataAccess.Client;
 
-const string R  = "\x1b[0m";
-const string B  = "\x1b[1m";
+const string R = "\x1b[0m";
+const string B = "\x1b[1m";
 const string Cy = "\x1b[36m";
 const string Gn = "\x1b[32m";
 const string Ye = "\x1b[33m";
@@ -80,8 +79,6 @@ static DynamicParameters ToParams(IReadOnlyDictionary<string, object?> parameter
 
     return dp;
 }
-
-// ─── Oracle Date Format ───────────────────────────────────────────────────────
 
 // Oracle sessions default NLS_DATE_FORMAT must be set for DateTime parsing
 OracleConfiguration.OracleDataSources.Add("DEMO", "(DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(HOST=localhost)(PORT=1522))(CONNECT_DATA=(SERVICE_NAME=FREEPDB1)))");
@@ -251,9 +248,9 @@ P(r6.Sql, r6.Parameters);
 (await conn.QueryAsync<dynamic>(r6.Sql, ToParams(r6.Parameters))).ToList().ForEach(row =>
 {
     var d = (IDictionary<string, object>)row;
-    var status    = d.TryGetValue("status",     out var s) ? s : d.TryGetValue("STATUS",     out s) ? s : "?";
-    var cnt       = d.TryGetValue("order_count",out var c) ? c : d.TryGetValue("ORDER_COUNT",out c) ? c : 0;
-    var rev       = d.TryGetValue("revenue",    out var v) ? v : d.TryGetValue("REVENUE",    out v) ? v : 0;
+    var status = d.TryGetValue("status", out var s) ? s : d.TryGetValue("STATUS", out s) ? s : "?";
+    var cnt = d.TryGetValue("order_count", out var c) ? c : d.TryGetValue("ORDER_COUNT", out c) ? c : 0;
+    var rev = d.TryGetValue("revenue", out var v) ? v : d.TryGetValue("REVENUE", out v) ? v : 0;
     Row($"{status,-12}  {cnt} orders  ${Convert.ToDecimal(rev, System.Globalization.CultureInfo.InvariantCulture):N2}");
 });
 
@@ -280,10 +277,10 @@ var analyticSql = """
 (await conn.QueryAsync<dynamic>(analyticSql)).ToList().ForEach(row =>
 {
     var d = (IDictionary<string, object>)row;
-    var sku  = d.TryGetValue("sku",  out var sk) ? sk : d["SKU"];
+    var sku = d.TryGetValue("sku", out var sk) ? sk : d["SKU"];
     var name = d.TryGetValue("name", out var nm) ? nm : d["NAME"];
-    var price= d.TryGetValue("price",out var pr) ? pr : d["PRICE"];
-    var rn   = d.TryGetValue("rn",   out var r)  ? r  : d["RN"];
+    var price = d.TryGetValue("price", out var pr) ? pr : d["PRICE"];
+    var rn = d.TryGetValue("rn", out var r) ? r : d["RN"];
     Row($"  Rank #{rn}  {sku,-25}  ${Convert.ToDecimal(price, System.Globalization.CultureInfo.InvariantCulture):N2}  {name}");
 });
 
@@ -422,9 +419,9 @@ P(r13.Sql, r13.Parameters);
 (await conn.QueryAsync<dynamic>(r13.Sql, ToParams(r13.Parameters))).ToList().ForEach(row =>
 {
     var d = (IDictionary<string, object>)row;
-    var name  = d.TryGetValue("name",         out var n) ? n : d["NAME"];
-    var cnt   = d.TryGetValue("order_count",  out var c) ? c : d["ORDER_COUNT"];
-    var rev   = d.TryGetValue("total_revenue",out var r) ? r : d["TOTAL_REVENUE"];
+    var name = d.TryGetValue("name", out var n) ? n : d["NAME"];
+    var cnt = d.TryGetValue("order_count", out var c) ? c : d["ORDER_COUNT"];
+    var rev = d.TryGetValue("total_revenue", out var r) ? r : d["TOTAL_REVENUE"];
     Row($"{name,-30}  {cnt} orders  ${Convert.ToDecimal(rev, System.Globalization.CultureInfo.InvariantCulture):N2}");
 });
 

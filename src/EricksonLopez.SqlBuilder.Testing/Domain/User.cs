@@ -31,7 +31,7 @@ public partial class User
     public bool IsActive { get; set; } = true;
 
     /// <summary>Gets or sets a value indicating whether the user's email address has been verified.</summary>
-    public bool EmailVerified { get; set; } = false;
+    public bool EmailVerified { get; set; }
 
     /// <summary>Gets or sets the UTC timestamp when the user account was registered.</summary>
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
@@ -43,7 +43,7 @@ public partial class User
     public DateTime? LockedUntil { get; set; }
 
     /// <summary>Gets or sets the count of consecutive failed authentication attempts.</summary>
-    public int FailedLoginAttempts { get; set; } = 0;
+    public int FailedLoginAttempts { get; set; }
 }
 
 

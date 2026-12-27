@@ -17,7 +17,6 @@ namespace EricksonLopez.SqlBuilder.Analyzers
     [DiagnosticAnalyzer(LanguageNames.CSharp)]
     public class DeleteWithoutWhereAnalyzer : DiagnosticAnalyzer
     {
-        // ── ESQL001 — DELETE without WHERE ────────────────────────────────────
         /// <summary>Gets the diagnostic identifier emitted when a DELETE query has no WHERE clause.</summary>
         public const string DeleteDiagnosticId = "ESQL001";
 
@@ -36,9 +35,8 @@ namespace EricksonLopez.SqlBuilder.Analyzers
             DiagnosticSeverity.Error,
             isEnabledByDefault: true,
             description: DeleteDescription,
-            helpLinkUri: "https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/analyzers/ESQL001.md");
+            helpLinkUri: "https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/analyzers.md#esql001--delete-without-where");
 
-        // ── ESQL002 — UPDATE without WHERE ────────────────────────────────────
         /// <summary>Gets the diagnostic identifier emitted when an UPDATE query has no WHERE clause.</summary>
         public const string UpdateDiagnosticId = "ESQL003";
 
@@ -57,7 +55,7 @@ namespace EricksonLopez.SqlBuilder.Analyzers
             DiagnosticSeverity.Error,
             isEnabledByDefault: true,
             description: UpdateDescription,
-            helpLinkUri: "https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/analyzers/ESQL003.md");
+            helpLinkUri: "https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/analyzers.md#esql003--update-without-where");
 
         /// <inheritdoc />
         public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics =>
@@ -109,9 +107,8 @@ namespace EricksonLopez.SqlBuilder.Analyzers
 
             bool hasDelete = false;
             bool hasUpdate = false;
-            bool hasWhere  = false;
+            bool hasWhere = false;
 
-            // ── 1. Inspect the current fluent chain ───────────────────────────
             foreach (var node in invocationExpr.DescendantNodesAndSelf().OfType<InvocationExpressionSyntax>())
             {
                 if (node.Expression is MemberAccessExpressionSyntax)
@@ -125,7 +122,6 @@ namespace EricksonLopez.SqlBuilder.Analyzers
                 }
             }
 
-            // ── 2. Resolve local variable if not a single-chain pattern ────────
             // Stryker disable once logical, boolean : Justification: Logical short-circuit optimization
             if (!hasWhere || (!hasDelete && !hasUpdate))
             {
@@ -153,7 +149,6 @@ namespace EricksonLopez.SqlBuilder.Analyzers
                 }
             }
 
-            // ── 3. Report diagnostics ─────────────────────────────────────────
             if (hasDelete && !hasWhere)
             {
                 context.ReportDiagnostic(
@@ -169,14 +164,14 @@ namespace EricksonLopez.SqlBuilder.Analyzers
 
         // Stryker disable once string : Justification: Constant namespace verification
         private static bool IsInSqlBuilderNamespace(IMethodSymbol sym) =>
-            sym.ContainingNamespace?.ToDisplayString().StartsWith("EricksonLopez.SqlBuilder") == true;
+            sym.ContainingNamespace?.ToDisplayString().StartsWith("EricksonLopez.SqlBuilder", StringComparison.Ordinal) == true;
 
         private static void ClassifyMethodName(
             string name,
             ref bool hasDelete, ref bool hasUpdate, ref bool hasWhere)
         {
-            if (name == "Delete")  hasDelete = true;
-            if (name == "Update")  hasUpdate = true;
+            if (name == "Delete") hasDelete = true;
+            if (name == "Update") hasUpdate = true;
             if (WhereMethodNames.Contains(name)) hasWhere = true;
         }
 

@@ -170,7 +170,7 @@ namespace TestNamespace
         }
 
         [Fact]
-        public async Task OtherObjectCreation_DoesNotReportDiagnostic()
+        public async Task Analyze_OtherObjectCreation_DoesNotReportDiagnostic()
         {
             var code = @"
 namespace TestNamespace
@@ -205,8 +205,8 @@ namespace TestNamespace
                 CompilerDiagnostics = CompilerDiagnostics.None,
             };
             test.TestState.Sources.Add("global using System;\nglobal using System.Collections.Generic;\nglobal using System.Linq;\nglobal using System.Linq.Expressions;\nglobal using System.Threading;\nglobal using System.Threading.Tasks;\n");
-            
-            
+
+
             test.ExpectedDiagnostics.AddRange(expected);
             return test.RunAsync();
         }
@@ -227,10 +227,10 @@ namespace TestNamespace
             };
             test.TestState.Sources.Add("global using System;\nglobal using System.Collections.Generic;\nglobal using System.Linq;\nglobal using System.Linq.Expressions;\nglobal using System.Threading;\nglobal using System.Threading.Tasks;\n");
             test.FixedState.Sources.Add("global using System;\nglobal using System.Collections.Generic;\nglobal using System.Linq;\nglobal using System.Linq.Expressions;\nglobal using System.Threading;\nglobal using System.Threading.Tasks;\n");
-            
-            
-            
-            
+
+
+
+
             test.ExpectedDiagnostics.AddRange(expected);
             return test.RunAsync();
         }

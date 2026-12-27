@@ -1,7 +1,7 @@
 # ADR-048: API Deprecation vs Removal Policy
 
 ## Status
-Proposed — August 2026
+Accepted
 
 ## Date
 2026-09-04
@@ -22,7 +22,7 @@ This four-way contradiction was caused by the absence of a formal, documented po
 3. **Removed** (API does not exist)
 4. **Blocked by analyzer** (API exists but its use is a build error)
 
-## Decision (Proposed)
+## Decision
 Establish the following formal deprecation → removal lifecycle:
 
 ### Phase 1: Soft Deprecation

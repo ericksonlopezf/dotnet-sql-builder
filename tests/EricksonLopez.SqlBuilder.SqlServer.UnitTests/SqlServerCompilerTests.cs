@@ -20,27 +20,27 @@ public class SqlServerCompilerTests
     {
         // Arrange
         var query = Sql.From<User>().Select("Id", "FirstName").Limit(10);
-        
+
         // Act & Assert
         return query.VerifyQueryAsync(new SqlServerCompiler());
     }
-    
+
     [Fact]
     public Task Compile_WhenSelectWithOffset_ShouldGenerateOffsetFetch()
     {
         // Arrange
         var query = Sql.From<User>().Select("Id").Offset(20).Limit(10);
-        
+
         // Act & Assert
         return query.VerifyQueryAsync(new SqlServerCompiler());
     }
-    
+
     [Fact]
     public Task Compile_WhenInsert_ShouldEscapeTableName()
     {
         // Arrange
         var query = Sql.Insert(ObjectMother.CreateUser());
-        
+
         // Act & Assert
         return query.VerifyQueryAsync(new SqlServerCompiler());
     }
@@ -50,7 +50,7 @@ public class SqlServerCompilerTests
     {
         // Arrange
         var query = Sql.Update<User>().WhereAll();
-        
+
         // Act & Assert
         return query.VerifyQueryAsync(new SqlServerCompiler());
     }
@@ -60,7 +60,7 @@ public class SqlServerCompilerTests
     {
         // Arrange
         var query = Sql.Delete<User>().WhereAll();
-        
+
         // Act & Assert
         return query.VerifyQueryAsync(new SqlServerCompiler());
     }
@@ -70,17 +70,17 @@ public class SqlServerCompilerTests
     {
         // Arrange
         var query = Sql.From<User>().Select("*").Where($"Id = {1}").Or(u => u.FirstName == "Admin");
-        
+
         // Act & Assert
         return query.VerifyQueryAsync(new SqlServerCompiler());
     }
-    
+
     [Fact]
     public Task Compile_WhenDistinct_ShouldIncludeDistinctKeyword()
     {
         // Arrange
         var query = Sql.From<User>().Select("FirstName").Distinct();
-        
+
         // Act & Assert
         return query.VerifyQueryAsync(new SqlServerCompiler());
     }

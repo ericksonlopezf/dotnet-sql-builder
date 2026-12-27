@@ -1,10 +1,10 @@
 // Copyright © Erickson Lopez. MIT License.
-using EricksonLopez.SqlBuilder.Abstractions.Nodes;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
 using System.Threading;
+using System.Threading.Tasks;
 using ArchUnitNET.Domain;
 using ArchUnitNET.Fluent;
 using ArchUnitNET.Loader;
@@ -12,16 +12,16 @@ using ArchUnitNET.xUnit;
 using AwesomeAssertions;
 using EricksonLopez.SqlBuilder;
 using EricksonLopez.SqlBuilder.Abstractions;
+using EricksonLopez.SqlBuilder.Abstractions.Nodes;
 using EricksonLopez.SqlBuilder.Dapper;
 using EricksonLopez.SqlBuilder.MySql;
 using EricksonLopez.SqlBuilder.Oracle;
 using EricksonLopez.SqlBuilder.PostgreSql;
 using EricksonLopez.SqlBuilder.Sqlite;
 using EricksonLopez.SqlBuilder.SqlServer;
-using static ArchUnitNET.Fluent.ArchRuleDefinition;
-using System.Threading.Tasks;
 using VerifyXunit;
 using Xunit;
+using static ArchUnitNET.Fluent.ArchRuleDefinition;
 
 namespace EricksonLopez.SqlBuilder.UnitTests;
 
@@ -41,7 +41,7 @@ public class ArchitectureTests
 
     private static readonly IObjectProvider<IType> CoreLayer = Types().That().ResideInAssembly(typeof(Sql).Assembly).As("Core Layer");
     private static readonly IObjectProvider<IType> AbstractionsLayer = Types().That().ResideInAssembly(typeof(ISqlNode).Assembly).As("Abstractions Layer");
-    
+
     private static readonly IObjectProvider<IType> PostgreSqlLayer = Types().That().ResideInAssembly(typeof(PostgreSqlCompiler).Assembly).As("PostgreSQL Layer");
     private static readonly IObjectProvider<IType> SqlServerLayer = Types().That().ResideInAssembly(typeof(SqlServerCompiler).Assembly).As("SQL Server Layer");
     private static readonly IObjectProvider<IType> MySqlLayer = Types().That().ResideInAssembly(typeof(MySqlCompiler).Assembly).As("MySQL Layer");

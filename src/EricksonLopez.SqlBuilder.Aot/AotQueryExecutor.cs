@@ -27,7 +27,6 @@ namespace EricksonLopez.SqlBuilder.Aot;
 /// </remarks>
 public static class AotQueryExecutor
 {
-    // ─── QueryAsync ───────────────────────────────────────────────────────────
 
     /// <summary>
     /// Executes the compiled SQL query against the connection and materializes results using a
@@ -47,7 +46,7 @@ public static class AotQueryExecutor
     /// <param name="commandTimeout">Optional command timeout in seconds.</param>
     /// <param name="cancellationToken">A token that can be used to cancel the asynchronous operation.</param>
     /// <returns>
-    /// A task representing the asynchronous operation. The task result contains an enumerable of mapped <typeparamref name="T"/> instances.
+    /// A task representing the asynchronous operation. The task result contains a read-only list of mapped <typeparamref name="T"/> instances.
     /// </returns>
     public static async Task<IReadOnlyList<T>> QueryAsync<T>(
         IDbConnection connection,
@@ -106,6 +105,29 @@ public static class AotQueryExecutor
         return null;
     }
 
+    internal static async Task<T?> QueryFirstOrDefaultUnconstrainedAsync<T>(
+        IDbConnection connection,
+        SqlResult result,
+        Func<IDataReader, T> mapper,
+        IDbTransaction? transaction = null,
+        int commandTimeout = 30,
+        CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(connection);
+        ArgumentNullException.ThrowIfNull(result);
+        ArgumentNullException.ThrowIfNull(mapper);
+
+        using var command = CreateCommand(connection, result, transaction, commandTimeout);
+        using var reader = await ExecuteReaderAsync(command, CommandBehavior.SingleRow, cancellationToken).ConfigureAwait(false);
+
+        if (await reader.ReadAsync(cancellationToken).ConfigureAwait(false))
+        {
+            return mapper(reader);
+        }
+
+        return default;
+    }
+
     /// <summary>
     /// Executes the SQL query and returns a single result, throwing if none or more than one are found.
     /// </summary>
@@ -119,7 +141,7 @@ public static class AotQueryExecutor
     /// <returns>
     /// A task representing the asynchronous operation. The task result contains the single mapped entity.
     /// </returns>
-    /// <exception cref="InvalidOperationException">The query returned no results or more than one result</exception>
+    /// <exception cref="InvalidOperationException">The query returned no results or more than one result.</exception>
     public static async Task<T> QuerySingleAsync<T>(
         IDbConnection connection,
         SqlResult result,
@@ -132,7 +154,7 @@ public static class AotQueryExecutor
         ArgumentNullException.ThrowIfNull(mapper);
 
         using var command = CreateCommand(connection, result, transaction, commandTimeout);
-        using var reader = await ExecuteReaderAsync(command, CommandBehavior.SingleRow, cancellationToken).ConfigureAwait(false);
+        using var reader = await ExecuteReaderAsync(command, CommandBehavior.Default, cancellationToken).ConfigureAwait(false);
 
         if (!await reader.ReadAsync(cancellationToken).ConfigureAwait(false))
         {
@@ -146,8 +168,6 @@ public static class AotQueryExecutor
         }
         return entity;
     }
-
-    // ─── ExecuteAsync (non-query) ─────────────────────────────────────────────
 
     /// <summary>
     /// Executes a non-query SQL statement (INSERT, UPDATE, DELETE) and returns the number of rows affected.
@@ -172,8 +192,6 @@ public static class AotQueryExecutor
         using var command = CreateCommand(connection, result, transaction, commandTimeout);
         return await ExecuteNonQueryAsync(command, cancellationToken).ConfigureAwait(false);
     }
-
-    // ─── QueryScalarAsync ─────────────────────────────────────────────────────
 
     /// <summary>
     /// Executes the SQL query and returns the first column of the first row, cast to <typeparamref name="TScalar"/>.
@@ -203,13 +221,26 @@ public static class AotQueryExecutor
         if (await reader.ReadAsync(cancellationToken).ConfigureAwait(false))
         {
             var raw = reader.GetValue(0);
-            if (raw is DBNull) return default;
-            return (TScalar)raw;
+            if (raw is null or DBNull)
+            {
+                return default;
+            }
+
+            if (raw is TScalar typed)
+            {
+                return typed;
+            }
+
+            var targetType = Nullable.GetUnderlyingType(typeof(TScalar)) ?? typeof(TScalar);
+            if (targetType == typeof(Guid) && raw is string guidText)
+            {
+                return (TScalar)(object)Guid.Parse(guidText, System.Globalization.CultureInfo.InvariantCulture);
+            }
+
+            return (TScalar)Convert.ChangeType(raw, targetType, System.Globalization.CultureInfo.InvariantCulture);
         }
         return default;
     }
-
-    // ─── Private helpers ──────────────────────────────────────────────────────
 
     private static IDbCommand CreateCommand(
         IDbConnection connection,

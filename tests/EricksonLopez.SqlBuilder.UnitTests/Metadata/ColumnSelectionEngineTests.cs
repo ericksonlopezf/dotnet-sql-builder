@@ -19,16 +19,16 @@ public class ColumnSelectionEngineTests
         var mask = maskArray.AsSpan();
 
         var ctx = new ColumnSelectionContext<TestEntity>(entity, SqlOperation.Update, mask, snapshot);
-        
+
         ctx.Snapshot.Should().BeSameAs(snapshot);
         ctx.Operation.Should().Be(SqlOperation.Update);
-        
+
         ctx.Exclude(new EricksonLopez.SqlBuilder.Abstractions.Metadata.ColumnToken(0));
         mask[0].Should().BeFalse();
-        
+
         ctx.Include(new EricksonLopez.SqlBuilder.Abstractions.Metadata.ColumnToken(0));
         mask[0].Should().BeTrue();
-        
+
         ctx.IsDefault(1).Should().BeFalse();
         ctx.AreEqual(2).Should().BeTrue();
 
@@ -41,7 +41,7 @@ public class ColumnSelectionEngineTests
     {
         var entity = new TestEntity { Id = 1, Name = "Test", Age = 30 };
         Span<bool> mask = stackalloc bool[TestEntity.ColumnCount];
-        
+
         ColumnSelectionEngine<TestEntity>.SelectColumns(entity, SqlOperation.Insert, Array.Empty<IColumnSelectionRule<TestEntity>>(), mask);
 
         mask[0].Should().BeTrue();
@@ -55,7 +55,7 @@ public class ColumnSelectionEngineTests
         var entity = new TestEntity { Id = 1, Name = "Test", Age = 30 };
         Span<bool> mask = stackalloc bool[TestEntity.ColumnCount];
         var rules = new IColumnSelectionRule<TestEntity>[] { new ExceptColumnsRule<TestEntity>(new[] { 1 }) }; // Name
-        
+
         ColumnSelectionEngine<TestEntity>.SelectColumns(entity, SqlOperation.Insert, rules, mask);
 
         mask[0].Should().BeTrue();
@@ -98,7 +98,7 @@ public class ColumnSelectionEngineTests
         var entity = new TestEntity { Id = 1, Name = "Test", Age = 30 };
         Span<bool> mask = stackalloc bool[TestEntity.ColumnCount];
         var rules = new IColumnSelectionRule<TestEntity>[] { new ExcludeGeneratedRule<TestEntity>() };
-        
+
         ColumnSelectionEngine<TestEntity>.SelectColumns(entity, SqlOperation.Insert, rules, mask);
 
         mask[0].Should().BeFalse(); // Id has ColumnFlags.Generated
@@ -112,7 +112,7 @@ public class ColumnSelectionEngineTests
         var entity = new TestEntity { Id = 1, Name = "Test", Age = 30 };
         Span<bool> mask = stackalloc bool[TestEntity.ColumnCount];
         var rules = new IColumnSelectionRule<TestEntity>[] { new ExcludePrimaryKeysRule<TestEntity>() };
-        
+
         ColumnSelectionEngine<TestEntity>.SelectColumns(entity, SqlOperation.Update, rules, mask);
 
         mask[0].Should().BeFalse(); // Id has ColumnFlags.PrimaryKey
@@ -126,21 +126,21 @@ public class ColumnSelectionEngineTests
         var entity = new TestEntity { Id = 1, Name = null!, Age = 30 };
         Span<bool> mask = stackalloc bool[TestEntity.ColumnCount];
         var rules = new IColumnSelectionRule<TestEntity>[] { new IgnoreNullsRule<TestEntity>() };
-        
+
         ColumnSelectionEngine<TestEntity>.SelectColumns(entity, SqlOperation.Update, rules, mask);
 
         mask[0].Should().BeTrue();
         mask[1].Should().BeFalse(); // Name is null
         mask[2].Should().BeTrue();
     }
-    
+
     [Fact]
     public void SelectColumns_WithOnlyColumnsRule_UnsetsOtherColumns()
     {
         var entity = new TestEntity { Id = 1, Name = "Test", Age = 30 };
         Span<bool> mask = stackalloc bool[TestEntity.ColumnCount];
         var rules = new IColumnSelectionRule<TestEntity>[] { new OnlyColumnsRule<TestEntity>(new[] { 1 }) };
-        
+
         ColumnSelectionEngine<TestEntity>.SelectColumns(entity, SqlOperation.Update, rules, mask);
 
         mask[0].Should().BeFalse();
@@ -167,13 +167,13 @@ public class ColumnSelectionEngineTests
     }
 
     [Fact]
-    public void SelectColumns_ExecutesRulesInPhaseOrder()
+    public void SelectColumns_ValidInput_ExecutesRulesInPhaseOrder()
     {
         var entity = new TestEntity { Id = 1, Name = "Test", Age = 30 };
         Span<bool> mask = stackalloc bool[TestEntity.ColumnCount];
         // Pass rules out of phase order
         var rules = new IColumnSelectionRule<TestEntity>[] { new Phase2ExcludeRule(), new Phase1IncludeRule() };
-        
+
         ColumnSelectionEngine<TestEntity>.SelectColumns(entity, SqlOperation.Update, rules, mask);
 
         // Normally: Phase 1 runs Phase1IncludeRule (true), Phase 2 runs Phase2ExcludeRule (false). Result = false.
@@ -197,7 +197,7 @@ public class ColumnSelectionEngineTests
     }
 
     [Fact]
-    public void ColumnSelectionContext_EvaluatesEntityPredicatesCorrectly()
+    public void ColumnSelectionContext_ValidInput_EvaluatesEntityPredicatesCorrectly()
     {
         var entity = new TestEntity { Id = 1, Name = "Test", Age = null };
         Span<bool> mask = stackalloc bool[TestEntity.ColumnCount];

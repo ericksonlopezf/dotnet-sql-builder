@@ -11,17 +11,17 @@ public enum RulePhase : byte
     /// Specifies the initial phase establishing the baseline selection (e.g., OnlyColumnsRule).
     /// </summary>
     Phase1Baseline = 0,
-    
+
     /// <summary>
     /// Specifies the phase evaluating structural metadata attributes (e.g., ExcludeGenerated, ExcludePrimaryKeys).
     /// </summary>
     Phase2Structural = 1,
-    
+
     /// <summary>
     /// Specifies the phase evaluating runtime property values (e.g., IgnoreNulls, IgnoreDefaults).
     /// </summary>
     Phase3ValueBased = 2,
-    
+
     /// <summary>
     /// Specifies the final phase applying explicit user overrides (e.g., ExceptColumnsRule).
     /// </summary>

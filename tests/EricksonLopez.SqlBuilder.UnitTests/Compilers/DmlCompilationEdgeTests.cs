@@ -14,9 +14,6 @@ using Xunit;
 
 namespace EricksonLopez.SqlBuilder.UnitTests.Compilers;
 
-/// <summary>
-/// Edge-case and branch coverage tests for DML query compilation: INSERT, UPDATE, DELETE, MERGE, ON CONFLICT, RETURNING, UNNEST and CompositeCursor.
-/// </summary>
 public class DmlCompilationEdgeTests
 {
     private class DefaultCompiler : SqlCompilerBase

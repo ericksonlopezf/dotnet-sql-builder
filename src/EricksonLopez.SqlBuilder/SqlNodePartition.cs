@@ -15,37 +15,37 @@ internal sealed class SqlNodePartition
     public WindowPageNode? WindowPageNode { get; set; }
     /// <summary>Gets or sets the distinct on node.</summary>
     public DistinctOnNode? DistinctOnNode { get; set; }
-    
+
     private List<ISqlNode>? _selectNodes;
     /// <summary>Gets the collection of SELECT nodes.</summary>
     public IReadOnlyList<ISqlNode> SelectNodes => _selectNodes ?? (IReadOnlyList<ISqlNode>)System.Array.Empty<ISqlNode>();
     /// <summary>Gets or sets the FROM node.</summary>
     public ISqlNode? FromNode { get; set; }
-    
+
     private List<ISqlNode>? _joinNodes;
     /// <summary>Gets the collection of JOIN nodes.</summary>
     public IReadOnlyList<ISqlNode> JoinNodes => _joinNodes ?? (IReadOnlyList<ISqlNode>)System.Array.Empty<ISqlNode>();
-    
+
     private List<ISqlNode>? _whereNodes;
     /// <summary>Gets the collection of WHERE nodes.</summary>
     public IReadOnlyList<ISqlNode> WhereNodes => _whereNodes ?? (IReadOnlyList<ISqlNode>)System.Array.Empty<ISqlNode>();
-    
+
     private List<GroupByNode>? _groupByNodes;
     /// <summary>Gets the collection of GROUP BY nodes.</summary>
     public IReadOnlyList<GroupByNode> GroupByNodes => _groupByNodes ?? (IReadOnlyList<GroupByNode>)System.Array.Empty<GroupByNode>();
-    
+
     private List<ISqlNode>? _havingNodes;
     /// <summary>Gets the collection of HAVING nodes.</summary>
     public IReadOnlyList<ISqlNode> HavingNodes => _havingNodes ?? (IReadOnlyList<ISqlNode>)System.Array.Empty<ISqlNode>();
-    
+
     private List<WindowNode>? _windowNodes;
     /// <summary>Gets the collection of WINDOW nodes.</summary>
     public IReadOnlyList<WindowNode> WindowNodes => _windowNodes ?? (IReadOnlyList<WindowNode>)System.Array.Empty<WindowNode>();
-    
+
     private List<SetOperationNode>? _setOpNodes;
     /// <summary>Gets the collection of set operation nodes.</summary>
     public IReadOnlyList<SetOperationNode> SetOpNodes => _setOpNodes ?? (IReadOnlyList<SetOperationNode>)System.Array.Empty<SetOperationNode>();
-    
+
     private List<ISqlNode>? _orderNodes;
     /// <summary>Gets the collection of order nodes.</summary>
     public IReadOnlyList<ISqlNode> OrderNodes => _orderNodes ?? (IReadOnlyList<ISqlNode>)System.Array.Empty<ISqlNode>();
@@ -53,11 +53,11 @@ internal sealed class SqlNodePartition
     public LimitOffsetNode? LimitNode { get; set; }
     /// <summary>Gets or sets the query alias node.</summary>
     public QueryAliasNode? QueryAliasNode { get; set; }
-    
+
     private List<ISqlNode>? _updateNodes;
     /// <summary>Gets the collection of UPDATE nodes.</summary>
     public IReadOnlyList<ISqlNode> UpdateNodes => _updateNodes ?? (IReadOnlyList<ISqlNode>)System.Array.Empty<ISqlNode>();
-    
+
     private List<SetNode>? _setNodes;
     /// <summary>Gets the collection of SET nodes.</summary>
     public IReadOnlyList<SetNode> SetNodes => _setNodes ?? (IReadOnlyList<SetNode>)System.Array.Empty<SetNode>();
@@ -72,11 +72,11 @@ internal sealed class SqlNodePartition
     private List<ConcurrencyTokenNode>? _concurrencyTokenNodes;
     /// <summary>Gets the collection of concurrency token nodes.</summary>
     public IReadOnlyList<ConcurrencyTokenNode> ConcurrencyTokenNodes => _concurrencyTokenNodes ?? (IReadOnlyList<ConcurrencyTokenNode>)System.Array.Empty<ConcurrencyTokenNode>();
-    
+
     private List<UnnestNode>? _unnestNodes;
     /// <summary>Gets the collection of UNNEST nodes.</summary>
     public IReadOnlyList<UnnestNode> UnnestNodes => _unnestNodes ?? (IReadOnlyList<UnnestNode>)System.Array.Empty<UnnestNode>();
-    
+
     /// <summary>Gets or sets the INSERT node.</summary>
     public InsertNode? InsertNode { get; set; }
     /// <summary>Gets or sets the VALUES node.</summary>
@@ -142,7 +142,7 @@ internal sealed class SqlNodePartition
             case DefaultValuesNode n: DefaultValuesNode = n; break;
             case ExpressionHavingNode n: (_havingNodes ??= new()).Add(n); break;
             case RawHavingNode n: (_havingNodes ??= new()).Add(n); break;
-            case UnnestNode n: 
+            case UnnestNode n:
                 (_unnestNodes ??= new()).Add(n);
                 if (FromNode == null) FromNode = n;
                 break;

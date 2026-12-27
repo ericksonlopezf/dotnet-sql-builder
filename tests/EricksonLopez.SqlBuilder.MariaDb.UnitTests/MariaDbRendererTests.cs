@@ -13,35 +13,35 @@ public class MariaDbRendererTests
     private readonly MariaDbRenderer _renderer = new(new MariaDbCompiler());
 
     [Fact]
-    public void RenderBulkInsert_ThrowsNotSupportedException()
+    public void RenderBulkInsert_ValidInput_ThrowsNotSupportedException()
     {
         var act = () => _renderer.RenderBulkInsert(new[] { new DummyEntity() }, new List<IColumnSelectionRule<DummyEntity>>(), 10);
         act.Should().Throw<NotSupportedException>().WithMessage("*AOT Bulk Insert for MariaDB should use MySqlBatchStrategy*");
     }
 
     [Fact]
-    public void RenderBulkUpdate_ThrowsNotSupportedException()
+    public void RenderBulkUpdate_ValidInput_ThrowsNotSupportedException()
     {
         var act = () => _renderer.RenderBulkUpdate(new[] { new DummyEntity() }, new List<IColumnSelectionRule<DummyEntity>>(), 10);
         act.Should().Throw<NotSupportedException>().WithMessage("*AOT Bulk Update is not natively implemented for MariaDB*");
     }
 
     [Fact]
-    public void RenderBulkMerge_ThrowsNotSupportedException()
+    public void RenderBulkMerge_ValidInput_ThrowsNotSupportedException()
     {
         var act = () => _renderer.RenderBulkMerge(new[] { new DummyEntity() }, new List<IColumnSelectionRule<DummyEntity>>(), 10);
         act.Should().Throw<NotSupportedException>().WithMessage("*AOT Bulk Merge is not supported for MariaDB*");
     }
 
     [Fact]
-    public void RenderBulkUpsert_ThrowsNotSupportedException()
+    public void RenderBulkUpsert_ValidInput_ThrowsNotSupportedException()
     {
         var act = () => _renderer.RenderBulkUpsert(new[] { new DummyEntity() }, new List<IColumnSelectionRule<DummyEntity>>(), 10);
         act.Should().Throw<NotSupportedException>().WithMessage("*AOT Bulk Upsert is not yet implemented for MariaDB*");
     }
 
     [Fact]
-    public void RenderBulkInsertIgnore_ThrowsNotSupportedException()
+    public void RenderBulkInsertIgnore_ValidInput_ThrowsNotSupportedException()
     {
         var act = () => _renderer.RenderBulkInsertIgnore(new[] { new DummyEntity() }, new List<IColumnSelectionRule<DummyEntity>>(), 10);
         act.Should().Throw<NotSupportedException>().WithMessage("*AOT Bulk Insert Ignore is not yet implemented for MariaDB*");

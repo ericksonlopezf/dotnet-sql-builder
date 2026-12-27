@@ -17,12 +17,12 @@ internal class SqlCompilerVisitor : SqlVisitorBase
     /// Gets the SQL compiler used by this visitor.
     /// </summary>
     public ISqlCompiler Compiler { get; }
-    
+
     /// <summary>
     /// Gets the compilation context managing the SQL string builder and parameters.
     /// </summary>
     public CompilationContext Context { get; }
-    
+
     /// <summary>
     /// Initializes a new instance of the <see cref="SqlCompilerVisitor"/> class.
     /// </summary>
@@ -85,7 +85,7 @@ internal class SqlCompilerVisitor : SqlVisitorBase
 
         if (node.Columns.Length == 0)
         {
-            Context.Sql.Append("*");
+            Context.Sql.Append('*');
         }
         else
         {
@@ -99,8 +99,8 @@ internal class SqlCompilerVisitor : SqlVisitorBase
                 Context.Sql.Append(Escape(node.Columns[i]));
             }
         }
-        
-        Context.Sql.Append(" ");
+
+        Context.Sql.Append(' ');
     }
 
     /// <inheritdoc />
@@ -119,7 +119,8 @@ internal class SqlCompilerVisitor : SqlVisitorBase
             var memExpr = lambda.Body as System.Linq.Expressions.MemberExpression;
             if (newExpr != null)
             {
-                var cols = newExpr.Members?.Select(m => {
+                var cols = newExpr.Members?.Select(m =>
+                {
                     var s = SqlNamingHelper.ToSnakeCase(m.Name);
                     return SqlNamingHelper.IsReservedKeyword(s) ? Escape(s) : s;
                 }) ?? Array.Empty<string>();
@@ -132,12 +133,12 @@ internal class SqlCompilerVisitor : SqlVisitorBase
             }
             else
             {
-                Context.Sql.Append("*");
+                Context.Sql.Append('*');
             }
         }
         else
         {
-            Context.Sql.Append("*");
+            Context.Sql.Append('*');
         }
     }
 
@@ -191,7 +192,7 @@ internal class SqlCompilerVisitor : SqlVisitorBase
             Context.Sql.Append("ON ");
             var parser = new SqlExpressionVisitor(Context.Sql, Context.Parameters, null);
             parser.Parse(node.ExpressionCondition);
-            Context.Sql.Append(" ");
+            Context.Sql.Append(' ');
         }
     }
 
@@ -200,14 +201,26 @@ internal class SqlCompilerVisitor : SqlVisitorBase
     {
         var parser = new SqlExpressionVisitor(Context.Sql, Context.Parameters, null);
         parser.Parse(node.Expression);
-        Context.Sql.Append(" ");
+        Context.Sql.Append(' ');
     }
 
     /// <inheritdoc />
     public override void Visit(RawWhereNode node)
     {
+        bool wrapOr = ContainsTopLevelOrKeyword(node.Condition);
+        if (wrapOr)
+        {
+            Context.Sql.Append('(');
+        }
+
         AppendRaw(node.Condition, node.Parameters);
-        Context.Sql.Append(" ");
+
+        if (wrapOr)
+        {
+            Context.Sql.Append(')');
+        }
+
+        Context.Sql.Append(' ');
     }
 
     /// <inheritdoc />
@@ -224,14 +237,108 @@ internal class SqlCompilerVisitor : SqlVisitorBase
     {
         var parser = new SqlExpressionVisitor(Context.Sql, Context.Parameters, null);
         parser.Parse(node.Expression);
-        Context.Sql.Append(" ");
+        Context.Sql.Append(' ');
     }
 
     /// <inheritdoc />
     public override void Visit(RawHavingNode node)
     {
+        bool wrapOr = ContainsTopLevelOrKeyword(node.Condition);
+        if (wrapOr)
+        {
+            Context.Sql.Append('(');
+        }
+
         AppendRaw(node.Condition, node.Parameters);
-        Context.Sql.Append(" ");
+
+        if (wrapOr)
+        {
+            Context.Sql.Append(')');
+        }
+
+        Context.Sql.Append(' ');
+    }
+
+    internal static bool ContainsTopLevelOrKeyword(string? sql)
+    {
+        if (string.IsNullOrWhiteSpace(sql))
+        {
+            return false;
+        }
+
+        int depth = 0;
+        char quoteChar = '\0';
+        int len = sql.Length;
+
+        for (int i = 0; i < len; i++)
+        {
+            char c = sql[i];
+            if (quoteChar != '\0')
+            {
+                if (c == quoteChar)
+                {
+                    if (i + 1 < len && sql[i + 1] == quoteChar)
+                    {
+                        i++;
+                    }
+                    else
+                    {
+                        quoteChar = '\0';
+                    }
+                }
+                else if (c == ']' && quoteChar == '[')
+                {
+                    quoteChar = '\0';
+                }
+
+                continue;
+            }
+
+            if (c is '\'' or '"' or '`')
+            {
+                quoteChar = c;
+                continue;
+            }
+
+            if (c == '[')
+            {
+                quoteChar = '[';
+                continue;
+            }
+
+            if (c == '(')
+            {
+                depth++;
+                continue;
+            }
+
+            if (c == ')')
+            {
+                if (depth > 0)
+                {
+                    depth--;
+                }
+
+                continue;
+            }
+
+            if (depth == 0 &&
+                i + 1 < len &&
+                (c == 'O' || c == 'o') &&
+                (sql[i + 1] == 'R' || sql[i + 1] == 'r'))
+            {
+                bool leftBoundary = i == 0 || !IsSqlIdentifierChar(sql[i - 1]);
+                bool rightBoundary = i + 2 >= len || !IsSqlIdentifierChar(sql[i + 2]);
+                if (leftBoundary && rightBoundary)
+                {
+                    return true;
+                }
+            }
+        }
+
+        return false;
+
+        static bool IsSqlIdentifierChar(char ch) => char.IsLetterOrDigit(ch) || ch == '_';
     }
 
     /// <inheritdoc />
@@ -240,8 +347,8 @@ internal class SqlCompilerVisitor : SqlVisitorBase
         var lambdaOrder = node.KeySelector as System.Linq.Expressions.LambdaExpression;
         if (lambdaOrder != null)
         {
-            var member = lambdaOrder.Body is System.Linq.Expressions.UnaryExpression u 
-                ? u.Operand as System.Linq.Expressions.MemberExpression 
+            var member = lambdaOrder.Body is System.Linq.Expressions.UnaryExpression u
+                ? u.Operand as System.Linq.Expressions.MemberExpression
                 : lambdaOrder.Body as System.Linq.Expressions.MemberExpression;
             if (member != null)
             {
@@ -294,7 +401,7 @@ internal class SqlCompilerVisitor : SqlVisitorBase
         Context.Sql.Append(System.Globalization.CultureInfo.InvariantCulture, $"INSERT INTO {Escape(node.TableName)} ");
         if (node.Columns.Count > 0)
         {
-            Context.Sql.Append("(");
+            Context.Sql.Append('(');
             for (int i = 0; i < node.Columns.Count; i++)
             {
                 if (i > 0)
@@ -319,7 +426,7 @@ internal class SqlCompilerVisitor : SqlVisitorBase
                 Context.Sql.Append(", ");
             }
 
-            Context.Sql.Append("(");
+            Context.Sql.Append('(');
             var valuesSet = node.ValuesSets[i];
             for (int j = 0; j < valuesSet.Count; j++)
             {
@@ -330,9 +437,9 @@ internal class SqlCompilerVisitor : SqlVisitorBase
 
                 Context.Sql.Append(Context.Parameters.Add(valuesSet[j]));
             }
-            Context.Sql.Append(")");
+            Context.Sql.Append(')');
         }
-        Context.Sql.Append(" ");
+        Context.Sql.Append(' ');
     }
 
     /// <inheritdoc />
@@ -363,7 +470,7 @@ internal class SqlCompilerVisitor : SqlVisitorBase
 
             Context.Sql.Append(Context.Parameters.Add(node.Arrays[i]));
         }
-        Context.Sql.Append(") AS ").Append(Escape(node.Alias)).Append(" ");
+        Context.Sql.Append(") AS ").Append(Escape(node.Alias)).Append(' ');
     }
 
     /// <inheritdoc />
@@ -379,7 +486,7 @@ internal class SqlCompilerVisitor : SqlVisitorBase
     public override void Visit(RawJoinNode node)
     {
         AppendRaw(node.JoinSql, node.Parameters);
-        Context.Sql.Append(" ");
+        Context.Sql.Append(' ');
     }
 
     /// <inheritdoc />
@@ -412,17 +519,17 @@ internal class SqlCompilerVisitor : SqlVisitorBase
 
         var sjResult = Compiler.Compile(node.Subquery, Context.Parameters);
         Context.Sql.Append(sjResult.Sql);
-        Context.Sql.Append(") AS ").Append(Escape(node.Alias)).Append(" ");
+        Context.Sql.Append(") AS ").Append(Escape(node.Alias)).Append(' ');
         if (!string.IsNullOrEmpty(node.OnCondition))
         {
-            Context.Sql.Append("ON ").Append(node.OnCondition).Append(" ");
+            Context.Sql.Append("ON ").Append(node.OnCondition).Append(' ');
         }
         else if (node.ExpressionCondition != null)
         {
             Context.Sql.Append("ON ");
             var parser = new SqlExpressionVisitor(Context.Sql, Context.Parameters, null);
             parser.Parse(node.ExpressionCondition);
-            Context.Sql.Append(" ");
+            Context.Sql.Append(' ');
         }
     }
 
@@ -432,7 +539,7 @@ internal class SqlCompilerVisitor : SqlVisitorBase
         Context.Sql.Append("ON CONFLICT ");
         if (node.TargetColumns != null && node.TargetColumns.Length > 0)
         {
-            Context.Sql.Append("(");
+            Context.Sql.Append('(');
             for (int i = 0; i < node.TargetColumns.Length; i++)
             {
                 if (i > 0)
@@ -447,12 +554,50 @@ internal class SqlCompilerVisitor : SqlVisitorBase
         if (!string.IsNullOrEmpty(node.UpdateAction))
         {
             AppendRaw(node.UpdateAction!, node.Parameters);
-            Context.Sql.Append(" ");
+            Context.Sql.Append(' ');
             if (node.UpdateExpression != null)
             {
+                if (node.UpdateExpression is System.Linq.Expressions.LambdaExpression lambda)
+                {
+                    if (lambda.Body is System.Linq.Expressions.NewExpression newExpr && newExpr.Members != null)
+                    {
+                        for (int i = 0; i < newExpr.Members.Count; i++)
+                        {
+                            if (i > 0)
+                            {
+                                Context.Sql.Append(", ");
+                            }
+
+                            var col = Escape(SqlNamingHelper.ToSnakeCase(newExpr.Members[i].Name));
+                            Context.Sql.Append(col).Append(" = EXCLUDED.").Append(col);
+                        }
+
+                        Context.Sql.Append(' ');
+                        return;
+                    }
+
+                    var singleMember = lambda.Body switch
+                    {
+                        System.Linq.Expressions.MemberExpression m => m,
+                        System.Linq.Expressions.UnaryExpression
+                        {
+                            NodeType: System.Linq.Expressions.ExpressionType.Convert or System.Linq.Expressions.ExpressionType.ConvertChecked,
+                            Operand: System.Linq.Expressions.MemberExpression m
+                        } => m,
+                        _ => null
+                    };
+
+                    if (singleMember != null)
+                    {
+                        var col = Escape(SqlNamingHelper.ToSnakeCase(singleMember.Member.Name));
+                        Context.Sql.Append(col).Append(" = EXCLUDED.").Append(col).Append(' ');
+                        return;
+                    }
+                }
+
                 var parser = new SqlExpressionVisitor(Context.Sql, Context.Parameters, null);
                 parser.Parse(node.UpdateExpression);
-                Context.Sql.Append(" ");
+                Context.Sql.Append(' ');
             }
         }
     }
@@ -500,7 +645,7 @@ internal class SqlCompilerVisitor : SqlVisitorBase
         Context.Sql.Append("RETURNING ");
         if (node.Columns.Length == 0)
         {
-            Context.Sql.Append("*");
+            Context.Sql.Append('*');
         }
         else
         {
@@ -514,7 +659,7 @@ internal class SqlCompilerVisitor : SqlVisitorBase
                 Context.Sql.Append(Escape(node.Columns[i]));
             }
         }
-        Context.Sql.Append(" ");
+        Context.Sql.Append(' ');
     }
 
     /// <inheritdoc />
@@ -523,14 +668,14 @@ internal class SqlCompilerVisitor : SqlVisitorBase
         Context.Sql.Append(System.Globalization.CultureInfo.InvariantCulture, $"{Escape(node.Name)} AS (");
         var cteResult = Compiler.Compile(node.Query, Context.Parameters);
         Context.Sql.Append(cteResult.Sql);
-        Context.Sql.Append(")");
+        Context.Sql.Append(')');
     }
 
     /// <inheritdoc />
     public override void Visit(WindowNode node)
     {
         Context.Sql.Append(System.Globalization.CultureInfo.InvariantCulture, $"{Escape(node.Name)} AS (");
-        
+
         if (node.PartitionBy != null && node.PartitionBy.Length > 0)
         {
             Context.Sql.Append("PARTITION BY ");
@@ -543,7 +688,7 @@ internal class SqlCompilerVisitor : SqlVisitorBase
 
                 Context.Sql.Append(Escape(node.PartitionBy[i]));
             }
-            Context.Sql.Append(" ");
+            Context.Sql.Append(' ');
         }
 
         if (node.OrderBy != null && node.OrderBy.Length > 0)
@@ -560,12 +705,12 @@ internal class SqlCompilerVisitor : SqlVisitorBase
                 Context.Sql.Append(Escape(parts[0]));
                 for (int j = 1; j < parts.Length; j++)
                 {
-                    Context.Sql.Append(" ").Append(parts[j].ToUpperInvariant());
+                    Context.Sql.Append(' ').Append(parts[j].ToUpperInvariant());
                 }
             }
         }
-        
-        Context.Sql.Append(")");
+
+        Context.Sql.Append(')');
     }
 
     /// <summary>
@@ -575,14 +720,24 @@ internal class SqlCompilerVisitor : SqlVisitorBase
     public override void Visit(WindowFunctionNode node)
     {
         // Function call: e.g. RANK() or SUM(amount) or LAG(amount, 1)
-        Context.Sql.Append(node.FunctionName).Append("(");
+        Context.Sql.Append(node.FunctionName).Append('(');
         if (!string.IsNullOrEmpty(node.ColumnName))
         {
             // NTILE has its bucket count stored in ColumnName
             if (node.FunctionName == "NTILE")
+            {
                 Context.Sql.Append(node.ColumnName);
+            }
+            else if (node.FunctionName == "NTH_VALUE" && node.ColumnName!.IndexOf(',') is int commaIdx && commaIdx > 0)
+            {
+                var colPart = node.ColumnName.Substring(0, commaIdx).Trim();
+                var nPart = node.ColumnName.Substring(commaIdx + 1).Trim();
+                Context.Sql.Append(Escape(colPart)).Append(", ").Append(nPart);
+            }
             else
+            {
                 Context.Sql.Append(Escape(node.ColumnName!));
+            }
 
             if (node.Offset.HasValue)
             {
@@ -596,27 +751,26 @@ internal class SqlCompilerVisitor : SqlVisitorBase
         }
         else if (node.FunctionName == "COUNT")
         {
-            Context.Sql.Append("*");
+            Context.Sql.Append('*');
         }
-        Context.Sql.Append(")");
+        Context.Sql.Append(')');
 
         if (node.FilterExpression != null)
         {
             Context.Sql.Append(" FILTER (WHERE ");
             var parser = new SqlExpressionVisitor(Context.Sql, Context.Parameters, null);
             parser.Parse(node.FilterExpression);
-            Context.Sql.Append(")");
+            Context.Sql.Append(')');
         }
         else if (!string.IsNullOrEmpty(node.FilterRaw))
         {
             Context.Sql.Append(" FILTER (WHERE ");
             AppendRaw(node.FilterRaw, node.FilterRawArgs);
-            Context.Sql.Append(")");
+            Context.Sql.Append(')');
         }
 
         Context.Sql.Append(" OVER (");
 
-        // PARTITION BY
         if (node.PartitionByColumns.Length > 0)
         {
             Context.Sql.Append("PARTITION BY ");
@@ -625,10 +779,9 @@ internal class SqlCompilerVisitor : SqlVisitorBase
                 if (i > 0) Context.Sql.Append(", ");
                 Context.Sql.Append(Escape(node.PartitionByColumns[i]));
             }
-            if (node.OrderByColumns.Length > 0) Context.Sql.Append(" ");
+            if (node.OrderByColumns.Length > 0) Context.Sql.Append(' ');
         }
 
-        // ORDER BY
         if (node.OrderByColumns.Length > 0)
         {
             Context.Sql.Append("ORDER BY ");
@@ -648,26 +801,26 @@ internal class SqlCompilerVisitor : SqlVisitorBase
     {
         Context.Sql.Append(System.Globalization.CultureInfo.InvariantCulture, $"{node.Operation} ");
         var opResult = Compiler.Compile(node.Query, Context.Parameters);
-        Context.Sql.Append(opResult.Sql).Append(" ");
+        Context.Sql.Append(opResult.Sql).Append(' ');
     }
 
     /// <inheritdoc />
     public override void Visit(ThenByNode node) { Visit((OrderByNode)node); }
-    
+
     /// <inheritdoc />
-    public override void Visit(GroupByNode node) 
+    public override void Visit(GroupByNode node)
     {
         switch (node.Type)
         {
             case EricksonLopez.SqlBuilder.Abstractions.Nodes.GroupByType.Rollup:
                 Context.Sql.Append("ROLLUP(");
                 AppendGroupByColumns(node.Columns);
-                Context.Sql.Append(")");
+                Context.Sql.Append(')');
                 break;
             case EricksonLopez.SqlBuilder.Abstractions.Nodes.GroupByType.Cube:
                 Context.Sql.Append("CUBE(");
                 AppendGroupByColumns(node.Columns);
-                Context.Sql.Append(")");
+                Context.Sql.Append(')');
                 break;
             case EricksonLopez.SqlBuilder.Abstractions.Nodes.GroupByType.GroupingSets:
                 Context.Sql.Append("GROUPING SETS (");
@@ -676,12 +829,12 @@ internal class SqlCompilerVisitor : SqlVisitorBase
                     for (int s = 0; s < node.Sets.Count; s++)
                     {
                         if (s > 0) Context.Sql.Append(", ");
-                        Context.Sql.Append("(");
+                        Context.Sql.Append('(');
                         AppendGroupByColumns(node.Sets[s]);
-                        Context.Sql.Append(")");
+                        Context.Sql.Append(')');
                     }
                 }
-                Context.Sql.Append(")");
+                Context.Sql.Append(')');
                 break;
             default:
                 AppendGroupByColumns(node.Columns);
@@ -748,10 +901,10 @@ internal class SqlCompilerVisitor : SqlVisitorBase
     /// <inheritdoc />
     public override void Visit(InsertSelectNode node)
     {
-        Context.Sql.Append("INSERT INTO ").Append(Escape(node.TableName)).Append(" ");
+        Context.Sql.Append("INSERT INTO ").Append(Escape(node.TableName)).Append(' ');
         if (node.Columns != null && node.Columns.Length > 0)
         {
-            Context.Sql.Append("(");
+            Context.Sql.Append('(');
             for (int i = 0; i < node.Columns.Length; i++)
             {
                 if (i > 0) Context.Sql.Append(", ");
@@ -774,9 +927,9 @@ internal class SqlCompilerVisitor : SqlVisitorBase
         // For IsAfter=false (backward): reverse comparisons
         bool isAfter = node.IsAfter;
 
-        Context.Sql.Append("(");
+        Context.Sql.Append('(');
         AppendCursorPredicate(node.Keys, 0, isAfter);
-        Context.Sql.Append(")");
+        Context.Sql.Append(')');
     }
 
     private void AppendCursorPredicate(CursorKey[] keys, int startIndex, bool isAfter)
@@ -799,13 +952,24 @@ internal class SqlCompilerVisitor : SqlVisitorBase
 
         if (hasMore)
         {
+            bool wrapNestedDisjunction = startIndex > 0;
+            if (wrapNestedDisjunction)
+            {
+                Context.Sql.Append('(');
+            }
+
             // col > @p0 OR (col = @p0 AND <recursive>)
             Context.Sql.Append(colEscaped).Append(cmpOp).Append(pName);
             Context.Sql.Append(" OR (");
             Context.Sql.Append(colEscaped).Append(" = ").Append(pName);
             Context.Sql.Append(" AND ");
             AppendCursorPredicate(keys, startIndex + 1, isAfter);
-            Context.Sql.Append(")");
+            Context.Sql.Append(')');
+
+            if (wrapNestedDisjunction)
+            {
+                Context.Sql.Append(')');
+            }
         }
         else
         {

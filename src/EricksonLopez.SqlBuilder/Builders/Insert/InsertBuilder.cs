@@ -42,7 +42,7 @@ public class InsertBuilder<T> where T : IStaticEntityMetadata<T>
     {
         _rules.Add(rule);
     }
-    
+
     /// <summary>
     /// Configures the insert operation to exclude properties that have <see langword="null"/> values.
     /// </summary>
@@ -80,16 +80,16 @@ public class InsertBuilder<T> where T : IStaticEntityMetadata<T>
     /// </summary>
     /// <param name="dialect">The SQL renderer specific to the target database provider.</param>
     /// <returns>The compiled SQL query string and its parameters.</returns>
-    /// <exception cref="InvalidOperationException">No columns are selected for the insert operation</exception>
+    /// <exception cref="InvalidOperationException">No columns are selected for the insert operation.</exception>
     public SqlResult Build(ISqlRenderer dialect)
     {
         int colCount = T.ColumnCount;
-        
+
         bool[] maskArray = ArrayPool<bool>.Shared.Rent(colCount);
         try
         {
             Span<bool> mask = maskArray.AsSpan(0, colCount);
-            
+
             var rulesSpan = CollectionsMarshal.AsSpan(_rules);
             ColumnSelectionEngine<T>.SelectColumns(_entity, SqlOperation.Insert, rulesSpan, mask);
 

@@ -18,7 +18,7 @@ namespace EricksonLopez.SqlBuilder.PostgreSql;
 public class PostgreSqlCompiler : SqlCompilerBase
 {
     private readonly ISqlRenderer _aotRenderer;
-    
+
     /// <summary>
     /// Initializes a new instance of the <see cref="PostgreSqlCompiler"/> class.
     /// </summary>
@@ -26,9 +26,24 @@ public class PostgreSqlCompiler : SqlCompilerBase
     {
         _aotRenderer = new PostgreSqlRenderer(this);
     }
-    
+
     /// <inheritdoc />
     protected override ISqlRenderer AotRenderer => _aotRenderer;
+
+    /// <inheritdoc />
+    public override IParameterManager CreateParameterManager() => new ParameterManager("@", 65535);
+
+    /// <inheritdoc />
+    public override bool SupportsCapability(ProviderCapability capability)
+    {
+        if (capability == ProviderCapability.None)
+        {
+            return true;
+        }
+
+        const ProviderCapability supported = ProviderCapability.Lateral | ProviderCapability.Returning | ProviderCapability.Merge | ProviderCapability.WindowFunctions | ProviderCapability.Cte;
+        return (capability & supported) == capability;
+    }
 
     internal override SqlVisitorBase CreateVisitor(CompilationContext context) => new PostgreSqlVisitor(this, context);
 
@@ -84,13 +99,13 @@ public class PostgreSqlCompiler : SqlCompilerBase
             {
                 unnestParams.Add(context.Parameters.Add(arr));
             }
-            context.Sql.Append(string.Join(", ", unnestParams)).Append(") AS ").Append(Escape(unnest.Alias)).Append(" ");
+            context.Sql.Append(string.Join(", ", unnestParams)).Append(") AS ").Append(Escape(unnest.Alias)).Append(' ');
         }
     }
 
     /// <inheritdoc />
     public override string EscapeIdentifier(string identifier) => $"\"{identifier.Replace("\"", "\"\"")}\"";
-    
+
     /// <inheritdoc />
     public override void EscapeIdentifier(StringBuilder sb, ReadOnlySpan<char> identifier)
     {
@@ -106,6 +121,7 @@ public class PostgreSqlCompiler : SqlCompilerBase
     internal override void CompileDelete(IReadOnlyList<ISqlNode> nodes, ISqlVisitor visitor, CompilationContext context)
     {
         var partition = new SqlNodePartition(nodes);
+        CompileCtes(partition.CteNodes, visitor, context);
         var deleteNode = partition.DeleteNode;
         if (deleteNode != null)
         {
@@ -122,7 +138,7 @@ public class PostgreSqlCompiler : SqlCompilerBase
                 context.Sql.Append(" AS ").Append(Escape(f.Alias));
             }
 
-            context.Sql.Append(" ");
+            context.Sql.Append(' ');
         }
 
         foreach (var join in partition.JoinNodes)

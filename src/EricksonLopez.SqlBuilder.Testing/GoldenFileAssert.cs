@@ -10,16 +10,17 @@ namespace EricksonLopez.SqlBuilder.Testing;
 /// </summary>
 public static class GoldenFileAssert
 {
+    private static readonly char[] WhitespaceSeparators = [' ', '\r', '\n', '\t'];
     /// <summary>
     /// Verifies that the compiled SQL matches the content of a golden file.
-    /// If the golden file does not exist and updateGoldenFiles is true, it creates or updates the golden file.
+    /// If the golden file does not exist or <paramref name="updateGoldenFiles"/> is <see langword="true"/>, creates or updates the golden file instead.
     /// </summary>
     /// <param name="query">The SQL query to compile and verify.</param>
     /// <param name="compiler">The SQL compiler used to build the query.</param>
     /// <param name="goldenFilePath">The path to the golden file containing the expected SQL.</param>
     /// <param name="updateGoldenFiles">If <see langword="true"/>, overwrites the golden file with the actual output instead of asserting.</param>
     /// <param name="normalizeWhitespace">If <see langword="true"/>, collapses all whitespace before comparing SQL strings.</param>
-    /// <exception cref="InvalidOperationException">The actual compiled SQL does not match the expected content of the golden file</exception>
+    /// <exception cref="InvalidOperationException">The actual compiled SQL does not match the expected content of the golden file.</exception>
     public static void MatchesGoldenFile(
         ISqlQuery query,
         ISqlCompiler compiler,
@@ -63,7 +64,7 @@ public static class GoldenFileAssert
             return string.Empty;
         }
 
-        var words = sql.Split(new[] { ' ', '\r', '\n', '\t' }, StringSplitOptions.RemoveEmptyEntries);
+        var words = sql.Split(WhitespaceSeparators, StringSplitOptions.RemoveEmptyEntries);
         return string.Join(" ", words);
     }
 }

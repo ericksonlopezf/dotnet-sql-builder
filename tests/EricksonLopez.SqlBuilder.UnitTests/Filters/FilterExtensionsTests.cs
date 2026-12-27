@@ -13,7 +13,7 @@ public class FilterExtensionsTests
     private class MockFilter : ISqlFilter<DummyEntity>
     {
         public bool Applied { get; private set; }
-        
+
         public SelectQuery<DummyEntity> Apply(SelectQuery<DummyEntity> query)
         {
             Applied = true;
@@ -35,7 +35,7 @@ public class FilterExtensionsTests
         var query = new SelectQuery<DummyEntity>();
         var filter = new MockFilter();
         var result = query.ApplyFilter(filter);
-        
+
         filter.Applied.Should().BeTrue();
         result.Should().BeSameAs(query);
     }
@@ -47,7 +47,7 @@ public class FilterExtensionsTests
         var result = query.ApplyFilters(null!);
         result.Should().BeSameAs(query);
     }
-    
+
     [Fact]
     public void ApplyFilters_EmptyArray_ReturnsOriginalQuery()
     {
@@ -62,22 +62,22 @@ public class FilterExtensionsTests
         var query = new SelectQuery<DummyEntity>();
         var filter1 = new MockFilter();
         var filter2 = new MockFilter();
-        
+
         var result = query.ApplyFilters(filter1, filter2);
-        
+
         filter1.Applied.Should().BeTrue();
         filter2.Applied.Should().BeTrue();
         result.Should().BeSameAs(query);
     }
-    
+
     [Fact]
     public void ApplyFilters_WithNullElements_SkipsNulls()
     {
         var query = new SelectQuery<DummyEntity>();
         var filter1 = new MockFilter();
-        
+
         var result = query.ApplyFilters(filter1, null!);
-        
+
         filter1.Applied.Should().BeTrue();
         result.Should().BeSameAs(query);
     }

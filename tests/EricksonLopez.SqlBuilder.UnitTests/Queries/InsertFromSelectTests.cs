@@ -10,10 +10,6 @@ using Xunit;
 
 namespace EricksonLopez.SqlBuilder.UnitTests.Queries;
 
-/// <summary>
-/// Tests for INSERT INTO ... SELECT syntax.
-/// Verifies Sql.InsertFrom and InsertQuery.FromSelect produce correct INSERT SQL.
-/// </summary>
 public class InsertFromSelectTests
 {
     private readonly SqlServerCompiler _sqlServer = new();

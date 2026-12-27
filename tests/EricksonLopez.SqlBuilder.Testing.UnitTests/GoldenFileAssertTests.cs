@@ -55,7 +55,7 @@ public class GoldenFileAssertTests
     }
 
     [Fact]
-    public void MatchesGoldenFile_RespectsNormalizeWhitespace()
+    public void MatchesGoldenFile_ValidInput_RespectsNormalizeWhitespace()
     {
         var compiler = new PostgreSqlCompiler();
         var query = new RawQuery("SELECT   id   FROM    t");
@@ -192,7 +192,7 @@ public class GoldenFileAssertTests
                         System.Security.AccessControl.AccessControlType.Deny));
                     fileInfo.SetAccessControl(acl);
                 }
-                catch {}
+                catch { }
             }
             if (File.Exists(tempFile)) File.Delete(tempFile);
         }

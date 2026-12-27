@@ -39,7 +39,7 @@ public static class MySqlBulkMergeStrategy
     /// <returns>
     /// A task representing the asynchronous operation. The task result contains a <see cref="BulkInsertResult{T}"/> with total rows affected.
     /// </returns>
-    /// <exception cref="ArgumentNullException"><paramref name="connection"/> or <paramref name="entities"/> is <see langword="null"/></exception>
+    /// <exception cref="ArgumentNullException"><paramref name="connection"/> or <paramref name="entities"/> is <see langword="null"/>.</exception>
     [ExcludeFromCodeCoverage(Justification = "Requires live MySQL; covered by integration tests.")]
     public static async Task<BulkInsertResult<T>> BulkMergeAsync<T>(
         MySqlConnection connection,
@@ -57,7 +57,17 @@ public static class MySqlBulkMergeStrategy
         if (list.Count == 0) return BulkInsertResult<T>.WithoutIdentities(0);
 
         var columns = T.GetColumns().ToArray(); // materialize before await boundary (CS4007)
-        int batchSize = options.BatchSize > 0 ? options.BatchSize : 1000;
+        int activeColCount = 0;
+        for (int i = 0; i < columns.Length; i++)
+        {
+            if (IsInsertableMergeColumn(columns[i]))
+            {
+                activeColCount++;
+            }
+        }
+
+        int maxRowsPerBatch = activeColCount > 0 ? System.Math.Max(1, 65535 / activeColCount) : 1000;
+        int batchSize = options.BatchSize > 0 ? System.Math.Min(options.BatchSize, maxRowsPerBatch) : System.Math.Min(1000, maxRowsPerBatch);
         int totalAffected = 0;
 
         // Process in batches to avoid MySQL max_allowed_packet limits
@@ -95,7 +105,7 @@ public static class MySqlBulkMergeStrategy
     /// <returns>
     /// A task representing the asynchronous operation. The task result contains a <see cref="BulkInsertResult{T}"/> with total rows affected.
     /// </returns>
-    /// <exception cref="InvalidOperationException"><paramref name="connection"/> is not a <see cref="MySqlConnection"/></exception>
+    /// <exception cref="InvalidOperationException"><paramref name="connection"/> is not a <see cref="MySqlConnection"/>, or a non-null <paramref name="transaction"/> is not a <see cref="MySqlTransaction"/>.</exception>
     [ExcludeFromCodeCoverage(Justification = "Requires live MySQL; covered by integration tests.")]
     public static Task<BulkInsertResult<T>> BulkMergeAsync<T>(
         IDbConnection connection,
@@ -107,10 +117,10 @@ public static class MySqlBulkMergeStrategy
     {
         if (connection is not MySqlConnection mySqlConn)
             throw new InvalidOperationException($"{nameof(MySqlBulkMergeStrategy)}.{nameof(BulkMergeAsync)} requires a {nameof(MySqlConnection)}.");
+        if (transaction is not null && transaction is not MySqlTransaction)
+            throw new InvalidOperationException($"{nameof(MySqlBulkMergeStrategy)}.{nameof(BulkMergeAsync)} requires a {nameof(MySqlTransaction)}.");
         return BulkMergeAsync<T>(mySqlConn, entities, options, transaction as MySqlTransaction, cancellationToken);
     }
-
-    // ─── Helpers ──────────────────────────────────────────────────────────────
 
     internal static (string Sql, List<(string Name, object? Value)> Parameters) BuildUpsertStatement<T>(
         IList<T> batch,
@@ -120,14 +130,20 @@ public static class MySqlBulkMergeStrategy
         var sb = new StringBuilder(512);
         var parameters = new List<(string, object?)>();
 
-        sb.Append("INSERT INTO `").Append(T.TableName).AppendLine("` (");
+        sb.Append("INSERT INTO `").Append(EscapeBackticks(T.TableName)).AppendLine("` (");
         bool firstCol = true;
+        string? firstKeyColumn = null;
         for (int i = 0; i < columns.Length; i++)
         {
             var col = columns[i];
-            if (col.HasFlag(ColumnFlags.Identity)) continue;
+            if (col.HasFlag(ColumnFlags.PrimaryKey) && firstKeyColumn == null)
+            {
+                firstKeyColumn = col.Name;
+            }
+
+            if (!IsInsertableMergeColumn(col)) continue;
             if (!firstCol) sb.Append(", ");
-            sb.Append('`').Append(col.Name).Append('`');
+            sb.Append('`').Append(EscapeBackticks(col.Name)).Append('`');
             firstCol = false;
         }
         sb.AppendLine(") VALUES");
@@ -141,7 +157,7 @@ public static class MySqlBulkMergeStrategy
             for (int i = 0; i < columns.Length; i++)
             {
                 var col = columns[i];
-                if (col.HasFlag(ColumnFlags.Identity)) continue;
+                if (!IsInsertableMergeColumn(col)) continue;
                 if (!firstVal) sb.Append(", ");
 
                 var paramName = $"@p_{row}_{i}";
@@ -152,7 +168,7 @@ public static class MySqlBulkMergeStrategy
                 {
                     var pm = new EricksonLopez.SqlBuilder.ParameterManager();
                     var pName = T.BindParameter(entity, col.Index, pm);
-                    value = pm.GetParameters()[pName.TrimStart('@')];
+                    value = pm.GetValue(pName.AsSpan().TrimStart('@'));
                 }
                 parameters.Add((paramName, value));
                 firstVal = false;
@@ -165,14 +181,38 @@ public static class MySqlBulkMergeStrategy
         for (int i = 0; i < columns.Length; i++)
         {
             var col = columns[i];
-            if (col.HasFlag(ColumnFlags.PrimaryKey) || col.HasFlag(ColumnFlags.Identity)) continue;
+            if (col.HasFlag(ColumnFlags.PrimaryKey) || col.HasFlag(ColumnFlags.Identity) || col.HasFlag(ColumnFlags.Computed) || col.HasFlag(ColumnFlags.GeneratedAlways)) continue;
             if (!firstSet) sb.Append(',');
-            sb.Append('`').Append(col.Name).Append("` = VALUES(`").Append(col.Name).AppendLine("`)");
+            var escaped = EscapeBackticks(col.Name);
+            sb.Append('`').Append(escaped).Append("` = VALUES(`").Append(escaped).AppendLine("`)");
             firstSet = false;
+        }
+
+        if (firstSet)
+        {
+            var noOpCol = EscapeBackticks(firstKeyColumn ?? columns[0].Name);
+            sb.Append('`').Append(noOpCol).Append("` = `").Append(noOpCol).AppendLine("`");
         }
 
         return (sb.ToString(), parameters);
     }
+
+    private static bool IsInsertableMergeColumn(ColumnMetadata col)
+    {
+        if (col.HasFlag(ColumnFlags.Computed) || col.HasFlag(ColumnFlags.GeneratedAlways))
+        {
+            return false;
+        }
+
+        if (col.HasFlag(ColumnFlags.Identity) && !col.HasFlag(ColumnFlags.PrimaryKey))
+        {
+            return false;
+        }
+
+        return true;
+    }
+
+    private static string EscapeBackticks(string identifier) => identifier.Replace("`", "``");
 
     internal static List<T> Slice<T>(IList<T> source, int start, int end)
     {

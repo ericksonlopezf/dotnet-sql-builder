@@ -1,0 +1,15 @@
+#nullable enable
+EricksonLopez.SqlBuilder.Sqlite.SqliteCompiler
+EricksonLopez.SqlBuilder.Sqlite.SqliteCompiler.SqliteCompiler() -> void
+EricksonLopez.SqlBuilder.Sqlite.SqliteRenderer
+EricksonLopez.SqlBuilder.Sqlite.SqliteRenderer.SqliteRenderer(EricksonLopez.SqlBuilder.Abstractions.ISqlCompiler! compiler) -> void
+override EricksonLopez.SqlBuilder.Sqlite.SqliteCompiler.AotRenderer.get -> EricksonLopez.SqlBuilder.Builders.ISqlRenderer!
+override EricksonLopez.SqlBuilder.Sqlite.SqliteCompiler.CreateParameterManager() -> EricksonLopez.SqlBuilder.Abstractions.IParameterManager!
+override EricksonLopez.SqlBuilder.Sqlite.SqliteCompiler.EscapeIdentifier(string! identifier) -> string!
+override EricksonLopez.SqlBuilder.Sqlite.SqliteCompiler.EscapeIdentifier(System.Text.StringBuilder! sb, System.ReadOnlySpan<char> identifier) -> void
+override EricksonLopez.SqlBuilder.Sqlite.SqliteCompiler.SupportsCapability(EricksonLopez.SqlBuilder.Abstractions.ProviderCapability capability) -> bool
+override EricksonLopez.SqlBuilder.Sqlite.SqliteRenderer.RenderBulkInsert<T>(System.Collections.Generic.IEnumerable<T>! entities, System.Collections.Generic.List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>!>! rules, int batchSize) -> EricksonLopez.SqlBuilder.Builders.Bulk.Operations.BulkSqlResult!
+override EricksonLopez.SqlBuilder.Sqlite.SqliteRenderer.RenderBulkInsertIgnore<T>(System.Collections.Generic.IEnumerable<T>! entities, System.Collections.Generic.List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>!>! rules, int batchSize) -> EricksonLopez.SqlBuilder.Builders.Bulk.Operations.BulkSqlResult!
+override EricksonLopez.SqlBuilder.Sqlite.SqliteRenderer.RenderBulkMerge<T>(System.Collections.Generic.IEnumerable<T>! entities, System.Collections.Generic.List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>!>! rules, int batchSize) -> EricksonLopez.SqlBuilder.Builders.Bulk.Operations.BulkSqlResult!
+override EricksonLopez.SqlBuilder.Sqlite.SqliteRenderer.RenderBulkUpdate<T>(System.Collections.Generic.IEnumerable<T>! entities, System.Collections.Generic.List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>!>! rules, int batchSize) -> EricksonLopez.SqlBuilder.Builders.Bulk.Operations.BulkSqlResult!
+override EricksonLopez.SqlBuilder.Sqlite.SqliteRenderer.RenderBulkUpsert<T>(System.Collections.Generic.IEnumerable<T>! entities, System.Collections.Generic.List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>!>! rules, int batchSize) -> EricksonLopez.SqlBuilder.Builders.Bulk.Operations.BulkSqlResult!

@@ -17,7 +17,7 @@ public class MissingCoverageTests
     private class TestCompiler : SqlCompilerBase
     {
         protected override ISqlRenderer AotRenderer => throw new NotImplementedException();
-        
+
         public void TestCompileWheres(List<ISqlNode> nodes, ISqlVisitor visitor, CompilationContext context)
         {
             CompileWheres(nodes, visitor, context);
@@ -35,7 +35,7 @@ public class MissingCoverageTests
         var compiler = new TestCompiler();
         var context = new CompilationContext(new ParameterManager());
         var visitor = new SqlCompilerVisitor(compiler, context);
-        
+
         var nodes = new List<ISqlNode>
         {
             new RawWhereNode("a = 1", Array.Empty<object>(), false),
@@ -43,7 +43,7 @@ public class MissingCoverageTests
         };
 
         compiler.TestCompileWheres(nodes, visitor, context);
-        
+
         context.Sql.ToString().Trim().Should().Be("WHERE a = 1 OR b = 2");
     }
 
@@ -53,7 +53,7 @@ public class MissingCoverageTests
         var compiler = new TestCompiler();
         var context = new CompilationContext(new ParameterManager());
         var visitor = new SqlCompilerVisitor(compiler, context);
-        
+
         var nodes = new List<ISqlNode>
         {
             new RawOrderByNode("a", false),
@@ -61,10 +61,10 @@ public class MissingCoverageTests
         };
 
         compiler.TestCompileOrderBys(nodes, visitor, context);
-        
+
         context.Sql.ToString().Trim().Should().Be("ORDER BY a, b DESC");
     }
-    
+
     [Fact]
     public void SqlCompilerVisitor_VisitThenByNode_ShouldCallOrderBy()
     {
@@ -75,7 +75,7 @@ public class MissingCoverageTests
         visitor.Visit(new RawOrderByNode("col", false));
         context.Sql.ToString().Should().Be("col");
     }
-    
+
     [Fact]
     public void SqlCompilerVisitor_VisitGroupByNode_ShouldAppendCols()
     {
@@ -86,7 +86,7 @@ public class MissingCoverageTests
         visitor.Visit(node);
         visitor.Context.Sql.ToString().Should().Be("\"a\", \"b\"");
     }
-    
+
     [Fact]
     public void SqlCompilerVisitor_VisitJoinType_Fallback_ShouldReturnString()
     {
@@ -96,35 +96,35 @@ public class MissingCoverageTests
 
         var invalidJoin = (JoinType)99;
         var joinNode = new JoinNode(invalidJoin, "table", "alias", "on");
-        
+
         visitor.Visit(joinNode);
-        
+
         context.Sql.ToString().Should().Contain("99");
     }
-    
+
     [Fact]
     public void SqlExpressionVisitor_NonMemberExpression_ShouldThrow()
     {
         // Testing some edge cases in SqlExpressionVisitor that might have been missed
         var query = new SelectQuery<TestEntity>();
-        
+
         // This causes the expression visitor to visit a non-standard unary or binary
         // Actually, we can test it using the SqlExpressionVisitor directly
         var mgr = new ParameterManager();
         var sql = new System.Text.StringBuilder();
         var visitor = new SqlExpressionVisitor(sql, mgr);
-        
+
         Expression<Func<TestEntity, bool>> expr = x => !x.IsActive; // Unary Not
         var result = visitor.Visit(expr);
         result.Should().Be(expr);
         sql.ToString().Should().Be("NOT (is_active)");
     }
-    
+
     public class TestEntity : EricksonLopez.SqlBuilder.Annotations.ISqlEntity
     {
         public int Id { get; set; }
         public bool IsActive { get; set; }
-        
+
         public string GetTableName() => "test_entity";
         public string[] GetColumnNames() => new[] { "id", "is_active" };
         public string[] GetAllColumnNames() => new[] { "id", "is_active" };
@@ -135,19 +135,19 @@ public class MissingCoverageTests
     }
 
     [Fact]
-    public void Queries_ShouldBeCompilable()
+    public void Queries_AllAstTypes_CompileWithoutErrors()
     {
         var compiler = new TestCompiler();
-        
+
         IAstQuery sel = new SelectQuery<TestEntity>();
         compiler.Compile(sel).Sql.Should().Be("SELECT *");
-        
+
         IAstQuery upd = new UpdateQuery<TestEntity>();
         compiler.Compile(upd).Sql.Should().Be("UPDATE \"test_entity\"");
-        
+
         IAstQuery del = new DeleteQuery<TestEntity>();
         compiler.Compile(del).Sql.Should().Be("DELETE FROM \"test_entity\"");
-        
+
         IAstQuery ins = new InsertQuery<TestEntity>().Into("test_entity").DefaultValues();
         compiler.Compile(ins).Sql.Should().Be("INSERT INTO \"test_entity\" DEFAULT VALUES");
     }
@@ -158,18 +158,18 @@ public class MissingCoverageTests
         var q = new SelectQuery<TestEntity>()
             .Select(x => x.Id)
             .Distinct();
-            
+
         var node = (ExpressionSelectNode)q.Nodes[0];
         node.IsDistinct.Should().BeTrue();
     }
-    
+
     [Fact]
     public void SelectQuery_Distinct_WithRawSelectNode_ShouldUpdateNode()
     {
         var q = new SelectQuery<TestEntity>()
             .RawSelect($"SELECT *")
             .Distinct();
-            
+
         var node = (RawSelectNode)q.Nodes[0];
         node.IsDistinct.Should().BeTrue();
     }
@@ -181,7 +181,7 @@ public class MissingCoverageTests
         SqlBuilderDiagnostics.ReinitializeMetersForTesting();
         SqlBuilderDiagnostics.LoggerFactory.Should().BeNull();
     }
-    
+
     private class TestRenderer : AotSqlRendererBase
     {
         public TestRenderer(ISqlCompiler compiler) : base(compiler) { }
@@ -201,7 +201,7 @@ public class MissingCoverageTests
         public override Builders.Bulk.Operations.BulkSqlResult RenderBulkInsertIgnore<T>(
             IEnumerable<T> entities, List<ColumnSelection.IColumnSelectionRule<T>> rules, int batchSize) => throw new NotImplementedException();
     }
-    
+
     public class MismatchedEntity : EricksonLopez.SqlBuilder.Annotations.ISqlEntity
     {
         public int Id { get; set; }
@@ -229,7 +229,7 @@ public class MissingCoverageTests
         var orig = new MismatchedEntity();
         var curr = new MismatchedEntity();
         var updateQuery = new UpdateQuery<MismatchedEntity>();
-        
+
         Action act = () => updateQuery.ApplyDiff(orig, curr);
         act.Should().Throw<InvalidOperationException>().WithMessage("*metadata mismatch*");
     }
@@ -239,7 +239,7 @@ public class MissingCoverageTests
     {
         var entity = new MismatchedEntity();
         var query = new InsertQuery<MismatchedEntity>();
-        
+
         Action act = () => query.Values(entity);
         act.Should().Throw<InvalidOperationException>().WithMessage("*metadata mismatch*");
     }
@@ -249,7 +249,7 @@ public class MissingCoverageTests
     {
         var entity = new MismatchedEntity();
         var query = new InsertQuery<MismatchedEntity>();
-        
+
         Action act = () => query.Bulk(new[] { entity });
         act.Should().Throw<InvalidOperationException>().WithMessage("*metadata mismatch*");
     }
@@ -259,7 +259,7 @@ public class MissingCoverageTests
     {
         var entity = new MismatchedEntity();
         var query = new UpdateQuery<MismatchedEntity>();
-        
+
         Action act = () => query.Set(entity);
         act.Should().Throw<InvalidOperationException>().WithMessage("*metadata mismatch*");
     }
@@ -268,7 +268,7 @@ public class MissingCoverageTests
     public void RawQuery_MismatchedEntity_ThrowsInvalidOperationException()
     {
         var entity = new MismatchedEntity();
-        
+
         Action act = () => Sql.Raw("INSERT INTO t VALUES (1)", entity);
         act.Should().Throw<InvalidOperationException>().WithMessage("*metadata mismatch*");
     }
@@ -282,7 +282,7 @@ public class MissingCoverageTests
             var pm = new ParameterManager();
             var guid = Guid.NewGuid();
             var pName = pm.Add(guid);
-            
+
             pm.GetParameters()[pName.TrimStart('@')].Should().Be(guid.ToString());
         }
         finally
@@ -356,7 +356,7 @@ public class MissingCoverageTests
     }
 
     [Fact]
-    public void SqlExpressionVisitor_ConstructorNullChecks()
+    public void SqlExpressionVisitor_NullConstructorArguments_ThrowsArgumentNullException()
     {
         Assert.Throws<ArgumentNullException>(() => new SqlExpressionVisitor(null!, new ParameterManager()));
         Assert.Throws<ArgumentNullException>(() => new SqlExpressionVisitor(new System.Text.StringBuilder(), null!));
@@ -399,7 +399,7 @@ public class MissingCoverageTests
     {
         var caseNode1 = new CaseNode(new[] { new CaseWhenBranch("1=1", null, "1", null) }, "0", null, "alias1");
         var caseNode2 = new CaseNode(new[] { new CaseWhenBranch("2=2", null, "2", null) }, "0", null, "alias2");
-        
+
         var partition = new SqlNodePartition(new List<ISqlNode> { caseNode1, caseNode2 });
         partition.SelectNodes.Should().HaveCount(2);
     }
@@ -447,7 +447,7 @@ public class MissingCoverageTests
         var orig = new DynamicValuesEntity { ValuesToReturn = new object?[] { 1 } };
         var curr = new DynamicValuesEntity { ValuesToReturn = new object?[] { 1, 2 } };
         var updateQuery = new UpdateQuery<DynamicValuesEntity>();
-        
+
         Action act = () => updateQuery.ApplyDiff(orig, curr);
         act.Should().Throw<InvalidOperationException>().WithMessage("*metadata mismatch*");
     }
@@ -457,7 +457,7 @@ public class MissingCoverageTests
     {
         var orig = new TestEntity();
         var updateQuery = new UpdateQuery<TestEntity>();
-        
+
         Action act = () => updateQuery.ApplyDiff(orig, null!);
         var ex = act.Should().Throw<InvalidOperationException>().Which;
         ex.Message.Should().Contain(nameof(TestEntity));
@@ -507,12 +507,15 @@ public class MissingCoverageTests
 
         var q = new InsertQuery<NullablePropEntity>().Bulk(new[] { e1, e2 }, ignoreNulls: true);
         var insertNode = q.Nodes.OfType<InsertNode>().First();
-        insertNode.Columns.Should().Equal(new[] { "id" });
+        insertNode.Columns.Should().Equal(new[] { "id", "name" });
 
         var valuesNode = q.Nodes.OfType<ValuesNode>().First();
         valuesNode.ValuesSets.Should().HaveCount(2);
-        valuesNode.ValuesSets[0].Should().Equal(new object?[] { 1 });
-        valuesNode.ValuesSets[1].Should().Equal(new object?[] { 2 });
+        valuesNode.ValuesSets[0].Should().Equal(new object?[] { 1, null });
+        valuesNode.ValuesSets[1].Should().Equal(new object?[] { 2, "Alice" });
+
+        var allNullQ = new InsertQuery<NullablePropEntity>().Bulk(new[] { e1 }, ignoreNulls: true);
+        allNullQ.Nodes.OfType<InsertNode>().First().Columns.Should().Equal(new[] { "id" });
 
         var emptyQ = new InsertQuery<NullablePropEntity>().Bulk(Array.Empty<NullablePropEntity>());
         emptyQ.Nodes.OfType<ValuesNode>().Should().BeEmpty();
@@ -537,7 +540,7 @@ public class MissingCoverageTests
             .Where(x => x.Id == 1)
             .Where(x => x.IsActive)
             .Distinct();
-        
+
         q.Nodes.Should().HaveCount(3);
         ((SelectNode)q.Nodes[2]).IsDistinct.Should().BeTrue();
     }
@@ -546,10 +549,10 @@ public class MissingCoverageTests
     public void SelectQuery_AsAggregates_Formatting_And_ArgExceptions()
     {
         var q = new SelectQuery<TestEntity>();
-        
+
         var qCount1 = q.AsCount();
         ((RawSelectNode)qCount1.Nodes.Last()).RawSql.Should().Be("COUNT(*) AS count");
-        
+
         var qCount2 = q.AsCount("");
         ((RawSelectNode)qCount2.Nodes.Last()).RawSql.Should().Be("COUNT(*)");
 
@@ -653,7 +656,7 @@ public class MissingCoverageTests
     public void SelectQuery_OrderBy_ThenBy_DescendingFlags()
     {
         var q = new SelectQuery<TestEntity>();
-        
+
         var qThenAsc = q.ThenBy(x => x.Id);
         ((ThenByNode)qThenAsc.Nodes.Last()).IsDescending.Should().BeFalse();
 
@@ -776,7 +779,7 @@ public class MissingCoverageTests
         var context = new CompilationContext(new ParameterManager());
         var visitor = new SqlCompilerVisitor(compiler, context);
 
-        var nodeGroupingSets = new GroupByNode(null, GroupByType.GroupingSets, new List<IReadOnlyList<string>>());
+        var nodeGroupingSets = new GroupByNode(Array.Empty<string>(), GroupByType.GroupingSets, new List<IReadOnlyList<string>>());
         visitor.Visit(nodeGroupingSets);
         context.Sql.ToString().Should().Be("GROUPING SETS ()");
 
@@ -840,7 +843,7 @@ public class MissingCoverageTests
     {
         public void Accept(ISqlVisitor visitor)
         {
-            ((SqlCompilerVisitor)visitor).Context.Sql.Append(" ");
+            ((SqlCompilerVisitor)visitor).Context.Sql.Append(' ');
         }
     }
 
@@ -877,7 +880,7 @@ public class MissingCoverageTests
         var q = new UpdateQuery<TestEntity>()
             .Set(x => x.IsActive, true)
             .Where(x => x.Id > 0);
-        
+
         var qAnd = q.And(x => x.Id == 1);
         ((ExpressionWhereNode)qAnd.Nodes.Last()).IsOr.Should().BeFalse();
 

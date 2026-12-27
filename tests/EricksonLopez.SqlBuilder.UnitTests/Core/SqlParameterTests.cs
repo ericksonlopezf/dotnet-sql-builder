@@ -9,7 +9,7 @@ namespace EricksonLopez.SqlBuilder.UnitTests;
 public class SqlParameterTests
 {
     [Fact]
-    public void Parameter_ConstructsCorrectly()
+    public void Constructor_ValidArguments_SetsPropertiesCorrectly()
     {
         // Arrange
         var p = new SqlParameter(42, DbType.Int32, "integer");

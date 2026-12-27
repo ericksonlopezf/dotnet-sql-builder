@@ -1,3 +1,4 @@
+# Copyright © Erickson Lopez. MIT License.
 services:
   sqlserver:
     image: mcr.microsoft.com/mssql/server:2022-latest

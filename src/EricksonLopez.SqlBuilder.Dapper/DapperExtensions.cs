@@ -1,5 +1,4 @@
 // Copyright © Erickson Lopez. MIT License.
-using EricksonLopez.SqlBuilder.Abstractions.Nodes;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -10,16 +9,17 @@ using System.Threading.Tasks;
 using Dapper;
 using EricksonLopez.Result;
 using EricksonLopez.SqlBuilder.Abstractions;
+using EricksonLopez.SqlBuilder.Abstractions.Nodes;
 
 namespace EricksonLopez.SqlBuilder.Dapper;
 
 /// <summary>
-/// Provides extension methods for <see cref="IDbConnection"/> to seamlessly integrate EricksonLopez.SqlBuilder with Dapper.
+/// Provides extension methods for <see cref="IDbConnection"/> to integrate EricksonLopez.SqlBuilder with Dapper.
 /// </summary>
 public static class DapperExtensions
 {
     private static readonly System.Collections.Concurrent.ConcurrentDictionary<System.Type, ISqlCompiler> _compilerRegistry = new();
-    
+
     /// <summary>
     /// Registers an ISqlCompiler factory for a specific IDbConnection type.
     /// This allows the extension methods to dynamically resolve the correct SQL dialect at runtime.
@@ -57,7 +57,7 @@ public static class DapperExtensions
     /// <param name="connection">The active database connection whose concrete type is used to look up the compiler.</param>
     /// <returns>The registered <see cref="ISqlCompiler"/> for the connection type.</returns>
     /// <exception cref="InvalidOperationException">
-    /// No compiler has been registered for the connection type via <see cref="RegisterCompiler{TConnection}"/>
+    /// No compiler has been registered for the connection type via <see cref="RegisterCompiler{TConnection}"/>.
     /// </exception>
     [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
     public static ISqlCompiler GetCompiler(IDbConnection connection)
@@ -67,7 +67,7 @@ public static class DapperExtensions
         {
             return compiler;
         }
-        
+
         throw new System.InvalidOperationException($"No SQL compiler registered for connection type {type.Name}. Please call DapperExtensions.RegisterCompiler first.");
     }
 
@@ -107,7 +107,7 @@ public static class DapperExtensions
             SqlBuilderDiagnostics.ErrorQueryCounter.Add(1);
             if (_logger != null)
             {
-                Microsoft.Extensions.Logging.LoggerExtensions.LogError(_logger, ex, "Error executing SQL: {Sql}", _sql);
+                SqlBuilderDapperLog.LogSqlExecutionError(_logger, ex, _sql);
             }
         }
 
@@ -125,35 +125,34 @@ public static class DapperExtensions
                 SqlBuilderDiagnostics.SlowQueryCounter.Add(1);
                 if (_logger != null)
                 {
-                    Microsoft.Extensions.Logging.LoggerExtensions.LogWarning(_logger, "Slow query detected ({Elapsed}ms): {Sql}", elapsedMs, _sql);
+                    SqlBuilderDapperLog.LogSlowQueryDetected(_logger, elapsedMs, _sql);
                 }
             }
         }
     }
 
-    // --- TELEMETRY RUNNERS ---
     private static async Task<TResult> RunDapperAsync<TResult>(
-        IDbConnection connection, 
-        ISqlQuery query, 
-        string operationName, 
+        IDbConnection connection,
+        ISqlQuery query,
+        string operationName,
         IDbTransaction? transaction,
-        CancellationToken cancellationToken,
-        System.Func<CommandDefinition, Task<TResult>> action)
+        Func<CommandDefinition, Task<TResult>> action,
+        CancellationToken cancellationToken)
     {
         var compiler = GetCompiler(connection);
         var result = query.Build(compiler);
-        
+
         using var metrics = new QueryMetrics(operationName, result.Sql);
         var dynamicParams = new DynamicParameters();
-        
+
         foreach (var param in result.Parameters)
         {
             dynamicParams.Add(param.Key, param.Value);
             metrics.AddParameter(param.Key, param.Value);
         }
-        
+
         var cmdDef = new CommandDefinition(result.Sql, dynamicParams, transaction, cancellationToken: cancellationToken);
-        
+
         try
         {
             return await action(cmdDef).ConfigureAwait(false);
@@ -167,23 +166,23 @@ public static class DapperExtensions
     }
 
     private static TResult RunDapper<TResult>(
-        IDbConnection connection, 
-        ISqlQuery query, 
-        string operationName, 
+        IDbConnection connection,
+        ISqlQuery query,
+        string operationName,
         System.Func<string, DynamicParameters, TResult> action)
     {
         var compiler = GetCompiler(connection);
         var result = query.Build(compiler);
-        
+
         using var metrics = new QueryMetrics(operationName, result.Sql);
         var dynamicParams = new DynamicParameters();
-        
+
         foreach (var param in result.Parameters)
         {
             dynamicParams.Add(param.Key, param.Value);
             metrics.AddParameter(param.Key, param.Value);
         }
-        
+
         try
         {
             return action(result.Sql, dynamicParams);
@@ -197,22 +196,22 @@ public static class DapperExtensions
     }
 
     private static async Task<TResult> RunCommandAsync<TResult>(
-        IDbConnection connection, 
-        ISqlQuery query, 
-        string operationName, 
+        IDbConnection connection,
+        ISqlQuery query,
+        string operationName,
         IDbTransaction? transaction,
         System.Func<IDbCommand, Task<TResult>> action,
         CancellationToken cancellationToken = default)
     {
         var compiler = GetCompiler(connection);
         var result = query.Build(compiler);
-        
+
         using var metrics = new QueryMetrics(operationName, result.Sql);
-        
+
         using var cmd = connection.CreateCommand();
         cmd.CommandText = result.Sql;
         cmd.Transaction = transaction;
-        
+
         foreach (var param in result.Parameters)
         {
             var p = cmd.CreateParameter();
@@ -221,7 +220,7 @@ public static class DapperExtensions
             cmd.Parameters.Add(p);
             metrics.AddParameter(param.Key, param.Value);
         }
-        
+
         try
         {
             return await action(cmd).ConfigureAwait(false);
@@ -234,23 +233,31 @@ public static class DapperExtensions
         }
     }
 
-    private static Task<int> RunBulkAsync<T>(
-        IDbConnection connection, 
-        ISqlQuery query, 
-        string operationName, 
-        IEnumerable<T> entities, 
+    private static async Task<int> RunBulkAsync<T>(
+        IDbConnection connection,
+        ISqlQuery query,
+        string operationName,
+        IEnumerable<T> entities,
         IDbTransaction? transaction,
         CancellationToken cancellationToken)
     {
         var compiler = GetCompiler(connection);
         var result = query.Build(compiler);
-        
+
         using var metrics = new QueryMetrics(operationName, result.Sql);
         var cmdDef = new CommandDefinition(result.Sql, entities, transaction, cancellationToken: cancellationToken);
-        return connection.ExecuteAsync(cmdDef);
+        try
+        {
+            return await connection.ExecuteAsync(cmdDef).ConfigureAwait(false);
+        }
+        catch (Exception ex)
+        {
+            metrics.SetError(ex);
+            // Stryker disable once block : Justification: Re-throw required to record metrics
+            throw;
+        }
     }
 
-    // --- ASYNC METHODS ---
     /// <summary>
     /// Asynchronously executes a query and maps the results to strongly typed objects.
     /// </summary>
@@ -264,15 +271,15 @@ public static class DapperExtensions
     /// of mapped <typeparamref name="T"/> instances.
     /// </returns>
     public static Task<IEnumerable<T>> QueryAsync<T>(
-        this IDbConnection connection, 
-        ISqlQuery query, 
+        this IDbConnection connection,
+        ISqlQuery query,
         IDbTransaction? transaction = null,
         CancellationToken cancellationToken = default)
     {
-        return RunDapperAsync(connection, query, "db.query", transaction, cancellationToken,
-            cmdDef => connection.QueryAsync<T>(cmdDef));
+        return RunDapperAsync(connection, query, "db.query", transaction,
+            cmdDef => connection.QueryAsync<T>(cmdDef), cancellationToken);
     }
-    
+
     /// <summary>
     /// Asynchronously executes a query and yields results as an unbuffered asynchronous stream.
     /// </summary>
@@ -287,25 +294,25 @@ public static class DapperExtensions
     /// <param name="transaction">An optional transaction to participate in.</param>
     /// <param name="cancellationToken">A token that can be used to cancel the asynchronous enumeration.</param>
     /// <returns>An asynchronous stream of <typeparamref name="T"/> instances.</returns>
-    /// <exception cref="NotSupportedException"><paramref name="connection"/> does not inherit from <see cref="System.Data.Common.DbConnection"/></exception>
+    /// <exception cref="NotSupportedException"><paramref name="connection"/> does not inherit from <see cref="System.Data.Common.DbConnection"/>, or a non-null <paramref name="transaction"/> does not inherit from <see cref="System.Data.Common.DbTransaction"/>.</exception>
     public static async IAsyncEnumerable<T> QueryStreamAsync<T>(
-        this IDbConnection connection, 
-        ISqlQuery query, 
+        this IDbConnection connection,
+        ISqlQuery query,
         IDbTransaction? transaction = null,
         [System.Runtime.CompilerServices.EnumeratorCancellation] CancellationToken cancellationToken = default)
     {
         var compiler = GetCompiler(connection);
         var result = query.Build(compiler);
-        
+
         using var metrics = new QueryMetrics("db.query_stream", result.Sql);
         var dynamicParams = new DynamicParameters();
-        
+
         foreach (var param in result.Parameters)
         {
             dynamicParams.Add(param.Key, param.Value);
             metrics.AddParameter(param.Key, param.Value);
         }
-        
+
         IAsyncEnumerator<T> enumerator;
         try
         {
@@ -313,7 +320,19 @@ public static class DapperExtensions
             {
                 throw new System.NotSupportedException("QueryStreamAsync requires a connection that inherits from System.Data.Common.DbConnection.");
             }
-            enumerator = dbConnection.QueryUnbufferedAsync<T>(result.Sql, dynamicParams, transaction as System.Data.Common.DbTransaction).GetAsyncEnumerator(cancellationToken);
+
+            System.Data.Common.DbTransaction? dbTransaction = null;
+            if (transaction is not null)
+            {
+                if (transaction is not System.Data.Common.DbTransaction typedTx)
+                {
+                    throw new System.NotSupportedException("QueryStreamAsync requires a transaction that inherits from System.Data.Common.DbTransaction.");
+                }
+
+                dbTransaction = typedTx;
+            }
+
+            enumerator = dbConnection.QueryUnbufferedAsync<T>(result.Sql, dynamicParams, dbTransaction).GetAsyncEnumerator(cancellationToken);
         }
         catch (Exception ex)
         {
@@ -328,7 +347,7 @@ public static class DapperExtensions
                 bool hasNext;
                 try
                 {
-                    hasNext = await enumerator.MoveNextAsync();
+                    hasNext = await enumerator.MoveNextAsync().ConfigureAwait(false);
                 }
                 catch (Exception ex)
                 {
@@ -343,7 +362,7 @@ public static class DapperExtensions
         }
     }
 
-    
+
     /// <summary>
     /// Asynchronously executes a non-query SQL command and returns the number of rows affected.
     /// </summary>
@@ -355,16 +374,15 @@ public static class DapperExtensions
     /// A task representing the asynchronous operation. The task result contains the number of rows affected.
     /// </returns>
     public static Task<int> ExecuteAsync(
-        this IDbConnection connection, 
-        ISqlQuery query, 
+        this IDbConnection connection,
+        ISqlQuery query,
         IDbTransaction? transaction = null,
         CancellationToken cancellationToken = default)
     {
-        return RunDapperAsync(connection, query, "db.execute", transaction, cancellationToken,
-            cmdDef => connection.ExecuteAsync(cmdDef));
+        return RunDapperAsync(connection, query, "db.execute", transaction,
+            cmdDef => connection.ExecuteAsync(cmdDef), cancellationToken);
     }
 
-    // --- SYNC METHODS ---
     /// <summary>
     /// Synchronously executes a query and maps the results to strongly typed objects.
     /// </summary>
@@ -374,11 +392,11 @@ public static class DapperExtensions
     /// <param name="transaction">An optional transaction to participate in.</param>
     /// <returns>A collection of <typeparamref name="T"/> instances.</returns>
     public static IEnumerable<T> Query<T>(
-        this IDbConnection connection, 
-        ISqlQuery query, 
+        this IDbConnection connection,
+        ISqlQuery query,
         IDbTransaction? transaction = null)
     {
-        return RunDapper(connection, query, "db.query.sync", 
+        return RunDapper(connection, query, "db.query.sync",
             (sql, dynamicParams) => connection.Query<T>(sql, dynamicParams, transaction));
     }
 
@@ -390,15 +408,14 @@ public static class DapperExtensions
     /// <param name="transaction">An optional transaction to participate in.</param>
     /// <returns>The number of rows affected.</returns>
     public static int Execute(
-        this IDbConnection connection, 
-        ISqlQuery query, 
+        this IDbConnection connection,
+        ISqlQuery query,
         IDbTransaction? transaction = null)
     {
-        return RunDapper(connection, query, "db.execute.sync", 
+        return RunDapper(connection, query, "db.execute.sync",
             (sql, dynamicParams) => connection.Execute(sql, dynamicParams, transaction));
     }
 
-    // --- BULK HELPERS ---
     private static readonly System.Collections.Concurrent.ConcurrentBag<IBulkStrategy> _bulkStrategies = new();
 
     /// <summary>
@@ -446,7 +463,7 @@ public static class DapperExtensions
         var query = new InsertQuery<T>().Bulk(list);
         return connection.ExecuteAsync(query, transaction, cancellationToken);
     }
-    
+
     /// <summary>
     /// Bulk updates a collection of entities using the specified template query.
     /// </summary>
@@ -463,7 +480,7 @@ public static class DapperExtensions
     {
         return RunBulkAsync(connection, query, "db.bulk_update", entities, transaction, cancellationToken);
     }
-    
+
     /// <summary>
     /// Bulk deletes a collection of entities using the specified template query.
     /// </summary>
@@ -480,7 +497,7 @@ public static class DapperExtensions
     {
         return RunBulkAsync(connection, query, "db.bulk_delete", entities, transaction, cancellationToken);
     }
-    
+
     /// <summary>
     /// Asynchronously executes a query using <see cref="CommandBehavior.SequentialAccess"/> and maps rows using a custom reader delegate.
     /// </summary>
@@ -539,9 +556,9 @@ public static class DapperExtensions
     /// A task representing the asynchronous operation. The task result contains the collection of mapped instances.
     /// </returns>
     public static Task<IEnumerable<T>> QueryAotAsync<T>(
-        this IDbConnection connection, 
-        ISqlQuery query, 
-        System.Func<IDataReader, T> mapper, 
+        this IDbConnection connection,
+        ISqlQuery query,
+        System.Func<IDataReader, T> mapper,
         IDbTransaction? transaction = null,
         CancellationToken cancellationToken = default)
     {
@@ -582,9 +599,9 @@ public static class DapperExtensions
     /// or <see langword="default"/> if the result set is empty.
     /// </returns>
     public static Task<T?> QueryFirstOrDefaultAotAsync<T>(
-        this IDbConnection connection, 
-        ISqlQuery query, 
-        System.Func<IDataReader, T> mapper, 
+        this IDbConnection connection,
+        ISqlQuery query,
+        System.Func<IDataReader, T> mapper,
         IDbTransaction? transaction = null,
         CancellationToken cancellationToken = default)
     {

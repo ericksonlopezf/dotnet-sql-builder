@@ -1,13 +1,12 @@
 // Copyright © Erickson Lopez. MIT License.
-using EricksonLopez.SqlBuilder.Abstractions.Nodes;
-using EricksonLopez.SqlBuilder.Abstractions;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
+using EricksonLopez.SqlBuilder.Abstractions;
+using EricksonLopez.SqlBuilder.Abstractions.Nodes;
 
 namespace EricksonLopez.SqlBuilder;
-
-using System.ComponentModel;
 
 /// <summary>
 /// Provides entry points and static factory methods for constructing type-safe SQL queries.
@@ -51,8 +50,8 @@ public static class Sql
     /// <typeparam name="T">The type of the entities, which must implement <see cref="EricksonLopez.SqlBuilder.Abstractions.Metadata.IStaticEntityMetadata{T}"/>.</typeparam>
     /// <param name="entities">The entities to process in bulk.</param>
     /// <returns>A new <see cref="EricksonLopez.SqlBuilder.Builders.Bulk.BulkBuilder{T}"/> instance.</returns>
-    public static EricksonLopez.SqlBuilder.Builders.Bulk.BulkBuilder<T> Bulk<T>(IEnumerable<T> entities) 
-        where T : EricksonLopez.SqlBuilder.Abstractions.Metadata.IStaticEntityMetadata<T> 
+    public static EricksonLopez.SqlBuilder.Builders.Bulk.BulkBuilder<T> Bulk<T>(IEnumerable<T> entities)
+        where T : EricksonLopez.SqlBuilder.Abstractions.Metadata.IStaticEntityMetadata<T>
         => new EricksonLopez.SqlBuilder.Builders.Bulk.BulkBuilder<T>(entities);
 
     /// <summary>
@@ -104,6 +103,13 @@ public static class Sql
 
 
     /// <summary>
+    /// Creates a parameterized raw SQL query from a compile-time interpolated string expression.
+    /// </summary>
+    /// <param name="sql">The interpolated SQL expression whose placeholders are bound as parameters.</param>
+    /// <returns>A new <see cref="RawQuery"/> instance.</returns>
+    public static RawQuery Raw(SqlInterpolatedStringHandler sql) => new RawQuery(sql);
+
+    /// <summary>
     /// Creates a raw SQL query from a <see cref="System.FormattableString"/>.
     /// </summary>
     /// <param name="sql">The formatted string containing the SQL command and its parameters.</param>
@@ -120,7 +126,7 @@ public static class Sql
 
 
 
-    
+
     internal static System.Collections.Concurrent.ConcurrentDictionary<System.Type, EricksonLopez.SqlBuilder.Abstractions.ITypeHandler> TypeHandlers { get; } = new();
 
     /// <summary>
@@ -139,8 +145,8 @@ public static class Sql
     /// <param name="value">The source string to evaluate.</param>
     /// <param name="pattern">The pattern string to compare against.</param>
     /// <returns><see langword="true"/> if the string matches the pattern; otherwise, <see langword="false"/>.</returns>
-    /// <remarks>This method serves as an expression marker for SQL translation and throws if called directly.</remarks>
-    /// <exception cref="InvalidOperationException">The method is invoked directly at runtime rather than inside a query expression</exception>
+    /// <remarks>Serves as a compile-time expression marker for SQL translation and throws if invoked directly at runtime.</remarks>
+    /// <exception cref="InvalidOperationException">The method is invoked directly at runtime rather than inside a query expression.</exception>
     [EditorBrowsable(EditorBrowsableState.Never)]
     public static bool ILike(this string value, string pattern)
     {
@@ -154,8 +160,8 @@ public static class Sql
     /// <param name="value">The value to test.</param>
     /// <param name="collection">The candidate collection.</param>
     /// <returns><see langword="true"/> if the value equals any element in the collection; otherwise, <see langword="false"/>.</returns>
-    /// <remarks>This method serves as an expression marker for SQL translation and throws if called directly.</remarks>
-    /// <exception cref="InvalidOperationException">The method is invoked directly at runtime rather than inside a query expression</exception>
+    /// <remarks>Serves as a compile-time expression marker for SQL translation and throws if invoked directly at runtime.</remarks>
+    /// <exception cref="InvalidOperationException">The method is invoked directly at runtime rather than inside a query expression.</exception>
     [EditorBrowsable(EditorBrowsableState.Never)]
     public static bool Any<TItem>(this TItem value, IEnumerable<TItem> collection)
     {
@@ -169,8 +175,8 @@ public static class Sql
     /// <param name="value">The value to test.</param>
     /// <param name="collection">The candidate collection.</param>
     /// <returns><see langword="true"/> if the value equals all elements in the collection; otherwise, <see langword="false"/>.</returns>
-    /// <remarks>This method serves as an expression marker for SQL translation and throws if called directly.</remarks>
-    /// <exception cref="InvalidOperationException">The method is invoked directly at runtime rather than inside a query expression</exception>
+    /// <remarks>Serves as a compile-time expression marker for SQL translation and throws if invoked directly at runtime.</remarks>
+    /// <exception cref="InvalidOperationException">The method is invoked directly at runtime rather than inside a query expression.</exception>
     [EditorBrowsable(EditorBrowsableState.Never)]
     public static bool All<TItem>(this TItem value, IEnumerable<TItem> collection)
     {
@@ -186,8 +192,8 @@ public static class Sql
     /// <param name="from">The lower bound (inclusive).</param>
     /// <param name="to">The upper bound (inclusive).</param>
     /// <returns><see langword="true"/> if the value is inclusively between the bounds; otherwise, <see langword="false"/>.</returns>
-    /// <remarks>This method serves as an expression marker for SQL translation and throws if called directly.</remarks>
-    /// <exception cref="InvalidOperationException">The method is invoked directly at runtime rather than inside a query expression</exception>
+    /// <remarks>Serves as a compile-time expression marker for SQL translation and throws if invoked directly at runtime.</remarks>
+    /// <exception cref="InvalidOperationException">The method is invoked directly at runtime rather than inside a query expression.</exception>
     /// <example>
     /// <code>
     /// // WHERE age BETWEEN 18 AND 65
@@ -209,8 +215,8 @@ public static class Sql
     /// <param name="value">The column value (the left-hand side of COALESCE).</param>
     /// <param name="fallback">The fallback value returned when <paramref name="value"/> is null.</param>
     /// <returns>The first non-null value among the operands.</returns>
-    /// <remarks>This method serves as an expression marker for SQL translation and throws if called directly.</remarks>
-    /// <exception cref="InvalidOperationException">The method is invoked directly at runtime rather than inside a query expression</exception>
+    /// <remarks>Serves as a compile-time expression marker for SQL translation and throws if invoked directly at runtime.</remarks>
+    /// <exception cref="InvalidOperationException">The method is invoked directly at runtime rather than inside a query expression.</exception>
     /// <example>
     /// <code>
     /// // WHERE COALESCE(name, 'Unknown') = 'Alice'
@@ -232,8 +238,8 @@ public static class Sql
     /// <param name="val2">The second candidate value.</param>
     /// <param name="fallback">The fallback value.</param>
     /// <returns>The first non-null value among the arguments.</returns>
-    /// <remarks>This method serves as an expression marker for SQL translation and throws if called directly.</remarks>
-    /// <exception cref="InvalidOperationException">The method is invoked directly at runtime rather than inside a query expression</exception>
+    /// <remarks>Serves as a compile-time expression marker for SQL translation and throws if invoked directly at runtime.</remarks>
+    /// <exception cref="InvalidOperationException">The method is invoked directly at runtime rather than inside a query expression.</exception>
     [EditorBrowsable(EditorBrowsableState.Never)]
     public static TItem Coalesce<TItem>(TItem? val1, TItem? val2, TItem fallback)
     {
@@ -248,8 +254,8 @@ public static class Sql
     /// <param name="left">The left operand.</param>
     /// <param name="right">The right operand.</param>
     /// <returns><see langword="true"/> if the values are distinct; otherwise, <see langword="false"/>.</returns>
-    /// <remarks>This method serves as an expression marker for SQL translation and throws if called directly.</remarks>
-    /// <exception cref="InvalidOperationException">The method is invoked directly at runtime rather than inside a query expression</exception>
+    /// <remarks>Serves as a compile-time expression marker for SQL translation and throws if invoked directly at runtime.</remarks>
+    /// <exception cref="InvalidOperationException">The method is invoked directly at runtime rather than inside a query expression.</exception>
     [EditorBrowsable(EditorBrowsableState.Never)]
     public static bool IsDistinctFrom<TItem>(TItem left, TItem right)
     {
@@ -264,8 +270,8 @@ public static class Sql
     /// <param name="left">The left operand.</param>
     /// <param name="right">The right operand.</param>
     /// <returns><see langword="true"/> if the values are not distinct; otherwise, <see langword="false"/>.</returns>
-    /// <remarks>This method serves as an expression marker for SQL translation and throws if called directly.</remarks>
-    /// <exception cref="InvalidOperationException">The method is invoked directly at runtime rather than inside a query expression</exception>
+    /// <remarks>Serves as a compile-time expression marker for SQL translation and throws if invoked directly at runtime.</remarks>
+    /// <exception cref="InvalidOperationException">The method is invoked directly at runtime rather than inside a query expression.</exception>
     [EditorBrowsable(EditorBrowsableState.Never)]
     public static bool IsNotDistinctFrom<TItem>(TItem left, TItem right)
     {
@@ -280,7 +286,7 @@ public static class Sql
     /// <param name="value">The primary value.</param>
     /// <param name="target">The value to compare against.</param>
     /// <returns>This exists only for SQL expression building and always throws at runtime.</returns>
-    /// <exception cref="InvalidOperationException">The method is invoked directly at runtime rather than inside a query expression</exception>
+    /// <exception cref="InvalidOperationException">The method is invoked directly at runtime rather than inside a query expression.</exception>
     [EditorBrowsable(EditorBrowsableState.Never)]
     public static TItem? NullIf<TItem>(TItem? value, TItem? target)
     {
@@ -295,7 +301,7 @@ public static class Sql
     /// <typeparam name="TProp">The property type.</typeparam>
     /// <param name="column">The expression identifying the outer column.</param>
     /// <returns>This exists only for SQL expression building and always throws at runtime.</returns>
-    /// <exception cref="InvalidOperationException">The method is invoked directly at runtime rather than inside a query expression</exception>
+    /// <exception cref="InvalidOperationException">The method is invoked directly at runtime rather than inside a query expression.</exception>
     [EditorBrowsable(EditorBrowsableState.Never)]
     public static TProp Outer<TEntity, TProp>(System.Linq.Expressions.Expression<System.Func<TEntity, TProp>> column)
     {

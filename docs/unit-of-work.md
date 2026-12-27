@@ -1,11 +1,9 @@
-# Unit of Work — EricksonLopez.SqlBuilder
+# Unit of Work & Transaction Patterns — EricksonLopez.SqlBuilder
 
-> **Package:** `EricksonLopez.SqlBuilder.Dapper.UnitOfWork` (Planned v1.1+)  
 > **ADR:** [ADR-004](decisions/adr-004-unitofwork-outside-core.md), [ADR-016](decisions/adr-016-transaction-retry-semantics.md)
 
-> [!WARNING]
-> **Architectural Proposal / Unreleased Package:**  
-> The package `EricksonLopez.SqlBuilder.Dapper.UnitOfWork` described in this document is an architectural specification currently under design for future releases (v1.1+). The types and extensions below are not yet published in current NuGet packages.
+> [!NOTE]
+> Per ADR-004, `EricksonLopez.SqlBuilder` keeps Unit of Work orchestration outside the core AST engine. For dedicated Unit of Work contracts, pair `EricksonLopez.SqlBuilder` with `EricksonLopez.Transaction` or standard ADO.NET `IDbTransaction` / `DbTransaction` scopes.
 
 ---
 

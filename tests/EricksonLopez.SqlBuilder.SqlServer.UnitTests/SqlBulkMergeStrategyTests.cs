@@ -45,14 +45,14 @@ public class SqlBulkMergeStrategyTests
     }
 
     [Fact]
-    public void BuildCreateStagingTableSql_GeneratesTopZeroSelect()
+    public void BuildCreateStagingTableSql_ValidInput_GeneratesTopZeroSelect()
     {
         var sql = SqlBulkMergeStrategy.BuildCreateStagingTableSql("customers", "#staging_customers_123");
         sql.Should().Be("SELECT TOP 0 * INTO #staging_customers_123 FROM [customers]");
     }
 
     [Fact]
-    public void BuildMergeSql_GeneratesCompleteStructuralMerge()
+    public void BuildMergeSql_ValidInput_GeneratesCompleteStructuralMerge()
     {
         var columns = MergeTestEntity.GetColumns();
         var sql = SqlBulkMergeStrategy.BuildMergeSql<MergeTestEntity>("customers", "#staging_customers_123", columns);
@@ -116,5 +116,54 @@ public class SqlBulkMergeStrategyTests
             "source.[OrderId], source.[ItemId], source.[Quantity]);";
 
         normalizedSql.Should().Be(expected);
+    }
+
+    [Fact]
+    public void BuildSafeStagingTableName_BoundaryCharsAndLength_SanitizesAndBoundsCorrectly()
+    {
+        // Tests A-Z, a-z, 0-9, _ inclusion, boundary-adjacent chars (@, [, `, {, /, :, -) exclusion, and length cap 48 before _guid
+        var longTable = "AZaz09_@[`{/-:" + new string('X', 60);
+        var staging = SqlBulkMergeStrategy.BuildSafeStagingTableName(longTable);
+
+        staging.Should().StartWith("#staging_AZaz09_");
+        staging.Should().NotContain("@");
+        staging.Should().NotContain("[");
+        staging.Should().NotContain("`");
+        staging.Should().NotContain("{");
+        staging.Should().NotContain("/");
+        staging.Should().NotContain(":");
+        staging.Should().NotContain("-");
+        // 48 sanitized prefix chars + '_' + 32 hex guid chars = 81
+        staging.Length.Should().Be(81);
+
+        var shortTable = "AZ_az_09";
+        var shortStaging = SqlBulkMergeStrategy.BuildSafeStagingTableName(shortTable);
+        shortStaging.Should().StartWith("#staging_AZ_az_09_");
+        shortStaging.Length.Should().Be("#staging_AZ_az_09_".Length + 32);
+    }
+
+    [Fact]
+    public void FormatStagingIdentifier_ValidAndInvalidChars_BracketsOnlyUnsafeIdentifiers()
+    {
+        var safe = SqlBulkMergeStrategy.BuildCreateStagingTableSql("dbo.Users", "#AZaz09_");
+        safe.Should().Be("SELECT TOP 0 * INTO #AZaz09_ FROM [dbo.Users]");
+
+        foreach (var bad in new[] { "a#b", "tbl@1", "tbl[1", "tbl`1", "tbl{1", "tbl/1", "tbl:1", "tbl]1" })
+        {
+            var sql = SqlBulkMergeStrategy.BuildCreateStagingTableSql("t", bad);
+            sql.Should().Contain($"INTO [{bad.Replace("]", "]]")}]");
+        }
+    }
+
+    [Fact]
+    public void CompileRecursiveCte_SqlServerCompiler_OmitsRecursiveKeyword()
+    {
+        var compiler = new SqlServerCompiler();
+        var anchor = Sql.From<MergeTestEntity>("employees").Select("id", "manager_id");
+        var query = Sql.From<MergeTestEntity>("org_cte").RecursiveCTE("org_cte", anchor).Select("id");
+        var compiled = ((EricksonLopez.SqlBuilder.Abstractions.IAstQuery)query).Build(compiler);
+
+        compiled.Sql.Should().StartWith("WITH [org_cte] AS (");
+        compiled.Sql.Should().NotContain("WITH RECURSIVE");
     }
 }

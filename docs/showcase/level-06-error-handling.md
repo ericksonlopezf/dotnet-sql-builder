@@ -1,74 +1,27 @@
-﻿# Level 06: Error Handling
+# Level 06: Fault Models, Concurrency Guards & Recovery
 
-**Context:** Optimistic concurrency, retry strategies, dead-letter patterns, backoff, and resilience.
-
----
-
-## Topics Covered
-
-| # | Feature | API |
-|---|---------|-----|
-| 1 | WithConcurrencyToken (auto-increment) | `UpdateQuery<T>.WithConcurrencyToken<TToken>(selector, expectedValue)` |
-| 2 | WithConcurrencyToken (explicit new value) | `UpdateQuery<T>.WithConcurrencyToken<TToken>(selector, expected, newValue)` |
-| 3 | ExecuteWithConcurrencyCheckAsync | `DapperUpdateExtensions.ExecuteWithConcurrencyCheckAsync<T>(connection)` |
-| 4 | DbConcurrencyException | Thrown when version check fails |
-| 5 | Polly retry integration | External Polly library + SqlBuilder retry pattern |
-| 6 | ExponentialBackoff | Retry with exponential backoff intervals |
-| 7 | Dead-letter pattern | Logging and compensating failed operations |
-| 8 | Transient vs permanent errors | Distinguishing SqlException error categories |
+## 1. Purpose
+Demonstrates deterministic failure modeling, optimistic concurrency checks, safety guards, and bounded retry recovery:
+- **Domain Exception Taxonomy**: `SqlBuilderException`, `SqlSafetyException`, `SqlSyntaxException`, `SqlValidationException`, and `DbConcurrencyException` (`EntityTypeName`, `RowsAffected`).
+- **Optimistic Concurrency**: `WithConcurrencyToken(selector, expectedValue)` and `WithConcurrencyToken(selector, expectedValue, newValue)` paired with `ExecuteWithConcurrencyCheckAsync<T>`.
+- **Transient vs. Permanent Fault Classification**: Bounded retry with jittered exponential backoff (`RandomNumberGenerator.GetInt32`) outside transaction scopes (`ESQL012`).
+- **Unbounded DML Guards**: Explicit `.WhereAll()` opt-in required for whole-table `UPDATE`/`DELETE`.
 
 ---
 
-## Concurrency Token Patterns
-
-### Pattern 1: Auto-Increment Version
-```csharp
-// SQL: SET field = @v WHERE id = @id AND version = @expectedVersion
-// Auto-increments version by 1 in the same statement
-Sql.Update<Order>()
-    .Set(o => o.Status, "shipped")
-    .Where(o => o.Id == orderId)
-    .WithConcurrencyToken(o => o.Version, expectedVersion: currentVersion)
-```
-
-### Pattern 2: Explicit New Value
-```csharp
-// SQL: SET version = @newVersion WHERE version = @expectedVersion
-Sql.Update<Order>()
-    .Set(o => o.Status, "processed")
-    .Where(o => o.Id == orderId)
-    .WithConcurrencyToken(o => o.Version, expectedVersion: v, newValue: Guid.NewGuid())
-```
-
-### Concurrency Check Execution
-```csharp
-var rowsAffected = await connection.ExecuteWithConcurrencyCheckAsync<Order>(query);
-if (rowsAffected == 0) throw new DbConcurrencyException("Optimistic concurrency conflict");
-```
-
----
-
-## Error Handling Flow
+## 2. Concurrency & Recovery Flow
 
 ```mermaid
-graph TD
-    Q["UpdateQuery<T>.WithConcurrencyToken(...)"]
-    E["ExecuteWithConcurrencyCheckAsync"]
-    C{rows > 0?}
-    OK["Success"]
-    FAIL["DbConcurrencyException"]
-    RETRY["Retry (Exponential Backoff)"]
-    DL["Dead Letter / Compensation"]
-
-    Q --> E --> C
-    C -->|Yes| OK
-    C -->|No| FAIL --> RETRY
-    RETRY -->|Max attempts| DL
-    RETRY -->|Retry| Q
+flowchart TD
+    Q["UpdateQuery&lt;T&gt;.WithConcurrencyToken(...)"] --> EXEC["ExecuteWithConcurrencyCheckAsync&lt;T&gt;(conn)"]
+    EXEC --> CHECK{"RowsAffected > 0?"}
+    CHECK -- "Yes" --> OK["Committed"]
+    CHECK -- "No" --> FAIL["Throw DbConcurrencyException"]
+    FAIL --> RETRY["Bounded Exponential Backoff + Jitter"]
 ```
 
 ---
 
 ## Reference
 
-**Source:** [`Level06_ErrorHandling/ErrorHandlingSample.cs`](../../samples/EricksonLopez.SqlBuilder.Samples/Level06_ErrorHandling/ErrorHandlingSample.cs)
+**Source:** [`Levels/Level06_FaultModelsAndErrorHandling.cs`](../../samples/EricksonLopez.SqlBuilder.Showcase/Levels/Level06_FaultModelsAndErrorHandling.cs)

@@ -16,7 +16,7 @@ public class PostgreSqlRendererTests
 {
 
     [Fact]
-    public void RenderInsert_ShouldRenderCorrectly()
+    public void RenderInsert_ValidInput_ShouldRenderCorrectly()
     {
         var compiler = Substitute.For<ISqlCompiler>();
         compiler.Escape(Arg.Any<string>()).Returns(x => $"\"{x.Arg<string>()}\"");
@@ -32,7 +32,7 @@ public class PostgreSqlRendererTests
     }
 
     [Fact]
-    public void RenderUpdate_ShouldRenderCorrectly()
+    public void RenderUpdate_ValidInput_ShouldRenderCorrectly()
     {
         var compiler = Substitute.For<ISqlCompiler>();
         compiler.Escape(Arg.Any<string>()).Returns(x => $"\"{x.Arg<string>()}\"");
@@ -49,7 +49,7 @@ public class PostgreSqlRendererTests
     }
 
     [Fact]
-    public void RenderBulkInsert_ShouldRenderCorrectly()
+    public void RenderBulkInsert_ValidInput_ShouldRenderCorrectly()
     {
         var compiler = Substitute.For<ISqlCompiler>();
         compiler.Escape(Arg.Any<string>()).Returns(x => $"\"{x.Arg<string>()}\"");
@@ -64,7 +64,7 @@ public class PostgreSqlRendererTests
         result.Batches.Count.Should().Be(1);
         result.Batches[0].Sql.Should().Be("INSERT INTO \"dummy\" (\"Id\", \"Name\") SELECT * FROM UNNEST(@C0, @C1)");
     }
-    
+
     [Fact]
     public void RenderBulkInsert_Empty_ShouldThrow()
     {

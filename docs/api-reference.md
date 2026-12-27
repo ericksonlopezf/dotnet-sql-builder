@@ -1,498 +1,719 @@
 # API Reference — EricksonLopez.SqlBuilder
 
-Comprehensive technical reference documentation modeled after **Microsoft Learn** standards, covering core entry points, query builders, compilers, executors, testing assertions, and extension points.
+Comprehensive technical reference modeled after **Microsoft Learn** standards, covering entry points, immutable AST query builders, dialect compilers, AOT executors, Dapper extensions, OpenTelemetry instrumentation, and testing utilities.
+
+All signatures are derived strictly from the AST inventory in [`docs/showcase/api-inventory.md`](showcase/api-inventory.md).
 
 ---
 
-## Table of Contents
+## `EricksonLopez.SqlBuilder.Sql.From<T>()`
 
-- [Entry Point: `Sql` Static Class](#entry-point-sql-static-class)
-  - [`Sql.From<T>()`](#sqlfromt)
-  - [`Sql.Insert<T>(T entity)`](#sqlinserttt-entity)
-  - [`Sql.Update<T>()`](#sqlupdatet)
-  - [`Sql.Delete<T>()`](#sqldeletet)
-  - [`Sql.BulkInsert<T>(IEnumerable<T> entities)`](#sqlbulkinserttenumerablet-entities)
-  - [`Sql.Raw(FormattableString query)`](#sqlrawformattablestring-query)
-  - [`Sql.RegisterTypeHandler<T>(ITypeHandler handler)`](#sqlregistertypehandlertitypehandler-handler)
-- [Query Builders & AST Nodes](#query-builders--ast-nodes)
-  - [`SelectQuery<T>.Where(...)`](#selectquerytwhere)
-  - [`SelectQuery<T>.Join<TTarget>(...)`](#selectquerytjointtarget)
-  - [`SelectQuery<T>.SeekAfter(...) / SeekBefore(...)`](#selectquerytseekafter--seekbefore)
-  - [`SelectQuery<T>.Build(ISqlCompiler compiler)`](#selectquerytbuildisqlcompiler-compiler)
-  - [`InsertQuery<T>.OnConflict(...)`](#insertquerytonconflict)
-  - [`InsertQuery<T>.Returning(...)`](#insertquerytreturning)
-  - [`UpdateQuery<T>.WithConcurrencyToken(...)`](#updatequerytwithconcurrencytoken)
-  - [`UpdateQuery<T>.ApplyDiff(T original, T modified)`](#updatequerytapplydifft-original-t-modified)
-  - [`DeleteQuery<T>.WhereAll()`](#deletequerytwhereall)
-- [Execution & Extensions](#execution--extensions)
-  - [`ConnectionSqlExtensions.QueryPagedAsync<T>(...)`](#connectionsqlextensionsquerypagedasynct)
-  - [`AotQueryExecutor.QueryAsync<T>(...)`](#aotqueryexecutorqueryasynct)
-  - [`DapperExtensions.ExecuteWithConcurrencyCheckAsync(...)`](#dapperextensionsexecutewithconcurrencycheckasync)
-  - [`DapperExtensions.QueryStreamAsync<T>(...)`](#dapperextensionsquerystreamasynct)
-- [Dialect Compilers](#dialect-compilers)
-  - [`ISqlCompiler`](#isqlcompiler)
-  - [`PostgreSqlCompiler` / `SqlServerCompiler` / `SqliteCompiler` / `MySqlCompiler` / `MariaDbCompiler` / `OracleCompiler`](#concrete-compilers)
-- [Observability & Diagnostics](#observability--diagnostics)
-  - [`SqlBuilderDiagnostics` & `SqlBuilderInstrumentation`](#sqlbuilderdiagnostics--sqlbuilderinstrumentation)
-- [Testing & Quality Verification](#testing--quality-verification)
-  - [`QueryAssert.SqlMatches(...) / ParametersMatch(...)`](#queryassertsqlmatches--parametersmatch)
-  - [`TestDataSeeder` & `SnapshotAssert`](#testdataseeder--snapshotassert)
-
----
-
-## Entry Point: `Sql` Static Class
-
-### `Sql.From<T>()`
-
-Starts building a strongly-typed, immutable `SELECT` query based on entity metadata.
-
-#### Signature
+### 1. Signature
 ```csharp
-public static SelectQuery<T> From<T>()
+public static SelectQuery<T> From<T>() where T : class, new()
+public static SelectQuery<T> From<T>(string tableName) where T : class, new()
 ```
 
-#### Type Parameters
-- `T`: The entity type decorated with `[SqlEntity]`, mapping the table schema and column tokens.
+### 2. Parameters
+| Parameter | Type | Description | Invariants / Constraints | Default |
+|---|---|---|---|---|
+| `tableName` | `string` | Explicit table name overriding `[SqlEntity]` / snake_case convention. | Must be a non-empty valid SQL identifier when supplied. | `[SqlEntity]` / convention |
 
-#### Return Value
-- `SelectQuery<T>`: A new, immutable query builder instance initialized with the `FROM` node for type `T`.
+### 3. Returns
+A new immutable `SelectQuery<T>` initialized with a `FromNode` for entity `T`.
 
-#### Exceptions
-- `SqlValidationException`: Thrown if type `T` does not have mappable public properties or valid table metadata.
+### 4. Exceptions & Failure Contracts
+- `ArgumentNullException` / `ArgumentException`: Thrown if `tableName` is null, empty, or invalid when passed explicitly.
+- Expected operational query failures are captured only downstream when executing via `ToResultAsync` (`Result<IReadOnlyList<T>>`).
 
-#### Remarks
-Every method called on `SelectQuery<T>` returns a **new instance** using C# record semantics. The original instance is never mutated.
+### 5. Remarks
+Every fluent method invoked on `SelectQuery<T>` returns a new `sealed record` instance via non-destructive `with` mutation, making base queries safe to share across concurrent threads. Native AOT metadata is resolved statically when `T` is decorated with `[SqlEntity]` and `partial`.
 
-#### Basic Example
+### 6. Basic Example
 ```csharp
-var query = Sql.From<User>()
-    .Where(u => u.IsActive);
-```
-
-#### Advanced Example
-```csharp
-var query = Sql.From<User>()
-    .Select("id", "username", "email")  // params string[] — real overload
-    .Where(u => u.IsActive && u.Role == "Admin")
-    .OrderByDescending(u => u.CreatedAt)
-    .Limit(25);
-// Alternatively, anonymous object projection (single lambda):
-// .Select(u => new { u.Id, u.Username, u.Email })
-```
-
-#### Best Practices
-- Prefer strongly-typed expression lambdas (`u => u.IsActive`) over raw strings to ensure refactoring safety.
-- Cache base queries and fork them for branch logic (`var admins = baseQuery.Where(u => u.Role == "Admin");`).
-
-#### Performance
-- Zero heap allocations when forking queries through structural AST node sharing (`ImmutableArray`).
-
-#### Common Errors
-- Invoking `query.Where(...)` without reassigning the returned instance (`query = query.Where(...)`).
-
-#### When to Use
-- Whenever composing `SELECT` queries across relational databases.
-
-#### When NOT to Use
-- For raw, non-relational commands or DDL operations (`CREATE TABLE`).
-
----
-
-### `Sql.Insert<T>(T entity)`
-
-Constructs an immutable `INSERT` query from a populated entity instance.
-
-#### Signature
-```csharp
-public static InsertQuery<T> Insert<T>(T entity)
-```
-
-#### Parameters
-- `entity` (`T`): The entity instance containing values to insert.
-
-#### Return Value
-- `InsertQuery<T>`: An immutable insert query builder supporting `OnConflict`, `Returning`, and compilation.
-
-#### Exceptions
-- `ArgumentNullException`: Thrown if `entity` is null.
-- `SqlValidationException`: Thrown if no insertable columns are discovered on entity `T`.
-
-#### Remarks
-Properties decorated with `[DatabaseGenerated]` are omitted from the default column list to allow auto-incrementing identity generation.
-
-#### Basic Example
-```csharp
-var user = new User { Username = "alice", Email = "alice@example.com" };
-var query = Sql.Insert(user);
-```
-
-#### Advanced Example
-```csharp
-var query = Sql.Insert(user)
-    .Returning(u => u.Id)
-    .OnConflict(u => u.Username)
-    .DoUpdate(u => new User { Email = user.Email });
-```
-
-#### Best Practices
-- Combine with `.Returning(x => x.Id)` when requiring the generated primary key in PostgreSQL, SQLite, or SQL Server.
-
-#### Performance
-- Extracts values at zero-reflection overhead when using compile-time Source Generators.
-
-#### Common Errors
-- Manually supplying primary key values for identity columns without configuring dialect-specific overrides.
-
-#### When to Use
-- Single-entity inserts and upsert operations.
-
-#### When NOT to Use
-- Bulk ingestion of thousands of records (use `Sql.BulkInsert` or `BulkInsertAsync` instead).
-
----
-
-### `Sql.Update<T>()`
-
-Initializes a fluent, strongly-typed `UPDATE` query builder.
-
-#### Signature
-```csharp
-public static IUpdateSetBuilder<T> Update<T>()
-public static IUpdateSetBuilder<T> Update<T>(T entity)
-```
-
-#### Parameters
-- `entity` (`T`, optional): When provided, non-key property values are used to populate initial `SET` clauses.
-
-#### Return Value
-- `IUpdateSetBuilder<T>`: Fluent interface enforcing at least one `SET` assignment before transitioning to `WHERE`.
-
-#### Exceptions
-- `SqlValidationException`: Thrown if no properties are assigned or if an unconstrained update is compiled without `.WhereAll()`.
-
-#### Basic Example
-```csharp
-var query = Sql.Update<User>()
-    .Set(u => u.IsActive, false)
-    .Where(u => u.Id == 42);
-```
-
-#### Advanced Example
-```csharp
-var query = Sql.Update<User>()
-    .Set(u => u.Email, "new@example.com")
-    .SetRaw("login_count = login_count + 1")
-    .WithConcurrencyToken(u => u.Version, currentVersion)
-    .Where(u => u.Id == 42);
-```
-
-#### Best Practices
-- Always enforce explicit `WHERE` conditions or use `WithConcurrencyToken` to prevent lost updates.
-
-#### Performance
-- Generates parameterized SQL statements, maximizing plan cache reuse on the database server.
-
-#### Common Errors
-- Omitting the `WHERE` clause, which triggers Roslyn analyzer `ESQL003` and runtime `SqlSafetyException`.
-
-#### When to Use
-- Granular updates and state-machine transitions.
-
-#### When NOT to Use
-- Complex mass transformations involving cross-table joins that are better expressed as stored procedures or batch jobs.
-
----
-
-### `Sql.Delete<T>()`
-
-Initializes an immutable `DELETE` query builder with compile-time safety guards.
-
-#### Signature
-```csharp
-public static IDeleteFromBuilder<T> Delete<T>()
-```
-
-#### Return Value
-- `IDeleteFromBuilder<T>`: Fluent builder requiring a `.Where()` predicate or explicit `.WhereAll()` declaration.
-
-#### Exceptions
-- `SqlSafetyException`: Thrown at compile/build time if no filter conditions or `.WhereAll()` are specified.
-
-#### Basic Example
-```csharp
-var query = Sql.Delete<User>()
-    .Where(u => u.Id == 10);
-```
-
-#### Advanced Example
-```csharp
-var query = Sql.Delete<AuditLog>()
-    .Where(a => a.CreatedAt < DateTime.UtcNow.AddMonths(-6))
-    .And(a => a.Severity == "DEBUG");
-```
-
-#### Best Practices
-- Never use `.WhereAll()` in end-user facing endpoints without strict administrative authorization gates.
-
-#### Performance
-- Directly emits `DELETE FROM table WHERE ...` without prior object loading or entity hydration.
-
-#### Common Errors
-- Forgetting to call `.WhereAll()` when writing test cleanup fixtures, causing build-time analyzer failures.
-
-#### When to Use
-- Removing records based on business criteria.
-
-#### When NOT to Use
-- Physical table truncations requiring `TRUNCATE TABLE` privileges and log bypass.
-
----
-
-### `Sql.BulkInsert<T>(IEnumerable<T> entities)`
-
-Configures high-throughput batch insertion for large collections of records.
-
-#### Signature
-```csharp
-public static BulkBuilder<T> BulkInsert<T>(IEnumerable<T> entities)
-```
-
-#### Parameters
-- `entities`: Sequence of entities to ingest.
-
-#### Return Value
-- `BulkBuilder<T>`: Builder supporting batch size configuration, rule exclusions, and streaming execution.
-
-#### Basic Example
-```csharp
-var query = Sql.BulkInsert(users);
-```
-
-#### Best Practices
-- Use client-generated IDs (`UUIDv7` or sequential GUIDs) to maximize throughput and bypass sequence locks.
-
-#### Performance
-- Minimizes roundtrips by consolidating multiple rows into single batch commands or driver-native streams (`COPY`).
-
----
-
-### `Sql.Raw(FormattableString query)`
-
-Provides an escape hatch to execute vendor-specific SQL while guaranteeing parameterization against SQL injection.
-
-#### Signature
-```csharp
-public static RawSelectNode Raw(FormattableString query)
-```
-
-#### Parameters
-- `query`: Formattable interpolated string containing SQL and interpolated values.
-
-#### Remarks
-Values inside `{value}` brackets are **never** concatenated as raw strings; they are extracted as `@p0`, `@p1` parameters by `IParameterManager`.
-
-#### Basic Example
-```csharp
-int minSalary = 80000;
-var query = Sql.Raw($"SELECT * FROM employees WHERE salary >= {minSalary}");
-```
-
-#### Best Practices
-- Use only when requiring vendor syntax not currently modeled by typed AST builders (e.g., PostgreSQL JSON operators).
-
-#### Common Errors
-- Passing a pre-concatenated regular string (`string.Format` or `"..." + x`) instead of an interpolated `FormattableString`, which bypasses parameterization.
-
----
-
-### `SelectQuery<T>.CTE(string name, IAstQuery cteQuery)` / `.RecursiveCTE(string name, ISqlQuery body)`
-
-Attaches a Common Table Expression (CTE) to the query for hierarchical or multi-stage composition.
-The CTE is registered inline on the query builder and does **not** require a separate `Sql.With()` call.
-
-> [!IMPORTANT]
-> `Sql.With(...)` does NOT exist as a public static method. CTEs are composed through `SelectQuery<T>.CTE(name, query)` and `SelectQuery<T>.RecursiveCTE(name, body)`.
-
-#### Signatures
-```csharp
-// Standard CTE
-public SelectQuery<T> CTE(string name, IAstQuery cteQuery)
-public SelectQuery<T> CTE(string name, IAstQuery cteQuery, MaterializationHint hint)
-
-// Recursive CTE
-public SelectQuery<T> RecursiveCTE(string name, ISqlQuery body)
-public SelectQuery<T> RecursiveCTE(string name, ISqlQuery body, MaterializationHint hint)
-```
-
-#### Basic Example
-```csharp
-// WITH active_users AS (SELECT * FROM users WHERE is_active = @p0)
-// SELECT * FROM orders ...
-var activeUsers = Sql.From<User>().Where(u => u.IsActive);
-var query = Sql.From<Order>()
-    .CTE("active_users", activeUsers)
-    .Select("id", "amount", "status");
-```
-
-#### Advanced Example: Recursive CTE
-```csharp
-var seriesBody = Sql.Raw("SELECT 1 AS n UNION ALL SELECT n + 1 FROM series WHERE n < 10");
-var query = Sql.From<Order>()
-    .RecursiveCTE("series", seriesBody)
-    .Select("id");
-```
-
-#### Best Practices
-- Use CTEs to avoid repetitive subqueries and improve readability of complex analytical reports.
-- Use `MaterializationHint.Materialized` on PostgreSQL to force CTE evaluation as a fence (prevents optimizer from inlining it).
-
----
-
-### `Sql.RegisterTypeHandler<T>(ITypeHandler<T> handler)`
-
-Registers a custom type handler to serialize/deserialize complex domain types to database primitives.
-
-#### Signature
-```csharp
-public static void RegisterTypeHandler<T>(ITypeHandler<T> handler)
-```
-
-#### Remarks
-For projects using Dapper, use `DapperExtensions.RegisterTypeHandler<T>()` to atomically register the handler in both `SqlBuilder` and `Dapper`.
-
----
-
-## Query Builders & AST Nodes
-
-### `SelectQuery<T>.Where(...)`
-Appends a boolean filtering predicate to the query AST. Supports lambda expressions, raw strings, and subqueries.
-
-### `SelectQuery<T>.Join<TTarget>(...)`
-Composes inner and left joins between entity `T` and target entity `TTarget` using strongly-typed join conditions.
-
-### `SelectQuery<T>.SeekAfter(...) / SeekBefore(...)`
-Implements Keyset (cursor) pagination using tuple comparison expressions (`(col1 > @p0 OR (col1 = @p0 AND col2 > @p1))`), providing constant $O(1)$ query complexity over arbitrarily deep datasets.
-
-### `SelectQuery<T>.Build(ISqlCompiler compiler)`
-Compiles the immutable AST into a concrete `SqlResult` containing the dialect-specific SQL string and extracted parameters.
-
-### `InsertQuery<T>.OnConflict(...)`
-Specifies conflict resolution target columns for upsert semantics (`ON CONFLICT ("id")`).
-
-### `InsertQuery<T>.Returning(...)`
-Configures dialect-native identity and column return clauses (`RETURNING` in PostgreSQL/SQLite/Oracle, `OUTPUT` in SQL Server).
-
-### `UpdateQuery<T>.WithConcurrencyToken(...)`
-Enforces optimistic concurrency verification by injecting version checks into the `SET` and `WHERE` clauses.
-
-### `UpdateQuery<T>.ApplyDiff(T original, T modified)`
-Calculates property deltas between two model instances and emits minimal `SET` clauses for modified columns only.
-
-### `DeleteQuery<T>.WhereAll()`
-Explicitly declares intentional unconstrained table deletion, safely overriding compile-time guards.
-
----
-
-## Execution & Extensions
-
-### `ConnectionSqlExtensions.QueryPagedAsync<T>(...)`
-Executes an offset or cursor-based paginated query against an open `DbConnection`, returning a materialized `IPagedList<T>`.
-
-### `AotQueryExecutor.QueryAsync<T>(...)`
-High-performance execution engine designed for Native AOT. Materializes entities through direct `DbDataReader` delegates with zero runtime reflection.
-
-### `DapperExtensions.ExecuteWithConcurrencyCheckAsync(...)`
-
-Executes an `UPDATE` query configured with optimistic concurrency and verifies that exactly one row was updated.
-
-#### Signature
-```csharp
-public static Task ExecuteWithConcurrencyCheckAsync(
-    this IDbConnection connection,
-    UpdateQuery<T> query,
-    string entityName,
-    IDbTransaction? transaction = null,
-    CancellationToken cancellationToken = default);
-```
-
-#### Exceptions
-- `DbConcurrencyException`: Thrown if `RowsAffected == 0`, indicating that another concurrent process modified or deleted the record.
-
----
-
-### `DapperExtensions.QueryStreamAsync<T>(...)`
-
-Streams query results as an `IAsyncEnumerable<T>`, materializing entities row-by-row without buffering the entire result set in memory.
-
-#### Signature
-```csharp
-public static IAsyncEnumerable<T> QueryStreamAsync<T>(
-    this IDbConnection connection,
-    SelectQuery<T> query,
-    IDbTransaction? transaction = null,
-    CancellationToken cancellationToken = default);
-```
-
-#### Remarks
-Ideal for processing massive datasets, ETL pipelines, and exporting data directly to output streams.
-
----
-
-## Dialect Compilers
-
-### `ISqlCompiler`
-
-The core contract transforming an immutable Abstract Syntax Tree (AST) of `ISqlNode` elements into dialect-specific parameterized SQL.
-
-#### Core Methods
-```csharp
-public interface ISqlCompiler
+using EricksonLopez.SqlBuilder;
+using EricksonLopez.SqlBuilder.Abstractions;
+using EricksonLopez.SqlBuilder.Annotations;
+using EricksonLopez.SqlBuilder.Sqlite;
+
+public static class UserQueries
 {
-    SqlResult CompileSelect(IReadOnlyList<ISqlNode> nodes, IParameterManager parameterManager);
-    SqlResult CompileInsert(IReadOnlyList<ISqlNode> nodes, IParameterManager parameterManager);
-    SqlResult CompileUpdate(IReadOnlyList<ISqlNode> nodes, IParameterManager parameterManager);
-    SqlResult CompileDelete(IReadOnlyList<ISqlNode> nodes, IParameterManager parameterManager);
-    string EscapeIdentifier(string identifier);
-    bool SupportsCapability(ProviderCapability capability);
+    public static SqlResult BuildActiveUsersQuery()
+    {
+        return Sql.From<User>()
+            .Where(u => u.IsActive)
+            .Build(new SqliteCompiler());
+    }
+}
+
+[SqlEntity("users")]
+public partial class User
+{
+    public int Id { get; set; }
+    public bool IsActive { get; set; }
 }
 ```
 
-### Concrete Compilers
+### 7. Advanced Example
+```csharp
+using EricksonLopez.SqlBuilder;
+using EricksonLopez.SqlBuilder.Abstractions;
+using EricksonLopez.SqlBuilder.Annotations;
+using EricksonLopez.SqlBuilder.PostgreSql;
 
-| Compiler | Dialect Target | Identifier Quoting | Parameter Prefix | Upsert Syntax |
+public static class AdminQueries
+{
+    public static SqlResult BuildAdminQuery()
+    {
+        SelectQuery<AccountUser> activeBase = Sql.From<AccountUser>("account_users")
+            .Where(u => u.IsActive);
+
+        return activeBase
+            .Where(u => u.Role == "Admin")
+            .OrderByDescending(u => u.Role)
+            .Limit(25)
+            .WithTag("users:admins:top25")
+            .Build(new PostgreSqlCompiler());
+    }
+}
+
+[SqlEntity("users")]
+public partial class AccountUser
+{
+    public int Id { get; set; }
+    [Indexed]
+    public string Role { get; set; } = string.Empty;
+    public bool IsActive { get; set; }
+}
+```
+
+### 8. Best Practices
+- Decorate `T` with `[SqlEntity("table_name")]` and `partial` so `SqlEntityGenerator` emits zero-reflection static metadata.
+- Mark sorted properties with `[Indexed]` to satisfy `ESQL007`.
+
+### 9. Performance Profile
+$O(1)$ record allocation for the initial `FromNode`; structural `ImmutableArray<ISqlNode>` sharing on derived branches.
+
+### 10. Common Errors
+- Calling `.Where(...)` without capturing the returned `SelectQuery<T>` instance (discarding the immutable result).
+
+### 11. When to Use
+- Whenever building strongly-typed `SELECT` queries, CTEs, subqueries, or paginated reports.
+
+### 12. When NOT to Use
+- For write operations (`INSERT`, `UPDATE`, `DELETE`) or arbitrary multi-statement scripts; use `Sql.Insert`, `Sql.Update`, `Sql.Delete`, or `Sql.Raw` instead.
+
+---
+
+## `EricksonLopez.SqlBuilder.Sql.Insert<T>(T entity)`
+
+### 1. Signature
+```csharp
+public static InsertQuery<T> Insert<T>(T entity) where T : class, new()
+```
+
+### 2. Parameters
+| Parameter | Type | Description | Invariants / Constraints | Default |
 |---|---|---|---|---|
-| `PostgreSqlCompiler` | PostgreSQL | `"column"` | `@p0` | `ON CONFLICT (...) DO UPDATE` |
-| `SqlServerCompiler` | Microsoft SQL Server | `[column]` | `@p0` | `MERGE` / `OUTPUT` |
-| `SqliteCompiler` | SQLite | `"column"` | `@p0` | `ON CONFLICT (...) DO UPDATE` |
-| `MySqlCompiler` | MySQL | \`column\` | `@p0` | `ON DUPLICATE KEY UPDATE` |
-| `MariaDbCompiler` | MariaDB | \`column\` | `@p0` | `ON DUPLICATE KEY UPDATE` |
-| `OracleCompiler` | Oracle Database | `"column"` | `:p0` | `MERGE INTO` |
+| `entity` | `T` | Entity instance whose insertable properties are bound as named SQL parameters. | Must be non-null (`ArgumentNullException`); `[DatabaseGenerated]` members are excluded automatically. | Required |
+
+### 3. Returns
+An immutable `InsertQuery<T>` pre-configured with `InsertNode` and `ValuesNode`.
+
+### 4. Exceptions & Failure Contracts
+- `ArgumentNullException`: Thrown when `entity` is `null`.
+- Dialect-unsupported clauses (e.g., `ON CONFLICT` on SQL Server) throw `NotSupportedException` during `.Build(compiler)`.
+
+### 5. Remarks
+Properties annotated with `[DatabaseGenerated]` or `[GeneratedColumn]` are automatically excluded from `INSERT` column lists. Chain `.Returning(...)` for PostgreSQL, SQLite, MariaDB, or SQL Server (`OUTPUT INSERTED.*`).
+
+### 6. Basic Example
+```csharp
+using EricksonLopez.SqlBuilder;
+using EricksonLopez.SqlBuilder.Abstractions;
+using EricksonLopez.SqlBuilder.Annotations;
+using EricksonLopez.SqlBuilder.Sqlite;
+
+public static class CustomerMutations
+{
+    public static SqlResult BuildInsert(Customer customer) =>
+        Sql.Insert(customer).Build(new SqliteCompiler());
+}
+
+[SqlEntity("customers")]
+public partial class Customer
+{
+    [DatabaseGenerated]
+    public int Id { get; set; }
+    public string Name { get; set; } = string.Empty;
+}
+```
+
+### 7. Advanced Example
+```csharp
+using EricksonLopez.SqlBuilder;
+using EricksonLopez.SqlBuilder.Abstractions;
+using EricksonLopez.SqlBuilder.Annotations;
+using EricksonLopez.SqlBuilder.PostgreSql;
+
+public static class CustomerUpserts
+{
+    public static SqlResult BuildUpsert(UpsertCustomer customer) =>
+        Sql.Insert(customer)
+            .OnConflict(c => c.Id)
+            .DoUpdate(c => new { customer.Name })
+            .Returning(c => c.Id)
+            .WithTag("customer:upsert")
+            .Build(new PostgreSqlCompiler());
+}
+
+[SqlEntity("customers")]
+public partial class UpsertCustomer
+{
+    public int Id { get; set; }
+    public string Name { get; set; } = string.Empty;
+}
+```
+
+### 8. Best Practices
+- Annotate identity columns with `[DatabaseGenerated]` to avoid explicit identity insert failures.
+
+### 9. Performance Profile
+$O(C)$ where $C$ is the number of insertable columns; zero reflection when `[SqlEntity]` is present.
+
+### 10. Common Errors
+- Omitting `[DatabaseGenerated]` on auto-increment primary keys.
+
+### 11. When to Use
+- Single-row typed inserts and dialect-native `ON CONFLICT` upserts.
+
+### 12. When NOT to Use
+- Multi-hundred or multi-thousand row ingestion; use `Sql.BulkInsert<T>`, `Sql.Bulk<T>`, or native copy strategies (`NpgsqlCopyStrategy`, `SqlBulkCopyStrategy`) instead.
 
 ---
 
-## Observability & Diagnostics
+## `EricksonLopez.SqlBuilder.Sql.Update<T>()`
 
-### `SqlBuilderDiagnostics` & `SqlBuilderInstrumentation`
+### 1. Signature
+```csharp
+public static IUpdateSetBuilder<T> Update<T>() where T : class, new()
+public static IUpdateSetBuilder<T> Update<T>(T entity) where T : class, new()
+```
 
-Provides zero-overhead observability for distributed tracing and performance metrics conforming to OpenTelemetry database semantic conventions.
+### 2. Parameters
+| Parameter | Type | Description | Invariants / Constraints | Default |
+|---|---|---|---|---|
+| `entity` | `T` | Optional entity instance used to populate `SET` assignments for non-generated properties. | Must be non-null when calling the `Update<T>(T entity)` overload. | Parameterless overload |
 
-#### Diagnostic Properties
-- `LoggerFactory`: Global `ILoggerFactory` instance for query debugging.
-- `LogParameters`: Boolean flag controlling whether extracted parameter values are included in log entries or sanitized.
-- `SlowQueryThresholdMs`: Threshold in milliseconds to flag slow-executing queries.
-- `ActivitySource`: OpenTelemetry `ActivitySource` emitting `db.system`, `db.statement`, and `db.sql.tag` trace spans.
-- `Meter`: OpenTelemetry `Meter` exposing query compilation counters and latency histograms.
+### 3. Returns
+`IUpdateSetBuilder<T>`, enforcing compile-time state-machine progression to `.Where(...)` or `.WhereAll()` before compilation.
+
+### 4. Exceptions & Failure Contracts
+- Compile-time error `ESQL003` when `.Where(...)` / `.WhereAll()` is omitted.
+- `SqlSafetyException` at runtime if built without a `WHERE` clause or `.WhereAll()`.
+- `DbConcurrencyException` when executed via `ExecuteWithConcurrencyCheckAsync<T>` and `rowsAffected == 0`.
+
+### 5. Remarks
+Supports partial diffing (`ApplyDiff(original, modified)`) and optimistic concurrency tokens (`WithConcurrencyToken`).
+
+### 6. Basic Example
+```csharp
+using EricksonLopez.SqlBuilder;
+using EricksonLopez.SqlBuilder.Abstractions;
+using EricksonLopez.SqlBuilder.Annotations;
+using EricksonLopez.SqlBuilder.Sqlite;
+
+public static class AccountMutations
+{
+    public static SqlResult DeactivateAccount(int id) =>
+        Sql.Update<Account>()
+            .Set(a => a.Status, "inactive")
+            .Where(a => a.Id == id)
+            .Build(new SqliteCompiler());
+}
+
+[SqlEntity("accounts")]
+public partial class Account
+{
+    public int Id { get; set; }
+    public string Status { get; set; } = string.Empty;
+}
+```
+
+### 7. Advanced Example
+```csharp
+using EricksonLopez.SqlBuilder;
+using EricksonLopez.SqlBuilder.Abstractions;
+using EricksonLopez.SqlBuilder.Annotations;
+using EricksonLopez.SqlBuilder.PostgreSql;
+
+public static class BalanceMutations
+{
+    public static SqlResult UpdateBalanceOptimistic(int id, decimal newBalance, int expectedVersion) =>
+        Sql.Update<VersionedAccount>()
+            .Set(a => a.Balance, newBalance)
+            .Where(a => a.Id == id)
+            .WithConcurrencyToken(a => a.Version, expectedVersion)
+            .Returning(a => a.Version)
+            .Build(new PostgreSqlCompiler());
+}
+
+[SqlEntity("versioned_accounts")]
+public partial class VersionedAccount
+{
+    public int Id { get; set; }
+    public decimal Balance { get; set; }
+    public int Version { get; set; }
+}
+```
+
+### 8. Best Practices
+- Always pair `WithConcurrencyToken` with `ExecuteWithConcurrencyCheckAsync<T>` for concurrent state transitions.
+
+### 9. Performance Profile
+$O(S)$ where $S$ is the number of assigned columns; compound `OR` predicates are safely parenthesized before concurrency filters.
+
+### 10. Common Errors
+- Attempting to call `.Where(...)` after `.WithConcurrencyToken(...)` instead of before it.
+
+### 11. When to Use
+- Scoped updates, entity-diff updates (`ApplyDiff`), and optimistic concurrency updates.
+
+### 12. When NOT to Use
+- Bulk multi-row updates across thousands of entities; use `Sql.Bulk<T>().Update()` or `BulkUpdateAsync` instead.
 
 ---
 
-## Testing & Quality Verification
+## `EricksonLopez.SqlBuilder.Sql.Delete<T>()`
 
-### `QueryAssert.SqlMatches(...) / ParametersMatch(...)`
+### 1. Signature
+```csharp
+public static IDeleteFromBuilder<T> Delete<T>() where T : class, new()
+```
 
-Testing utility enabling unit tests to assert compiled SQL statements (with automatic whitespace normalization) and parameter dictionary key-value pairs without fragile string regex matching. Supports engine-specific helpers such as `SqlMatchesPostgreSql`, `SqlMatchesSqlServer`, `SqlMatchesSqlite`, `SqlMatchesMySql`, and snapshot verification via `VerifySql`.
+### 2. Parameters
+| Parameter | Type | Description | Invariants / Constraints | Default |
+|---|---|---|---|---|
+| `None` | `None` | Generic type parameter `T` specifies the target entity table. | `T` must be a class with a parameterless constructor (`where T : class, new()`). | N/A |
 
-### `TestDataSeeder` & `SnapshotAssert`
+### 3. Returns
+`IDeleteFromBuilder<T>`, requiring `.Where(...)` or `.WhereAll()` to transition to `IDeleteWhereBuilder<T>`.
 
-- `TestDataSeeder.Customers(count)` / `TestDataSeeder.Generate(seed)`: Produces deterministic, reproducible entity collections for integration tests and benchmarks.
-- `SnapshotAssert.MatchesSnapshot(actualSql, snapshotPath)`: Compares generated SQL against verified golden master files (`.sql`), catching unexpected dialect mutations during regressions.
+### 4. Exceptions & Failure Contracts
+- Compile-time error `ESQL001` if `.Where(...)` or `.WhereAll()` is omitted.
+- `SqlSafetyException` if compiled without a `WHERE` guard or explicit `.WhereAll()`.
 
+### 5. Remarks
+Prevents catastrophic full-table deletions by making unbounded deletes impossible to express accidentally at both compile time and runtime.
+
+### 6. Basic Example
+```csharp
+using EricksonLopez.SqlBuilder;
+using EricksonLopez.SqlBuilder.Abstractions;
+using EricksonLopez.SqlBuilder.Annotations;
+using EricksonLopez.SqlBuilder.Sqlite;
+
+public static class SessionDeletions
+{
+    public static SqlResult DeleteSession(int id) =>
+        Sql.Delete<Session>()
+            .Where(s => s.Id == id)
+            .Build(new SqliteCompiler());
+}
+
+[SqlEntity("sessions")]
+public partial class Session
+{
+    public int Id { get; set; }
+}
+```
+
+### 7. Advanced Example
+```csharp
+using EricksonLopez.SqlBuilder;
+using EricksonLopez.SqlBuilder.Abstractions;
+using EricksonLopez.SqlBuilder.Annotations;
+using EricksonLopez.SqlBuilder.PostgreSql;
+
+public static class PurgeSessionDeletions
+{
+    public static SqlResult DeleteExpiredWithReturning() =>
+        new DeleteQuery<PurgeSession>()
+            .Delete("sessions")
+            .Where(s => s.Expired)
+            .Returning(s => s.Id)
+            .Build(new PostgreSqlCompiler());
+}
+
+[SqlEntity("sessions")]
+public partial class PurgeSession
+{
+    public int Id { get; set; }
+    public bool Expired { get; set; }
+}
+```
+
+### 8. Best Practices
+- Prefer soft-deletes or `.Where(...)` predicates scoped by tenant and primary key; reserve `.WhereAll()` strictly for explicit table purges.
+
+### 9. Performance Profile
+$O(1)$ AST node allocation; zero runtime reflection.
+
+### 10. Common Errors
+- Trying to call `.Build(...)` directly on `IDeleteFromBuilder<T>` before calling `.Where(...)` or `.WhereAll()`.
+
+### 11. When to Use
+- Single-row or predicate-scoped `DELETE` statements.
+
+### 12. When NOT to Use
+- Dropping or truncating tables at DDL level, or high-volume batch deletes (`BulkDeleteAsync`).
+
+---
+
+## `EricksonLopez.SqlBuilder.Sql.Raw(SqlInterpolatedStringHandler sql)`
+
+### 1. Signature
+```csharp
+public static RawQuery Raw(SqlInterpolatedStringHandler sql)
+public static RawQuery Raw(FormattableString sql)
+```
+
+### 2. Parameters
+| Parameter | Type | Description | Invariants / Constraints | Default |
+|---|---|---|---|---|
+| `sql` | `SqlInterpolatedStringHandler` / `FormattableString` | Interpolated SQL template whose `{value}` holes are automatically bound as `@p0`, `@p1` parameters. | Must be non-null (`ArgumentNullException` for `FormattableString`). | Required |
+
+### 3. Returns
+An immutable `RawQuery` containing parameterized SQL and its extracted parameter dictionary.
+
+### 4. Exceptions & Failure Contracts
+- `ArgumentNullException`: Thrown when `FormattableString` is `null`.
+- Analyzer warning `ESQL011` fires if callers bind to the legacy `Sql.Raw(string, object?)` overload instead of interpolated handlers.
+
+### 5. Remarks
+C# overload resolution automatically binds interpolated literals `Sql.Raw($"...")` to `SqlInterpolatedStringHandler`, avoiding `FormattableString` boxing on hot paths.
+
+### 6. Basic Example
+```csharp
+using EricksonLopez.SqlBuilder;
+using EricksonLopez.SqlBuilder.Abstractions;
+using EricksonLopez.SqlBuilder.Sqlite;
+
+public static SqlResult QueryByStatus(string status) =>
+    Sql.Raw($"SELECT id, name FROM users WHERE status = {status}")
+        .Build(new SqliteCompiler());
+```
+
+### 7. Advanced Example
+```csharp
+using System;
+using EricksonLopez.SqlBuilder;
+using EricksonLopez.SqlBuilder.Abstractions;
+using EricksonLopez.SqlBuilder.PostgreSql;
+
+public static SqlResult TaggedWindowReport(decimal minTotal)
+{
+    FormattableString template = $"SELECT account_id, SUM(amount) AS total FROM orders GROUP BY account_id HAVING SUM(amount) >= {minTotal}";
+    return Sql.Raw(template)
+        .WithTag("reports:orders:summary")
+        .Build(new PostgreSqlCompiler());
+}
+```
+
+### 8. Best Practices
+- Always pass interpolated strings directly (`Sql.Raw($"...")`) so values are parameterized automatically.
+
+### 9. Performance Profile
+`SqlInterpolatedStringHandler` is a `ref struct`, avoiding `object[]` boxing arrays for interpolated arguments.
+
+### 10. Common Errors
+- Storing an interpolated string in a `string` variable first (`string s = $"..."; Sql.Raw(s);`), which triggers `ESQL011` and bypasses parameterization.
+
+### 11. When to Use
+- Vendor-specific SQL syntax, recursive CTE bodies, or `MERGE` statements not covered by portable fluent builders.
+
+### 12. When NOT to Use
+- Standard `SELECT` / `INSERT` / `UPDATE` / `DELETE` queries; prefer `SelectQuery<T>`, `InsertQuery<T>`, `UpdateQuery<T>`, and `DeleteQuery<T>`.
+
+---
+
+## `EricksonLopez.SqlBuilder.Aot.AotQueryExecutor.QueryAsync<T>`
+
+### 1. Signature
+```csharp
+public static Task<IReadOnlyList<T>> QueryAsync<T>(
+    IDbConnection connection,
+    SqlResult result,
+    Func<IDataReader, T> mapper,
+    IDbTransaction? transaction = null,
+    int commandTimeout = 30,
+    CancellationToken cancellationToken = default)
+```
+
+### 2. Parameters
+| Parameter | Type | Description | Invariants / Constraints | Default |
+|---|---|---|---|---|
+| `connection` | `IDbConnection` | Open ADO.NET database connection. | Must be non-null (`ArgumentNullException`). | Required |
+| `result` | `SqlResult` | Pre-compiled SQL and parameter dictionary. | Must be non-null (`ArgumentNullException`). | Required |
+| `mapper` | `Func<IDataReader, T>` | Zero-reflection hydration delegate (typically `Entity.GetReaderParser()`). | Must be non-null (`ArgumentNullException`). | Required |
+| `transaction` | `IDbTransaction?` | Optional active database transaction bound to the connection. | Must belong to `connection` when non-null. | `null` |
+| `commandTimeout` | `int` | Database command timeout in seconds. | Non-negative; `0` means no timeout per ADO.NET convention. | `30` |
+| `cancellationToken` | `CancellationToken` | Cooperative cancellation token. | Checked during command execution and row materialization. | `default` |
+
+### 3. Returns
+`Task<IReadOnlyList<T>>` containing materialized entities without runtime reflection or `IL.Emit`.
+
+### 4. Exceptions & Failure Contracts
+- `ArgumentNullException`: If `connection`, `result`, or `mapper` is `null`.
+- `OperationCanceledException`: If `cancellationToken` is canceled during execution.
+
+### 5. Remarks
+100% compatible with Native AOT (`<PublishAot>true</PublishAot>`) and IL trimming (`IL2026`/`IL3050`-free). Companion methods include `QueryFirstOrDefaultAsync`, `QuerySingleAsync`, `QueryScalarAsync`, and `ExecuteAsync`.
+
+### 6. Basic Example
+```csharp
+using System.Collections.Generic;
+using System.Data;
+using System.Threading;
+using System.Threading.Tasks;
+using EricksonLopez.SqlBuilder;
+using EricksonLopez.SqlBuilder.Abstractions;
+using EricksonLopez.SqlBuilder.Annotations;
+using EricksonLopez.SqlBuilder.Aot;
+using EricksonLopez.SqlBuilder.Sqlite;
+
+public static class AotItemQueries
+{
+    public static Task<IReadOnlyList<AotItem>> LoadAllAsync(IDbConnection conn, CancellationToken ct)
+    {
+        SqlResult compiled = Sql.From<AotItem>().Build(new SqliteCompiler());
+        return AotQueryExecutor.QueryAsync(conn, compiled, AotItem.GetReaderParser(), cancellationToken: ct);
+    }
+}
+
+[SqlEntity("items")]
+public partial class AotItem
+{
+    public int Id { get; set; }
+    public string Name { get; set; } = string.Empty;
+}
+```
+
+### 7. Advanced Example
+```csharp
+using System.Collections.Generic;
+using System.Data;
+using System.Threading;
+using System.Threading.Tasks;
+using EricksonLopez.SqlBuilder;
+using EricksonLopez.SqlBuilder.Abstractions;
+using EricksonLopez.SqlBuilder.Aot;
+using EricksonLopez.SqlBuilder.PostgreSql;
+
+public static async Task<IReadOnlyList<AotItem>> LoadActiveInTxAsync(
+    IDbConnection conn,
+    IDbTransaction tx,
+    CancellationToken ct)
+{
+    SqlResult compiled = Sql.From<AotItem>()
+        .Where(i => i.Id > 0)
+        .Build(new PostgreSqlCompiler());
+
+    return await conn.AotQueryAsync<AotItem>(
+        compiled,
+        transaction: tx,
+        cancellationToken: ct);
+}
+```
+
+### 8. Best Practices
+- Pre-compile queries into `SqlResult` and pass `T.GetReaderParser()` or `AotConnectionExtensions` `SqlResult` overloads to avoid `[RequiresDynamicCode]` warnings.
+
+### 9. Performance Profile
+Zero reflection, zero dynamic IL emit, direct `IDataReader` ordinal lookup cached inside the source-generated `Parser`.
+
+### 10. Common Errors
+- Passing `ISqlQuery` directly to `AotConnectionExtensions.AotQueryAsync(conn, query, compiler)` in Native AOT builds, which triggers `IL2026`/`IL3050` warnings.
+
+### 11. When to Use
+- All Native AOT microservices, trimmed containers, and latency-sensitive read paths.
+
+### 12. When NOT to Use
+- Dynamic ad-hoc multi-mapping over 2–7 arbitrary runtime-shaped DTOs when Native AOT is not enabled; use `DapperMultiMappingExtensions` instead.
+
+---
+
+## `EricksonLopez.SqlBuilder.Dapper.ConnectionSqlExtensions.ToResultAsync<T>`
+
+### 1. Signature
+```csharp
+public static Task<Result<IReadOnlyList<T>>> ToResultAsync<T>(
+    this SelectQuery<T> query,
+    IDbConnection connection,
+    IDbTransaction? transaction = null)
+```
+
+### 2. Parameters
+| Parameter | Type | Description | Invariants / Constraints | Default |
+|---|---|---|---|---|
+| `query` | `SelectQuery<T>` | Immutable `SELECT` query to compile and execute. | Must be non-null; `DapperExtensions.RegisterCompiler<TConnection>` must be configured. | Required |
+| `connection` | `IDbConnection` | Open database connection with a registered compiler. | Must be non-null (`ArgumentNullException`). | Required |
+| `transaction` | `IDbTransaction?` | Optional database transaction. | Must belong to `connection` when non-null. | `null` |
+
+### 3. Returns
+`Task<Result<IReadOnlyList<T>>>`, converting query execution outcomes into explicit `Result` success or `Error` failure contracts.
+
+### 4. Exceptions & Failure Contracts
+- Captures expected execution failures inside `Result.Failure(Error)` rather than throwing exceptions for control flow.
+
+### 5. Remarks
+Requires `DapperExtensions.RegisterCompiler<TConnection>(...)` to be configured at startup. Companion method `ToPagedListAsync` returns `Task<Result<IPagedList<T>>>`.
+
+### 6. Basic Example
+```csharp
+using System.Collections.Generic;
+using System.Data;
+using System.Threading.Tasks;
+using EricksonLopez.Result;
+using EricksonLopez.SqlBuilder;
+using EricksonLopez.SqlBuilder.Annotations;
+using EricksonLopez.SqlBuilder.Dapper;
+
+public static class OrderResultQueries
+{
+    public static Task<Result<IReadOnlyList<OrderRecord>>> FindCompletedAsync(IDbConnection conn) =>
+        Sql.From<OrderRecord>()
+            .Where(o => o.Status == "completed")
+            .ToResultAsync(conn);
+}
+
+[SqlEntity("orders")]
+public partial class OrderRecord
+{
+    public int Id { get; set; }
+    public string Status { get; set; } = string.Empty;
+}
+```
+
+### 7. Advanced Example
+```csharp
+using System.Data;
+using System.Threading.Tasks;
+using EricksonLopez.Pagination.Abstractions;
+using EricksonLopez.Result;
+using EricksonLopez.SqlBuilder;
+using EricksonLopez.SqlBuilder.Dapper;
+
+public static async Task<Result<IPagedList<OrderRecord>>> GetPagedOrdersAsync(
+    IDbConnection conn,
+    IDbTransaction tx,
+    int page,
+    int size)
+{
+    return await Sql.From<OrderRecord>()
+        .OrderBy(o => o.Id)
+        .ToPagedListAsync(conn, page, size, tx);
+}
+```
+
+### 8. Best Practices
+- Use `ToResultAsync` and `ToPagedListAsync` inside Application handlers to return `Result<T>` cleanly to Presentation layers.
+
+### 9. Performance Profile
+Delegates to `DapperExtensions.QueryAsync<T>` plus a `Result<T>` wrapper allocation.
+
+### 10. Common Errors
+- Calling `ToResultAsync` without first calling `DapperExtensions.RegisterCompiler<TConnection>(...)`.
+
+### 11. When to Use
+- Application/CQRS read handlers integrating `EricksonLopez.Result` with Dapper execution.
+
+### 12. When NOT to Use
+- Native AOT deployments with trimming enabled (`IsAotCompatible=false` on `EricksonLopez.SqlBuilder.Dapper`); use `AotQueryExecutor` instead.
+
+---
+
+## `EricksonLopez.SqlBuilder.Dapper.Aot.AotDapperExtensions.AotQueryAsync<T>`
+
+### 1. Signature
+```csharp
+public static Task<IReadOnlyList<T>> AotQueryAsync<T>(
+    this IDbConnection connection,
+    SqlResult result,
+    Func<IDataReader, T> mapper,
+    IDbTransaction? transaction = null,
+    int commandTimeout = 30,
+    CancellationToken cancellationToken = default)
+```
+
+### 2. Parameters
+| Parameter | Type | Description | Invariants / Constraints | Default |
+|---|---|---|---|---|
+| `connection` | `IDbConnection` | Target database connection to query. | Must be non-null (`ArgumentNullException`). | Required |
+| `result` | `SqlResult` | Pre-compiled SQL text and parameter bag. | Must be non-null (`ArgumentNullException`). | Required |
+| `mapper` | `Func<IDataReader, T>` | Reflection-free `IDataReader` hydration delegate. | Must be non-null (`ArgumentNullException`). | Required |
+| `transaction` | `IDbTransaction?` | Optional active database transaction. | Must match `connection` when specified. | `null` |
+| `commandTimeout` | `int` | Command execution timeout in seconds. | Non-negative; defaults to `30`. | `30` |
+| `cancellationToken` | `CancellationToken` | Cooperative cancellation token. | Propagated to command execution. | `default` |
+
+### 3. Returns
+`Task<IReadOnlyList<T>>` hydrated via `AotQueryExecutor.QueryAsync`.
+
+---
+
+## `EricksonLopez.SqlBuilder.Pagination.SqlBuilderPaginationExtensions.Paginate<T>`
+
+### 1. Signature
+```csharp
+public static SelectQuery<T> Paginate<T>(
+    this SelectQuery<T> query,
+    PaginationParameters parameters)
+    where T : class, new()
+```
+
+### 2. Parameters
+| Parameter | Type | Description | Invariants / Constraints | Default |
+|---|---|---|---|---|
+| `query` | `SelectQuery<T>` | Source `SELECT` AST builder to paginate. | Must be non-null (`ArgumentNullException`). | Required |
+| `parameters` | `PaginationParameters` | Offset pagination parameters (`Page`, `PageSize`). | `Page` and `PageSize` must yield a valid non-overflowing offset. | Required |
+
+### 3. Returns
+A new `SelectQuery<T>` with `.Limit(parameters.PageSize).Offset(offset)` applied. Dynamic filter/key conversion overloads in `SqlBuilderPaginationExtensions` use runtime reflection/expression compilation; use `Paginate` or strongly typed keyset predicates for strict Native AOT.
+
+---
+
+## `EricksonLopez.SqlBuilder.OpenTelemetry.SqlBuilderInstrumentation.StartQueryActivity`
+
+### 1. Signature
+```csharp
+public static Activity? StartQueryActivity(
+    ISqlQuery query,
+    string databaseName = "Unknown",
+    ISqlCompiler? compiler = null)
+```
+
+### 2. Parameters
+| Parameter | Type | Description | Invariants / Constraints | Default |
+|---|---|---|---|---|
+| `query` | `ISqlQuery` | SQL AST query being traced. | Must be non-null; propagates `query.Tag` to `db.query.tag` when present. | Required |
+| `databaseName` | `string` | Logical database identifier recorded on the `db.name` tag. | Defaults to `"Unknown"`. | `"Unknown"` |
+| `compiler` | `ISqlCompiler?` | Optional dialect compiler used to resolve the OpenTelemetry `db.system` semantic tag. | Maps to dialect semantic conventions when non-null. | `null` |
+
+### 3. Returns
+An active `Activity?` (`ActivityKind.Client`) under source `"EricksonLopez.SqlBuilder"`, or `null` when no OpenTelemetry listener is sampling.
+
+---
+
+## Dialect Compilers & Satellite Packages Cross-Reference
+
+All 16 packages and full 1,294-member AST details are indexed in [`docs/showcase/api-inventory.md`](showcase/api-inventory.md).
+
+| Package | Core Public Types | AOT Classification |
+|---|---|---|
+| `EricksonLopez.SqlBuilder.SqlServer` | `SqlServerCompiler`, `SqlBulkCopyStrategy` | Full AOT (`Core` LINQ AST annotated `[RequiresDynamicCode]`) |
+| `EricksonLopez.SqlBuilder.PostgreSql` | `PostgreSqlCompiler`, `PostgreSqlExtensions`, `NpgsqlCopyStrategy`, `PostgreSqlDapperExtensions` | Partial (`BulkInsertUnnestAsync<T>` carries `[RequiresDynamicCode]` / `[RequiresUnreferencedCode]`) |
+| `EricksonLopez.SqlBuilder.MySql` | `MySqlCompiler`, `MySqlExtensions`, `MySqlBatchStrategy` | Full AOT (`Raw` / generated metadata path) |
+| `EricksonLopez.SqlBuilder.MariaDb` | `MariaDbCompiler`, `MariaDbExtensions` | Full AOT (`Raw` / generated metadata path) |
+| `EricksonLopez.SqlBuilder.Sqlite` | `SqliteCompiler` | Full AOT (`Raw` / generated metadata path) |
+| `EricksonLopez.SqlBuilder.Oracle` | `OracleCompiler`, `OracleBulkCopyStrategy` | Non-AOT (`IsAotCompatible=false`; `Oracle.ManagedDataAccess.Core` uses reflection) |
+| `EricksonLopez.SqlBuilder.Testing` | `QueryAssert`, `SnapshotAssert`, `MockSqlCompiler`, `QueryComparer` | Non-AOT (`IsAotCompatible=false`; xUnit/Verify/Testcontainers harness) |

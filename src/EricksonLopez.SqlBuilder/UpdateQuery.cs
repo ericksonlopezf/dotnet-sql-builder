@@ -36,7 +36,7 @@ public sealed record UpdateQuery<T> : IAstQuery, IUpdateSetBuilder<T>, IUpdateWh
     /// Gets the collection of nodes that compose the abstract syntax tree of this query.
     /// </summary>
     public System.Collections.Immutable.ImmutableArray<ISqlNode> Nodes { get; init; } = System.Collections.Immutable.ImmutableArray<ISqlNode>.Empty.Add(new UpdateNode(SqlEntityCache<T>.TableName));
-    
+
     /// <inheritdoc/>
     IReadOnlyList<ISqlNode> IAstQuery.Nodes => Nodes;
 
@@ -61,40 +61,56 @@ public sealed record UpdateQuery<T> : IAstQuery, IUpdateSetBuilder<T>, IUpdateWh
     /// </summary>
     /// <param name="tableName">An optional table name to override the default entity table.</param>
     /// <returns>A new <see cref="UpdateQuery{T}"/> instance with the target table applied.</returns>
-    public UpdateQuery<T> Update(string? tableName = null) 
+    /// <exception cref="ArgumentException"><paramref name="tableName"/> is empty or whitespace when provided.</exception>
+    public UpdateQuery<T> Update(string? tableName = null)
     {
         if (tableName != null)
         {
+            ArgumentException.ThrowIfNullOrWhiteSpace(tableName);
             return AddNode(new UpdateNode(tableName));
         }
 
-        // Remove Reflection
         return AddNode(new UpdateNode(SqlEntityCache<T>.TableName));
     }
-    
+
     /// <summary>
-    /// Appends SET clauses based on the properties of the provided entity.
+    /// Appends SET clauses based on the properties of the provided entity, excluding primary key and generated columns.
+    /// </summary>
+    /// <param name="entity">The entity instance containing the updated values.</param>
+    /// <returns>A new <see cref="IUpdateSetBuilder{T}"/> instance with the SET assignments applied.</returns>
+    /// <exception cref="InvalidOperationException"><typeparamref name="T"/> does not implement <see cref="EricksonLopez.SqlBuilder.Annotations.ISqlEntity"/> or metadata column count does not match value count.</exception>
+    public IUpdateSetBuilder<T> Set(T entity) => Set(entity, false);
+
+    /// <summary>
+    /// Appends SET clauses based on the properties of the provided entity, excluding primary key and generated columns.
     /// </summary>
     /// <param name="entity">The entity instance containing the updated values.</param>
     /// <param name="ignoreNulls">If <see langword="true"/>, properties with null values will not generate SET assignments.</param>
     /// <returns>A new <see cref="IUpdateSetBuilder{T}"/> instance with the SET assignments applied.</returns>
-    /// <exception cref="InvalidOperationException"><typeparamref name="T"/> does not implement <see cref="EricksonLopez.SqlBuilder.Annotations.ISqlEntity"/> or metadata column count does not match value count</exception>
-    public IUpdateSetBuilder<T> Set(T entity, bool ignoreNulls = false)
+    /// <exception cref="InvalidOperationException"><typeparamref name="T"/> does not implement <see cref="EricksonLopez.SqlBuilder.Annotations.ISqlEntity"/> or metadata column count does not match value count.</exception>
+    public IUpdateSetBuilder<T> Set(T entity, bool ignoreNulls)
     {
         var sqlEntity = entity as EricksonLopez.SqlBuilder.Annotations.ISqlEntity;
         if (sqlEntity != null)
         {
             var columns = sqlEntity.GetColumnNames();
             var values = sqlEntity.GetValues();
-            
+
             if (columns.Length != values.Length)
             {
                 throw new InvalidOperationException($"Entity {typeof(T).Name} metadata mismatch: GetColumnNames() returned {columns.Length} items, but GetValues() returned {values.Length}. They must match.");
             }
-            
+
+            string? pkColumn = ResolvePrimaryKeyColumn(sqlEntity, columns);
+
             var q = this;
             for (int i = 0; i < columns.Length; i++)
             {
+                if (pkColumn != null && columns.Length > 1 && string.Equals(columns[i], pkColumn, StringComparison.OrdinalIgnoreCase))
+                {
+                    continue;
+                }
+
                 if (!ignoreNulls || values[i] != null)
                 {
                     q = q.AddNode(new SetNode(columns[i], values[i]));
@@ -102,8 +118,33 @@ public sealed record UpdateQuery<T> : IAstQuery, IUpdateSetBuilder<T>, IUpdateWh
             }
             return q;
         }
-        
+
         throw new System.InvalidOperationException($"Entity {typeof(T).Name} does not implement ISqlEntity. Please ensure EricksonLopez.SqlBuilder.SourceGenerators is added and the entity is marked with [SqlEntity].");
+    }
+
+    internal static string? ResolvePrimaryKeyColumn(EricksonLopez.SqlBuilder.Annotations.ISqlEntity sqlEntity, string[] columns)
+    {
+        var propMap = sqlEntity.GetPropertyMap();
+        if (propMap != null)
+        {
+            foreach (var kvp in propMap)
+            {
+                if (string.Equals(kvp.Key, "Id", StringComparison.OrdinalIgnoreCase))
+                {
+                    return kvp.Value;
+                }
+            }
+        }
+
+        for (int i = 0; i < columns.Length; i++)
+        {
+            if (string.Equals(columns[i], "id", StringComparison.OrdinalIgnoreCase))
+            {
+                return columns[i];
+            }
+        }
+
+        return null;
     }
 
     /// <summary>
@@ -113,16 +154,16 @@ public sealed record UpdateQuery<T> : IAstQuery, IUpdateSetBuilder<T>, IUpdateWh
     /// <param name="property">The expression selecting the property to update.</param>
     /// <param name="value">The new value to assign to the property.</param>
     /// <returns>A new <see cref="IUpdateSetBuilder{T}"/> instance with the SET assignment applied.</returns>
-    /// <exception cref="ArgumentException"><paramref name="property"/> is not a valid member expression</exception>
+    /// <exception cref="ArgumentException"><paramref name="property"/> is not a valid member expression.</exception>
     public IUpdateSetBuilder<T> Set<TProperty>(System.Linq.Expressions.Expression<System.Func<T, TProperty>> property, TProperty value)
     {
         var member = property.Body as MemberExpression;
-        if (member != null) 
+        if (member != null)
         {
             var columnName = SqlNamingHelper.ToSnakeCase(member.Member.Name);
             return AddNode(new SetNode(columnName, value));
         }
-        
+
         throw new ArgumentException("Expression must be a member expression (e.g. x => x.Property)", nameof(property));
     }
 
@@ -135,14 +176,14 @@ public sealed record UpdateQuery<T> : IAstQuery, IUpdateSetBuilder<T>, IUpdateWh
     {
         return AddNode(new SetNode(null, null, sql.Format, sql.GetArguments()));
     }
-    
+
     /// <summary>
     /// Specifies an additional source table for the UPDATE operation (FROM clause).
     /// </summary>
     /// <param name="tableName">The name of the additional table.</param>
     /// <param name="alias">An optional alias for the additional table.</param>
     /// <returns>A new <see cref="IUpdateSetBuilder{T}"/> instance with the FROM clause applied.</returns>
-    /// <exception cref="ArgumentException"><paramref name="tableName"/> is empty or whitespace, or <paramref name="alias"/> is whitespace</exception>
+    /// <exception cref="ArgumentException"><paramref name="tableName"/> is empty or whitespace, or <paramref name="alias"/> is whitespace.</exception>
     public IUpdateSetBuilder<T> From(string tableName, string? alias = null)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(tableName);
@@ -158,6 +199,8 @@ public sealed record UpdateQuery<T> : IAstQuery, IUpdateSetBuilder<T>, IUpdateWh
     /// <param name="alias">The alias for the joined table.</param>
     /// <param name="on">The join condition.</param>
     /// <returns>A new <see cref="IUpdateSetBuilder{T}"/> instance with the join clause applied.</returns>
+    /// <exception cref="ArgumentNullException"><paramref name="tableName"/>, <paramref name="alias"/>, or <paramref name="on"/> is <see langword="null"/>.</exception>
+    /// <exception cref="ArgumentException"><paramref name="tableName"/>, <paramref name="alias"/>, or <paramref name="on"/> is empty or whitespace.</exception>
     public IUpdateSetBuilder<T> Join(string tableName, string alias, string on)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(tableName);
@@ -173,7 +216,7 @@ public sealed record UpdateQuery<T> : IAstQuery, IUpdateSetBuilder<T>, IUpdateWh
     /// <param name="onExpression">The predicate expression defining the join condition.</param>
     /// <returns>A new <see cref="IUpdateSetBuilder{T}"/> instance with the join clause applied.</returns>
     public IUpdateSetBuilder<T> Join<TOther>(System.Linq.Expressions.Expression<System.Func<T, TOther, bool>> onExpression) where TOther : new() => AddNode(new JoinNode(JoinType.Inner, SqlEntityCache<TOther>.TableName, null, null, onExpression));
-    
+
     /// <summary>
     /// Appends a WHERE clause to filter the rows to update using a predicate expression.
     /// </summary>
@@ -202,6 +245,7 @@ public sealed record UpdateQuery<T> : IAstQuery, IUpdateSetBuilder<T>, IUpdateWh
     /// </summary>
     /// <param name="subquery">The subquery to evaluate inside EXISTS.</param>
     /// <returns>A new <see cref="IUpdateWhereBuilder{T}"/> instance with the EXISTS filter applied.</returns>
+    /// <exception cref="ArgumentNullException"><paramref name="subquery"/> is <see langword="null"/>.</exception>
     public IUpdateWhereBuilder<T> WhereExists(ISqlQuery subquery)
     {
         ArgumentNullException.ThrowIfNull(subquery);
@@ -213,6 +257,7 @@ public sealed record UpdateQuery<T> : IAstQuery, IUpdateSetBuilder<T>, IUpdateWh
     /// </summary>
     /// <param name="subquery">The subquery to evaluate inside NOT EXISTS.</param>
     /// <returns>A new <see cref="IUpdateWhereBuilder{T}"/> instance with the NOT EXISTS filter applied.</returns>
+    /// <exception cref="ArgumentNullException"><paramref name="subquery"/> is <see langword="null"/>.</exception>
     public IUpdateWhereBuilder<T> WhereNotExists(ISqlQuery subquery)
     {
         ArgumentNullException.ThrowIfNull(subquery);
@@ -232,12 +277,14 @@ public sealed record UpdateQuery<T> : IAstQuery, IUpdateSetBuilder<T>, IUpdateWh
     /// <param name="predicate">The expression defining the alternative filtering condition.</param>
     /// <returns>A new <see cref="IUpdateWhereBuilder{T}"/> instance with the filter applied.</returns>
     public IUpdateWhereBuilder<T> Or(System.Linq.Expressions.Expression<System.Func<T, bool>> predicate) => AddNode(new ExpressionWhereNode(predicate, true));
-    
+
     /// <summary>
     /// Specifies the columns to return from the updated rows.
     /// </summary>
     /// <param name="columns">The names of the columns to return.</param>
     /// <returns>A new <see cref="IUpdateWhereBuilder{T}"/> instance with the returning clause applied.</returns>
+    /// <exception cref="ArgumentNullException"><paramref name="columns"/> is <see langword="null"/>.</exception>
+    /// <exception cref="ArgumentException">An element of <paramref name="columns"/> is null, whitespace, or not a valid SQL identifier.</exception>
     public IUpdateWhereBuilder<T> Returning(params string[] columns)
     {
         ArgumentNullException.ThrowIfNull(columns);
@@ -285,7 +332,7 @@ public sealed record UpdateQuery<T> : IAstQuery, IUpdateSetBuilder<T>, IUpdateWh
     /// For <see langword="int"/> and <see langword="long"/> tokens, the value auto-increments (<c>column = column + 1</c>).
     /// For other types (e.g., <see cref="Guid"/>), supply the new value via the three-argument overload.
     /// </remarks>
-    /// <exception cref="ArgumentException"><paramref name="tokenSelector"/> is not a member expression</exception>
+    /// <exception cref="ArgumentException"><paramref name="tokenSelector"/> is not a member expression.</exception>
     public IUpdateWhereBuilder<T> WithConcurrencyToken<TToken>(
         System.Linq.Expressions.Expression<System.Func<T, TToken>> tokenSelector,
         TToken expectedValue)
@@ -308,7 +355,7 @@ public sealed record UpdateQuery<T> : IAstQuery, IUpdateSetBuilder<T>, IUpdateWh
     /// <param name="expectedValue">The expected current value to match in the WHERE clause.</param>
     /// <param name="newValue">The new value to assign to the token column in the SET clause.</param>
     /// <returns>A new <see cref="IUpdateWhereBuilder{T}"/> instance with the concurrency check applied.</returns>
-    /// <exception cref="ArgumentException"><paramref name="tokenSelector"/> is not a member expression</exception>
+    /// <exception cref="ArgumentException"><paramref name="tokenSelector"/> is not a member expression.</exception>
     public IUpdateWhereBuilder<T> WithConcurrencyToken<TToken>(
         System.Linq.Expressions.Expression<System.Func<T, TToken>> tokenSelector,
         TToken expectedValue,

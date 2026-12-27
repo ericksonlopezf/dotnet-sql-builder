@@ -1,15 +1,15 @@
 // Copyright © Erickson Lopez. MIT License.
-using EricksonLopez.SqlBuilder.Abstractions.Nodes;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
 using System.Threading;
+using System.Threading.Tasks;
 using AwesomeAssertions;
 using EricksonLopez.SqlBuilder.Abstractions;
+using EricksonLopez.SqlBuilder.Abstractions.Nodes;
 using EricksonLopez.SqlBuilder.Testing.DataBuilders;
 using EricksonLopez.SqlBuilder.Testing.Domain;
-using System.Threading.Tasks;
 using Xunit;
 
 namespace EricksonLopez.SqlBuilder.UnitTests;
@@ -30,7 +30,7 @@ public class QueryBuilderTests
     public void DeleteQuery_Methods_ReturnQuery()
     {
         var q = new DeleteQuery<User>();
-        
+
         ((IAstQuery)q.Delete()).Nodes.Last().GetType().Name.Should().Be("DeleteNode");
         ((IAstQuery)q.Using("table", "alias")).Nodes.Last().GetType().Name.Should().Be("FromNode");
         ((IAstQuery)q.Using<User>("alias")).Nodes.Last().GetType().Name.Should().Be("FromNode");
@@ -49,7 +49,7 @@ public class QueryBuilderTests
     public void UpdateQuery_Methods_ReturnQuery()
     {
         var q = new UpdateQuery<User>();
-        
+
         ((IAstQuery)q.Update()).Nodes.Last().GetType().Name.Should().Be("UpdateNode");
         ((IAstQuery)q.Set(ObjectMother.CreateUser(), true)).Nodes.Last().GetType().Name.Should().Be("SetNode");
         ((IAstQuery)q.Set(x => x.Username, "test")).Nodes.Last().GetType().Name.Should().Be("SetNode");
@@ -70,7 +70,7 @@ public class QueryBuilderTests
     public void InsertQuery_Methods_ReturnQuery()
     {
         var q = new InsertQuery<User>();
-        
+
         q.Into("table").Nodes.Last().GetType().Name.Should().Be("InsertNode");
         q.Values(ObjectMother.CreateUser()).Nodes.Last().GetType().Name.Should().Be("ValuesNode");
         q.Values(ObjectMother.CreateUser(), ignoreNulls: false).Nodes.Last().GetType().Name.Should().Be("ValuesNode");
@@ -95,22 +95,22 @@ public class QueryBuilderTests
     public void SelectQuery_Methods_ReturnQuery()
     {
         var q = new SelectQuery<User>();
-        
+
         q.Select("id", "name").Nodes.Last().GetType().Name.Should().Be("SelectNode");
         q.Select(x => x.Id).Nodes.Last().GetType().Name.Should().Be("ExpressionSelectNode");
         q.RawSelect((FormattableString)$"SELECT * FROM table").Nodes.Last().GetType().Name.Should().Be("RawSelectNode");
         q.Distinct().Nodes.Last().GetType().Name.Should().Be("SelectNode");
-        
+
         // Ensure Distinct hits both paths (SelectNode and ExpressionSelectNode)
         var q2 = new SelectQuery<User>().Select("id").Distinct();
         q2.Nodes.Should().NotBeEmpty();
         var q3 = new SelectQuery<User>().Select(x => x.Id).Distinct();
         q3.Nodes.Should().NotBeEmpty();
-        
+
         q.From("table", "alias").Nodes.Last().GetType().Name.Should().Be("FromNode");
         q.From(new SelectQuery<User>(), "alias").Nodes.Last().GetType().Name.Should().Be("SubqueryFromNode");
         q.Alias("alias").Nodes.Last().GetType().Name.Should().Be("QueryAliasNode");
-        
+
         q.Join("table2", "t2", "t2.id = table.id").Nodes.Last().GetType().Name.Should().Be("JoinNode");
         q.Join("table2", "t2", "1=1").Nodes.Last().GetType().Name.Should().Be("JoinNode");
         q.InnerJoin("table2", "t2", "t2.id = table.id").Nodes.Last().GetType().Name.Should().Be("JoinNode");
@@ -119,37 +119,37 @@ public class QueryBuilderTests
         q.CrossJoin("table2", "t2").Nodes.Last().GetType().Name.Should().Be("JoinNode");
         q.FullJoin("table2", "t2", "t2.id = table.id").Nodes.Last().GetType().Name.Should().Be("JoinNode");
         q.RawJoin((FormattableString)$"JOIN table2 ON 1=1").Nodes.Last().GetType().Name.Should().Be("RawJoinNode");
-        
+
         q.Where(x => x.Id == 1).Nodes.Last().GetType().Name.Should().Be("ExpressionWhereNode");
         q.Where((FormattableString)$"id = {1}").Nodes.Last().GetType().Name.Should().Be("RawWhereNode");
         q.And(x => x.Id == 2).Nodes.Last().GetType().Name.Should().Be("ExpressionWhereNode");
         q.Or(x => x.Id == 3).Nodes.Last().GetType().Name.Should().Be("ExpressionWhereNode");
-        
+
         q.GroupBy("id").Nodes.Last().GetType().Name.Should().Be("GroupByNode");
         q.Having(x => x.Id > 1).Nodes.Last().GetType().Name.Should().Be("ExpressionHavingNode");
         q.Having((FormattableString)$"id > {1}").Nodes.Last().GetType().Name.Should().Be("RawHavingNode");
-        
+
         q.OrderBy(x => x.Id).Nodes.Last().GetType().Name.Should().Contain("ByNode");
         q.OrderByDescending(x => x.Id).Nodes.Last().GetType().Name.Should().Contain("ByNode");
         q.ThenBy(x => x.Username).Nodes.Last().GetType().Name.Should().Contain("ByNode");
         q.ThenByDescending(x => x.Username).Nodes.Last().GetType().Name.Should().Contain("ByNode");
         q.OrderBy((FormattableString)$"id").Nodes.Last().GetType().Name.Should().Be("RawOrderByNode");
         q.OrderByDescending((FormattableString)$"id").Nodes.Last().GetType().Name.Should().Be("RawOrderByNode");
-        
+
         q.Limit(10).Nodes.Last().GetType().Name.Should().Be("LimitOffsetNode");
         q.Offset(5).Nodes.Last().GetType().Name.Should().Be("LimitOffsetNode");
-        
 
-        
+
+
         q.CTE("cte", new SelectQuery<User>()).Nodes.Last().GetType().Name.Should().Be("CteNode");
         q.RecursiveCTE("cte", new SelectQuery<User>()).Nodes.Last().GetType().Name.Should().Be("CteNode");
         q.Window("w", new[] { "id" }, new[] { "id" }).Nodes.Last().GetType().Name.Should().Be("WindowNode");
-        
+
         q.Union(new SelectQuery<User>()).Nodes.Last().GetType().Name.Should().Be("SetOperationNode");
         q.UnionAll(new SelectQuery<User>()).Nodes.Last().GetType().Name.Should().Be("SetOperationNode");
         q.Intersect(new SelectQuery<User>()).Nodes.Last().GetType().Name.Should().Be("SetOperationNode");
         q.Except(new SelectQuery<User>()).Nodes.Last().GetType().Name.Should().Be("SetOperationNode");
-        
+
         q.WindowPage(1, 10, "id", false).Nodes.Last().GetType().Name.Should().Be("WindowPageNode");
         System.Action act = () => q.WindowPage(0, 0, "id", true);
         act.Should().Throw<System.ArgumentOutOfRangeException>();

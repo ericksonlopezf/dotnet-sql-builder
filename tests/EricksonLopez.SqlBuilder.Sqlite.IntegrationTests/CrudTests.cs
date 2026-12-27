@@ -26,16 +26,16 @@ public class CrudTests
     }
 
     [Fact]
-    public async Task Can_Insert_And_Select_User()
+    public async Task InsertAndSelect_ValidUser_RoundTripsSuccessfully()
     {
         // Arrange
         using var connection = _fixture.CreateConnection();
-        var insertQuery = Sql.Insert<CrudUser>(new CrudUser 
-            {
-                Name = "John Doe",
-                Age = 30,
-                IsActive = true
-            })
+        var insertQuery = Sql.Insert<CrudUser>(new CrudUser
+        {
+            Name = "John Doe",
+            Age = 30,
+            IsActive = true
+        })
             .Returning(u => u.Id);
 
         // Act - Insert
@@ -47,7 +47,7 @@ public class CrudTests
         var selectQuery = Sql.From<CrudUser>()
             .Select("*")
             .Where(u => u.Id == insertedId);
-        
+
         var user = (await connection.QueryAsync<CrudUser>(selectQuery)).SingleOrDefault();
 
         // Assert
@@ -59,13 +59,13 @@ public class CrudTests
     }
 
     [Fact]
-    public async Task Can_Update_User()
+    public async Task Update_ExistingUser_PersistsChanges()
     {
         // Arrange
         using var connection = _fixture.CreateConnection();
         var insertQuery = Sql.Insert<CrudUser>(new CrudUser { Name = "Update Me", Age = 20, IsActive = true })
             .Returning(u => u.Id);
-        
+
         var insertedId = (await connection.QueryAsync<int>(insertQuery)).Single();
 
         // Act - Update
@@ -87,13 +87,13 @@ public class CrudTests
     }
 
     [Fact]
-    public async Task Can_Delete_User()
+    public async Task Delete_ExistingUser_RemovesRow()
     {
         // Arrange
         using var connection = _fixture.CreateConnection();
         var insertQuery = Sql.Insert<CrudUser>(new CrudUser { Name = "Delete Me", Age = 99, IsActive = false })
             .Returning(u => u.Id);
-        
+
         var insertedId = (await connection.QueryAsync<int>(insertQuery)).Single();
 
         // Act - Delete
@@ -112,7 +112,7 @@ public class CrudTests
     }
 
     [Fact]
-    public async Task Can_BulkInsert_Users()
+    public async Task BulkInsert_MultipleUsers_InsertsAllRows()
     {
         // Arrange
         using var connection = _fixture.CreateConnection();
@@ -132,13 +132,13 @@ public class CrudTests
         var names = new List<string> { name1, name2 };
         var selectQuery = Sql.From<CrudUser>().Where(u => names.Contains(u.Name));
         var insertedUsers = (await connection.QueryAsync<CrudUser>(selectQuery)).ToList();
-        
+
         insertedUsers.Should().HaveCount(2);
         insertedUsers.Should().AllSatisfy(u => u.Id.Should().BeGreaterThan(0));
     }
 
     [Fact]
-    public async Task Can_BulkUpdate_Users()
+    public async Task BulkUpdate_MultipleUsers_UpdatesAllRows()
     {
         // Arrange
         using var connection = _fixture.CreateConnection();
@@ -166,14 +166,14 @@ public class CrudTests
         // Assert
         rowsAffected.Should().Be(2);
         var updatedUsers = (await connection.QueryAsync<CrudUser>(Sql.From<CrudUser>().Where(u => insertedIds.Contains(u.Id)))).ToList();
-        
+
         updatedUsers.Should().HaveCount(2);
         updatedUsers.Should().AllSatisfy(u => u.IsActive.Should().BeFalse());
         updatedUsers.Should().AllSatisfy(u => u.Age.Should().Be(99));
     }
 
     [Fact]
-    public async Task Can_BulkDelete_Users()
+    public async Task BulkDelete_MultipleUsers_DeletesAllRows()
     {
         // Arrange
         using var connection = _fixture.CreateConnection();
@@ -199,7 +199,7 @@ public class CrudTests
         // Assert
         rowsAffected.Should().Be(2);
         var remainingUsers = (await connection.QueryAsync<CrudUser>(Sql.From<CrudUser>().Where(u => insertedIds.Contains(u.Id)))).ToList();
-        
+
         remainingUsers.Should().BeEmpty();
     }
 }

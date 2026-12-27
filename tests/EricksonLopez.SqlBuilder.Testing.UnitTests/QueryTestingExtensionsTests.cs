@@ -34,7 +34,7 @@ public class QueryTestingExtensionsTests
         var compiler = new PostgreSqlCompiler();
         var query = Sql.From<TestingUser>().Select("id");
 
-        var ex = Assert.Throws<Exception>(() =>
+        var ex = Assert.Throws<Xunit.Sdk.XunitException>(() =>
             query.ShouldGenerate(compiler, "SELECT \"name\" FROM \"testingusers\""));
 
         Assert.Contains("SQL mismatch.\nExpected:\nSELECT \"name\" FROM \"testingusers\"\nActual:\nSELECT \"id\" FROM \"testingusers\"", ex.Message);
@@ -46,7 +46,7 @@ public class QueryTestingExtensionsTests
         var compiler = new PostgreSqlCompiler();
         var query = Sql.From<TestingUser>().Where(u => u.Id == 10);
 
-        var ex = Assert.Throws<Exception>(() =>
+        var ex = Assert.Throws<Xunit.Sdk.XunitException>(() =>
             query.ShouldGenerate(compiler, "SELECT * FROM \"testingusers\" WHERE (id = @p0)", 10, 20));
 
         Assert.Contains("Parameter count mismatch. Expected 2, but got 1.", ex.Message);
@@ -58,7 +58,7 @@ public class QueryTestingExtensionsTests
         var compiler = new PostgreSqlCompiler();
         var query = Sql.From<TestingUser>().Where(u => u.Id == 10);
 
-        var ex = Assert.Throws<Exception>(() =>
+        var ex = Assert.Throws<Xunit.Sdk.XunitException>(() =>
             query.ShouldGenerate(compiler, "SELECT * FROM \"testingusers\" WHERE (id = @p0)", 99));
 
         Assert.Contains("Parameter at index 0 mismatch. Expected '99', but got '10'.", ex.Message);
@@ -78,7 +78,7 @@ public class QueryTestingExtensionsTests
 
         // Kills mutant returning "Stryker was here!" on empty string
         var qExpected = new StubQuery("Stryker was here!");
-        Assert.Throws<Exception>(() => qExpected.ShouldGenerate(compiler, ""));
+        Assert.Throws<Xunit.Sdk.XunitException>(() => qExpected.ShouldGenerate(compiler, ""));
     }
 
     [Fact]
@@ -101,7 +101,7 @@ public class QueryTestingExtensionsTests
     }
 
     [Fact]
-    public async Task VerifyQueryAsync_ExecutesVerification()
+    public async Task VerifyQueryAsync_UnverifiedQuery_ThrowsVerifyException()
     {
         var compiler = new PostgreSqlCompiler();
         var unverifiedQuery = new StubQuery("UNVERIFIED_" + Guid.NewGuid());

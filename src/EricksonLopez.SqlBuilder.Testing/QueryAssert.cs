@@ -15,6 +15,7 @@ namespace EricksonLopez.SqlBuilder.Testing;
 /// </summary>
 public static class QueryAssert
 {
+    private static readonly char[] WhitespaceSeparators = [' ', '\r', '\n', '\t'];
     /// <summary>
     /// Asserts that the parameters match the expected keys and values.
     /// </summary>
@@ -34,13 +35,24 @@ public static class QueryAssert
     /// Verifies the compiled SQL and parameters using Snapshot verification (Verify).
     /// </summary>
     /// <param name="result">The compiled SQL result to verify.</param>
-    /// <param name="target">Reserved for future use; pass <see langword="null"/>.</param>
     /// <returns>A task representing the asynchronous snapshot verification.</returns>
-    public static Task VerifySql(SqlResult result, object? target = null)
+    public static Task VerifySql(SqlResult result)
     {
         return SnapshotAssert.Verify(result);
     }
-    
+
+    /// <summary>
+    /// Verifies the compiled SQL and parameters using Snapshot verification (Verify).
+    /// </summary>
+    /// <param name="result">The compiled SQL result to verify.</param>
+    /// <param name="target">Reserved for future use; pass <see langword="null"/>.</param>
+    /// <returns>A task representing the asynchronous snapshot verification.</returns>
+    public static Task VerifySql(SqlResult result, object? target)
+    {
+        _ = target;
+        return SnapshotAssert.Verify(result);
+    }
+
     /// <summary>
     /// Compiles and verifies the SQL query using Snapshot verification.
     /// </summary>
@@ -59,7 +71,7 @@ public static class QueryAssert
     /// <param name="actual">The query being tested.</param>
     /// <param name="compiler">The SQL compiler used to compile both queries.</param>
     /// <param name="normalizeWhitespace">If <see langword="true"/>, collapses all whitespace before comparing SQL strings.</param>
-    /// <exception cref="Xunit.Sdk.XunitException">The generated SQL or parameters of the two queries do not match</exception>
+    /// <exception cref="Xunit.Sdk.XunitException">The generated SQL or parameters of the two queries do not match.</exception>
     public static void QueriesMatch(ISqlQuery expected, ISqlQuery actual, ISqlCompiler compiler, bool normalizeWhitespace = true)
     {
         var comparison = QueryComparer.Compare(expected, actual, compiler, normalizeWhitespace);
@@ -130,7 +142,7 @@ public static class QueryAssert
             return string.Empty;
         }
 
-        var words = sql.Split(new[] { ' ', '\r', '\n', '\t' }, System.StringSplitOptions.RemoveEmptyEntries);
+        var words = sql.Split(WhitespaceSeparators, System.StringSplitOptions.RemoveEmptyEntries);
         return string.Join(" ", words);
     }
 }

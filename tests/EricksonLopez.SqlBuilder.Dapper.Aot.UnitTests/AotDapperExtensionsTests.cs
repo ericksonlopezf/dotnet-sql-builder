@@ -21,7 +21,7 @@ public class AotDapperExtensionsTests
     );
 
     [Fact]
-    public async Task AotQueryAsync_ExecutesAndMaterializesRows()
+    public async Task AotQueryAsync_ValidInput_ExecutesAndMaterializesRows()
     {
         using var connection = new SqliteConnection("Data Source=:memory:");
         await connection.OpenAsync();
@@ -43,7 +43,7 @@ public class AotDapperExtensionsTests
     }
 
     [Fact]
-    public async Task AotQueryFirstOrDefaultAsync_ReturnsFirstRowOrDefault()
+    public async Task AotQueryFirstOrDefaultAsync_ValidInput_ReturnsFirstRowOrDefault()
     {
         using var connection = new SqliteConnection("Data Source=:memory:");
         await connection.OpenAsync();
@@ -67,7 +67,7 @@ public class AotDapperExtensionsTests
     }
 
     [Fact]
-    public async Task AotExecuteAsync_ExecutesNonQuerySuccessfully()
+    public async Task AotExecuteAsync_ValidInput_ExecutesNonQuerySuccessfully()
     {
         using var connection = new SqliteConnection("Data Source=:memory:");
         await connection.OpenAsync();
@@ -86,7 +86,7 @@ public class AotDapperExtensionsTests
     }
 
     [Fact]
-    public async Task AotExecuteScalarAsync_ReturnsScalarValue()
+    public async Task AotExecuteScalarAsync_ValidInput_ReturnsScalarValue()
     {
         using var connection = new SqliteConnection("Data Source=:memory:");
         await connection.OpenAsync();
@@ -216,5 +216,26 @@ public class AotDapperExtensionsTests
 
         Action act17 = () => connection.AotExecuteScalarAsync<int>(null!);
         act17.Should().Throw<ArgumentNullException>();
+
+        Action act18 = () => ((IDbConnection)null!).AotQueryFirstOrDefaultAsync(result, ProductMapper);
+        act18.Should().Throw<ArgumentNullException>();
+
+        Action act19 = () => connection.AotQueryFirstOrDefaultAsync(null!, ProductMapper);
+        act19.Should().Throw<ArgumentNullException>();
+
+        Action act20 = () => connection.AotQueryFirstOrDefaultAsync<Product>(result, null!);
+        act20.Should().Throw<ArgumentNullException>();
+
+        Action act21 = () => ((IDbConnection)null!).AotQueryFirstOrDefaultAsync(query, compiler, ProductMapper);
+        act21.Should().Throw<ArgumentNullException>();
+
+        Action act22 = () => connection.AotQueryFirstOrDefaultAsync(null!, compiler, ProductMapper);
+        act22.Should().Throw<ArgumentNullException>();
+
+        Action act23 = () => connection.AotQueryFirstOrDefaultAsync(query, null!, ProductMapper);
+        act23.Should().Throw<ArgumentNullException>();
+
+        Action act24 = () => connection.AotQueryFirstOrDefaultAsync<Product>(query, compiler, null!);
+        act24.Should().Throw<ArgumentNullException>();
     }
 }

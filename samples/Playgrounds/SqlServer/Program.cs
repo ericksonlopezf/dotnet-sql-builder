@@ -26,12 +26,12 @@ const string R = "\x1b[0m", B = "\x1b[1m", Cy = "\x1b[36m", Gn = "\x1b[32m",
 static void H(string t)
 {
     Console.WriteLine();
-    Console.WriteLine($"{Cy}{B}{"═".PadRight(70,'═')}{R}");
+    Console.WriteLine($"{Cy}{B}{"═".PadRight(70, '═')}{R}");
     Console.WriteLine($"{Cy}{B}  {t}{R}");
-    Console.WriteLine($"{Cy}{B}{"═".PadRight(70,'═')}{R}");
+    Console.WriteLine($"{Cy}{B}{"═".PadRight(70, '═')}{R}");
 }
-static void S(string s) { Console.WriteLine(); Console.WriteLine($"{Ye}{B}▶ {s}{R}"); Console.WriteLine($"{Gr}{"─".PadRight(60,'─')}{R}"); }
-static void P(string sql, IReadOnlyDictionary<string,object?> p) { Console.WriteLine($"{Gr}  SQL: {Mg}{sql.Trim()}{R}"); if(p.Count>0) { Console.WriteLine($"{Gr}  Params: {string.Join(", ", p.Select(x=>$"{x.Key}={x.Value}"))}{R}"); } }
+static void S(string s) { Console.WriteLine(); Console.WriteLine($"{Ye}{B}▶ {s}{R}"); Console.WriteLine($"{Gr}{"─".PadRight(60, '─')}{R}"); }
+static void P(string sql, IReadOnlyDictionary<string, object?> p) { Console.WriteLine($"{Gr}  SQL: {Mg}{sql.Trim()}{R}"); if (p.Count > 0) { Console.WriteLine($"{Gr}  Params: {string.Join(", ", p.Select(x => $"{x.Key}={x.Value}"))}{R}"); } }
 static void Row(string s) => Console.WriteLine($"  {Gn}→ {s}{R}");
 static void Val(string k, object? v) => Console.WriteLine($"  {Gn}→ {k}: {B}{v}{R}");
 
@@ -59,7 +59,6 @@ for (int i = 0; i < 30; i++)
 sw.Stop();
 Console.WriteLine($" {Gn}✓ Connected in {sw.ElapsedMilliseconds}ms{R}");
 
-// ─── Schema ───────────────────────────────────────────────────────────────────
 Console.Write($"  {Ye}Creating schema...{R}");
 
 await conn.ExecuteAsync("""
@@ -116,7 +115,6 @@ await conn.ExecuteAsync("""
 
 Console.WriteLine($" {Gn}✓{R}");
 
-// ─── Seed ─────────────────────────────────────────────────────────────────────
 Console.Write($"  {Ye}Seeding data...{R}");
 
 if (await conn.QuerySingleAsync<int>("SELECT COUNT(*) FROM [customers]") == 0)
@@ -175,7 +173,7 @@ Console.WriteLine($" {Gn}✓ 10 customers, 10 products, 10 orders{R}");
 S("1. SELECT — Active customers");
 var q1 = Sql.From<Customer>().Where(c => c.IsActive).OrderBy(c => c.Name);
 var r1 = q1.Build(compiler); P(r1.Sql, r1.Parameters);
-var dp1 = new DynamicParameters(); foreach(var p in r1.Parameters)
+var dp1 = new DynamicParameters(); foreach (var p in r1.Parameters)
 {
     dp1.Add(p.Key, p.Value);
 }
@@ -186,7 +184,7 @@ var dp1 = new DynamicParameters(); foreach(var p in r1.Parameters)
 S("2. TOP N — Top 5 most expensive products");
 var q2 = Sql.From<Product>().Where(p => p.IsActive).OrderByDescending(p => p.Price).Limit(5);
 var r2 = q2.Build(compiler); P(r2.Sql, r2.Parameters);
-var dp2 = new DynamicParameters(); foreach(var p in r2.Parameters)
+var dp2 = new DynamicParameters(); foreach (var p in r2.Parameters)
 {
     dp2.Add(p.Key, p.Value);
 }
@@ -197,7 +195,7 @@ var dp2 = new DynamicParameters(); foreach(var p in r2.Parameters)
 S("3. OFFSET FETCH — Orders page 2 (skip 3, take 4)");
 var q3 = Sql.From<Order>().OrderByDescending(o => o.TotalAmount).Offset(3).Limit(4);
 var r3 = q3.Build(compiler); P(r3.Sql, r3.Parameters);
-var dp3 = new DynamicParameters(); foreach(var p in r3.Parameters)
+var dp3 = new DynamicParameters(); foreach (var p in r3.Parameters)
 {
     dp3.Add(p.Key, p.Value);
 }
@@ -209,7 +207,7 @@ S("4. GROUP BY — Revenue by status");
 var q4 = Sql.From<Order>().Select("status").RawSelect($"COUNT(*) AS cnt, SUM(total_amount) AS revenue")
     .Where(o => !o.IsDeleted).GroupBy("status").OrderBy(o => o.Status);
 var r4 = q4.Build(compiler); P(r4.Sql, r4.Parameters);
-var dp4 = new DynamicParameters(); foreach(var p in r4.Parameters)
+var dp4 = new DynamicParameters(); foreach (var p in r4.Parameters)
 {
     dp4.Add(p.Key, p.Value);
 }
@@ -246,7 +244,7 @@ Row($"{mergeRows} row(s) affected by MERGE");
 S("7. UPDATE — SqlBuilder-generated UPDATE");
 var q7 = Sql.Update<Customer>().Set(c => c.IsActive, false).Where($"email = {email5}");
 var r7 = q7.Build(compiler); P(r7.Sql, r7.Parameters);
-var dp7 = new DynamicParameters(); foreach(var p in r7.Parameters)
+var dp7 = new DynamicParameters(); foreach (var p in r7.Parameters)
 {
     dp7.Add(p.Key, p.Value);
 }
@@ -257,7 +255,7 @@ Val("Rows updated", await conn.ExecuteAsync(r7.Sql, dp7));
 S("8. DELETE — Remove demo customer");
 var q8 = Sql.Delete<Customer>().Where($"email = {email5}");
 var r8 = q8.Build(compiler); P(r8.Sql, r8.Parameters);
-var dp8 = new DynamicParameters(); foreach(var p in r8.Parameters)
+var dp8 = new DynamicParameters(); foreach (var p in r8.Parameters)
 {
     dp8.Add(p.Key, p.Value);
 }
@@ -267,12 +265,12 @@ Val("Rows deleted", await conn.ExecuteAsync(r8.Sql, dp8));
 // 9. INNER JOIN
 S("9. INNER JOIN — Top orders with customer");
 var q9 = Sql.From<Order>()
-    .InnerJoin("customers","c","c.id = orders.customer_id")
-    .Select("orders.id","orders.status","orders.total_amount","c.name")
+    .InnerJoin("customers", "c", "c.id = orders.customer_id")
+    .Select("orders.id", "orders.status", "orders.total_amount", "c.name")
     .Where(o => !o.IsDeleted)
     .OrderByDescending(o => o.TotalAmount).Limit(5);
 var r9 = q9.Build(compiler); P(r9.Sql, r9.Parameters);
-var dp9 = new DynamicParameters(); foreach(var p in r9.Parameters)
+var dp9 = new DynamicParameters(); foreach (var p in r9.Parameters)
 {
     dp9.Add(p.Key, p.Value);
 }
@@ -280,15 +278,12 @@ var dp9 = new DynamicParameters(); foreach(var p in r9.Parameters)
 (await conn.QueryAsync<dynamic>(r9.Sql, dp9)).ToList().ForEach(row =>
     Row($"#{row.id,-4} {row.status,-12} ${row.total_amount,10:N2}  {row.name}"));
 
-// ─── DONE ─────────────────────────────────────────────────────────────────────
 Console.WriteLine();
-Console.WriteLine($"{Cy}{B}{"═".PadRight(70,'═')}{R}");
+Console.WriteLine($"{Cy}{B}{"═".PadRight(70, '═')}{R}");
 Console.WriteLine($"{Gn}{B}  ✓ All 9 SQL Server demos completed!{R}");
 Console.WriteLine($"  {Gr}EricksonLopez.SqlBuilder — SQL Server 2022 playground{R}");
-Console.WriteLine($"{Cy}{B}{"═".PadRight(70,'═')}{R}");
+Console.WriteLine($"{Cy}{B}{"═".PadRight(70, '═')}{R}");
 Console.WriteLine();
-
-// ─── Entities (must be at end of top-level program file) ──────────────────────
 
 
 

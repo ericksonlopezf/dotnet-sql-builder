@@ -1,17 +1,15 @@
 # Resilience — EricksonLopez.SqlBuilder
 
-> **Package:** `EricksonLopez.SqlBuilder.Dapper.Resilience` (**planned** — not yet published)
-> **ADR:** [ADR-003](decisions/adr-003-polly-not-core-dependency.md), [ADR-016](decisions/adr-016-transaction-retry-semantics.md)
+> **ADR:** [ADR-003](decisions/adr-003-polly-not-core-dependency.md), [ADR-015](decisions/adr-015-resilience-integration-architecture.md), [ADR-016](decisions/adr-016-transaction-retry-semantics.md)
 
-> [!WARNING]
-> **Architectural Proposal / Unreleased Package:**  
-> The package `EricksonLopez.SqlBuilder.Dapper.Resilience` is not yet available on NuGet. The extension methods `QueryWithResilienceAsync` and `ExecuteWithResilienceAsync` represent planned API surface. **Use the Polly-direct pattern shown below until the package ships.**
+> [!NOTE]
+> Per ADR-003 and ADR-015, `EricksonLopez.SqlBuilder` and `EricksonLopez.SqlBuilder.Dapper` remain completely decoupled from Polly. Compose compiled queries directly with `Microsoft.Extensions.Resilience` (`ResiliencePipeline`), `EricksonLopez.Resilience`, or `EricksonLopez.Transaction.Resilience`.
 
 ---
 
 ## Overview
 
-The `Dapper.Resilience` package provides optional Polly v8 (`Microsoft.Extensions.Resilience`) integration for executing SQL queries with retry, timeout, and circuit breaker policies.
+`EricksonLopez.SqlBuilder.Dapper` integrates cleanly with Polly v8 (`Microsoft.Extensions.Resilience`) and `EricksonLopez.Transaction.Resilience` for executing SQL queries and atomic transactions with retry, timeout, and circuit breaker policies.
 
 **Polly is NEVER a dependency of Core or `EricksonLopez.SqlBuilder.Dapper`.**
 
@@ -33,7 +31,7 @@ Retrying these operations correctly prevents unnecessary failures.
 ## Installation
 
 ```bash
-dotnet add package EricksonLopez.SqlBuilder.Dapper.Resilience
+dotnet add package EricksonLopez.SqlBuilder.Dapper
 dotnet add package Microsoft.Extensions.Resilience
 ```
 
@@ -59,30 +57,15 @@ var pipeline = new ResiliencePipelineBuilder()
     .Build();
 ```
 
-### Execute with Resilience (Planned Extension API)
+### Execute with `ResiliencePipeline`
 
-> [!NOTE]
-> The following API is the planned interface for `EricksonLopez.SqlBuilder.Dapper.Resilience`. **It is not yet available.**
-
-```csharp
-// [PLANNED] Query
-var users = await connection.QueryWithResilienceAsync<User>(
-    query, pipeline, cancellationToken);
-
-// [PLANNED] Execute (INSERT/UPDATE/DELETE)
-var rows = await connection.ExecuteWithResilienceAsync(
-    command, pipeline, cancellationToken);
-```
-
-### Current Workaround — Polly Direct
-
-Until the package ships, wrap the execution call directly:
+Wrap query or command execution directly inside `ResiliencePipeline.ExecuteAsync`:
 
 ```csharp
-// ✅ Works today with EricksonLopez.SqlBuilder.Dapper
 var users = await pipeline.ExecuteAsync(
     async ct => (IEnumerable<User>)await connection.QueryAsync<User>(query, cancellationToken: ct),
     cancellationToken);
+```
 
 ---
 
@@ -185,12 +168,8 @@ public class OrderRepository
     public Task<IEnumerable<Order>> GetActiveOrdersAsync(CancellationToken ct)
     {
         var query = Sql.From<Order>().Where(o => o.IsActive);
-        // [PLANNED] When Dapper.Resilience ships:
-        // return _connection.QueryWithResilienceAsync<Order>(query, _pipeline, ct);
-        
-        // Current workaround:
         return _pipeline.ExecuteAsync(
-            async ct => (IEnumerable<Order>)await _connection.QueryAsync<Order>(query, cancellationToken: ct),
+            async token => (IEnumerable<Order>)await _connection.QueryAsync<Order>(query, cancellationToken: token),
             ct).AsTask();
     }
 }

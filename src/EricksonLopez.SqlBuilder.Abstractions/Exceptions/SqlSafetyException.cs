@@ -4,7 +4,7 @@ using System;
 namespace EricksonLopez.SqlBuilder.Abstractions.Exceptions;
 
 /// <summary>
-/// Exception thrown when a query violates safety guardrails (e.g. unconstrained mutations or injection attempts).
+/// Represents the exception thrown when a query violates safety guardrails (such as unconstrained mutations or injection attempts).
 /// </summary>
 public class SqlSafetyException : SqlBuilderException
 {

@@ -10,11 +10,6 @@ using Xunit;
 
 namespace EricksonLopez.SqlBuilder.Analyzers.Tests
 {
-    /// <summary>
-    /// Tests for ELSB004 — DynamicIdentifierAnalyzer.
-    /// Verifies that dynamically built SQL identifiers (table/column names via concatenation
-    /// or interpolation without a constant) trigger a Security warning.
-    /// </summary>
     public class DynamicIdentifierAnalyzerTests
     {
         [Fact]
@@ -132,8 +127,8 @@ namespace TestNamespace
                 CompilerDiagnostics = CompilerDiagnostics.None,
             };
             test.TestState.Sources.Add("global using System;\nglobal using System.Collections.Generic;\nglobal using System.Linq;\nglobal using System.Linq.Expressions;\nglobal using System.Threading;\nglobal using System.Threading.Tasks;\n");
-            
-            
+
+
             test.ExpectedDiagnostics.AddRange(expected);
             return test.RunAsync();
         }

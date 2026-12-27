@@ -30,7 +30,7 @@ public class SqlServerRendererTests
     }
 
     [Fact]
-    public void AppendInsertOutputClause_ShouldAppendOutputInserted()
+    public void AppendInsertOutputClause_ValidInput_ShouldAppendOutputInserted()
     {
         // Arrange
         var compiler = Substitute.For<ISqlCompiler>();
@@ -45,7 +45,7 @@ public class SqlServerRendererTests
     }
 
     [Fact]
-    public void AppendUpdateOutputClause_ShouldAppendOutputInserted()
+    public void AppendUpdateOutputClause_ValidInput_ShouldAppendOutputInserted()
     {
         // Arrange
         var compiler = Substitute.For<ISqlCompiler>();
@@ -60,7 +60,7 @@ public class SqlServerRendererTests
     }
 
     [Fact]
-    public void RenderBulkInsert_ThrowsNotSupportedException()
+    public void RenderBulkInsert_ValidInput_ThrowsNotSupportedException()
     {
         var compiler = Substitute.For<ISqlCompiler>();
         var renderer = new SqlServerRenderer(compiler);
@@ -70,7 +70,7 @@ public class SqlServerRendererTests
     }
 
     [Fact]
-    public void RenderBulkUpdate_ThrowsNotSupportedException()
+    public void RenderBulkUpdate_ValidInput_ThrowsNotSupportedException()
     {
         var compiler = Substitute.For<ISqlCompiler>();
         var renderer = new SqlServerRenderer(compiler);
@@ -80,7 +80,7 @@ public class SqlServerRendererTests
     }
 
     [Fact]
-    public void RenderBulkMerge_ThrowsNotSupportedException()
+    public void RenderBulkMerge_ValidInput_ThrowsNotSupportedException()
     {
         var compiler = Substitute.For<ISqlCompiler>();
         var renderer = new SqlServerRenderer(compiler);
@@ -90,7 +90,7 @@ public class SqlServerRendererTests
     }
 
     [Fact]
-    public void RenderBulkUpsert_ThrowsNotSupportedException()
+    public void RenderBulkUpsert_ValidInput_ThrowsNotSupportedException()
     {
         var compiler = Substitute.For<ISqlCompiler>();
         var renderer = new SqlServerRenderer(compiler);
@@ -100,7 +100,7 @@ public class SqlServerRendererTests
     }
 
     [Fact]
-    public void RenderBulkInsertIgnore_ThrowsNotSupportedException()
+    public void RenderBulkInsertIgnore_ValidInput_ThrowsNotSupportedException()
     {
         var compiler = Substitute.For<ISqlCompiler>();
         var renderer = new SqlServerRenderer(compiler);

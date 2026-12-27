@@ -14,9 +14,6 @@ using Xunit;
 
 namespace EricksonLopez.SqlBuilder.UnitTests.Compilers;
 
-/// <summary>
-/// Verifies OpenTelemetry diagnostics, ActivitySource lifecycle, tags, and exception event capture.
-/// </summary>
 [Collection("SqlBuilderDiagnosticsCollection")]
 public class SqlCompilerDiagnosticsTests
 {
@@ -36,7 +33,7 @@ public class SqlCompilerDiagnosticsTests
     [Fact]
     public void ActivitySource_WhenInitialized_ShouldExposeExpectedVersion()
     {
-        SqlBuilderDiagnostics.ActivitySource.Version.Should().Be("2.0.0.0");
+        SqlBuilderDiagnostics.ActivitySource.Version.Should().Be("3.0.0.0");
     }
 
     [Fact]

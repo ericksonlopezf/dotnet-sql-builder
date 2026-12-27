@@ -52,7 +52,7 @@ public class MySqlCompilerTestsExtended
     {
         var query = new DummyQuery();
         query.AddNode(new InsertNode("users", new[] { "id", "name" }));
-        query.AddNode(new ValuesNode(new [] { new object[] { 1, "Test" } }));
+        query.AddNode(new ValuesNode(new[] { new object[] { 1, "Test" } }));
         query.AddNode(new OnConflictNode(new string[0], null, null, null) { UpdateAction = "DO NOTHING" });
         var result = query.Build(_compiler);
         result.Sql.TrimEnd().Should().Be("INSERT INTO `users` (`id`, `name`) VALUES (@p0, @p1) ON DUPLICATE KEY UPDATE `id` = `id`");
@@ -63,7 +63,7 @@ public class MySqlCompilerTestsExtended
     {
         var query = new DummyQuery();
         query.AddNode(new InsertNode("users", new[] { "id", "name" }));
-        query.AddNode(new ValuesNode(new [] { new object[] { 1, "Test" } }));
+        query.AddNode(new ValuesNode(new[] { new object[] { 1, "Test" } }));
         query.AddNode(new OnConflictNode(new string[0], null, null, null) { UpdateAction = "`active` = 1" });
         var result = query.Build(_compiler);
         result.Sql.Trim().Should().Be("INSERT INTO `users` (`id`, `name`) VALUES (@p0, @p1) ON DUPLICATE KEY UPDATE `active` = 1");
@@ -75,12 +75,12 @@ public class MySqlCompilerTestsExtended
         // This simulates a lambda expression
         Expression<Func<TestEntity, object>> expr = c => c.Name;
         var node = new OnConflictNode(new string[0], null, expr, null);
-        
+
         var query = new DummyQuery();
         query.AddNode(new InsertNode("users", new[] { "id", "name" }));
-        query.AddNode(new ValuesNode(new [] { new object[] { 1, "Test" } }));
+        query.AddNode(new ValuesNode(new[] { new object[] { 1, "Test" } }));
         query.AddNode(node);
-        
+
         var result = query.Build(_compiler);
         result.Sql.Trim().Should().Be("INSERT INTO `users` (`id`, `name`) VALUES (@p0, @p1) ON DUPLICATE KEY UPDATE `name` = VALUES(`name`)");
     }
@@ -90,12 +90,12 @@ public class MySqlCompilerTestsExtended
     {
         Expression<Func<TestEntity, object>> expr = c => new { c.Id, c.Name };
         var node = new OnConflictNode(new string[0], null, expr, null);
-        
+
         var query = new DummyQuery();
         query.AddNode(new InsertNode("users", new[] { "id", "name" }));
-        query.AddNode(new ValuesNode(new [] { new object[] { 1, "Test" } }));
+        query.AddNode(new ValuesNode(new[] { new object[] { 1, "Test" } }));
         query.AddNode(node);
-        
+
         var result = query.Build(_compiler);
         result.Sql.Trim().Should().Be("INSERT INTO `users` (`id`, `name`) VALUES (@p0, @p1) ON DUPLICATE KEY UPDATE `id` = VALUES(`id`), `name` = VALUES(`name`)");
     }
@@ -120,18 +120,18 @@ public class MySqlCompilerTestsExtended
         query.AddNode(new UpdateNode("users"));
         query.AddNode(new SetNode("name", "test"));
         query.AddNode(new SetNode("age", 25));
-        
+
         var result = query.Build(_compiler);
         result.Sql.Trim().Should().Be("UPDATE `users` SET `name` = @p0, `age` = @p1");
     }
-    
+
     [Fact]
     public void Visit_UpdateNode_WithoutUpdateNodeButWithSet_DoesNotEmitUpdate()
     {
         var query = new DummyQuery();
         query.AddNode(new FromNode("users"));
         query.AddNode(new SetNode("name", "test"));
-        
+
         var result = query.Build(_compiler);
         // Uses base CompileUpdate, if there is no UpdateNode it throws or returns a SELECT? Wait. 
         // If it compiles a DummyQuery with FromNode and SetNode, but no select node, standard compiler adds SELECT *
@@ -190,13 +190,13 @@ public class MySqlCompilerTestsExtended
     [Fact]
     public void Visit_OnConflictNode_WithUnsupportedLambda_ThrowsNotSupportedException()
     {
-        Expression<Func<TestEntity, object>> expr = c => c.ToString();
+        Expression<Func<TestEntity, object?>> expr = c => c.ToString();
         var node = new OnConflictNode(new string[0], null, expr, null);
         var query = new DummyQuery();
         query.AddNode(new InsertNode("users", new[] { "id", "name" }));
-        query.AddNode(new ValuesNode(new [] { new object[] { 1, "Test" } }));
+        query.AddNode(new ValuesNode(new[] { new object[] { 1, "Test" } }));
         query.AddNode(node);
-        
+
         Action act = () => query.Build(_compiler);
         act.Should().Throw<NotSupportedException>()
             .WithMessage("Unsupported lambda expression in ON DUPLICATE KEY UPDATE.");
@@ -209,7 +209,7 @@ public class MySqlCompilerTestsExtended
         var query = new DummyQuery();
         query.AddNode(new InsertNode("users", new[] { "id" }));
         query.AddNode(node);
-        
+
         var result = query.Build(_compiler);
         result.Sql.TrimEnd().Should().Be("INSERT INTO `users` (`id`) ON DUPLICATE KEY UPDATE");
     }
@@ -221,7 +221,7 @@ public class MySqlCompilerTestsExtended
         var query = new DummyQuery();
         query.AddNode(new InsertNode("users", new[] { "id" }));
         query.AddNode(node);
-        
+
         var result = query.Build(_compiler);
         result.Sql.TrimEnd().Should().Be("INSERT INTO `users` (`id`) ON DUPLICATE KEY UPDATE");
     }
@@ -233,7 +233,7 @@ public class MySqlCompilerTestsExtended
         query.AddNode(new UpdateNode("users"));
         query.AddNode(new SetNode("name", "New Name"));
         query.AddNode(new RawWhereNode("`id` = 1"));
-        
+
         var result = query.Build(_compiler);
         result.Sql.TrimEnd().Should().Be("UPDATE `users` SET `name` = @p0 WHERE `id` = 1");
     }
@@ -244,7 +244,7 @@ public class MySqlCompilerTestsExtended
         var query = new DummyQuery();
         query.AddNode(new UpdateNode("users"));
         query.AddNode(new SetNode("name", "New Name"));
-        
+
         var result = query.Build(_compiler);
         result.Sql.TrimEnd().Should().Be("UPDATE `users` SET `name` = @p0");
     }
@@ -255,7 +255,7 @@ public class MySqlCompilerTestsExtended
         var query = new DummyQuery();
         query.AddNode(new DeleteNode("users"));
         query.AddNode(new RawWhereNode("`id` = 1"));
-        
+
         var result = query.Build(_compiler);
         result.Sql.TrimEnd().Should().Be("DELETE FROM `users` WHERE `id` = 1");
     }
@@ -278,7 +278,7 @@ public class MySqlCompilerTestsExtended
         var expr = System.Linq.Expressions.Expression.Lambda<Func<User, bool>>(
             System.Linq.Expressions.Expression.Constant(true),
             System.Linq.Expressions.Expression.Parameter(typeof(User), "x"));
-        var node = new WindowFunctionNode("SUM", "amount", null, null, null, null, null, "total", FilterExpression: expr);
+        var node = new WindowFunctionNode("SUM", "amount", null, null, Array.Empty<string>(), Array.Empty<string>(), Array.Empty<bool>(), "total", FilterExpression: expr);
         var query = new DummyQuery();
         query.AddNode(node);
 
@@ -290,7 +290,7 @@ public class MySqlCompilerTestsExtended
     [Fact]
     public void Visit_WindowFunctionNode_WithFilterRaw_ThrowsNotSupportedException()
     {
-        var node = new WindowFunctionNode("SUM", "amount", null, null, null, null, null, "total", FilterRaw: "amount > 0");
+        var node = new WindowFunctionNode("SUM", "amount", null, null, Array.Empty<string>(), Array.Empty<string>(), Array.Empty<bool>(), "total", FilterRaw: "amount > 0");
         var query = new DummyQuery();
         query.AddNode(node);
 
@@ -302,11 +302,11 @@ public class MySqlCompilerTestsExtended
 
 public class DummyQuery : EricksonLopez.SqlBuilder.Abstractions.IAstQuery
 {
-        public string? Tag => null;
+    public string? Tag => null;
     private readonly List<EricksonLopez.SqlBuilder.Abstractions.ISqlNode> _nodes = new List<EricksonLopez.SqlBuilder.Abstractions.ISqlNode>();
-    
+
     public IReadOnlyList<EricksonLopez.SqlBuilder.Abstractions.ISqlNode> Nodes => _nodes;
-    
+
     public EricksonLopez.SqlBuilder.Abstractions.SqlResult Build(EricksonLopez.SqlBuilder.Abstractions.ISqlCompiler compiler) => compiler.Compile(this);
     public void CompileTo(EricksonLopez.SqlBuilder.Abstractions.ISqlCompiler compiler, EricksonLopez.SqlBuilder.Abstractions.ISqlVisitor visitor)
     {
@@ -315,7 +315,7 @@ public class DummyQuery : EricksonLopez.SqlBuilder.Abstractions.IAstQuery
             node.Accept(visitor);
         }
     }
-    
+
     public DummyQuery AddNode(EricksonLopez.SqlBuilder.Abstractions.ISqlNode node)
     {
         _nodes.Add(node);

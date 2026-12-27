@@ -16,7 +16,7 @@ public class NodeAcceptTests
     private class DummyVisitor : SqlVisitorBase
     {
         public bool Visited { get; private set; }
-        
+
         public override void Visit(CteNode node) => Visited = true;
         public override void Visit(DeleteNode node) => Visited = true;
         public override void Visit(FromNode node) => Visited = true;
@@ -76,12 +76,12 @@ public class NodeAcceptTests
 
             var constructor = constructors.OrderBy(c => c.GetParameters().Length).First();
             var parameters = constructor.GetParameters().Select(p => GetDefaultValue(p.ParameterType)).ToArray();
-            
+
             var instance = (ISqlNode)constructor.Invoke(parameters);
             var visitor = new DummyVisitor();
-            
+
             instance.Accept(visitor);
-            
+
             visitor.Visited.Should().BeTrue($"Node {type.Name} did not call Visit");
         }
     }

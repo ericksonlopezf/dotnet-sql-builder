@@ -25,19 +25,17 @@ public class CrudTests
         global::Dapper.DefaultTypeMap.MatchNamesWithUnderscores = true;
     }
 
-    // ─── Native RETURNING (key MariaDB integration test) ─────────────────────
-
     [Fact]
-    public async Task Can_Insert_And_ReturnId_UsingNativeReturning()
+    public async Task Insert_WithNativeReturning_ReturnsGeneratedId()
     {
         // MariaDB 10.5+ supports RETURNING natively — this verifies end-to-end
         using var connection = _fixture.CreateConnection();
         var insertQuery = Sql.Insert<CrudUser>(new CrudUser
-            {
-                Name = "Jane Doe (RETURNING)",
-                Age = 25,
-                IsActive = true
-            })
+        {
+            Name = "Jane Doe (RETURNING)",
+            Age = 25,
+            IsActive = true
+        })
             .Returning(u => u.Id);
 
         var insertedId = (await connection.QueryAsync<int>(insertQuery)).Single();
@@ -52,19 +50,17 @@ public class CrudTests
         user!.Name.Should().Be("Jane Doe (RETURNING)");
     }
 
-    // ─── Standard CRUD ────────────────────────────────────────────────────────
-
     [Fact]
-    public async Task Can_Insert_And_Select_User()
+    public async Task InsertAndSelect_ValidUser_RoundTripsSuccessfully()
     {
         // Arrange
         using var connection = _fixture.CreateConnection();
         var insertQuery = Sql.Insert<CrudUser>(new CrudUser
-            {
-                Name = "John Doe",
-                Age = 30,
-                IsActive = true
-            })
+        {
+            Name = "John Doe",
+            Age = 30,
+            IsActive = true
+        })
             .Returning(u => u.Id);
 
         // Act - Insert
@@ -88,7 +84,7 @@ public class CrudTests
     }
 
     [Fact]
-    public async Task Can_Update_User()
+    public async Task Update_ExistingUser_PersistsChanges()
     {
         // Arrange
         using var connection = _fixture.CreateConnection();
@@ -116,7 +112,7 @@ public class CrudTests
     }
 
     [Fact]
-    public async Task Can_Delete_User()
+    public async Task Delete_ExistingUser_RemovesRow()
     {
         // Arrange
         using var connection = _fixture.CreateConnection();
@@ -141,7 +137,7 @@ public class CrudTests
     }
 
     [Fact]
-    public async Task Can_BulkInsert_Users()
+    public async Task BulkInsert_MultipleUsers_InsertsAllRows()
     {
         // Arrange
         using var connection = _fixture.CreateConnection();
@@ -167,7 +163,7 @@ public class CrudTests
     }
 
     [Fact]
-    public async Task Can_BulkUpdate_Users()
+    public async Task BulkUpdate_MultipleUsers_UpdatesAllRows()
     {
         // Arrange
         using var connection = _fixture.CreateConnection();
@@ -202,7 +198,7 @@ public class CrudTests
     }
 
     [Fact]
-    public async Task Can_BulkDelete_Users()
+    public async Task BulkDelete_MultipleUsers_DeletesAllRows()
     {
         // Arrange
         using var connection = _fixture.CreateConnection();

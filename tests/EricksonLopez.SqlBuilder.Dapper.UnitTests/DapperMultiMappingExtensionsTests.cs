@@ -11,9 +11,6 @@ using Xunit;
 
 namespace EricksonLopez.SqlBuilder.Dapper.UnitTests;
 
-/// <summary>
-/// Integration tests for multi-mapping extensions 2-7 entities using SQLite.
-/// </summary>
 [Collection("MultiMapping")]
 public class DapperMultiMappingExtensionsTests : IAsyncLifetime
 {
@@ -41,10 +38,6 @@ public class DapperMultiMappingExtensionsTests : IAsyncLifetime
     }
 
     public async Task DisposeAsync() => await _connection.DisposeAsync();
-
-    // ──────────────────────────────────────────────────────────────────────────
-    // 2-entity mapping
-    // ──────────────────────────────────────────────────────────────────────────
 
     [Fact]
     public async Task QueryAsync_TwoEntities_MapsCorrectly()
@@ -81,10 +74,6 @@ public class DapperMultiMappingExtensionsTests : IAsyncLifetime
         list[0].Item1.Name.Should().Be("Alice");
     }
 
-    // ──────────────────────────────────────────────────────────────────────────
-    // 3-entity mapping
-    // ──────────────────────────────────────────────────────────────────────────
-
     [Fact]
     public async Task QueryAsync_ThreeEntities_MapsCorrectly()
     {
@@ -119,10 +108,6 @@ public class DapperMultiMappingExtensionsTests : IAsyncLifetime
 
         results.Single().Should().Be("Alice|Book A|Fiction");
     }
-
-    // ──────────────────────────────────────────────────────────────────────────
-    // GetCompiler invocation (verifies compiler resolution is used for all overloads)
-    // ──────────────────────────────────────────────────────────────────────────
 
     [Fact]
     public async Task QueryAsync_4_MapsCorrectly_WithInlineSubquery()
@@ -181,10 +166,6 @@ public class DapperMultiMappingExtensionsTests : IAsyncLifetime
         results.Single().Should().Be("1,2,3,4,5,6,7");
     }
 
-    // ──────────────────────────────────────────────────────────────────────────
-    // Sync overloads 4-7
-    // ──────────────────────────────────────────────────────────────────────────
-
     [Fact]
     public void Query_Sync_4_Compiles_AndReturns()
     {
@@ -240,10 +221,6 @@ public class DapperMultiMappingExtensionsTests : IAsyncLifetime
 
         result.Single().Should().Be("1,2,3,4,5,6,7");
     }
-
-    // ──────────────────────────────────────────────────────────────────────────
-    // Models
-    // ──────────────────────────────────────────────────────────────────────────
 
     private class Author
     {

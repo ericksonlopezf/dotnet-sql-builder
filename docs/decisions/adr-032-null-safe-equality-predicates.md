@@ -33,4 +33,4 @@ Extend `SqlExpressionVisitor` to translate these method calls into `[left] IS DI
 
 ### Positive
 - Strongly-typed null-safe equality filters in PostgreSQL and SQLite.
-- Seamless parameter management and escaping for arguments.
+- Parameterized value binding and escaping without special-case branches.

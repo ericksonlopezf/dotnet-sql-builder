@@ -38,7 +38,7 @@ public class PostgreSqlCompilerFullTests
         var subQuery = Substitute.For<IAstQuery>();
         subQuery.Nodes.Returns(new ISqlNode[] { new RawSelectNode("2", null, false) }.ToImmutableList());
 
-        
+
         query.Nodes.Returns(new ISqlNode[]
         {
             new SelectNode(new[] { "1" }, false),
@@ -55,7 +55,7 @@ public class PostgreSqlCompilerFullTests
         var query = Substitute.For<IAstQuery>();
         var cte1 = Substitute.For<IAstQuery>();
         cte1.Nodes.Returns(new ISqlNode[] { new RawSelectNode("1", null, false) }.ToImmutableList());
-        
+
         query.Nodes.Returns(new ISqlNode[]
         {
             new CteNode("cte1", cte1, true),
@@ -194,7 +194,7 @@ public class PostgreSqlCompilerFullTests
         var result = _compiler.Compile((ISqlQuery)query);
         result.Sql.TrimEnd().Should().Be("COPY \"users\" (\"id\") FROM STDIN");
     }
-    
+
     [Fact]
     public void CompileUpdate_WithRawJoinAndSubqueryJoin_ShouldGenerateCorrectSql()
     {
@@ -202,7 +202,7 @@ public class PostgreSqlCompilerFullTests
         var sub = Substitute.For<IAstQuery, ISqlQuery>();
         ((ISqlQuery)sub).Build(Arg.Any<ISqlCompiler>()).Returns(new SqlResult("SELECT 1", new Dictionary<string, object?>()));
         ((IAstQuery)sub).Nodes.Returns(new ISqlNode[] { new RawSelectNode("1", null, false) }.ToImmutableList());
-        
+
         query.Nodes.Returns(new ISqlNode[]
         {
             new UpdateNode("users"),
@@ -225,7 +225,7 @@ public class PostgreSqlCompilerFullTests
         var sub = Substitute.For<IAstQuery, ISqlQuery>();
         ((ISqlQuery)sub).Build(Arg.Any<ISqlCompiler>()).Returns(new SqlResult("SELECT 1", new Dictionary<string, object?>()));
         ((IAstQuery)sub).Nodes.Returns(new ISqlNode[] { new RawSelectNode("1", null, false) }.ToImmutableList());
-        
+
         query.Nodes.Returns(new ISqlNode[]
         {
             new DeleteNode("users"),
@@ -247,7 +247,7 @@ public class PostgreSqlCompilerFullTests
         cte1.Build(Arg.Any<ISqlCompiler>()).Returns(new SqlResult("", new Dictionary<string, object?>()));
         var cte2 = Substitute.For<ISqlQuery>();
         cte2.Build(Arg.Any<ISqlCompiler>()).Returns(new SqlResult("", new Dictionary<string, object?>()));
-        
+
         query.Nodes.Returns(new ISqlNode[]
         {
             new CteNode("cte1", cte1, false),
@@ -313,7 +313,7 @@ public class PostgreSqlCompilerFullTests
         var sub = Substitute.For<IAstQuery, ISqlQuery>();
         ((ISqlQuery)sub).Build(Arg.Any<ISqlCompiler>()).Returns(new SqlResult("SELECT 1", new Dictionary<string, object?>()));
         ((IAstQuery)sub).Nodes.Returns(new ISqlNode[] { new RawSelectNode("1", null, false) }.ToImmutableList());
-        
+
         query.Nodes.Returns(new ISqlNode[]
         {
             new SelectNode(new[] { "*" }, false),
@@ -374,7 +374,7 @@ public class PostgreSqlCompilerFullTests
         var result = _compiler.Compile((ISqlQuery)query);
         result.Sql.Trim().Should().Be("WITH __wp AS (SELECT \"id\", \"name\", ROW_NUMBER() OVER(ORDER BY \"id\" ASC) AS __row_num FROM \"users\" ) SELECT * FROM __wp WHERE __row_num BETWEEN 11 AND 20");
     }
-    
+
     [Fact]
     public void Compile_WindowPageNode_WithDescending_ShouldGenerateCteWithRowNumDesc()
     {
@@ -420,7 +420,7 @@ public class PostgreSqlCompilerFullTests
         var result = _compiler.Compile((ISqlQuery)query);
         result.Sql.Trim().Should().Be("SELECT \"name\" FROM \"users\" GROUP BY \"name\" HAVING COUNT(id) > 1");
     }
-    
+
     [Fact]
     public void Compile_MultipleHavingNodes_ShouldGenerateHavingAndOr()
     {
@@ -437,7 +437,7 @@ public class PostgreSqlCompilerFullTests
         var result = _compiler.Compile((ISqlQuery)query);
         result.Sql.Trim().Should().Be("SELECT \"name\" FROM \"users\" GROUP BY \"name\" HAVING COUNT(id) > 1 OR MAX(id) > 5");
     }
-    
+
     [Fact]
     public void Compile_ExpressionHavingNodes_ShouldGenerateHavingAndOr()
     {
@@ -500,7 +500,7 @@ public class PostgreSqlCompilerFullTests
         var query = Substitute.For<IAstQuery>();
         var cteSubquery = Substitute.For<ISqlQuery>();
         cteSubquery.Build(Arg.Any<ISqlCompiler>()).Returns(new SqlResult("", new Dictionary<string, object?>()));
-        
+
         query.Nodes.Returns(new ISqlNode[]
         {
             new CteNode("my_cte", cteSubquery, false),
@@ -512,14 +512,14 @@ public class PostgreSqlCompilerFullTests
 
         result.Sql.Trim().Should().Be("WITH \"my_cte\" AS () UPDATE \"users\" SET \"name\" = @p0");
     }
-    
+
     [Fact]
     public void Compile_SelectWithRecursiveCte_ShouldGenerateRecursiveCte()
     {
         var query = Substitute.For<IAstQuery>();
         var cteSubquery = Substitute.For<ISqlQuery>();
         cteSubquery.Build(Arg.Any<ISqlCompiler>()).Returns(new SqlResult("", new Dictionary<string, object?>()));
-        
+
         query.Nodes.Returns(new ISqlNode[]
         {
             new CteNode("my_cte", cteSubquery, true),
@@ -531,7 +531,7 @@ public class PostgreSqlCompilerFullTests
 
         result.Sql.Trim().Should().Be("WITH RECURSIVE \"my_cte\" AS () SELECT * FROM \"my_cte\"");
     }
-    
+
     [Fact]
     public void Compile_SelectWithMultipleCtes_ShouldGenerateCommaSeparatedCtes()
     {
@@ -540,7 +540,7 @@ public class PostgreSqlCompilerFullTests
         cteSubquery1.Build(Arg.Any<ISqlCompiler>()).Returns(new SqlResult("", new Dictionary<string, object?>()));
         var cteSubquery2 = Substitute.For<ISqlQuery>();
         cteSubquery2.Build(Arg.Any<ISqlCompiler>()).Returns(new SqlResult("", new Dictionary<string, object?>()));
-        
+
         query.Nodes.Returns(new ISqlNode[]
         {
             new CteNode("cte1", cteSubquery1, false),
@@ -553,14 +553,14 @@ public class PostgreSqlCompilerFullTests
 
         result.Sql.Trim().Should().Be("WITH \"cte1\" AS (), \"cte2\" AS () SELECT * FROM \"cte1\"");
     }
-    
+
     [Fact]
     public void Compile_SelectWithCteAndWindowPage_ShouldGenerateCombinedCte()
     {
         var query = Substitute.For<IAstQuery>();
         var cteSubquery = Substitute.For<ISqlQuery>();
         cteSubquery.Build(Arg.Any<ISqlCompiler>()).Returns(new SqlResult("", new Dictionary<string, object?>()));
-        
+
         query.Nodes.Returns(new ISqlNode[]
         {
             new CteNode("cte1", cteSubquery, false),

@@ -4,7 +4,7 @@ Thank you for your interest in contributing to **EricksonLopez.SqlBuilder**! We 
 
 ## Prerequisites
 
-- **.NET SDK 9.0.100 or higher (.NET 10 supported)** — baseline pinned in [`global.json`](global.json) with `rollForward: latestMajor`. Install from [dotnet.microsoft.com](https://dotnet.microsoft.com/download).
+- **.NET SDK 10.0.100 or higher** — baseline pinned in [`global.json`](global.json) with `rollForward: latestFeature`. Install from [dotnet.microsoft.com](https://dotnet.microsoft.com/download/dotnet/10.0).
 - **Docker** — required for running integration tests against PostgreSQL, SQL Server, MySQL, and Oracle via [Testcontainers](https://dotnet.testcontainers.org/). Not needed for SQLite or unit tests.
 
 ## Build Commands
@@ -64,14 +64,14 @@ dotnet test dotnet-sql-builder.slnx --configuration Release --filter "Category=I
 The project uses [Stryker.NET](https://stryker-mutator.io/) for mutation testing with a strict **95% break threshold** (configured in [`stryker-config.json`](stryker-config.json)).
 
 ```bash
-# Restore local tools first (includes dotnet-stryker 4.16.0)
+# Restore local tools first (includes dotnet-stryker 5.0.0)
 dotnet tool restore
 
-# Run mutation testing
-dotnet stryker --config-file stryker-config.json
+# Run mutation testing via local runner
+./scripts/run-stryker.ps1 -Package Core
 ```
 
-> **Note:** Stryker excludes `SourceGenerators`, `Analyzers`, and `Benchmarks` projects from mutation. See [ADR-001](docs/decisions/adr-001-stryker-source-generator-exclusion.md) for the rationale.
+> **Note:** Historically `stryker-config.json` excluded `SourceGenerators` ([ADR-001](docs/decisions/adr-001-stryker-source-generator-exclusion.md)), while dedicated per-package profiles including `stryker-sourcegenerators-config.json` and `stryker-analyzers-config.json` are now active with a 95% break threshold.
 
 ## Benchmark Policy
 
@@ -90,10 +90,10 @@ Benchmark results are uploaded as artifacts when the `benchmarks` job runs in CI
 
 | Branch | Purpose |
 |--------|---------|
-| `main` | Stable. Always releasable. |
-| `feature/*` | New features. |
-| `release/*` | Release preparation branches. |
-| `bugfix/*` or `hotfix/*` | Bug fixes. |
+| `main` | Stable trunk. Pushes trigger CI, Repo Compliance, and Release Please. |
+| `develop` | Active integration branch. Pushes and PRs trigger CI and AOT smoke tests. |
+| `feature/*` | Feature development branches targeting `develop` or `main`. |
+| `fix/*` | Bug fix branches targeting `develop` or `main`. |
 
 ## Commit Convention
 
@@ -103,7 +103,7 @@ We follow [Conventional Commits](https://www.conventionalcommits.org/) informall
 feat(postgresql): add ON CONFLICT DO UPDATE support
 fix(core): resolve null ref in WhereNode when predicate is null
 docs: update packages TFM table
-chore: bump Npgsql to 9.0.3
+chore: bump Npgsql to 10.0.3
 ```
 
 ## Public API Changes

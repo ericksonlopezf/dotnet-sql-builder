@@ -1,4 +1,4 @@
-# Copyright © Erickson Lopez. MIT License.
+# Copyright (c) Erickson Lopez. MIT License.
 <#
 .SYNOPSIS
     Automated Convention and Quality Gate Validator for EricksonLopez.SqlBuilder.
@@ -26,9 +26,9 @@ Write-Host "============================================================" -Foreg
 Write-Host "  EricksonLopez.SqlBuilder - Convention and Quality Gate      " -ForegroundColor Cyan
 Write-Host "============================================================" -ForegroundColor Cyan
 
-# ─── 1. License Header Check ──────────────────────────────────────────────
+# --- 1. License Header Check ------------------------------------------------
 Write-Host "`n[1/6] Validating C# License Headers in src/..." -ForegroundColor Yellow
-$expectedHeader = "// Copyright © Erickson Lopez. MIT License."
+$expectedHeader = "// Copyright $([char]0x00A9) Erickson Lopez. MIT License."
 $csFiles = Get-ChildItem -Path (Join-Path $RootDirectory "src") -Filter "*.cs" -Recurse | Where-Object {
     $_.FullName -notmatch '[\\/](bin|obj)[\\/]'
 }
@@ -48,7 +48,7 @@ if ($missingHeaders -eq 0) {
     Write-Host "  -> FAILED: $missingHeaders files missing valid license header." -ForegroundColor Red
 }
 
-# ─── 2. Markdown Kebab-Case Naming Check ──────────────────────────────────
+# --- 2. Markdown Kebab-Case Naming Check ------------------------------------
 Write-Host "`n[2/6] Validating Markdown File Naming (kebab-case)..." -ForegroundColor Yellow
 $reservedNames = @(
     "README.md", "LICENSE", "LICENSE.md", "SECURITY.md", "SUPPORT.md", 
@@ -79,7 +79,7 @@ if ($invalidMdNames -eq 0) {
     Write-Host "  -> FAILED: $invalidMdNames markdown files violate kebab-case conventions." -ForegroundColor Red
 }
 
-# ─── 3. Canonical URLs and Maintainer Email Check ────────────────────────
+# --- 3. Canonical URLs and Maintainer Email Check ---------------------------
 Write-Host "`n[3/6] Validating Canonical URLs and Maintainer Email..." -ForegroundColor Yellow
 $textFiles = Get-ChildItem -Path $RootDirectory -Include "*.cs","*.md","*.csproj","*.props","*.targets","*.yml","*.json" -Recurse | Where-Object {
     $_.FullName -notmatch '[\\/](bin|obj|\.git|\.vs|\.system_generated|StrykerOutput|BenchmarkDotNet\.Artifacts)[\\/]'
@@ -106,7 +106,7 @@ if ($legacyUrlCount -eq 0 -and $legacyEmailCount -eq 0) {
     Write-Host "  -> FAILED: Found $legacyUrlCount legacy URLs and $legacyEmailCount legacy emails." -ForegroundColor Red
 }
 
-# ─── 4. Zero Obsolete APIs Check ──────────────────────────────────────────
+# --- 4. Zero Obsolete APIs Check --------------------------------------------
 Write-Host "`n[4/6] Validating Zero Obsolete APIs ([Obsolete])..." -ForegroundColor Yellow
 $srcFiles = Get-ChildItem -Path (Join-Path $RootDirectory "src") -Filter "*.cs" -Recurse | Where-Object {
     $_.FullName -notmatch '[\\/](bin|obj)[\\/]'
@@ -129,9 +129,9 @@ if ($obsoleteCount -eq 0) {
     Write-Host "  -> FAILED: Found $obsoleteCount [Obsolete] attributes in src/." -ForegroundColor Red
 }
 
-# ─── 5. English Language Consistency Check ────────────────────────────────
+# --- 5. English Language Consistency Check ----------------------------------
 Write-Host "`n[5/6] Validating English Language Consistency..." -ForegroundColor Yellow
-$spanishPattern = '\b(Justificaci[oó]n|Descripci[oó]n|Configuraci[oó]n|Operaci[oó]n|M[eé]todo|Par[aá]metro|C[oó]digo|Informaci[oó]n)\b'
+$spanishPattern = '\b(Justificaci[o\u00F3]n|Descripci[o\u00F3]n|Configuraci[o\u00F3]n|Operaci[o\u00F3]n|M[e\u00E9]todo|Par[a\u00E1]metro|C[o\u00F3]digo|Informaci[o\u00F3]n)\b'
 
 $spanishCount = 0
 foreach ($file in $csFiles) {
@@ -148,7 +148,7 @@ if ($spanishCount -eq 0) {
     Write-Host "  -> FAILED: Found $spanishCount files with Spanish terms." -ForegroundColor Red
 }
 
-# ─── 6. Summary and Exit Code ─────────────────────────────────────────────
+# --- 6. Summary and Exit Code -----------------------------------------------
 Write-Host "`n============================================================" -ForegroundColor Cyan
 if ($violations.Count -eq 0) {
     Write-Host "  ALL CONVENTION CHECKS PASSED (0 Violations)" -ForegroundColor Green

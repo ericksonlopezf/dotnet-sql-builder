@@ -40,11 +40,11 @@ public class ColumnMetadataTests
         public System.ReadOnlySpan<EricksonLopez.SqlBuilder.Metadata.ColumnMetadata> Columns => System.Array.Empty<EricksonLopez.SqlBuilder.Metadata.ColumnMetadata>();
         public System.ReadOnlySpan<EricksonLopez.SqlBuilder.Metadata.ColumnToken> PrimaryKeys => default;
         public object?[] GetValues(MockEntity entity) => System.Array.Empty<object?>();
-        public void BindColumns(MockEntity entity, System.ReadOnlySpan<bool> mask, EricksonLopez.SqlBuilder.Abstractions.IParameterManager parameters) {}
+        public void BindColumns(MockEntity entity, System.ReadOnlySpan<bool> mask, EricksonLopez.SqlBuilder.Abstractions.IParameterManager parameters) { }
         public bool IsNull(MockEntity entity, int columnIndex) => false;
         public bool IsDefault(MockEntity entity, int columnIndex) => false;
         public object? GetBoxedValue(MockEntity entity, int columnIndex) => null;
-        public void ExtractColumnArrays(System.ReadOnlySpan<MockEntity> entities, System.ReadOnlySpan<bool> activeColumns, EricksonLopez.SqlBuilder.Abstractions.IParameterManager parameters) {}
+        public void ExtractColumnArrays(System.ReadOnlySpan<MockEntity> entities, System.ReadOnlySpan<bool> activeColumns, EricksonLopez.SqlBuilder.Abstractions.IParameterManager parameters) { }
     }
 
     private class MockEntity : EricksonLopez.SqlBuilder.Metadata.IEntityMetadataProvider<MockEntity>

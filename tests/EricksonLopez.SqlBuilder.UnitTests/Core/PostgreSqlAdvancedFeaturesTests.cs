@@ -22,7 +22,7 @@ public class PostgreSqlAdvancedFeaturesTests
     private readonly PostgreSqlCompiler _compiler = new();
 
     [Fact]
-    public void ILikeExpression_GeneratesILikeKeyword()
+    public void ILikeExpression_ValidInput_GeneratesILikeKeyword()
     {
         var query = Sql.From<TestUser>()
             .Where(x => Sql.ILike(x.Name, "john%"));
@@ -33,7 +33,7 @@ public class PostgreSqlAdvancedFeaturesTests
     }
 
     [Fact]
-    public void SqlAnyExpression_GeneratesAnySyntax()
+    public void SqlAnyExpression_ValidInput_GeneratesAnySyntax()
     {
         var roles = new[] { "Admin", "User" };
         var query = Sql.From<TestUser>()
@@ -45,7 +45,7 @@ public class PostgreSqlAdvancedFeaturesTests
     }
 
     [Fact]
-    public void SqlAllExpression_GeneratesAllSyntax()
+    public void SqlAllExpression_ValidInput_GeneratesAllSyntax()
     {
         var roles = new[] { "Admin" };
         var query = Sql.From<TestUser>()
@@ -56,7 +56,7 @@ public class PostgreSqlAdvancedFeaturesTests
     }
 
     [Fact]
-    public void LateralJoin_GeneratesCrossJoinLateral()
+    public void LateralJoin_ValidInput_GeneratesCrossJoinLateral()
     {
         var subquery = Sql.From<TestUser>().Where(u => u.IsActive);
         var query = Sql.From<TestUser>().JoinLateral(subquery, "active_users");
@@ -66,7 +66,7 @@ public class PostgreSqlAdvancedFeaturesTests
     }
 
     [Fact]
-    public void SelectFilter_GeneratesFilterWhereClause()
+    public void SelectFilter_ValidInput_GeneratesFilterWhereClause()
     {
         var query = Sql.From<TestUser>()
             .SelectFilter($"COUNT(*)", $"is_active = {true}", "active_count");

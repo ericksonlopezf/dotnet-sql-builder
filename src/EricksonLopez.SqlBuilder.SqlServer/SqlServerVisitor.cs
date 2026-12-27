@@ -46,7 +46,7 @@ internal class SqlServerVisitor : SqlCompilerVisitor
                 Context.Sql.Append(_compiler.Escape(node.Columns[i]));
             }
         }
-        Context.Sql.Append(" ");
+        Context.Sql.Append(' ');
     }
 
     /// <summary>

@@ -1,5 +1,4 @@
 // Copyright © Erickson Lopez. MIT License.
-using EricksonLopez.SqlBuilder.Abstractions.Nodes;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -11,6 +10,7 @@ using AwesomeAssertions;
 using Dapper;
 using EricksonLopez.Pagination;
 using EricksonLopez.SqlBuilder.Abstractions;
+using EricksonLopez.SqlBuilder.Abstractions.Nodes;
 using Microsoft.Data.Sqlite;
 using Xunit;
 
@@ -71,11 +71,11 @@ public class ConnectionSqlExtensionsTests
     public class DummyUserDto { public string Name { get; set; } = ""; }
 
     [Fact]
-    public void ProjectTo_CopiesNodes()
+    public void ProjectTo_ValidInput_CopiesNodes()
     {
         var query = Sql.From<User>().Where(u => u.Id == 1).OrderBy(u => u.Name);
         var projected = query.ProjectTo<User, DummyUserDto>();
-        
+
         var ast = (IAstQuery)projected;
         var list = new List<ISqlNode>(ast.Nodes);
         list.Should().HaveCount(3);
@@ -101,7 +101,7 @@ public class ConnectionSqlExtensionsTests
         connection.Execute("INSERT INTO Users (Id, Name) VALUES (1, 'Erick')");
 
         var result = await Sql.From<User>().ToResultAsync(connection);
-        
+
         result.IsSuccess.Should().BeTrue();
         result.Value.Should().HaveCount(1);
         result.Value[0].Name.Should().Be("Erick");
@@ -112,9 +112,9 @@ public class ConnectionSqlExtensionsTests
     {
         using var connection = new SqliteConnection("Data Source=:memory:");
         connection.Open();
-        
+
         var result = await Sql.From<User>().ToResultAsync(connection); // Table doesn't exist
-        
+
         result.IsFailure.Should().BeTrue();
         result.Error.Code.Should().Be("DbError");
     }
@@ -128,7 +128,7 @@ public class ConnectionSqlExtensionsTests
         connection.Execute("INSERT INTO Users (Id, Name) VALUES (1, 'Erick'), (2, 'Maria')");
 
         var stream = Sql.From<User>().ToStreamAsync(connection);
-        
+
         var items = new List<User>();
         await foreach (var item in stream)
         {
@@ -145,10 +145,10 @@ public class ConnectionSqlExtensionsTests
     {
         using var connection = new SqliteConnection("Data Source=:memory:");
         connection.Open();
-        
+
         var stream = Sql.From<User>().ToStreamAsync(connection); // Table doesn't exist
-        
-        var act = async () => 
+
+        var act = async () =>
         {
             await foreach (var _ in stream) { }
         };
@@ -168,7 +168,7 @@ public class ConnectionSqlExtensionsTests
         }
 
         var result = await Sql.From<User>().ToPagedListAsync(connection, 2, 5);
-        
+
         result.IsSuccess.Should().BeTrue();
         result.Value.Should().HaveCount(5);
         result.Value.TotalCount.Should().Be(20);
@@ -180,9 +180,9 @@ public class ConnectionSqlExtensionsTests
     {
         using var connection = new SqliteConnection("Data Source=:memory:");
         connection.Open();
-        
+
         var result = await Sql.From<User>().ToPagedListAsync(connection, 1, 10);
-        
+
         result.IsFailure.Should().BeTrue();
         result.Error.Code.Should().Be("DbError");
     }
@@ -227,11 +227,11 @@ public class ConnectionSqlExtensionsTests
             .OrderBy($"Id ASC")
             .Limit(10)
             .Offset(0);
-            
+
         var result = await query.ToPagedListAsync(connection, 2, 5);
-        
+
         result.IsSuccess.Should().BeTrue();
-        result.Value.Should().NotBeEmpty(); 
+        result.Value.Should().NotBeEmpty();
         result.Value.TotalCount.Should().Be(20);
 
         var countQuery = executedStatements.FirstOrDefault(s => s.Contains("COUNT(*)"));

@@ -70,7 +70,7 @@ namespace TestNamespace
             var expected0 = VerifyCSMissingColumn.Diagnostic("SQL0009")
                 .WithLocation(0)
                 .WithArguments("invalid_col", "User");
-                
+
             var expected1 = VerifyCSMissingColumn.Diagnostic("SQL0009")
                 .WithLocation(1)
                 .WithArguments("invalid_desc", "User");
@@ -150,8 +150,8 @@ namespace TestNamespace
                 CompilerDiagnostics = CompilerDiagnostics.None,
             };
             test.TestState.Sources.Add("global using System;\nglobal using System.Collections.Generic;\nglobal using System.Linq;\nglobal using System.Linq.Expressions;\nglobal using System.Threading;\nglobal using System.Threading.Tasks;\n");
-            
-            
+
+
             test.ExpectedDiagnostics.AddRange(expected);
             return test.RunAsync();
         }

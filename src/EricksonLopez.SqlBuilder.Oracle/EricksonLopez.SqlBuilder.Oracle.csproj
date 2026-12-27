@@ -9,11 +9,13 @@
   </ItemGroup>
 
   <PropertyGroup>
-    <TargetFrameworks>net8.0;net9.0;net10.0</TargetFrameworks>
+    <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
+    <Description>Oracle Database (11g/12c+/21c+) SQL dialect compiler, renderer, and OracleBulkCopy ingestion strategy for EricksonLopez.SqlBuilder.</Description>
     <PackageTags>$(CommonPackageTags);sql;sql-builder;oracle;odp-net;plsql;dialect;query-compiler</PackageTags>
-    <!-- Non-AOT: Oracle.ManagedDataAccess.Core depends on dynamic reflection and runtime Emit, which are incompatible with Native AOT and trimming. -->
+    <!-- EX-AOT-PARTIAL: Oracle.ManagedDataAccess.Core depends on dynamic reflection and runtime Emit, which are incompatible with Native AOT and trimming. -->
     <IsAotCompatible>false</IsAotCompatible>
+    <EnableTrimAnalyzer>false</EnableTrimAnalyzer>
   </PropertyGroup>
 
 
@@ -25,5 +27,6 @@
 
   <ItemGroup>
     <PackageReference Include="Oracle.ManagedDataAccess.Core" />
+    <PackageReference Include="System.Security.Cryptography.Pkcs" />
   </ItemGroup>
 </Project>

@@ -1,6 +1,6 @@
 // Copyright © Erickson Lopez. MIT License.
-using EricksonLopez.SqlBuilder.Abstractions.Nodes;
 using EricksonLopez.SqlBuilder.Abstractions;
+using EricksonLopez.SqlBuilder.Abstractions.Nodes;
 
 namespace EricksonLopez.SqlBuilder.Abstractions.Nodes;
 

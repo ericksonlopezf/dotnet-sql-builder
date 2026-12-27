@@ -19,7 +19,22 @@ public class MySqlCompiler : SqlCompilerBase
 {
     /// <inheritdoc />
     public override string EscapeIdentifier(string identifier) => $"`{identifier.Replace("`", "``")}`";
-    
+
+    /// <inheritdoc />
+    public override IParameterManager CreateParameterManager() => new ParameterManager("@", 65535);
+
+    /// <inheritdoc />
+    public override bool SupportsCapability(ProviderCapability capability)
+    {
+        if (capability == ProviderCapability.None)
+        {
+            return true;
+        }
+
+        const ProviderCapability supported = ProviderCapability.Lateral | ProviderCapability.WindowFunctions | ProviderCapability.Cte;
+        return (capability & supported) == capability;
+    }
+
     /// <inheritdoc />
     public override void EscapeIdentifier(System.Text.StringBuilder sb, System.ReadOnlySpan<char> identifier)
     {
@@ -56,6 +71,7 @@ public class MySqlCompiler : SqlCompilerBase
     internal override void CompileUpdate(IReadOnlyList<ISqlNode> nodes, ISqlVisitor visitor, CompilationContext context)
     {
         var partition = new SqlNodePartition(nodes);
+        CompileCtes(partition.CteNodes, visitor, context);
         var updateNode = partition.UpdateNodes.OfType<UpdateNode>().LastOrDefault();
         if (updateNode != null)
         {
@@ -101,10 +117,10 @@ public class MySqlCompiler : SqlCompilerBase
                 }
                 firstSet = false;
             }
-            context.Sql.Append(" ");
+            context.Sql.Append(' ');
         }
 
-        CompileWheres(partition.WhereNodes, visitor, context);
+        CompileWheres(partition.WhereNodes, visitor, context, tokenNodes.Count > 0);
 
         bool hasWhere = partition.WhereNodes.Count > 0;
         for (int i = 0; i < tokenNodes.Count; i++)
@@ -116,13 +132,16 @@ public class MySqlCompiler : SqlCompilerBase
             context.Sql.Append(Escape(token.ColumnName))
                        .Append(" = ")
                        .Append(paramName)
-                       .Append(" ");
+                       .Append(' ');
         }
+
+        partition.ReturningNode?.Accept(visitor);
     }
 
     internal override void CompileDelete(IReadOnlyList<ISqlNode> nodes, ISqlVisitor visitor, CompilationContext context)
     {
         var partition = new SqlNodePartition(nodes);
+        CompileCtes(partition.CteNodes, visitor, context);
         var deleteNode = partition.DeleteNode;
         var joinNodes = partition.JoinNodes;
 
@@ -140,6 +159,7 @@ public class MySqlCompiler : SqlCompilerBase
         }
 
         CompileWheres(partition.WhereNodes, visitor, context);
+        partition.ReturningNode?.Accept(visitor);
     }
 
     internal override void CompileLimitOffset(LimitOffsetNode? limitNode, ISqlVisitor visitor, CompilationContext context)

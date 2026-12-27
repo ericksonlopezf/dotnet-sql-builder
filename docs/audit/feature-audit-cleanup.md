@@ -22,12 +22,12 @@ This audit reconciles all internal and external documentation of `EricksonLopez.
 | `ADR-index.md` | Master ADR index | Public Architecture Index | Purged "ORM territory" language, linked to pure architectural invariants |
 | `architecture-boundaries.md` | Design scope & rejected features | Public Boundary Guide | Removed "Alternative" tool columns; rephrased "Why Not" with pure engineering principles |
 | `aot-audit.md` | NativeAOT audit | Public AOT Specification | Verified against source code; NativeAOT scope formalized |
-| `aot-roadmap.md` | AOT milestones | Public AOT Roadmap | Focus kept 100% on .NET compiler and trimming pipeline |
-| `performance-roadmap.md` | Performance plan with pricing references | Public Performance Plan | Purged "$999 Dapper Plus" mentions; focused on `IBulkStrategy` allocations/throughput |
-| `technical-debt.md` | Technical debt register | Public Debt Backlog | Normalized into formal engineering action items (TD-001 – TD-008) |
-| `competitive-matrix.md` | 9-competitor matrix | Internal Intelligence | Archived to `.agents/audit_artifacts/competitive-matrix.md` |
-| `executive-assessment.md` | Executive maturity score (0-100) | Internal Governance | Archived to `.agents/audit_artifacts/executive-assessment.md` |
-| `strategic-analysis.md` | Preliminary strategic analysis | Internal Governance | Archived to `.agents/audit_artifacts/strategic-analysis.md` |
+| `aot-roadmap.md` | AOT milestones | Historical AOT Milestones (retired in v3.0.0) | Consolidated into `aot-audit.md` and CI `aot-smoke-test.yml` |
+| `performance-roadmap.md` | Performance plan with pricing references | Historical Performance Plan (retired in v3.0.0) | Purged third-party pricing mentions; consolidated into `IBulkStrategy` benchmarks |
+| `technical-debt.md` | Technical debt register | Historical Debt Register (retired in v3.0.0) | All `TD-001`–`TD-016` items resolved in `v3.0.0` |
+| `competitive-matrix.md` | 9-competitor matrix | Internal Intelligence | Removed from active workspace |
+| `executive-assessment.md` | Executive maturity score (0-100) | Internal Governance | Removed from active workspace |
+| `strategic-analysis.md` | Preliminary strategic analysis | Internal Governance | Removed from active workspace |
 | `docs/competitive-analysis.md` | Legacy competitor doc | Obsolete | Permanently removed from active workspace |
 
 ---
@@ -145,25 +145,10 @@ The following features are permanently excluded from the library scope per [arch
 
 ---
 
-## 9. Resulting Normalized Backlog
+## 9. Consolidation Resolution Summary (v3.0.0)
 
-The following backlog items form the active engineering roadmap:
+All items identified during this August 2026 audit were materialized and verified in the consolidated `v3.0.0` baseline:
 
-```
-[ENGINEERING BACKLOG]
-├── P0 / P1 — Correctness & Packaging (v1.2.0)
-│   ├── P1-F001: Add <IsAotCompatible>true</IsAotCompatible> to all AOT-ready .csproj files (TD-002)
-│   ├── P1-F002: Add guard / throw explicit exception in SqlEntityCache<T> fallback path (TD-003)
-│   ├── P1-F003: Fix SQL Server NULLS FIRST/LAST emulation via IIF() in CompileOrderBys (TD-004)
-│   └── P1-F004: Add BenchmarkDotNet AOT & Bulk insert benchmark test cases (PERF-001, PERF-003)
-│
-├── P2 — SQL Engine Enhancements (v1.3.0)
-│   ├── P2-F001: Window function typed FILTER clause (ADR-018)
-│   ├── P2-F002: Typed LATERAL / CROSS APPLY with outer column reference resolution (ADR-019)
-│   └── P2-F003: Oracle legacy 11g ROWNUM pagination mode (TD-006)
-│
-└── P3 — Architecture Cleanup & Full AOT (v2.0.0)
-    ├── P3-F001: Make AotSqlRendererBase bulk methods abstract (TD-007)
-    ├── P3-F002: Source Generator static abstract IDataReader mapper (AOT-004)
-    └── P3-F003: Remove obsolete MergeQuery<T> API (TD-008 / ADR-025)
-```
+- **Packaging & NativeAOT (`P1-F001`, `P1-F002`, `P3-F001`, `P3-F002`)**: Declared `<IsAotCompatible>true</IsAotCompatible>` and `<EnableTrimAnalyzer>true</EnableTrimAnalyzer>` across all reflection-free packages, guarded `SqlEntityCache<T>` fallback diagnostics, enforced `PublishAot=true` CI smoke tests (`aot-smoke-test.yml`), and verified zero-reflection ordinal hydration via `QueryAotAsync<T>`.
+- **Dialect & Engine Parity (`P1-F003`, `P2-F001`–`P2-F003`)**: Resolved dialect-specific `NULLS FIRST/LAST` compilation, `OFFSET ... FETCH NEXT` Oracle 12c+ pagination, window `FILTER` clauses, and `CROSS APPLY` / `LATERAL` joins across supported dialects.
+- **Legacy Surface Removal (`P3-F003`)**: Removed deprecated `MergeQuery<T>` (`ADR-025`) in favor of dialect-explicit upsert builders (`OnConflict` / dialect-specific merge strategies).

@@ -25,7 +25,7 @@ public class ParameterManagerCoverageTests
     public void Add_WhenCountExceeds2100_ThrowsInvalidOperationException()
     {
         var sut = new ParameterManager(maxParameters: 2100);
-        
+
         for (int i = 0; i < 2100; i++)
         {
             sut.Add(i);

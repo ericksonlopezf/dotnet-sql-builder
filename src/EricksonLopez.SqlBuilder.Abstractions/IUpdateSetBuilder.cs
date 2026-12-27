@@ -18,14 +18,14 @@ public interface IUpdateSetBuilder<T> where T : class, new()
     /// <param name="value">The new value to assign.</param>
     /// <returns>The current builder instance.</returns>
     IUpdateSetBuilder<T> Set<TProperty>(Expression<Func<T, TProperty>> property, TProperty value);
-    
+
     /// <summary>
     /// Specifies a custom SQL string for the SET clause.
     /// </summary>
     /// <param name="sql">The formatted SQL string.</param>
     /// <returns>The current builder instance.</returns>
     IUpdateSetBuilder<T> Set(FormattableString sql);
-    
+
     /// <summary>
     /// Adds a FROM clause for the UPDATE statement, useful in PostgreSQL updates with joins.
     /// </summary>
@@ -33,7 +33,7 @@ public interface IUpdateSetBuilder<T> where T : class, new()
     /// <param name="alias">An optional alias for the table.</param>
     /// <returns>The current builder instance.</returns>
     IUpdateSetBuilder<T> From(string tableName, string? alias = null);
-    
+
     /// <summary>
     /// Adds a JOIN clause to the UPDATE statement.
     /// </summary>
@@ -42,7 +42,7 @@ public interface IUpdateSetBuilder<T> where T : class, new()
     /// <param name="on">The explicit join condition.</param>
     /// <returns>The current builder instance.</returns>
     IUpdateSetBuilder<T> Join(string tableName, string alias, string on);
-    
+
     /// <summary>
     /// Adds a strongly-typed JOIN clause using a LINQ expression.
     /// </summary>
@@ -50,35 +50,35 @@ public interface IUpdateSetBuilder<T> where T : class, new()
     /// <param name="onExpression">The expression defining the join condition.</param>
     /// <returns>The current builder instance.</returns>
     IUpdateSetBuilder<T> Join<TOther>(Expression<Func<T, TOther, bool>> onExpression) where TOther : new();
-    
+
     /// <summary>
     /// Adds a WHERE clause to the UPDATE statement using a LINQ expression.
     /// </summary>
     /// <param name="predicate">The expression defining the condition.</param>
     /// <returns>An <see cref="IUpdateWhereBuilder{T}"/> that represents a compilable query.</returns>
     IUpdateWhereBuilder<T> Where(Expression<Func<T, bool>> predicate);
-    
+
     /// <summary>
     /// Adds a WHERE clause to the UPDATE statement using a formattable string.
     /// </summary>
     /// <param name="condition">The formatted SQL condition.</param>
     /// <returns>An <see cref="IUpdateWhereBuilder{T}"/> that represents a compilable query.</returns>
     IUpdateWhereBuilder<T> Where(FormattableString condition);
-    
+
     /// <summary>
     /// Adds a WHERE EXISTS (subquery) condition to the UPDATE statement.
     /// </summary>
     /// <param name="subquery">The subquery to evaluate inside EXISTS.</param>
     /// <returns>An <see cref="IUpdateWhereBuilder{T}"/> that represents a compilable query.</returns>
     IUpdateWhereBuilder<T> WhereExists(ISqlQuery subquery);
-    
+
     /// <summary>
     /// Adds a WHERE NOT EXISTS (subquery) condition to the UPDATE statement.
     /// </summary>
     /// <param name="subquery">The subquery to evaluate inside NOT EXISTS.</param>
     /// <returns>An <see cref="IUpdateWhereBuilder{T}"/> that represents a compilable query.</returns>
     IUpdateWhereBuilder<T> WhereNotExists(ISqlQuery subquery);
-    
+
     /// <summary>
     /// Explicitly allows the update query to execute without a WHERE clause, updating all rows in the table.
     /// </summary>

@@ -37,9 +37,28 @@ public sealed record RawQuery : ISqlQuery
     public object? Parameters { get; }
 
     /// <summary>
+    /// Initializes a new instance of the <see cref="RawQuery"/> class from a compile-time interpolated SQL expression.
+    /// </summary>
+    /// <param name="sql">The interpolated SQL handler containing parameterized values.</param>
+    /// <exception cref="ArgumentException">The resulting SQL command text is empty or whitespace.</exception>
+    public RawQuery(SqlInterpolatedStringHandler sql)
+    {
+        var (builtSql, parameters) = sql.Build();
+        if (string.IsNullOrWhiteSpace(builtSql))
+        {
+            throw new ArgumentException("SQL cannot be empty", nameof(sql));
+        }
+
+        RawSql = builtSql;
+        Parameters = parameters;
+    }
+
+    /// <summary>
     /// Initializes a new instance of the <see cref="RawQuery"/> class from an interpolated SQL string.
     /// </summary>
     /// <param name="sql">The formattable SQL string containing parameter placeholders and values.</param>
+    /// <exception cref="ArgumentNullException"><paramref name="sql"/> is <see langword="null"/>.</exception>
+    /// <exception cref="FormatException"><paramref name="sql"/> contains malformed or out-of-range format placeholders.</exception>
     /// <example>
     /// <code>
     /// int minAge = 18;
@@ -50,9 +69,10 @@ public sealed record RawQuery : ISqlQuery
     /// </example>
     public RawQuery(FormattableString sql)
     {
-        RawSql = System.Text.RegularExpressions.Regex.Replace(sql.Format, @"\{(\d+)\}", "@p$1", System.Text.RegularExpressions.RegexOptions.None, TimeSpan.FromSeconds(2));
-        var dict = new Dictionary<string, object?>();
+        ArgumentNullException.ThrowIfNull(sql);
         var args = sql.GetArguments();
+        RawSql = RewriteFormattableFormat(sql.Format, args.Length);
+        var dict = new Dictionary<string, object?>(args.Length);
         for (int i = 0; i < args.Length; i++)
         {
             dict[$"@p{i}"] = args[i];
@@ -60,14 +80,80 @@ public sealed record RawQuery : ISqlQuery
         Parameters = dict;
     }
 
+    internal static string RewriteFormattableFormat(string format, int argCount)
+    {
+        var sb = new System.Text.StringBuilder(format.Length + (argCount * 2));
+        int len = format.Length;
+        int i = 0;
+        while (i < len)
+        {
+            char c = format[i];
+            if (c == '{')
+            {
+                if (i + 1 < len && format[i + 1] == '{')
+                {
+                    sb.Append('{');
+                    i += 2;
+                    continue;
+                }
+
+                int close = format.IndexOf('}', i + 1);
+                if (close < 0)
+                {
+                    throw new FormatException("Unclosed placeholder brace '{' in FormattableString SQL.");
+                }
+
+                int tokenEnd = close;
+                int colon = format.IndexOf(':', i + 1, close - i - 1);
+                int comma = format.IndexOf(',', i + 1, close - i - 1);
+                if (colon >= 0 && (comma < 0 || colon < comma))
+                {
+                    tokenEnd = colon;
+                }
+                else if (comma >= 0)
+                {
+                    tokenEnd = comma;
+                }
+
+                var indexSpan = format.AsSpan(i + 1, tokenEnd - i - 1).Trim();
+                if (!int.TryParse(indexSpan, System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out int argIndex) ||
+                    argIndex < 0 || argIndex >= argCount)
+                {
+                    throw new FormatException($"Invalid FormattableString argument index '{indexSpan.ToString()}' for {argCount} argument(s).");
+                }
+
+                sb.Append("@p").Append(argIndex.ToString(System.Globalization.CultureInfo.InvariantCulture));
+                i = close + 1;
+            }
+            else if (c == '}')
+            {
+                if (i + 1 < len && format[i + 1] == '}')
+                {
+                    sb.Append('}');
+                    i += 2;
+                    continue;
+                }
+
+                throw new FormatException("Unescaped closing brace '}' in FormattableString SQL.");
+            }
+            else
+            {
+                sb.Append(c);
+                i++;
+            }
+        }
+
+        return sb.ToString();
+    }
+
     /// <summary>
     /// Initializes a new instance of the <see cref="RawQuery"/> class from a SQL string and parameter collection.
     /// </summary>
     /// <param name="sql">The parameterized SQL string.</param>
     /// <param name="parameters">The parameter values container.</param>
-    /// <exception cref="ArgumentException"><paramref name="sql"/> is empty or whitespace</exception>
-    /// <exception cref="InvalidOperationException">Entity column count does not match value count</exception>
-    /// <exception cref="NotSupportedException"><paramref name="parameters"/> uses reflection or an unsupported format</exception>
+    /// <exception cref="ArgumentException"><paramref name="sql"/> is empty or whitespace.</exception>
+    /// <exception cref="InvalidOperationException">Entity column count does not match value count.</exception>
+    /// <exception cref="NotSupportedException"><paramref name="parameters"/> uses reflection or an unsupported format.</exception>
     public RawQuery(string sql, object? parameters = null)
     {
         if (string.IsNullOrWhiteSpace(sql))
@@ -76,7 +162,7 @@ public sealed record RawQuery : ISqlQuery
         }
 
         RawSql = sql;
-        
+
         if (parameters == null)
         {
             Parameters = new Dictionary<string, object?>();
@@ -93,12 +179,12 @@ public sealed record RawQuery : ISqlQuery
         {
             var cols = sqlEntity.GetColumnNames();
             var vals = sqlEntity.GetValues();
-            
+
             if (cols.Length != vals.Length)
             {
                 throw new InvalidOperationException($"Entity metadata mismatch: GetColumnNames() returned {cols.Length} items, but GetValues() returned {vals.Length}. They must match.");
             }
-            
+
             var map = new Dictionary<string, object?>(cols.Length);
             for (int i = 0; i < cols.Length; i++)
             {

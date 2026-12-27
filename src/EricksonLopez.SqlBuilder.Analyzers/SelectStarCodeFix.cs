@@ -46,13 +46,13 @@ public class SelectStarCodeFix : CodeFixProvider
         }
     }
 
-    private async Task<Document> ReplaceStarLiteralAsync(Document document, LiteralExpressionSyntax literal, CancellationToken cancellationToken)
+    private static async Task<Document> ReplaceStarLiteralAsync(Document document, LiteralExpressionSyntax literal, CancellationToken cancellationToken)
     {
         var root = (await document.GetSyntaxRootAsync(cancellationToken).ConfigureAwait(false))!;
         var newLiteral = SyntaxFactory.LiteralExpression(
             SyntaxKind.StringLiteralExpression,
             SyntaxFactory.Literal(literal.Token.ValueText.Replace("*", "id")));
-        
+
         var newRoot = root.ReplaceNode(literal, newLiteral);
         return document.WithSyntaxRoot(newRoot);
     }

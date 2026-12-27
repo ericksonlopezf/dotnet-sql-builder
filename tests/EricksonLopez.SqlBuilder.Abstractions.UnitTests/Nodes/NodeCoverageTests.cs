@@ -175,7 +175,7 @@ public class NodeCoverageTests
         subqueryFrom.Accept(_visitor);
         _visitor.Received(1).Visit(subqueryFrom);
 
-        var unnest = new UnnestNode(new object?[] { 1, 2, 3 }, "u");
+        var unnest = new UnnestNode(new object[] { 1, 2, 3 }, "u");
         unnest.Arrays.Should().Equal(1, 2, 3);
         unnest.Alias.Should().Be("u");
         unnest.ContributeToFingerprint(_fingerprinter);

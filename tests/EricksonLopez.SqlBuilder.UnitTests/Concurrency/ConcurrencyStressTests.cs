@@ -46,7 +46,7 @@ public class ConcurrencyStressTests
         });
 
         results.Count.Should().Be(degreeOfParallelism * iterationsPerThread);
-        
+
         // Every single compiled result across all threads must be 100% identical
         var first = results.First();
         foreach (var r in results)
@@ -57,7 +57,7 @@ public class ConcurrencyStressTests
     }
 
     [Fact]
-    public void ConcurrentSubqueryAndCteComposition_NoCrossTalkBetweenThreads()
+    public void Compile_ConcurrentSubqueryAndCteComposition_HasNoCrossTalk()
     {
         const int threadCount = 64;
         var errors = new ConcurrentBag<Exception>();

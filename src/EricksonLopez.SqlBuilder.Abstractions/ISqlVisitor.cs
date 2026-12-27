@@ -126,13 +126,13 @@ public interface ISqlVisitor
     /// <summary>Visits a <see cref="CompositeCursorNode"/> representing a composite keyset cursor predicate.</summary>
     /// <param name="node">The composite cursor node to process.</param>
     void Visit(CompositeCursorNode node);
-    
+
     /// <summary>
     /// Extension point for processing unknown or custom nodes.
     /// </summary>
     /// <param name="node">The custom extension node to process.</param>
     void VisitExtension(SqlExtensionNode node);
-    
+
     /// <summary>
     /// Handles a node type that is not recognized by this visitor.
     /// </summary>

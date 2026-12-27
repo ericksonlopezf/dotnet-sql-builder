@@ -21,7 +21,7 @@ public class QueryImmutabilityTests
         // Act
         var q2 = q1.Select(u => u.Id);
         var q3 = q2.Where(u => u.Id == 1);
-        
+
         // Assert
         q1.Should().NotBeSameAs(q2);
         q2.Should().NotBeSameAs(q3);
@@ -35,7 +35,7 @@ public class QueryImmutabilityTests
 
         // Act
         var q2 = q1.Into("users");
-        
+
         // Assert
         q1.Should().NotBeSameAs(q2);
     }
@@ -48,7 +48,7 @@ public class QueryImmutabilityTests
 
         // Act
         var q2 = q1.Set(u => u.Username, "Test");
-        
+
         // Assert
         q1.Should().NotBeSameAs(q2);
     }
@@ -61,7 +61,7 @@ public class QueryImmutabilityTests
 
         // Act
         var q2 = q1.Where(u => u.Id == 1);
-        
+
         // Assert
         q1.Should().NotBeSameAs(q2);
     }

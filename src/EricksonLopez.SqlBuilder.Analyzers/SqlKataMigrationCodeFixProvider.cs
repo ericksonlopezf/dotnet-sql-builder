@@ -51,7 +51,7 @@ namespace EricksonLopez.SqlBuilder.Analyzers
                 diagnostic);
         }
 
-        private async Task<Document> MigrateToSqlBuilderAsync(Document document, ObjectCreationExpressionSyntax objectCreation, CancellationToken cancellationToken)
+        private static async Task<Document> MigrateToSqlBuilderAsync(Document document, ObjectCreationExpressionSyntax objectCreation, CancellationToken cancellationToken)
         {
             ExpressionSyntax replacement;
 
@@ -72,7 +72,7 @@ namespace EricksonLopez.SqlBuilder.Analyzers
                 // Check if it's new Query().From("Users")
                 var parentInvocation = objectCreation.Parent?.Parent as InvocationExpressionSyntax;
                 var memberAccess = objectCreation.Parent as MemberAccessExpressionSyntax;
-                
+
                 if (memberAccess?.Name.Identifier.Text == "From" && parentInvocation != null)
                 {
                     // It is new Query().From("Users")

@@ -13,7 +13,7 @@ public class ThenByTests
     private readonly MockSqlCompiler _compiler = new();
 
     [Fact]
-    public void ThenBy_ShouldCreateThenByNodeInAst()
+    public void ThenBy_ValidInput_ShouldCreateThenByNodeInAst()
     {
         var query = Sql.From<UserDto>()
             .OrderBy(u => u.LastName)

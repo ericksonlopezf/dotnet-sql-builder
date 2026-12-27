@@ -77,7 +77,7 @@ public sealed class AotConnectionExtensionsTests : IDisposable
     }
 
     [Fact]
-    public async Task AotQueryFirstOrDefaultAsync_ThrowsWhenQueryOrCompilerNull()
+    public async Task AotQueryFirstOrDefaultAsync_NullQueryOrCompiler_ThrowsArgumentNullException()
     {
         var mapper = Product.GetReaderParser();
         var query = Sql.From<Product>();
@@ -96,7 +96,7 @@ public sealed class AotConnectionExtensionsTests : IDisposable
     }
 
     [Fact]
-    public async Task AotQuerySingleAsync_ThrowsWhenQueryOrCompilerNull()
+    public async Task AotQuerySingleAsync_NullQueryOrCompiler_ThrowsArgumentNullException()
     {
         var mapper = Product.GetReaderParser();
         var query = Sql.From<Product>();
@@ -115,7 +115,7 @@ public sealed class AotConnectionExtensionsTests : IDisposable
     }
 
     [Fact]
-    public async Task AotExecuteAsync_ThrowsWhenQueryOrCompilerNull()
+    public async Task AotExecuteAsync_NullQueryOrCompiler_ThrowsArgumentNullException()
     {
         var query = Sql.Raw("UPDATE products SET stock = 10");
 
@@ -127,7 +127,7 @@ public sealed class AotConnectionExtensionsTests : IDisposable
     }
 
     [Fact]
-    public async Task AotQueryScalarAsync_ThrowsWhenQueryOrCompilerNull()
+    public async Task AotQueryScalarAsync_NullQueryOrCompiler_ThrowsArgumentNullException()
     {
         var query = Sql.Raw("SELECT 1");
 
@@ -191,7 +191,7 @@ public sealed class AotConnectionExtensionsTests : IDisposable
     }
 
     [Fact]
-    public async Task CustomTransactionAndTimeout_PropagateCorrectly()
+    public async Task Execute_CustomTransactionAndTimeout_PropagateToCommand()
     {
         using var tx = _connection.BeginTransaction();
         var query = Sql.From<Product>().Where(p => p.CategoryId == 1);

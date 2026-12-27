@@ -14,7 +14,7 @@ namespace EricksonLopez.SqlBuilder.Analyzers
     public sealed class SchemaValidator
     {
         private readonly HashSet<string> _knownTables = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-        
+
         /// <summary>
         /// Gets a value indicating whether schema validation is active.
         /// </summary>
@@ -29,14 +29,14 @@ namespace EricksonLopez.SqlBuilder.Analyzers
         {
             var validator = new SchemaValidator();
             var schemaFile = options.AdditionalFiles.FirstOrDefault(f => f.Path.EndsWith("sqlbuilder-schema.json", StringComparison.OrdinalIgnoreCase));
-            
+
             if (schemaFile != null)
             {
                 validator.IsActive = true;
                 // In a real implementation, parse JSON here and populate _knownTables and columns.
                 // For the base support (opt-in), we just activate the validator.
             }
-            
+
             return validator;
         }
 

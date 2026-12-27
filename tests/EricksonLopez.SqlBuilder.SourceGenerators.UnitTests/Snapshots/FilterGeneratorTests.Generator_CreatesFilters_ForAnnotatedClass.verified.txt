@@ -6,27 +6,60 @@ using EricksonLopez.SqlBuilder;
 
 namespace TestNamespace
 {
+    /// <summary>Provides strongly-typed query filter extension methods for <see cref="User"/>.</summary>
     [global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]
     public static partial class UserFilters
     {
+        /// <summary>Filters rows where Id equals the specified value.</summary>
+        /// <param name="query">The query to apply the equality predicate to.</param>
+        /// <param name="value">The value to compare against Id.</param>
+        /// <returns>A new <see cref="SelectQuery{User}"/> with the equality predicate applied.</returns>
         public static SelectQuery<User> WhereIdEq(this SelectQuery<User> query, int value)
             => query.Where((System.FormattableString)$"id = {value}");
+        /// <summary>Filters rows where Id does not equal the specified value.</summary>
+        /// <param name="query">The query to apply the inequality predicate to.</param>
+        /// <param name="value">The value to compare against Id.</param>
+        /// <returns>A new <see cref="SelectQuery{User}"/> with the inequality predicate applied.</returns>
         public static SelectQuery<User> WhereIdNotEq(this SelectQuery<User> query, int value)
             => query.Where((System.FormattableString)$"id != {value}");
+        /// <summary>Filters rows where Id is greater than the specified value.</summary>
+        /// <param name="query">The query to apply the greater-than predicate to.</param>
+        /// <param name="value">The lower-bound value (exclusive).</param>
+        /// <returns>A new <see cref="SelectQuery{User}"/> with the greater-than predicate applied.</returns>
         public static SelectQuery<User> WhereIdGt(this SelectQuery<User> query, int value)
             => query.Where((System.FormattableString)$"id > {value}");
+        /// <summary>Filters rows where Id is less than the specified value.</summary>
+        /// <param name="query">The query to apply the less-than predicate to.</param>
+        /// <param name="value">The upper-bound value (exclusive).</param>
+        /// <returns>A new <see cref="SelectQuery{User}"/> with the less-than predicate applied.</returns>
         public static SelectQuery<User> WhereIdLt(this SelectQuery<User> query, int value)
             => query.Where((System.FormattableString)$"id < {value}");
+        /// <summary>Filters rows where Name equals the specified value.</summary>
+        /// <param name="query">The query to apply the equality predicate to.</param>
+        /// <param name="value">The value to compare against Name.</param>
+        /// <returns>A new <see cref="SelectQuery{User}"/> with the equality predicate applied.</returns>
         public static SelectQuery<User> WhereNameEq(this SelectQuery<User> query, string value)
             => query.Where((System.FormattableString)$"name = {value}");
+        /// <summary>Filters rows where Name does not equal the specified value.</summary>
+        /// <param name="query">The query to apply the inequality predicate to.</param>
+        /// <param name="value">The value to compare against Name.</param>
+        /// <returns>A new <see cref="SelectQuery{User}"/> with the inequality predicate applied.</returns>
         public static SelectQuery<User> WhereNameNotEq(this SelectQuery<User> query, string value)
             => query.Where((System.FormattableString)$"name != {value}");
+        /// <summary>Filters rows where Name contains the specified substring.</summary>
+        /// <param name="query">The query to apply the substring predicate to.</param>
+        /// <param name="value">The substring to match within Name.</param>
+        /// <returns>A new <see cref="SelectQuery{User}"/> with the escaped LIKE predicate applied.</returns>
         public static SelectQuery<User> WhereNameContains(this SelectQuery<User> query, string value)
         {
             var escaped = value.Replace("\\", "\\\\").Replace("%", "\\%").Replace("_", "\\_");
             var pattern = "%" + escaped + "%";
             return query.Where((System.FormattableString)$"name LIKE {pattern} ESCAPE '\\' ");
         }
+        /// <summary>Filters rows where Name starts with the specified prefix.</summary>
+        /// <param name="query">The query to apply the prefix predicate to.</param>
+        /// <param name="value">The prefix to match on Name.</param>
+        /// <returns>A new <see cref="SelectQuery{User}"/> with the escaped prefix LIKE predicate applied.</returns>
         public static SelectQuery<User> WhereNameStartsWith(this SelectQuery<User> query, string value)
         {
             var escaped = value.Replace("\\", "\\\\").Replace("%", "\\%").Replace("_", "\\_");
@@ -35,16 +68,26 @@ namespace TestNamespace
         }
     }
 
+    /// <summary>Represents a strongly-typed filter DTO for <see cref="User"/>.</summary>
     [global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]
     public class UserFilter : EricksonLopez.SqlBuilder.Filters.ISqlFilter<User>
     {
+        /// <summary>Gets or sets the equality filter for Id.</summary>
         public int? IdEq { get; set; }
+        /// <summary>Gets or sets the greater-than filter for Id.</summary>
         public int? IdGt { get; set; }
+        /// <summary>Gets or sets the less-than filter for Id.</summary>
         public int? IdLt { get; set; }
+        /// <summary>Gets or sets the equality filter for Name.</summary>
         public string? NameEq { get; set; }
+        /// <summary>Gets or sets the substring filter for Name.</summary>
         public string? NameContains { get; set; }
+        /// <summary>Gets or sets the prefix filter for Name.</summary>
         public string? NameStartsWith { get; set; }
 
+        /// <summary>Applies all configured filters to the query.</summary>
+        /// <param name="query">The target query to apply configured filters to.</param>
+        /// <returns>A new <see cref="SelectQuery{User}"/> with all non-null filter criteria applied.</returns>
         public SelectQuery<User> Apply(SelectQuery<User> query)
         {
             if (IdEq != null) query = query.WhereIdEq(IdEq.Value);

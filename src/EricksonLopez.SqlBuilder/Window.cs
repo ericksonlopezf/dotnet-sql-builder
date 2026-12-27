@@ -37,8 +37,16 @@ public static class Window
     /// <typeparam name="T">The entity type.</typeparam>
     /// <param name="buckets">The number of buckets to split rows into.</param>
     /// <returns>A new <see cref="WindowBuilder{TEntity}"/> instance.</returns>
+    /// <exception cref="ArgumentOutOfRangeException"><paramref name="buckets"/> is less than or equal to zero.</exception>
     public static WindowBuilder<T> Ntile<T>(int buckets) where T : class, new()
-        => new("NTILE", columnName: buckets.ToString(System.Globalization.CultureInfo.InvariantCulture));
+    {
+        if (buckets <= 0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(buckets), "Bucket count must be greater than zero.");
+        }
+
+        return new("NTILE", columnName: buckets.ToString(System.Globalization.CultureInfo.InvariantCulture));
+    }
 
     /// <summary>Creates a LAG(column, offset) window function builder.</summary>
     /// <typeparam name="T">The entity type.</typeparam>
@@ -47,7 +55,7 @@ public static class Window
     /// <param name="offset">The row offset count.</param>
     /// <param name="defaultValue">The optional fallback value when offset is out of bounds.</param>
     /// <returns>A new <see cref="WindowBuilder{TEntity}"/> instance.</returns>
-    /// <exception cref="ArgumentException"><paramref name="column"/> is not a property access expression</exception>
+    /// <exception cref="ArgumentException"><paramref name="column"/> is not a property access expression.</exception>
     public static WindowBuilder<T> Lag<T, TCol>(Expression<Func<T, TCol>> column, int offset = 1, object? defaultValue = null) where T : class, new()
     {
         var colName = GetColName(column);
@@ -61,7 +69,7 @@ public static class Window
     /// <param name="offset">The row offset count.</param>
     /// <param name="defaultValue">The optional fallback value when offset is out of bounds.</param>
     /// <returns>A new <see cref="WindowBuilder{TEntity}"/> instance.</returns>
-    /// <exception cref="ArgumentException"><paramref name="column"/> is not a property access expression</exception>
+    /// <exception cref="ArgumentException"><paramref name="column"/> is not a property access expression.</exception>
     public static WindowBuilder<T> Lead<T, TCol>(Expression<Func<T, TCol>> column, int offset = 1, object? defaultValue = null) where T : class, new()
     {
         var colName = GetColName(column);
@@ -73,7 +81,7 @@ public static class Window
     /// <typeparam name="TCol">The type of the column.</typeparam>
     /// <param name="column">The expression selecting the column.</param>
     /// <returns>A new <see cref="WindowBuilder{TEntity}"/> instance.</returns>
-    /// <exception cref="ArgumentException"><paramref name="column"/> is not a property access expression</exception>
+    /// <exception cref="ArgumentException"><paramref name="column"/> is not a property access expression.</exception>
     public static WindowBuilder<T> Sum<T, TCol>(Expression<Func<T, TCol>> column) where T : class, new()
         => new("SUM", GetColName(column));
 
@@ -82,7 +90,7 @@ public static class Window
     /// <typeparam name="TCol">The type of the column.</typeparam>
     /// <param name="column">The expression selecting the column.</param>
     /// <returns>A new <see cref="WindowBuilder{TEntity}"/> instance.</returns>
-    /// <exception cref="ArgumentException"><paramref name="column"/> is not a property access expression</exception>
+    /// <exception cref="ArgumentException"><paramref name="column"/> is not a property access expression.</exception>
     public static WindowBuilder<T> Avg<T, TCol>(Expression<Func<T, TCol>> column) where T : class, new()
         => new("AVG", GetColName(column));
 
@@ -97,7 +105,7 @@ public static class Window
     /// <typeparam name="TCol">The type of the column.</typeparam>
     /// <param name="column">The expression selecting the column.</param>
     /// <returns>A new <see cref="WindowBuilder{TEntity}"/> instance.</returns>
-    /// <exception cref="ArgumentException"><paramref name="column"/> is not a property access expression</exception>
+    /// <exception cref="ArgumentException"><paramref name="column"/> is not a property access expression.</exception>
     public static WindowBuilder<T> Min<T, TCol>(Expression<Func<T, TCol>> column) where T : class, new()
         => new("MIN", GetColName(column));
 
@@ -106,7 +114,7 @@ public static class Window
     /// <typeparam name="TCol">The type of the column.</typeparam>
     /// <param name="column">The expression selecting the column.</param>
     /// <returns>A new <see cref="WindowBuilder{TEntity}"/> instance.</returns>
-    /// <exception cref="ArgumentException"><paramref name="column"/> is not a property access expression</exception>
+    /// <exception cref="ArgumentException"><paramref name="column"/> is not a property access expression.</exception>
     public static WindowBuilder<T> Max<T, TCol>(Expression<Func<T, TCol>> column) where T : class, new()
         => new("MAX", GetColName(column));
 
@@ -115,7 +123,7 @@ public static class Window
     /// <typeparam name="TCol">The type of the column.</typeparam>
     /// <param name="column">The expression selecting the column.</param>
     /// <returns>A new <see cref="WindowBuilder{TEntity}"/> instance.</returns>
-    /// <exception cref="ArgumentException"><paramref name="column"/> is not a property access expression</exception>
+    /// <exception cref="ArgumentException"><paramref name="column"/> is not a property access expression.</exception>
     public static WindowBuilder<T> FirstValue<T, TCol>(Expression<Func<T, TCol>> column) where T : class, new()
         => new("FIRST_VALUE", GetColName(column));
 
@@ -124,7 +132,7 @@ public static class Window
     /// <typeparam name="TCol">The type of the column.</typeparam>
     /// <param name="column">The expression selecting the column.</param>
     /// <returns>A new <see cref="WindowBuilder{TEntity}"/> instance.</returns>
-    /// <exception cref="ArgumentException"><paramref name="column"/> is not a property access expression</exception>
+    /// <exception cref="ArgumentException"><paramref name="column"/> is not a property access expression.</exception>
     public static WindowBuilder<T> LastValue<T, TCol>(Expression<Func<T, TCol>> column) where T : class, new()
         => new("LAST_VALUE", GetColName(column));
 
@@ -146,25 +154,33 @@ public static class Window
     /// <param name="column">The expression selecting the column.</param>
     /// <param name="n">The nth position index.</param>
     /// <returns>A new <see cref="WindowBuilder{TEntity}"/> instance.</returns>
-    /// <exception cref="ArgumentException"><paramref name="column"/> is not a property access expression</exception>
+    /// <exception cref="ArgumentException"><paramref name="column"/> is not a property access expression.</exception>
+    /// <exception cref="ArgumentOutOfRangeException"><paramref name="n"/> is less than or equal to zero.</exception>
     public static WindowBuilder<T> NthValue<T, TCol>(Expression<Func<T, TCol>> column, int n) where T : class, new()
-        => new("NTH_VALUE", $"{GetColName(column)}, {n.ToString(System.Globalization.CultureInfo.InvariantCulture)}");
+    {
+        if (n <= 0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(n), "The nth position index must be greater than zero.");
+        }
+
+        return new("NTH_VALUE", $"{GetColName(column)}, {n.ToString(System.Globalization.CultureInfo.InvariantCulture)}");
+    }
 
     /// <summary>Creates a STDDEV_SAMP(column) OVER window function builder.</summary>
     /// <typeparam name="T">The entity type.</typeparam>
     /// <typeparam name="TCol">The type of the column.</typeparam>
     /// <param name="column">The expression selecting the column.</param>
     /// <returns>A new <see cref="WindowBuilder{TEntity}"/> instance.</returns>
-    /// <exception cref="ArgumentException"><paramref name="column"/> is not a property access expression</exception>
+    /// <exception cref="ArgumentException"><paramref name="column"/> is not a property access expression.</exception>
     public static WindowBuilder<T> StdDev<T, TCol>(Expression<Func<T, TCol>> column) where T : class, new()
         => new("STDDEV_SAMP", GetColName(column));
 
-    /// <summary>Creates a VARIANCE(column) OVER window function builder.</summary>
+    /// <summary>Creates a VAR_SAMP(column) OVER window function builder.</summary>
     /// <typeparam name="T">The entity type.</typeparam>
     /// <typeparam name="TCol">The type of the column.</typeparam>
     /// <param name="column">The expression selecting the column.</param>
     /// <returns>A new <see cref="WindowBuilder{TEntity}"/> instance.</returns>
-    /// <exception cref="ArgumentException"><paramref name="column"/> is not a property access expression</exception>
+    /// <exception cref="ArgumentException"><paramref name="column"/> is not a property access expression.</exception>
     public static WindowBuilder<T> Variance<T, TCol>(Expression<Func<T, TCol>> column) where T : class, new()
         => new("VAR_SAMP", GetColName(column));
 

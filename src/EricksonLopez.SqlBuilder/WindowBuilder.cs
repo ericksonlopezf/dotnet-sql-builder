@@ -19,14 +19,14 @@ namespace EricksonLopez.SqlBuilder;
 /// // RANK() OVER (PARTITION BY dept ORDER BY salary DESC) AS rank
 /// var query = Sql.From&lt;Employee&gt;()
 ///     .Select(
-///         Window.Rank()
-///               .PartitionBy(e => e.Department)
-///               .OrderByDescending(e => e.Salary)
+///         Window.Rank&lt;Employee&gt;()
+///               .PartitionBy(e =&gt; e.Department)
+///               .OrderByDescending(e =&gt; e.Salary)
 ///               .As("rank"));
 ///
 /// // ROW_NUMBER() OVER (ORDER BY created_at) AS row_num
-/// var query = Sql.From&lt;Order&gt;()
-///     .Select(Window.RowNumber().OrderBy(o => o.CreatedAt).As("row_num"));
+/// var rowNumQuery = Sql.From&lt;Order&gt;()
+///     .Select(Window.RowNumber&lt;Order&gt;().OrderBy(o =&gt; o.CreatedAt).As("row_num"));
 ///
 /// // LAG(amount, 1) OVER (PARTITION BY customer_id ORDER BY order_date) AS prev_amount
 /// var query = Sql.From&lt;Order&gt;()
@@ -61,7 +61,7 @@ public sealed class WindowBuilder<TEntity> where TEntity : class, new()
     /// <typeparam name="TKey">The type of the partition key.</typeparam>
     /// <param name="columnSelector">The expression selecting the partition column.</param>
     /// <returns>The current <see cref="WindowBuilder{TEntity}"/> instance.</returns>
-    /// <exception cref="ArgumentException"><paramref name="columnSelector"/> is not a property access expression</exception>
+    /// <exception cref="ArgumentException"><paramref name="columnSelector"/> is not a property access expression.</exception>
     public WindowBuilder<TEntity> PartitionBy<TKey>(Expression<Func<TEntity, TKey>> columnSelector)
     {
         _partitionByColumns.Add(GetColumnName(columnSelector));
@@ -72,7 +72,7 @@ public sealed class WindowBuilder<TEntity> where TEntity : class, new()
     /// <typeparam name="TKey">The type of the order key.</typeparam>
     /// <param name="columnSelector">The expression selecting the order column.</param>
     /// <returns>The current <see cref="WindowBuilder{TEntity}"/> instance.</returns>
-    /// <exception cref="ArgumentException"><paramref name="columnSelector"/> is not a property access expression</exception>
+    /// <exception cref="ArgumentException"><paramref name="columnSelector"/> is not a property access expression.</exception>
     public WindowBuilder<TEntity> OrderBy<TKey>(Expression<Func<TEntity, TKey>> columnSelector)
     {
         _orderByColumns.Add(GetColumnName(columnSelector));
@@ -84,7 +84,7 @@ public sealed class WindowBuilder<TEntity> where TEntity : class, new()
     /// <typeparam name="TKey">The type of the order key.</typeparam>
     /// <param name="columnSelector">The expression selecting the order column.</param>
     /// <returns>The current <see cref="WindowBuilder{TEntity}"/> instance.</returns>
-    /// <exception cref="ArgumentException"><paramref name="columnSelector"/> is not a property access expression</exception>
+    /// <exception cref="ArgumentException"><paramref name="columnSelector"/> is not a property access expression.</exception>
     public WindowBuilder<TEntity> OrderByDescending<TKey>(Expression<Func<TEntity, TKey>> columnSelector)
     {
         _orderByColumns.Add(GetColumnName(columnSelector));
@@ -95,8 +95,10 @@ public sealed class WindowBuilder<TEntity> where TEntity : class, new()
     /// <summary>Adds a PARTITION BY column by raw column name (snake_case).</summary>
     /// <param name="columnName">The name of the partition column.</param>
     /// <returns>The current <see cref="WindowBuilder{TEntity}"/> instance.</returns>
+    /// <exception cref="ArgumentException"><paramref name="columnName"/> is null, empty, whitespace, or not a valid SQL identifier.</exception>
     public WindowBuilder<TEntity> PartitionBy(string columnName)
     {
+        SqlNamingHelper.ValidateIdentifier(columnName, nameof(columnName));
         _partitionByColumns.Add(columnName);
         return this;
     }
@@ -104,8 +106,10 @@ public sealed class WindowBuilder<TEntity> where TEntity : class, new()
     /// <summary>Adds an ORDER BY column (ascending) by raw column name.</summary>
     /// <param name="columnName">The name of the order column.</param>
     /// <returns>The current <see cref="WindowBuilder{TEntity}"/> instance.</returns>
+    /// <exception cref="ArgumentException"><paramref name="columnName"/> is null, empty, whitespace, or not a valid SQL identifier.</exception>
     public WindowBuilder<TEntity> OrderBy(string columnName)
     {
+        SqlNamingHelper.ValidateIdentifier(columnName, nameof(columnName));
         _orderByColumns.Add(columnName);
         _orderByDescending.Add(false);
         return this;
@@ -114,8 +118,10 @@ public sealed class WindowBuilder<TEntity> where TEntity : class, new()
     /// <summary>Adds an ORDER BY column (descending) by raw column name.</summary>
     /// <param name="columnName">The name of the order column.</param>
     /// <returns>The current <see cref="WindowBuilder{TEntity}"/> instance.</returns>
+    /// <exception cref="ArgumentException"><paramref name="columnName"/> is null, empty, whitespace, or not a valid SQL identifier.</exception>
     public WindowBuilder<TEntity> OrderByDescending(string columnName)
     {
+        SqlNamingHelper.ValidateIdentifier(columnName, nameof(columnName));
         _orderByColumns.Add(columnName);
         _orderByDescending.Add(true);
         return this;
@@ -156,11 +162,12 @@ public sealed class WindowBuilder<TEntity> where TEntity : class, new()
     /// </summary>
     /// <param name="alias">The AS alias name for this expression in the SELECT clause.</param>
     /// <returns>A <see cref="WindowFunctionNode"/> ready to pass into <c>.Select()</c>.</returns>
-    /// <exception cref="ArgumentException"><paramref name="alias"/> is null, empty, or whitespace</exception>
+    /// <exception cref="ArgumentException"><paramref name="alias"/> is null, empty, or whitespace.</exception>
     public WindowFunctionNode As(string alias)
     {
         if (string.IsNullOrWhiteSpace(alias))
             throw new ArgumentException("Alias cannot be null or empty.", nameof(alias));
+        SqlNamingHelper.ValidateIdentifier(alias, nameof(alias));
 
         return new WindowFunctionNode(
             _functionName,

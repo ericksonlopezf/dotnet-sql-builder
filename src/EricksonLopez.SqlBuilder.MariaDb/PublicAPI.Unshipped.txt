@@ -1,0 +1,19 @@
+#nullable enable
+EricksonLopez.SqlBuilder.MariaDb.MariaDbCompiler
+EricksonLopez.SqlBuilder.MariaDb.MariaDbCompiler.MariaDbCompiler() -> void
+EricksonLopez.SqlBuilder.MariaDb.MariaDbExtensions
+EricksonLopez.SqlBuilder.MariaDb.MariaDbRenderer
+EricksonLopez.SqlBuilder.MariaDb.MariaDbRenderer.MariaDbRenderer(EricksonLopez.SqlBuilder.Abstractions.ISqlCompiler! compiler) -> void
+override EricksonLopez.SqlBuilder.MariaDb.MariaDbCompiler.CreateAotRenderer() -> EricksonLopez.SqlBuilder.Builders.ISqlRenderer!
+override EricksonLopez.SqlBuilder.MariaDb.MariaDbCompiler.SupportsCapability(EricksonLopez.SqlBuilder.Abstractions.ProviderCapability capability) -> bool
+override EricksonLopez.SqlBuilder.MariaDb.MariaDbRenderer.RenderBulkInsert<T>(System.Collections.Generic.IEnumerable<T>! entities, System.Collections.Generic.List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>!>! rules, int batchSize) -> EricksonLopez.SqlBuilder.Builders.Bulk.Operations.BulkSqlResult!
+override EricksonLopez.SqlBuilder.MariaDb.MariaDbRenderer.RenderBulkInsertIgnore<T>(System.Collections.Generic.IEnumerable<T>! entities, System.Collections.Generic.List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>!>! rules, int batchSize) -> EricksonLopez.SqlBuilder.Builders.Bulk.Operations.BulkSqlResult!
+override EricksonLopez.SqlBuilder.MariaDb.MariaDbRenderer.RenderBulkMerge<T>(System.Collections.Generic.IEnumerable<T>! entities, System.Collections.Generic.List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>!>! rules, int batchSize) -> EricksonLopez.SqlBuilder.Builders.Bulk.Operations.BulkSqlResult!
+override EricksonLopez.SqlBuilder.MariaDb.MariaDbRenderer.RenderBulkUpdate<T>(System.Collections.Generic.IEnumerable<T>! entities, System.Collections.Generic.List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>!>! rules, int batchSize) -> EricksonLopez.SqlBuilder.Builders.Bulk.Operations.BulkSqlResult!
+override EricksonLopez.SqlBuilder.MariaDb.MariaDbRenderer.RenderBulkUpsert<T>(System.Collections.Generic.IEnumerable<T>! entities, System.Collections.Generic.List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>!>! rules, int batchSize) -> EricksonLopez.SqlBuilder.Builders.Bulk.Operations.BulkSqlResult!
+static EricksonLopez.SqlBuilder.MariaDb.MariaDbExtensions.BuildOnDuplicateKeyUpdate(params string![]! columns) -> string!
+static EricksonLopez.SqlBuilder.MariaDb.MariaDbExtensions.Page<T>(this EricksonLopez.SqlBuilder.SelectQuery<T!>! query, int pageNumber, int pageSize) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+static EricksonLopez.SqlBuilder.MariaDb.MariaDbExtensions.SelectJsonArrayAgg<T>(this EricksonLopez.SqlBuilder.SelectQuery<T!>! query, string! column, string! alias) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+static EricksonLopez.SqlBuilder.MariaDb.MariaDbExtensions.SelectJsonObjectAgg<T>(this EricksonLopez.SqlBuilder.SelectQuery<T!>! query, string! keyColumn, string! valueColumn, string! alias) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+static EricksonLopez.SqlBuilder.MariaDb.MariaDbExtensions.WhereFullText<T>(this EricksonLopez.SqlBuilder.SelectQuery<T!>! query, string! searchTerm, params string![]! columns) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+static EricksonLopez.SqlBuilder.MariaDb.MariaDbExtensions.WhereJsonExtract<T>(this EricksonLopez.SqlBuilder.SelectQuery<T!>! query, string! column, string! path, object! value) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!

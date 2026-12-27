@@ -13,11 +13,11 @@ public class CompilationContextTests
     {
         // Arrange
         var parameters = Substitute.For<IParameterManager>();
-        
+
         // Ensure pool is somewhat empty by renting one out, but not really needed 
         // if we just check the internal effect on a StringBuilder.
         var context = new CompilationContext(parameters);
-        
+
         // Keep reference to the builder
         var sqlBuilder = context.Sql;
         sqlBuilder.Append("something");

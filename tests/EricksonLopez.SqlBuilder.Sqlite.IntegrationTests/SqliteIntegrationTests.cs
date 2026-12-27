@@ -26,7 +26,7 @@ public class SqliteIntegrationTests : IAsyncLifetime
     {
         _connection = new SqliteConnection(ConnectionString);
         await _connection.OpenAsync();
-        
+
         await _connection.ExecuteAsync(@"
             CREATE TABLE users (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -57,7 +57,7 @@ public class SqliteIntegrationTests : IAsyncLifetime
     }
 
     [Fact]
-    public async Task ExhaustiveCrud_ShouldWorkPerfectly()
+    public async Task ExhaustiveCrud_AllOperations_ExecuteSuccessfully()
     {
         // 1. INSERT (Single)
         var user1 = ObjectMother.CreateUser(id: 1, name: "Alice");
@@ -68,7 +68,7 @@ public class SqliteIntegrationTests : IAsyncLifetime
 
         var insertedUser = (await _connection.QueryAsync<User>(Sql.From<User>().Select("*").Where(u => u.Username == "Alice"))).Single();
         insertedUser.Id.Should().BeGreaterThan(0);
-        
+
         // 2. INSERT BULK (Massive)
         var usersToInsert = new List<User>
         {
@@ -83,7 +83,7 @@ public class SqliteIntegrationTests : IAsyncLifetime
 
         var bulkInsertCount = await _connection.BulkInsertAsync(usersToInsert);
         // BulkInsertAsync returns count
-        
+
         // 3. SELECT (Distinct, Limits, Filtering)
         var selectQuery = Sql.From<User>()
                              .Select("id", "username", "first_name", "last_name", "email", "password_hash", "is_active", "email_verified", "created_at", "failed_login_attempts")
@@ -102,7 +102,7 @@ public class SqliteIntegrationTests : IAsyncLifetime
 
         var updatedUser = (await _connection.QueryAsync<User>(Sql.From<User>().Select("*").Where(u => u.Id == insertedUser.Id))).Single();
         updatedUser.FirstName.Should().Be("AliceUpdated");
-        
+
         // 5. UPDATE BULK (Massive)
         var bulkUpdateQuery = Sql.Update<User>()
             .Set(u => u.IsActive, false)
@@ -119,7 +119,7 @@ public class SqliteIntegrationTests : IAsyncLifetime
         var deleteBulkQuery = Sql.Delete<User>().Where(u => u.IsActive == false);
         var deleteBulkCount = await _connection.ExecuteAsync(deleteBulkQuery);
         deleteBulkCount.Should().Be(2);
-        
+
         // Verify remaining
         var remaining = (await _connection.QueryAsync<User>(Sql.From<User>().Select("*"))).ToList();
         remaining.Count.Should().Be(1); // Diana should be the only one left

@@ -67,17 +67,21 @@ internal class PostgreSqlVisitor : SqlCompilerVisitor
 
         var sjResult = Compiler.Compile(node.Subquery, Context.Parameters);
         Context.Sql.Append(sjResult.Sql);
-        Context.Sql.Append(") AS ").Append(Escape(node.Alias)).Append(" ");
+        Context.Sql.Append(") AS ").Append(Escape(node.Alias)).Append(' ');
         if (!string.IsNullOrEmpty(node.OnCondition))
         {
-            Context.Sql.Append("ON ").Append(node.OnCondition).Append(" ");
+            Context.Sql.Append("ON ").Append(node.OnCondition).Append(' ');
         }
         else if (node.ExpressionCondition != null)
         {
             Context.Sql.Append("ON ");
             var parser = new SqlExpressionVisitor(Context.Sql, Context.Parameters, null);
             parser.Parse(node.ExpressionCondition);
-            Context.Sql.Append(" ");
+            Context.Sql.Append(' ');
+        }
+        else if (joinType == JoinType.OuterApply)
+        {
+            Context.Sql.Append("ON TRUE ");
         }
     }
 
@@ -94,9 +98,9 @@ internal class PostgreSqlVisitor : SqlCompilerVisitor
         {
             Context.Sql.Append("NOT MATERIALIZED ");
         }
-        Context.Sql.Append("(");
+        Context.Sql.Append('(');
         var cteResult = Compiler.Compile(node.Query, Context.Parameters);
         Context.Sql.Append(cteResult.Sql);
-        Context.Sql.Append(")");
+        Context.Sql.Append(')');
     }
 }

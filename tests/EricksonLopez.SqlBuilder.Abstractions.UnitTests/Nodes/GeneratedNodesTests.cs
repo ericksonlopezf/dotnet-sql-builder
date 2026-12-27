@@ -4,13 +4,13 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Linq.Expressions;
 using System.Threading;
+using System.Threading.Tasks;
 using EricksonLopez.SqlBuilder.Abstractions;
 using EricksonLopez.SqlBuilder.Abstractions.Nodes;
 using NSubstitute;
-using static VerifyXunit.Verifier;
-using System.Threading.Tasks;
 using VerifyXunit;
 using Xunit;
+using static VerifyXunit.Verifier;
 
 namespace EricksonLopez.SqlBuilder.Abstractions.UnitTests.Nodes;
 

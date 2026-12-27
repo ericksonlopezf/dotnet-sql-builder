@@ -1,3209 +1,1598 @@
-# Public API Inventory
-
-This document contains the comprehensive public API inventory for the `EricksonLopez.SqlBuilder` ecosystem.
-Total catalogued public types across all 16 assemblies: **329** (206 production types, 123 testing/mocking types).
-
-### CountedPagedList`1
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.Pagination.CountedPagedList`1` |
-| **Namespace** | `EricksonLopez.Pagination` |
-| **Responsibility** | EricksonLopez.SqlBuilder.Dapper public component |
-| **Dependencies** | Core |
-| **Use Cases** | Query composition and execution |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### PagedList`1
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.Pagination.PagedList`1` |
-| **Namespace** | `EricksonLopez.Pagination` |
-| **Responsibility** | EricksonLopez.SqlBuilder.Dapper public component |
-| **Dependencies** | Core |
-| **Use Cases** | Query composition and execution |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### DbConcurrencyException
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Abstractions.DbConcurrencyException` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Abstractions` |
-| **Responsibility** | EricksonLopez.SqlBuilder.Abstractions public component |
-| **Dependencies** | Core |
-| **Use Cases** | Query composition and execution |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### SqlBuilderException
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Abstractions.Exceptions.SqlBuilderException` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Abstractions.Exceptions` |
-| **Responsibility** | EricksonLopez.SqlBuilder.Abstractions public component |
-| **Dependencies** | Core |
-| **Use Cases** | Query composition and execution |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### SqlSafetyException
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Abstractions.Exceptions.SqlSafetyException` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Abstractions.Exceptions` |
-| **Responsibility** | EricksonLopez.SqlBuilder.Abstractions public component |
-| **Dependencies** | Core |
-| **Use Cases** | Query composition and execution |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### SqlSyntaxException
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Abstractions.Exceptions.SqlSyntaxException` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Abstractions.Exceptions` |
-| **Responsibility** | EricksonLopez.SqlBuilder.Abstractions public component |
-| **Dependencies** | Core |
-| **Use Cases** | Query composition and execution |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### SqlValidationException
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Abstractions.Exceptions.SqlValidationException` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Abstractions.Exceptions` |
-| **Responsibility** | EricksonLopez.SqlBuilder.Abstractions public component |
-| **Dependencies** | Core |
-| **Use Cases** | Query composition and execution |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### IAstQuery
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Abstractions.IAstQuery` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Abstractions` |
-| **Responsibility** | Represents an immutable SQL query |
-| **Dependencies** | Core |
-| **Use Cases** | Query definition and compilation |
-| **Complexity Level** | Basic |
-| **Existing Example** | Yes (Level 01: QuickStart / Level 03: RealUseCases) |
-
-### IBulkSerializer`1
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Abstractions.IBulkSerializer`1` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Abstractions` |
-| **Responsibility** | EricksonLopez.SqlBuilder.Abstractions public component |
-| **Dependencies** | Core |
-| **Use Cases** | Query composition and execution |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### IDeleteFromBuilder`1
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Abstractions.IDeleteFromBuilder`1` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Abstractions` |
-| **Responsibility** | Abstraction contract |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 01: QuickStart / Level 05: Processing — Sql.Delete<T>) |
-
-### IDeleteWhereBuilder`1
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Abstractions.IDeleteWhereBuilder`1` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Abstractions` |
-| **Responsibility** | Abstraction contract |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 01: QuickStart / Level 05: Processing — Delete.Where) |
-
-### IParameterManager
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Abstractions.IParameterManager` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Abstractions` |
-| **Responsibility** | Abstraction contract |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 08: Customization — CustomParameterManager) |
-
-### IQueryFingerprinter
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Abstractions.IQueryFingerprinter` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Abstractions` |
-| **Responsibility** | EricksonLopez.SqlBuilder.Abstractions public component |
-| **Dependencies** | Core |
-| **Use Cases** | Query composition and execution |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### ISqlCompiler
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Abstractions.ISqlCompiler` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Abstractions` |
-| **Responsibility** | Transforms the AST into dialect-specific SQL |
-| **Dependencies** | Core |
-| **Use Cases** | Query compilation and translation |
-| **Complexity Level** | Advanced |
-| **Existing Example** | Yes (Level 01: QuickStart / Level 08: Customization — ISqlCompiler) |
-
-### ISqlNode
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Abstractions.ISqlNode` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Abstractions` |
-| **Responsibility** | Abstraction contract |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 08: Customization / Level 11: ComprehensiveApiCoverage) |
-
-### ISqlQuery
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Abstractions.ISqlQuery` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Abstractions` |
-| **Responsibility** | Represents an immutable SQL query |
-| **Dependencies** | Core |
-| **Use Cases** | Query definition and compilation |
-| **Complexity Level** | Basic |
-| **Existing Example** | Yes (Level 01: QuickStart / Level 09: Extensions — SqlResult) |
-
-### ISqlVisitor
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Abstractions.ISqlVisitor` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Abstractions` |
-| **Responsibility** | Abstraction contract |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 08: Customization / Level 11: ComprehensiveApiCoverage) |
-
-### ITypeHandler
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Abstractions.ITypeHandler` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Abstractions` |
-| **Responsibility** | Abstraction contract |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 02: FullConfiguration / Level 08: Customization — Custom TypeHandler) |
-
-### IUpdateSetBuilder`1
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Abstractions.IUpdateSetBuilder`1` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Abstractions` |
-| **Responsibility** | Abstraction contract |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 01: QuickStart / Level 06: ErrorHandling — Sql.Update<T>) |
-
-### IUpdateWhereBuilder`1
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Abstractions.IUpdateWhereBuilder`1` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Abstractions` |
-| **Responsibility** | Abstraction contract |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 01: QuickStart / Level 06: ErrorHandling — Update.Where) |
-
-### ColumnFlags
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Abstractions.Metadata.ColumnFlags` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Abstractions.Metadata` |
-| **Responsibility** | Entity metadata management |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Advanced |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### ColumnMetadata
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Abstractions.Metadata.ColumnMetadata` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Abstractions.Metadata` |
-| **Responsibility** | Entity metadata management |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Advanced |
-| **Existing Example** | Yes (Level 09: Extensions / Level 11: ComprehensiveApiCoverage) |
-
-### ColumnToken
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Abstractions.Metadata.ColumnToken` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Abstractions.Metadata` |
-| **Responsibility** | Entity metadata management |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Advanced |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### IStaticEntityMetadata`1
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Abstractions.Metadata.IStaticEntityMetadata`1` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Abstractions.Metadata` |
-| **Responsibility** | Entity metadata management |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Advanced |
-| **Existing Example** | Yes (Level 05: Processing / Level 11: ComprehensiveApiCoverage) |
-
-### SqlOperation
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Abstractions.Metadata.SqlOperation` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Abstractions.Metadata` |
-| **Responsibility** | Entity metadata management |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Advanced |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### CaseNode
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Abstractions.Nodes.CaseNode` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Abstractions.Nodes` |
-| **Responsibility** | EricksonLopez.SqlBuilder.Abstractions public component |
-| **Dependencies** | Core |
-| **Use Cases** | Query composition and execution |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### CaseWhenBranch
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Abstractions.Nodes.CaseWhenBranch` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Abstractions.Nodes` |
-| **Responsibility** | EricksonLopez.SqlBuilder.Abstractions public component |
-| **Dependencies** | Core |
-| **Use Cases** | Query composition and execution |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### CompositeCursorNode
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Abstractions.Nodes.CompositeCursorNode` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Abstractions.Nodes` |
-| **Responsibility** | EricksonLopez.SqlBuilder.Abstractions public component |
-| **Dependencies** | Core |
-| **Use Cases** | Query composition and execution |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### ConcurrencyTokenNode
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Abstractions.Nodes.ConcurrencyTokenNode` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Abstractions.Nodes` |
-| **Responsibility** | Core library component |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 06: ErrorHandling — WithConcurrencyToken) |
-
-### CteNode
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Abstractions.Nodes.CteNode` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Abstractions.Nodes` |
-| **Responsibility** | Core library component |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 03: RealUseCases / Level 10: EnterpriseArchitecture — With CTE) |
-
-### CursorKey
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Abstractions.Nodes.CursorKey` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Abstractions.Nodes` |
-| **Responsibility** | EricksonLopez.SqlBuilder.Abstractions public component |
-| **Dependencies** | Core |
-| **Use Cases** | Query composition and execution |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### DefaultValuesNode
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Abstractions.Nodes.DefaultValuesNode` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Abstractions.Nodes` |
-| **Responsibility** | Core library component |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 01: QuickStart / Level 11: ComprehensiveApiCoverage) |
-
-### DeleteNode
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Abstractions.Nodes.DeleteNode` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Abstractions.Nodes` |
-| **Responsibility** | Core library component |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 01: QuickStart / Level 05: Processing — Sql.Delete) |
-
-### DistinctOnNode
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Abstractions.Nodes.DistinctOnNode` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Abstractions.Nodes` |
-| **Responsibility** | Core library component |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 03: RealUseCases — Distinct) |
-
-### ExistsWhereNode
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Abstractions.Nodes.ExistsWhereNode` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Abstractions.Nodes` |
-| **Responsibility** | Core library component |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 04: AdvancedIntegration — WhereExists) |
-
-### ExpressionHavingNode
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Abstractions.Nodes.ExpressionHavingNode` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Abstractions.Nodes` |
-| **Responsibility** | Core library component |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 03: RealUseCases — Having) |
-
-### ExpressionMergeOnNode
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Abstractions.Nodes.ExpressionMergeOnNode` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Abstractions.Nodes` |
-| **Responsibility** | Core library component |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 03: RealUseCases — Merge) |
-
-### ExpressionSelectNode
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Abstractions.Nodes.ExpressionSelectNode` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Abstractions.Nodes` |
-| **Responsibility** | Core library component |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 01: QuickStart / Level 03: RealUseCases) |
-
-### ExpressionWhereNode
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Abstractions.Nodes.ExpressionWhereNode` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Abstractions.Nodes` |
-| **Responsibility** | Core library component |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 01: QuickStart / Level 03: RealUseCases) |
-
-### FromNode
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Abstractions.Nodes.FromNode` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Abstractions.Nodes` |
-| **Responsibility** | Core library component |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 01: QuickStart — Sql.From<T>) |
-
-### GroupByNode
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Abstractions.Nodes.GroupByNode` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Abstractions.Nodes` |
-| **Responsibility** | Core library component |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 03: RealUseCases — GroupBy) |
-
-### GroupByType
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Abstractions.Nodes.GroupByType` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Abstractions.Nodes` |
-| **Responsibility** | EricksonLopez.SqlBuilder.Abstractions public component |
-| **Dependencies** | Core |
-| **Use Cases** | Query composition and execution |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### InsertNode
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Abstractions.Nodes.InsertNode` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Abstractions.Nodes` |
-| **Responsibility** | Core library component |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 01: QuickStart / Level 05: Processing — Sql.Insert) |
-
-### InsertSelectNode
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Abstractions.Nodes.InsertSelectNode` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Abstractions.Nodes` |
-| **Responsibility** | EricksonLopez.SqlBuilder.Abstractions public component |
-| **Dependencies** | Core |
-| **Use Cases** | Query composition and execution |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### JoinNode
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Abstractions.Nodes.JoinNode` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Abstractions.Nodes` |
-| **Responsibility** | Core library component |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 04: AdvancedIntegration — Join) |
-
-### JoinType
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Abstractions.Nodes.JoinType` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Abstractions.Nodes` |
-| **Responsibility** | Options enumeration |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Basic |
-| **Existing Example** | Yes (Level 04: AdvancedIntegration — InnerJoin/LeftJoin) |
-
-### LimitOffsetNode
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Abstractions.Nodes.LimitOffsetNode` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Abstractions.Nodes` |
-| **Responsibility** | Core library component |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 01: QuickStart / Level 07: Scalability — Limit/Offset) |
-
-### MaterializationHint
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Abstractions.Nodes.MaterializationHint` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Abstractions.Nodes` |
-| **Responsibility** | EricksonLopez.SqlBuilder.Abstractions public component |
-| **Dependencies** | Core |
-| **Use Cases** | Query composition and execution |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### MergeNode
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Abstractions.Nodes.MergeNode` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Abstractions.Nodes` |
-| **Responsibility** | Core library component |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 03: RealUseCases — Merge) |
-
-### MergeUsingNode
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Abstractions.Nodes.MergeUsingNode` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Abstractions.Nodes` |
-| **Responsibility** | Core library component |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 03: RealUseCases — Merge Using) |
-
-### MergeWhenMatchedNode
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Abstractions.Nodes.MergeWhenMatchedNode` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Abstractions.Nodes` |
-| **Responsibility** | Core library component |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 03: RealUseCases — WhenMatched) |
-
-### MergeWhenNotMatchedNode
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Abstractions.Nodes.MergeWhenNotMatchedNode` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Abstractions.Nodes` |
-| **Responsibility** | Core library component |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 03: RealUseCases — WhenNotMatched) |
-
-### NullsPosition
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Abstractions.Nodes.NullsPosition` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Abstractions.Nodes` |
-| **Responsibility** | EricksonLopez.SqlBuilder.Abstractions public component |
-| **Dependencies** | Core |
-| **Use Cases** | Query composition and execution |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### OnConflictNode
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Abstractions.Nodes.OnConflictNode` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Abstractions.Nodes` |
-| **Responsibility** | Core library component |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 06: ErrorHandling / Level 11: ComprehensiveApiCoverage) |
-
-### OrderByNode
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Abstractions.Nodes.OrderByNode` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Abstractions.Nodes` |
-| **Responsibility** | Core library component |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 01: QuickStart / Level 07: Scalability — OrderBy) |
-
-### QueryAliasNode
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Abstractions.Nodes.QueryAliasNode` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Abstractions.Nodes` |
-| **Responsibility** | Core library component |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 04: AdvancedIntegration / Level 10: EnterpriseArchitecture) |
-
-### RawHavingNode
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Abstractions.Nodes.RawHavingNode` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Abstractions.Nodes` |
-| **Responsibility** | Core library component |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 03: RealUseCases — Having Raw) |
-
-### RawJoinNode
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Abstractions.Nodes.RawJoinNode` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Abstractions.Nodes` |
-| **Responsibility** | Core library component |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 04: AdvancedIntegration — Join Raw) |
-
-### RawMergeOnNode
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Abstractions.Nodes.RawMergeOnNode` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Abstractions.Nodes` |
-| **Responsibility** | Core library component |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 03: RealUseCases — Merge On Raw) |
-
-### RawOrderByNode
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Abstractions.Nodes.RawOrderByNode` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Abstractions.Nodes` |
-| **Responsibility** | Core library component |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 07: Scalability — OrderBy Raw) |
-
-### RawSelectNode
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Abstractions.Nodes.RawSelectNode` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Abstractions.Nodes` |
-| **Responsibility** | Core library component |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 09: Extensions — Sql.Raw) |
-
-### RawWhereNode
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Abstractions.Nodes.RawWhereNode` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Abstractions.Nodes` |
-| **Responsibility** | Core library component |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 09: Extensions — Where Raw) |
-
-### ReturningNode
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Abstractions.Nodes.ReturningNode` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Abstractions.Nodes` |
-| **Responsibility** | Core library component |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 06: ErrorHandling — Returning) |
-
-### ScalarSubquerySelectNode
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Abstractions.Nodes.ScalarSubquerySelectNode` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Abstractions.Nodes` |
-| **Responsibility** | EricksonLopez.SqlBuilder.Abstractions public component |
-| **Dependencies** | Core |
-| **Use Cases** | Query composition and execution |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### SelectNode
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Abstractions.Nodes.SelectNode` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Abstractions.Nodes` |
-| **Responsibility** | Core library component |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 01: QuickStart — Select) |
-
-### SetNode
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Abstractions.Nodes.SetNode` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Abstractions.Nodes` |
-| **Responsibility** | Core library component |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 01: QuickStart / Level 06: ErrorHandling — Set) |
-
-### SetOperationNode
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Abstractions.Nodes.SetOperationNode` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Abstractions.Nodes` |
-| **Responsibility** | Core library component |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 03: RealUseCases — Union/Intersect) |
-
-### SqlExtensionNode
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Abstractions.Nodes.SqlExtensionNode` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Abstractions.Nodes` |
-| **Responsibility** | Core library component |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 09: Extensions / Level 11: ComprehensiveApiCoverage) |
-
-### SubqueryFromNode
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Abstractions.Nodes.SubqueryFromNode` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Abstractions.Nodes` |
-| **Responsibility** | Core library component |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 04: AdvancedIntegration — From Subquery) |
-
-### SubqueryJoinNode
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Abstractions.Nodes.SubqueryJoinNode` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Abstractions.Nodes` |
-| **Responsibility** | Core library component |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 04: AdvancedIntegration — SubqueryJoin) |
-
-### ThenByNode
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Abstractions.Nodes.ThenByNode` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Abstractions.Nodes` |
-| **Responsibility** | Core library component |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 01: QuickStart / Level 07: Scalability — ThenBy) |
-
-### UnnestNode
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Abstractions.Nodes.UnnestNode` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Abstractions.Nodes` |
-| **Responsibility** | Core library component |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 04: AdvancedIntegration / Level 11: ComprehensiveApiCoverage) |
-
-### UpdateNode
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Abstractions.Nodes.UpdateNode` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Abstractions.Nodes` |
-| **Responsibility** | Core library component |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 01: QuickStart / Level 06: ErrorHandling — Sql.Update) |
-
-### ValuesNode
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Abstractions.Nodes.ValuesNode` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Abstractions.Nodes` |
-| **Responsibility** | Core library component |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 01: QuickStart / Level 05: Processing — Values) |
-
-### WindowFunctionNode
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowFunctionNode` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Abstractions.Nodes` |
-| **Responsibility** | Core library component |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 03: RealUseCases — Window Functions) |
-
-### WindowNode
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowNode` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Abstractions.Nodes` |
-| **Responsibility** | Core library component |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 03: RealUseCases — Window) |
-
-### WindowPageNode
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowPageNode` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Abstractions.Nodes` |
-| **Responsibility** | Core library component |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 07: Scalability — WindowPage) |
-
-### ProviderCapability
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Abstractions.ProviderCapability` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Abstractions` |
-| **Responsibility** | EricksonLopez.SqlBuilder.Abstractions public component |
-| **Dependencies** | Core |
-| **Use Cases** | Query composition and execution |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### RequiresCapabilityAttribute
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Abstractions.RequiresCapabilityAttribute` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Abstractions` |
-| **Responsibility** | EricksonLopez.SqlBuilder.Abstractions public component |
-| **Dependencies** | Core |
-| **Use Cases** | Query composition and execution |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### SqlResult
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Abstractions.SqlResult` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Abstractions` |
-| **Responsibility** | Core library component |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 01: QuickStart / Level 09: Extensions — Compiled Query) |
-
-### SqlVisitorBase
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Abstractions.SqlVisitorBase` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Abstractions` |
-| **Responsibility** | Core library component |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### BatchSizeExceedsMaxAnalyzer
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Analyzers.BatchSizeExceedsMaxAnalyzer` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Analyzers` |
-| **Responsibility** | Diagnostic analyzer detecting anti-patterns or optimization opportunities (BatchSizeExceedsMaxAnalyzer) |
-| **Dependencies** | Roslyn CodeAnalysis |
-| **Use Cases** | Compile-time code analysis and IDE diagnostics |
-| **Complexity Level** | Advanced |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### CartesianJoinAnalyzer
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Analyzers.CartesianJoinAnalyzer` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Analyzers` |
-| **Responsibility** | Diagnostic analyzer detecting anti-patterns or optimization opportunities (CartesianJoinAnalyzer) |
-| **Dependencies** | Roslyn CodeAnalysis |
-| **Use Cases** | Compile-time code analysis and IDE diagnostics |
-| **Complexity Level** | Advanced |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### DapperCompilerAnalyzer
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Analyzers.DapperCompilerAnalyzer` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Analyzers` |
-| **Responsibility** | Diagnostic analyzer detecting anti-patterns or optimization opportunities (DapperCompilerAnalyzer) |
-| **Dependencies** | Roslyn CodeAnalysis |
-| **Use Cases** | Compile-time code analysis and IDE diagnostics |
-| **Complexity Level** | Advanced |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### DeleteWithoutWhereAnalyzer
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Analyzers.DeleteWithoutWhereAnalyzer` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Analyzers` |
-| **Responsibility** | Diagnostic analyzer detecting anti-patterns or optimization opportunities (DeleteWithoutWhereAnalyzer) |
-| **Dependencies** | Roslyn CodeAnalysis |
-| **Use Cases** | Compile-time code analysis and IDE diagnostics |
-| **Complexity Level** | Advanced |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### DeleteWithoutWhereCodeFix
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Analyzers.DeleteWithoutWhereCodeFix` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Analyzers` |
-| **Responsibility** | Diagnostic analyzer detecting anti-patterns or optimization opportunities (DeleteWithoutWhereCodeFix) |
-| **Dependencies** | Roslyn CodeAnalysis |
-| **Use Cases** | Compile-time code analysis and IDE diagnostics |
-| **Complexity Level** | Advanced |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### DialectSpecificOverloadAnalyzer
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Analyzers.DialectSpecificOverloadAnalyzer` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Analyzers` |
-| **Responsibility** | Diagnostic analyzer detecting anti-patterns or optimization opportunities (DialectSpecificOverloadAnalyzer) |
-| **Dependencies** | Roslyn CodeAnalysis |
-| **Use Cases** | Compile-time code analysis and IDE diagnostics |
-| **Complexity Level** | Advanced |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### DynamicIdentifierAnalyzer
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Analyzers.DynamicIdentifierAnalyzer` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Analyzers` |
-| **Responsibility** | Diagnostic analyzer detecting anti-patterns or optimization opportunities (DynamicIdentifierAnalyzer) |
-| **Dependencies** | Roslyn CodeAnalysis |
-| **Use Cases** | Compile-time code analysis and IDE diagnostics |
-| **Complexity Level** | Advanced |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### JoinConditionAnalyzer
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Analyzers.JoinConditionAnalyzer` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Analyzers` |
-| **Responsibility** | Diagnostic analyzer detecting anti-patterns or optimization opportunities (JoinConditionAnalyzer) |
-| **Dependencies** | Roslyn CodeAnalysis |
-| **Use Cases** | Compile-time code analysis and IDE diagnostics |
-| **Complexity Level** | Advanced |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### LargeOffsetAnalyzer
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Analyzers.LargeOffsetAnalyzer` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Analyzers` |
-| **Responsibility** | Diagnostic analyzer detecting anti-patterns or optimization opportunities (LargeOffsetAnalyzer) |
-| **Dependencies** | Roslyn CodeAnalysis |
-| **Use Cases** | Compile-time code analysis and IDE diagnostics |
-| **Complexity Level** | Advanced |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### LikeWildcardAnalyzer
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Analyzers.LikeWildcardAnalyzer` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Analyzers` |
-| **Responsibility** | Diagnostic analyzer detecting anti-patterns or optimization opportunities (LikeWildcardAnalyzer) |
-| **Dependencies** | Roslyn CodeAnalysis |
-| **Use Cases** | Compile-time code analysis and IDE diagnostics |
-| **Complexity Level** | Advanced |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### MergeQueryAnalyzer
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Analyzers.MergeQueryAnalyzer` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Analyzers` |
-| **Responsibility** | Diagnostic analyzer detecting anti-patterns or optimization opportunities (MergeQueryAnalyzer) |
-| **Dependencies** | Roslyn CodeAnalysis |
-| **Use Cases** | Compile-time code analysis and IDE diagnostics |
-| **Complexity Level** | Advanced |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### MissingColumnAnalyzer
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Analyzers.MissingColumnAnalyzer` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Analyzers` |
-| **Responsibility** | Diagnostic analyzer detecting anti-patterns or optimization opportunities (MissingColumnAnalyzer) |
-| **Dependencies** | Roslyn CodeAnalysis |
-| **Use Cases** | Compile-time code analysis and IDE diagnostics |
-| **Complexity Level** | Advanced |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### MissingIndexAnalyzer
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Analyzers.MissingIndexAnalyzer` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Analyzers` |
-| **Responsibility** | Diagnostic analyzer detecting anti-patterns or optimization opportunities (MissingIndexAnalyzer) |
-| **Dependencies** | Roslyn CodeAnalysis |
-| **Use Cases** | Compile-time code analysis and IDE diagnostics |
-| **Complexity Level** | Advanced |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### MissingSourceGeneratorAnalyzer
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Analyzers.MissingSourceGeneratorAnalyzer` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Analyzers` |
-| **Responsibility** | Diagnostic analyzer detecting anti-patterns or optimization opportunities (MissingSourceGeneratorAnalyzer) |
-| **Dependencies** | Roslyn CodeAnalysis |
-| **Use Cases** | Compile-time code analysis and IDE diagnostics |
-| **Complexity Level** | Advanced |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### QueryPerformanceAnalyzer
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Analyzers.QueryPerformanceAnalyzer` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Analyzers` |
-| **Responsibility** | Diagnostic analyzer detecting anti-patterns or optimization opportunities (QueryPerformanceAnalyzer) |
-| **Dependencies** | Roslyn CodeAnalysis |
-| **Use Cases** | Compile-time code analysis and IDE diagnostics |
-| **Complexity Level** | Advanced |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### RawStringOverloadAnalyzer
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Analyzers.RawStringOverloadAnalyzer` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Analyzers` |
-| **Responsibility** | Diagnostic analyzer detecting anti-patterns or optimization opportunities (RawStringOverloadAnalyzer) |
-| **Dependencies** | Roslyn CodeAnalysis |
-| **Use Cases** | Compile-time code analysis and IDE diagnostics |
-| **Complexity Level** | Advanced |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### RedundantWhereAnalyzer
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Analyzers.RedundantWhereAnalyzer` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Analyzers` |
-| **Responsibility** | Diagnostic analyzer detecting anti-patterns or optimization opportunities (RedundantWhereAnalyzer) |
-| **Dependencies** | Roslyn CodeAnalysis |
-| **Use Cases** | Compile-time code analysis and IDE diagnostics |
-| **Complexity Level** | Advanced |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### RetryInsideTransactionAnalyzer
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Analyzers.RetryInsideTransactionAnalyzer` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Analyzers` |
-| **Responsibility** | Diagnostic analyzer detecting anti-patterns or optimization opportunities (RetryInsideTransactionAnalyzer) |
-| **Dependencies** | Roslyn CodeAnalysis |
-| **Use Cases** | Compile-time code analysis and IDE diagnostics |
-| **Complexity Level** | Advanced |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### SchemaValidator
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Analyzers.SchemaValidator` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Analyzers` |
-| **Responsibility** | Diagnostic analyzer detecting anti-patterns or optimization opportunities (SchemaValidator) |
-| **Dependencies** | Roslyn CodeAnalysis |
-| **Use Cases** | Compile-time code analysis and IDE diagnostics |
-| **Complexity Level** | Advanced |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### SelectStarAnalyzer
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Analyzers.SelectStarAnalyzer` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Analyzers` |
-| **Responsibility** | Diagnostic analyzer detecting anti-patterns or optimization opportunities (SelectStarAnalyzer) |
-| **Dependencies** | Roslyn CodeAnalysis |
-| **Use Cases** | Compile-time code analysis and IDE diagnostics |
-| **Complexity Level** | Advanced |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### SelectStarCodeFix
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Analyzers.SelectStarCodeFix` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Analyzers` |
-| **Responsibility** | Diagnostic analyzer detecting anti-patterns or optimization opportunities (SelectStarCodeFix) |
-| **Dependencies** | Roslyn CodeAnalysis |
-| **Use Cases** | Compile-time code analysis and IDE diagnostics |
-| **Complexity Level** | Advanced |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### SqlKataMigrationAnalyzer
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Analyzers.SqlKataMigrationAnalyzer` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Analyzers` |
-| **Responsibility** | Diagnostic analyzer detecting anti-patterns or optimization opportunities (SqlKataMigrationAnalyzer) |
-| **Dependencies** | Roslyn CodeAnalysis |
-| **Use Cases** | Compile-time code analysis and IDE diagnostics |
-| **Complexity Level** | Advanced |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### SqlKataMigrationCodeFixProvider
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Analyzers.SqlKataMigrationCodeFixProvider` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Analyzers` |
-| **Responsibility** | Diagnostic analyzer detecting anti-patterns or optimization opportunities (SqlKataMigrationCodeFixProvider) |
-| **Dependencies** | Roslyn CodeAnalysis |
-| **Use Cases** | Compile-time code analysis and IDE diagnostics |
-| **Complexity Level** | Advanced |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### SyncOnUiThreadAnalyzer
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Analyzers.SyncOnUiThreadAnalyzer` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Analyzers` |
-| **Responsibility** | Diagnostic analyzer detecting anti-patterns or optimization opportunities (SyncOnUiThreadAnalyzer) |
-| **Dependencies** | Roslyn CodeAnalysis |
-| **Use Cases** | Compile-time code analysis and IDE diagnostics |
-| **Complexity Level** | Advanced |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### TypeMapRegistrationAnalyzer
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Analyzers.TypeMapRegistrationAnalyzer` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Analyzers` |
-| **Responsibility** | Diagnostic analyzer detecting anti-patterns or optimization opportunities (TypeMapRegistrationAnalyzer) |
-| **Dependencies** | Roslyn CodeAnalysis |
-| **Use Cases** | Compile-time code analysis and IDE diagnostics |
-| **Complexity Level** | Advanced |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### UnsafeStringConcatenationAnalyzer
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Analyzers.UnsafeStringConcatenationAnalyzer` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Analyzers` |
-| **Responsibility** | Diagnostic analyzer detecting anti-patterns or optimization opportunities (UnsafeStringConcatenationAnalyzer) |
-| **Dependencies** | Roslyn CodeAnalysis |
-| **Use Cases** | Compile-time code analysis and IDE diagnostics |
-| **Complexity Level** | Advanced |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### UnsafeStringConcatenationCodeFix
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Analyzers.UnsafeStringConcatenationCodeFix` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Analyzers` |
-| **Responsibility** | Diagnostic analyzer detecting anti-patterns or optimization opportunities (UnsafeStringConcatenationCodeFix) |
-| **Dependencies** | Roslyn CodeAnalysis |
-| **Use Cases** | Compile-time code analysis and IDE diagnostics |
-| **Complexity Level** | Advanced |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### DatabaseGeneratedAttribute
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Annotations.DatabaseGeneratedAttribute` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Annotations` |
-| **Responsibility** | Atributo de metadatos |
-| **Dependencies** | Core |
-| **Use Cases** | Entity and column annotations |
-| **Complexity Level** | Advanced |
-| **Existing Example** | Yes (Level 02: FullConfiguration / Level 03: RealUseCases — [DatabaseGenerated]) |
-
-### GeneratedColumnAttribute
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Annotations.GeneratedColumnAttribute` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Annotations` |
-| **Responsibility** | Atributo de metadatos |
-| **Dependencies** | Core |
-| **Use Cases** | Entity and column annotations |
-| **Complexity Level** | Advanced |
-| **Existing Example** | Yes (Level 02: FullConfiguration — [GeneratedColumn]) |
-
-### IndexedAttribute
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Annotations.IndexedAttribute` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Annotations` |
-| **Responsibility** | Atributo de metadatos |
-| **Dependencies** | Core |
-| **Use Cases** | Entity and column annotations |
-| **Complexity Level** | Advanced |
-| **Existing Example** | Yes (Level 02: FullConfiguration — [Indexed]) |
-
-### ISqlEntity
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Annotations.ISqlEntity` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Annotations` |
-| **Responsibility** | Abstraction contract |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 02: FullConfiguration / Level 11: ComprehensiveApiCoverage) |
-
-### PostgreSqlCompositeTypeAttribute
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Annotations.PostgreSqlCompositeTypeAttribute` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Annotations` |
-| **Responsibility** | Atributo de metadatos |
-| **Dependencies** | Core |
-| **Use Cases** | Entity and column annotations |
-| **Complexity Level** | Advanced |
-| **Existing Example** | Yes (Level 09: Extensions / Level 11: ComprehensiveApiCoverage) |
-
-### PostgreSqlEnumAttribute
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Annotations.PostgreSqlEnumAttribute` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Annotations` |
-| **Responsibility** | Atributo de metadatos |
-| **Dependencies** | Core |
-| **Use Cases** | Entity and column annotations |
-| **Complexity Level** | Advanced |
-| **Existing Example** | Yes (Level 09: Extensions / Level 11: ComprehensiveApiCoverage) |
-
-### SqlEntityAttribute
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Annotations.SqlEntityAttribute` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Annotations` |
-| **Responsibility** | Atributo de metadatos |
-| **Dependencies** | Core |
-| **Use Cases** | Entity and column annotations |
-| **Complexity Level** | Advanced |
-| **Existing Example** | Yes (Level 01: QuickStart / Level 02: FullConfiguration — [SqlEntity]) |
-
-### AotConnectionExtensions
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Aot.AotConnectionExtensions` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Aot` |
-| **Responsibility** | Connection extension methods for zero-reflection Native AOT query execution |
-| **Dependencies** | Core, ADO.NET |
-| **Use Cases** | Ahead-Of-Time compiled database operations without Reflection.Emit |
-| **Complexity Level** | Advanced |
-| **Existing Example** | Yes (Level 05: Processing — QueryAotAsync / Level 11: ComprehensiveApiCoverage) |
-
-### AotQueryExecutor
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Aot.AotQueryExecutor` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Aot` |
-| **Responsibility** | Zero-reflection query executor orchestrating AOT reader delegates |
-| **Dependencies** | Core, ADO.NET |
-| **Use Cases** | Materializing entities under Native AOT publish profile |
-| **Complexity Level** | Advanced |
-| **Existing Example** | Yes (Level 05: Processing — QueryAotAsync / Level 11: ComprehensiveApiCoverage) |
-
-### AotSqlRendererBase
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.AotSqlRendererBase` |
-| **Namespace** | `EricksonLopez.SqlBuilder` |
-| **Responsibility** | Core library component |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 05: Processing / Level 11: ComprehensiveApiCoverage) |
-
-### BulkBuilder`1
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Builders.Bulk.BulkBuilder`1` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Builders.Bulk` |
-| **Responsibility** | Core library component |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 05: Processing / Level 11: ComprehensiveApiCoverage — Sql.BulkInsert) |
-
-### BulkInsertResult`1
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Builders.Bulk.BulkInsertResult`1` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Builders.Bulk` |
-| **Responsibility** | EricksonLopez.SqlBuilder.Abstractions public component |
-| **Dependencies** | Core |
-| **Use Cases** | Query composition and execution |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### BulkOptions
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Builders.Bulk.BulkOptions` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Builders.Bulk` |
-| **Responsibility** | EricksonLopez.SqlBuilder.Abstractions public component |
-| **Dependencies** | Core |
-| **Use Cases** | Query composition and execution |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### BulkSqlResult
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Builders.Bulk.Operations.BulkSqlResult` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Builders.Bulk.Operations` |
-| **Responsibility** | Core library component |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### IBulkOperation`1
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Builders.Bulk.Operations.IBulkOperation`1` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Builders.Bulk.Operations` |
-| **Responsibility** | Abstraction contract |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 05: Processing / Level 11: ComprehensiveApiCoverage) |
-
-### IEntitySource`1
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Builders.Bulk.Operations.IEntitySource`1` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Builders.Bulk.Operations` |
-| **Responsibility** | EricksonLopez.SqlBuilder.Abstractions public component |
-| **Dependencies** | Core |
-| **Use Cases** | Query composition and execution |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### CaseExpressionBuilder
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Builders.CaseExpressionBuilder` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Builders` |
-| **Responsibility** | EricksonLopez.SqlBuilder public component |
-| **Dependencies** | Core |
-| **Use Cases** | Query composition and execution |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### InsertBuilder`1
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Builders.Insert.InsertBuilder`1` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Builders.Insert` |
-| **Responsibility** | Core library component |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### ISqlRenderer
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Builders.ISqlRenderer` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Builders` |
-| **Responsibility** | Transforms the AST into dialect-specific SQL |
-| **Dependencies** | Core |
-| **Use Cases** | Query compilation and translation |
-| **Complexity Level** | Advanced |
-| **Existing Example** | Yes (Level 05: Processing / Level 11: ComprehensiveApiCoverage) |
-
-### UpdateBuilder`1
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Builders.Update.UpdateBuilder`1` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Builders.Update` |
-| **Responsibility** | Core library component |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### ColumnSelectionContext`1
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.ColumnSelection.ColumnSelectionContext`1` |
-| **Namespace** | `EricksonLopez.SqlBuilder.ColumnSelection` |
-| **Responsibility** | Core library component |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### ColumnSelectionEngine`1
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.ColumnSelection.ColumnSelectionEngine`1` |
-| **Namespace** | `EricksonLopez.SqlBuilder.ColumnSelection` |
-| **Responsibility** | Core library component |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### IColumnSelectionRule`1
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule`1` |
-| **Namespace** | `EricksonLopez.SqlBuilder.ColumnSelection` |
-| **Responsibility** | Abstraction contract |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### RulePhase
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.ColumnSelection.RulePhase` |
-| **Namespace** | `EricksonLopez.SqlBuilder.ColumnSelection` |
-| **Responsibility** | Options enumeration |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Basic |
-| **Existing Example** | Yes (Level 08: Customization / Level 11: ComprehensiveApiCoverage) |
-
-### ExceptColumnsRule`1
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.ColumnSelection.Rules.ExceptColumnsRule`1` |
-| **Namespace** | `EricksonLopez.SqlBuilder.ColumnSelection.Rules` |
-| **Responsibility** | Core library component |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 08: Customization / Level 11: ComprehensiveApiCoverage) |
-
-### ExcludeGeneratedRule`1
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.ColumnSelection.Rules.ExcludeGeneratedRule`1` |
-| **Namespace** | `EricksonLopez.SqlBuilder.ColumnSelection.Rules` |
-| **Responsibility** | Core library component |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### ExcludePrimaryKeysRule`1
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.ColumnSelection.Rules.ExcludePrimaryKeysRule`1` |
-| **Namespace** | `EricksonLopez.SqlBuilder.ColumnSelection.Rules` |
-| **Responsibility** | Core library component |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 08: Customization / Level 11: ComprehensiveApiCoverage) |
-
-### IgnoreNullsRule`1
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.ColumnSelection.Rules.IgnoreNullsRule`1` |
-| **Namespace** | `EricksonLopez.SqlBuilder.ColumnSelection.Rules` |
-| **Responsibility** | Core library component |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 08: Customization / Level 11: ComprehensiveApiCoverage) |
-
-### OnlyColumnsRule`1
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.ColumnSelection.Rules.OnlyColumnsRule`1` |
-| **Namespace** | `EricksonLopez.SqlBuilder.ColumnSelection.Rules` |
-| **Responsibility** | Core library component |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 08: Customization / Level 11: ComprehensiveApiCoverage) |
-
-### CursorPaginationExtensions
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.CursorPaginationExtensions` |
-| **Namespace** | `EricksonLopez.SqlBuilder` |
-| **Responsibility** | Utility extension methods |
-| **Dependencies** | Core |
-| **Use Cases** | Syntactic sugar and ease-of-use utilities |
-| **Complexity Level** | Basic |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### AotDapperExtensions
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Dapper.Aot.AotDapperExtensions` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Dapper.Aot` |
-| **Responsibility** | Dapper extension methods optimized for Native AOT execution |
-| **Dependencies** | Core, Dapper, Aot |
-| **Use Cases** | Dapper query materialization without reflection |
-| **Complexity Level** | Advanced |
-| **Existing Example** | Yes (Level 05: Processing / Level 11: ComprehensiveApiCoverage) |
-
-### BoundSelectQuery`1
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Dapper.BoundSelectQuery`1` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Dapper` |
-| **Responsibility** | Core library component |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 04: AdvancedIntegration / Level 11: ComprehensiveApiCoverage) |
-
-### ConnectionSqlExtensions
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Dapper.ConnectionSqlExtensions` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Dapper` |
-| **Responsibility** | Utility extension methods |
-| **Dependencies** | Dapper |
-| **Use Cases** | Syntactic sugar and ease-of-use utilities |
-| **Complexity Level** | Basic |
-| **Existing Example** | Yes (Level 01: QuickStart / Level 05: Processing — QueryAsync/ExecuteAsync) |
-
-### DapperConcurrencyExtensions
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Dapper.DapperConcurrencyExtensions` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Dapper` |
-| **Responsibility** | EricksonLopez.SqlBuilder.Dapper public component |
-| **Dependencies** | Core |
-| **Use Cases** | Query composition and execution |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### DapperExtensions
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Dapper.DapperExtensions` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Dapper` |
-| **Responsibility** | Utility extension methods |
-| **Dependencies** | Dapper |
-| **Use Cases** | Syntactic sugar and ease-of-use utilities |
-| **Complexity Level** | Basic |
-| **Existing Example** | Yes (Level 01: QuickStart / Level 08: Customization — RegisterTypeHandler) |
-
-### DapperMultiMappingExtensions
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Dapper.DapperMultiMappingExtensions` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Dapper` |
-| **Responsibility** | Utility extension methods |
-| **Dependencies** | Dapper |
-| **Use Cases** | Syntactic sugar and ease-of-use utilities |
-| **Complexity Level** | Basic |
-| **Existing Example** | Yes (Level 04: AdvancedIntegration / Level 11: ComprehensiveApiCoverage) |
-
-### DapperPaginationExtensions
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Dapper.DapperPaginationExtensions` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Dapper` |
-| **Responsibility** | Utility extension methods |
-| **Dependencies** | Dapper |
-| **Use Cases** | Syntactic sugar and ease-of-use utilities |
-| **Complexity Level** | Basic |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### IBulkStrategy
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Dapper.IBulkStrategy` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Dapper` |
-| **Responsibility** | Abstraction contract |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### JsonbTypeHandler`1
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Dapper.JsonbTypeHandler`1` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Dapper` |
-| **Responsibility** | Core library component |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 08: Customization — ITypeHandler/Json) |
-
-### PostgreSqlTypeHandlerRegistrar
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Dapper.PostgreSqlTypeHandlerRegistrar` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Dapper` |
-| **Responsibility** | Core library component |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### ISqlTransientErrorDetector
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Dapper.Resilience.ISqlTransientErrorDetector` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Dapper.Resilience` |
-| **Responsibility** | Abstraction contract |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 06: ErrorHandling — Transient Error Detection) |
-
-### MySqlTransientErrorDetector
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Dapper.Resilience.MySqlTransientErrorDetector` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Dapper.Resilience` |
-| **Responsibility** | Core library component |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 06: ErrorHandling / Level 11: ComprehensiveApiCoverage) |
-
-### PostgreSqlTransientErrorDetector
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Dapper.Resilience.PostgreSqlTransientErrorDetector` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Dapper.Resilience` |
-| **Responsibility** | Core library component |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 06: ErrorHandling / Level 11: ComprehensiveApiCoverage) |
-
-### SqlResilienceDefaults
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Dapper.Resilience.SqlResilienceDefaults` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Dapper.Resilience` |
-| **Responsibility** | Core library component |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 06: ErrorHandling — Retry Defaults) |
-
-### SqlResilienceExtensions
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Dapper.Resilience.SqlResilienceExtensions` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Dapper.Resilience` |
-| **Responsibility** | Utility extension methods |
-| **Dependencies** | Dapper |
-| **Use Cases** | Syntactic sugar and ease-of-use utilities |
-| **Complexity Level** | Basic |
-| **Existing Example** | Yes (Level 06: ErrorHandling — ExecuteWithRetryAsync) |
-
-### SqlServerTransientErrorDetector
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Dapper.Resilience.SqlServerTransientErrorDetector` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Dapper.Resilience` |
-| **Responsibility** | Core library component |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 06: ErrorHandling / Level 11: ComprehensiveApiCoverage) |
-
-### SqlBuilderConnectionContext
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Dapper.SqlBuilderConnectionContext` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Dapper` |
-| **Responsibility** | Core library component |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 06: ErrorHandling / Level 10: EnterpriseArchitecture) |
-
-### SqlBuilderDapperBulkExtensions
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Dapper.SqlBuilderDapperBulkExtensions` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Dapper` |
-| **Responsibility** | Utility extension methods |
-| **Dependencies** | Dapper |
-| **Use Cases** | Syntactic sugar and ease-of-use utilities |
-| **Complexity Level** | Basic |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### ISavepoint
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Dapper.UnitOfWork.ISavepoint` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Dapper.UnitOfWork` |
-| **Responsibility** | Abstraction contract |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 06: ErrorHandling / Level 10: EnterpriseArchitecture) |
-
-### IUnitOfWork
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Dapper.UnitOfWork.IUnitOfWork` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Dapper.UnitOfWork` |
-| **Responsibility** | Abstraction contract |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 06: ErrorHandling / Level 10: EnterpriseArchitecture — Transactions) |
-
-### UnitOfWorkExtensions
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Dapper.UnitOfWork.UnitOfWorkExtensions` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Dapper.UnitOfWork` |
-| **Responsibility** | Utility extension methods |
-| **Dependencies** | Dapper |
-| **Use Cases** | Syntactic sugar and ease-of-use utilities |
-| **Complexity Level** | Basic |
-| **Existing Example** | Yes (Level 06: ErrorHandling / Level 10: EnterpriseArchitecture) |
-
-### DeleteQuery`1
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.DeleteQuery`1` |
-| **Namespace** | `EricksonLopez.SqlBuilder` |
-| **Responsibility** | Core library component |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 01: QuickStart / Level 05: Processing — Sql.Delete<T>) |
-
-### DiffUpdateExtensions
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.DiffUpdateExtensions` |
-| **Namespace** | `EricksonLopez.SqlBuilder` |
-| **Responsibility** | Utility extension methods |
-| **Dependencies** | Core |
-| **Use Cases** | Syntactic sugar and ease-of-use utilities |
-| **Complexity Level** | Basic |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### DynamicSortingExtensions
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.DynamicSortingExtensions` |
-| **Namespace** | `EricksonLopez.SqlBuilder` |
-| **Responsibility** | Utility extension methods |
-| **Dependencies** | Core |
-| **Use Cases** | Syntactic sugar and ease-of-use utilities |
-| **Complexity Level** | Basic |
-| **Existing Example** | Yes (Level 07: Scalability — OrderByDynamic) |
-
-### FilterExtensions
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Filters.FilterExtensions` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Filters` |
-| **Responsibility** | Utility extension methods |
-| **Dependencies** | Core |
-| **Use Cases** | Syntactic sugar and ease-of-use utilities |
-| **Complexity Level** | Basic |
-| **Existing Example** | Yes (Level 08: Customization — WhereFilter / ISqlFilter<T>) |
-
-### ISqlFilter`1
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Filters.ISqlFilter`1` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Filters` |
-| **Responsibility** | Abstraction contract |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 08: Customization / Level 10: EnterpriseArchitecture — Specifications) |
-
-### InsertQuery`1
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.InsertQuery`1` |
-| **Namespace** | `EricksonLopez.SqlBuilder` |
-| **Responsibility** | Core library component |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 01: QuickStart / Level 02: FullConfiguration — Sql.Insert<T>) |
-
-### MariaDbCompiler
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.MariaDb.MariaDbCompiler` |
-| **Namespace** | `EricksonLopez.SqlBuilder.MariaDb` |
-| **Responsibility** | Transforms AST into MariaDB-specific SQL with backtick quoting |
-| **Dependencies** | Core, MariaDb |
-| **Use Cases** | MariaDB query compilation |
-| **Complexity Level** | Advanced |
-| **Existing Example** | Yes (Level 05: Processing / Level 11: ComprehensiveApiCoverage) |
-
-### MariaDbExtensions
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.MariaDb.MariaDbExtensions` |
-| **Namespace** | `EricksonLopez.SqlBuilder.MariaDb` |
-| **Responsibility** | Extension methods for MariaDB dialect features such as ON DUPLICATE KEY UPDATE |
-| **Dependencies** | Core, MariaDb |
-| **Use Cases** | MariaDB upsert and bulk query execution |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage — BuildOnDuplicateKeyUpdate) |
-
-### MariaDbRenderer
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.MariaDb.MariaDbRenderer` |
-| **Namespace** | `EricksonLopez.SqlBuilder.MariaDb` |
-| **Responsibility** | Low-level SQL rendering engine for MariaDB syntax |
-| **Dependencies** | Core, MariaDb |
-| **Use Cases** | SQL text rendering for MariaDB |
-| **Complexity Level** | Advanced |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### MergeQuery`1
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.MergeQuery`1` |
-| **Namespace** | `EricksonLopez.SqlBuilder` |
-| **Responsibility** | Core library component |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 03: RealUseCases — Merge) |
-
-### ColumnFlags
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Metadata.ColumnFlags` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Metadata` |
-| **Responsibility** | Entity metadata management |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Advanced |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### ColumnMetadata
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Metadata.ColumnMetadata` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Metadata` |
-| **Responsibility** | Entity metadata management |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Advanced |
-| **Existing Example** | Yes (Level 09: Extensions / Level 11: ComprehensiveApiCoverage) |
-
-### ColumnToken
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Metadata.ColumnToken` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Metadata` |
-| **Responsibility** | Entity metadata management |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Advanced |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### EntityMetadataResolver
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Metadata.EntityMetadataResolver` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Metadata` |
-| **Responsibility** | Entity metadata management |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Advanced |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### IEntityMetadata`1
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Metadata.IEntityMetadata`1` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Metadata` |
-| **Responsibility** | Entity metadata management |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Advanced |
-| **Existing Example** | Yes (Level 05: Processing / Level 11: ComprehensiveApiCoverage) |
-
-### IEntityMetadataProvider`1
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Metadata.IEntityMetadataProvider`1` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Metadata` |
-| **Responsibility** | Entity metadata management |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Advanced |
-| **Existing Example** | Yes (Level 05: Processing / Level 11: ComprehensiveApiCoverage) |
-
-### MySqlBatchStrategy
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.MySql.MySqlBatchStrategy` |
-| **Namespace** | `EricksonLopez.SqlBuilder.MySql` |
-| **Responsibility** | EricksonLopez.SqlBuilder.MySql public component |
-| **Dependencies** | Core |
-| **Use Cases** | Query composition and execution |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### MySqlBulkMergeStrategy
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.MySql.MySqlBulkMergeStrategy` |
-| **Namespace** | `EricksonLopez.SqlBuilder.MySql` |
-| **Responsibility** | EricksonLopez.SqlBuilder.MySql public component |
-| **Dependencies** | Core |
-| **Use Cases** | Query composition and execution |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### MySqlCompiler
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.MySql.MySqlCompiler` |
-| **Namespace** | `EricksonLopez.SqlBuilder.MySql` |
-| **Responsibility** | Transforms the AST into dialect-specific SQL |
-| **Dependencies** | Core |
-| **Use Cases** | Query compilation and translation |
-| **Complexity Level** | Advanced |
-| **Existing Example** | Yes (Level 10: EnterpriseArchitecture / Level 11: ComprehensiveApiCoverage) |
-
-### MySqlExtensions
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.MySql.MySqlExtensions` |
-| **Namespace** | `EricksonLopez.SqlBuilder.MySql` |
-| **Responsibility** | Utility extension methods |
-| **Dependencies** | Core |
-| **Use Cases** | Syntactic sugar and ease-of-use utilities |
-| **Complexity Level** | Basic |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### MySqlRenderer
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.MySql.MySqlRenderer` |
-| **Namespace** | `EricksonLopez.SqlBuilder.MySql` |
-| **Responsibility** | Transforms the AST into dialect-specific SQL |
-| **Dependencies** | Core |
-| **Use Cases** | Query compilation and translation |
-| **Complexity Level** | Advanced |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### SqlBuilderInstrumentation
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.OpenTelemetry.SqlBuilderInstrumentation` |
-| **Namespace** | `EricksonLopez.SqlBuilder.OpenTelemetry` |
-| **Responsibility** | OpenTelemetry instrumentation helper for query tracing and metrics |
-| **Dependencies** | Core, OpenTelemetry |
-| **Use Cases** | Distributed tracing and query performance telemetry |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 10: EnterpriseArchitecture / Level 11: ComprehensiveApiCoverage) |
-
-### OracleBulkCopyStrategy
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Oracle.OracleBulkCopyStrategy` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Oracle` |
-| **Responsibility** | EricksonLopez.SqlBuilder.Oracle public component |
-| **Dependencies** | Core |
-| **Use Cases** | Query composition and execution |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### OracleCompiler
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Oracle.OracleCompiler` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Oracle` |
-| **Responsibility** | Transforms the AST into dialect-specific SQL |
-| **Dependencies** | Core |
-| **Use Cases** | Query compilation and translation |
-| **Complexity Level** | Advanced |
-| **Existing Example** | Yes (Level 10: EnterpriseArchitecture / Level 11: ComprehensiveApiCoverage) |
-
-### OracleDialectVersion
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Oracle.OracleDialectVersion` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Oracle` |
-| **Responsibility** | EricksonLopez.SqlBuilder.Oracle public component |
-| **Dependencies** | Core |
-| **Use Cases** | Query composition and execution |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### OracleParameterManager
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Oracle.OracleParameterManager` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Oracle` |
-| **Responsibility** | Core library component |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage — OracleParameterManager) |
-
-### OracleRenderer
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Oracle.OracleRenderer` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Oracle` |
-| **Responsibility** | Transforms the AST into dialect-specific SQL |
-| **Dependencies** | Core |
-| **Use Cases** | Query compilation and translation |
-| **Complexity Level** | Advanced |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### SqlBuilderPaginationExtensions
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Pagination.SqlBuilderPaginationExtensions` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Pagination` |
-| **Responsibility** | Pagination extension methods bridging SqlBuilder with the Pagination library |
-| **Dependencies** | Core, EricksonLopez.Pagination |
-| **Use Cases** | Offset and cursor pagination calculation |
-| **Complexity Level** | Basic |
-| **Existing Example** | Yes (Level 07: Scalability / Level 11: ComprehensiveApiCoverage) |
-
-### PaginationExtensions
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.PaginationExtensions` |
-| **Namespace** | `EricksonLopez.SqlBuilder` |
-| **Responsibility** | Utility extension methods |
-| **Dependencies** | Core |
-| **Use Cases** | Syntactic sugar and ease-of-use utilities |
-| **Complexity Level** | Basic |
-| **Existing Example** | Yes (Level 03: RealUseCases / Level 07: Scalability — Paginate/ToPagedListAsync) |
-
-### Param
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Param` |
-| **Namespace** | `EricksonLopez.SqlBuilder` |
-| **Responsibility** | Core library component |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### BulkParameters
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.PostgreSql.BulkParameters` |
-| **Namespace** | `EricksonLopez.SqlBuilder.PostgreSql` |
-| **Responsibility** | Core library component |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 05: Processing / Level 11: ComprehensiveApiCoverage) |
-
-### BulkParameters`1
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.PostgreSql.BulkParameters`1` |
-| **Namespace** | `EricksonLopez.SqlBuilder.PostgreSql` |
-| **Responsibility** | Core library component |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 05: Processing / Level 11: ComprehensiveApiCoverage) |
-
-### CopyNode
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.PostgreSql.CopyNode` |
-| **Namespace** | `EricksonLopez.SqlBuilder.PostgreSql` |
-| **Responsibility** | Core library component |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 05: Processing / Level 11: ComprehensiveApiCoverage) |
-
-### CopyQuery`1
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.PostgreSql.CopyQuery`1` |
-| **Namespace** | `EricksonLopez.SqlBuilder.PostgreSql` |
-| **Responsibility** | Core library component |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 05: Processing / Level 11: ComprehensiveApiCoverage) |
-
-### NpgsqlBulkMergeStrategy
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.PostgreSql.NpgsqlBulkMergeStrategy` |
-| **Namespace** | `EricksonLopez.SqlBuilder.PostgreSql` |
-| **Responsibility** | EricksonLopez.SqlBuilder.PostgreSql public component |
-| **Dependencies** | Core |
-| **Use Cases** | Query composition and execution |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### NpgsqlCopyStrategy
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.PostgreSql.NpgsqlCopyStrategy` |
-| **Namespace** | `EricksonLopez.SqlBuilder.PostgreSql` |
-| **Responsibility** | EricksonLopez.SqlBuilder.PostgreSql public component |
-| **Dependencies** | Core |
-| **Use Cases** | Query composition and execution |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### PgSql
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.PostgreSql.PgSql` |
-| **Namespace** | `EricksonLopez.SqlBuilder.PostgreSql` |
-| **Responsibility** | Core library component |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 04: AdvancedIntegration / Level 11: ComprehensiveApiCoverage) |
-
-### PostgreSqlCompiler
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.PostgreSql.PostgreSqlCompiler` |
-| **Namespace** | `EricksonLopez.SqlBuilder.PostgreSql` |
-| **Responsibility** | Transforms the AST into dialect-specific SQL |
-| **Dependencies** | Core |
-| **Use Cases** | Query compilation and translation |
-| **Complexity Level** | Advanced |
-| **Existing Example** | Yes (Level 03: RealUseCases / Level 10: EnterpriseArchitecture) |
-
-### PostgreSqlDapperExtensions
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.PostgreSql.PostgreSqlDapperExtensions` |
-| **Namespace** | `EricksonLopez.SqlBuilder.PostgreSql` |
-| **Responsibility** | Utility extension methods |
-| **Dependencies** | Core |
-| **Use Cases** | Syntactic sugar and ease-of-use utilities |
-| **Complexity Level** | Basic |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### PostgreSqlExtensions
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.PostgreSql.PostgreSqlExtensions` |
-| **Namespace** | `EricksonLopez.SqlBuilder.PostgreSql` |
-| **Responsibility** | Utility extension methods |
-| **Dependencies** | Core |
-| **Use Cases** | Syntactic sugar and ease-of-use utilities |
-| **Complexity Level** | Basic |
-| **Existing Example** | Yes (Level 04: AdvancedIntegration / Level 11: ComprehensiveApiCoverage) |
-
-### PostgreSqlRenderer
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.PostgreSql.PostgreSqlRenderer` |
-| **Namespace** | `EricksonLopez.SqlBuilder.PostgreSql` |
-| **Responsibility** | Transforms the AST into dialect-specific SQL |
-| **Dependencies** | Core |
-| **Use Cases** | Query compilation and translation |
-| **Complexity Level** | Advanced |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### TransactionExtensions
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.PostgreSql.TransactionExtensions` |
-| **Namespace** | `EricksonLopez.SqlBuilder.PostgreSql` |
-| **Responsibility** | Utility extension methods |
-| **Dependencies** | Core |
-| **Use Cases** | Syntactic sugar and ease-of-use utilities |
-| **Complexity Level** | Basic |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### QueryContract
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.QueryContract` |
-| **Namespace** | `EricksonLopez.SqlBuilder` |
-| **Responsibility** | EricksonLopez.SqlBuilder public component |
-| **Dependencies** | Core |
-| **Use Cases** | Query composition and execution |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### QueryContractExtensions
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.QueryContractExtensions` |
-| **Namespace** | `EricksonLopez.SqlBuilder` |
-| **Responsibility** | EricksonLopez.SqlBuilder public component |
-| **Dependencies** | Core |
-| **Use Cases** | Query composition and execution |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### RawQuery
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.RawQuery` |
-| **Namespace** | `EricksonLopez.SqlBuilder` |
-| **Responsibility** | Represents an immutable SQL query |
-| **Dependencies** | Core |
-| **Use Cases** | Query definition and compilation |
-| **Complexity Level** | Basic |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### SelectQuery`1
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.SelectQuery`1` |
-| **Namespace** | `EricksonLopez.SqlBuilder` |
-| **Responsibility** | Core library component |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 01: QuickStart / Level 03: RealUseCases — Sql.From<T>) |
-
-### FilterGenerator
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.SourceGenerators.FilterGenerator` |
-| **Namespace** | `EricksonLopez.SqlBuilder.SourceGenerators` |
-| **Responsibility** | Source generator producing zero-reflection metadata and mappings (FilterGenerator) |
-| **Dependencies** | Roslyn CodeAnalysis |
-| **Use Cases** | Compile-time code generation for Native AOT |
-| **Complexity Level** | Advanced |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### MultiMapDescriptorGenerator
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.SourceGenerators.MultiMapDescriptorGenerator` |
-| **Namespace** | `EricksonLopez.SqlBuilder.SourceGenerators` |
-| **Responsibility** | Source generator producing zero-reflection metadata and mappings (MultiMapDescriptorGenerator) |
-| **Dependencies** | Roslyn CodeAnalysis |
-| **Use Cases** | Compile-time code generation for Native AOT |
-| **Complexity Level** | Advanced |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### SqlEntityGenerator
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.SourceGenerators.SqlEntityGenerator` |
-| **Namespace** | `EricksonLopez.SqlBuilder.SourceGenerators` |
-| **Responsibility** | Source generator producing zero-reflection metadata and mappings (SqlEntityGenerator) |
-| **Dependencies** | Roslyn CodeAnalysis |
-| **Use Cases** | Compile-time code generation for Native AOT |
-| **Complexity Level** | Advanced |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### Sql
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Sql` |
-| **Namespace** | `EricksonLopez.SqlBuilder` |
-| **Responsibility** | Core library component |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 01 to Level 11 — Static Entry Point) |
-
-### SqlBuilderDiagnostics
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.SqlBuilderDiagnostics` |
-| **Namespace** | `EricksonLopez.SqlBuilder` |
-| **Responsibility** | Core library component |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### SqlCompilerBase
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.SqlCompilerBase` |
-| **Namespace** | `EricksonLopez.SqlBuilder` |
-| **Responsibility** | Core library component |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 08: Customization / Level 11: ComprehensiveApiCoverage) |
-
-### SqlExpressionVisitor
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.SqlExpressionVisitor` |
-| **Namespace** | `EricksonLopez.SqlBuilder` |
-| **Responsibility** | Core library component |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 08: Customization / Level 11: ComprehensiveApiCoverage) |
-
-### SqliteCompiler
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Sqlite.SqliteCompiler` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Sqlite` |
-| **Responsibility** | Transforms the AST into dialect-specific SQL |
-| **Dependencies** | Core |
-| **Use Cases** | Query compilation and translation |
-| **Complexity Level** | Advanced |
-| **Existing Example** | Yes (Level 01 to Level 10 — Primary SQLite Engine) |
-
-### SqliteRenderer
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Sqlite.SqliteRenderer` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Sqlite` |
-| **Responsibility** | Transforms the AST into dialect-specific SQL |
-| **Dependencies** | Core |
-| **Use Cases** | Query compilation and translation |
-| **Complexity Level** | Advanced |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### SqlParameter
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.SqlParameter` |
-| **Namespace** | `EricksonLopez.SqlBuilder` |
-| **Responsibility** | Core library component |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 08: Customization / Level 09: Extensions) |
-
-### SqlQueryFingerprintExtensions
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.SqlQueryFingerprintExtensions` |
-| **Namespace** | `EricksonLopez.SqlBuilder` |
-| **Responsibility** | EricksonLopez.SqlBuilder public component |
-| **Dependencies** | Core |
-| **Use Cases** | Query composition and execution |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### SqlBulkCopyStrategy
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.SqlServer.SqlBulkCopyStrategy` |
-| **Namespace** | `EricksonLopez.SqlBuilder.SqlServer` |
-| **Responsibility** | EricksonLopez.SqlBuilder.SqlServer public component |
-| **Dependencies** | Core |
-| **Use Cases** | Query composition and execution |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### SqlBulkMergeStrategy
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.SqlServer.SqlBulkMergeStrategy` |
-| **Namespace** | `EricksonLopez.SqlBuilder.SqlServer` |
-| **Responsibility** | EricksonLopez.SqlBuilder.SqlServer public component |
-| **Dependencies** | Core |
-| **Use Cases** | Query composition and execution |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### SqlServerCompiler
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.SqlServer.SqlServerCompiler` |
-| **Namespace** | `EricksonLopez.SqlBuilder.SqlServer` |
-| **Responsibility** | Transforms the AST into dialect-specific SQL |
-| **Dependencies** | Core |
-| **Use Cases** | Query compilation and translation |
-| **Complexity Level** | Advanced |
-| **Existing Example** | Yes (Level 03: RealUseCases / Level 10: EnterpriseArchitecture) |
-
-### SqlServerRenderer
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.SqlServer.SqlServerRenderer` |
-| **Namespace** | `EricksonLopez.SqlBuilder.SqlServer` |
-| **Responsibility** | Transforms the AST into dialect-specific SQL |
-| **Dependencies** | Core |
-| **Use Cases** | Query compilation and translation |
-| **Complexity Level** | Advanced |
-| **Existing Example** | Yes (Level 05: Processing / Level 11: ComprehensiveApiCoverage) |
-
-### StrykerWorkarounds
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.StrykerWorkarounds` |
-| **Namespace** | `EricksonLopez.SqlBuilder` |
-| **Responsibility** | Core library component |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### CrudTestsBase`1
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Testing.Abstractions.CrudTestsBase`1` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Testing.Abstractions` |
-| **Responsibility** | Reusable base test harness verifying CRUD operations across database fixtures |
-| **Dependencies** | Testing, ADO.NET, Core |
-| **Use Cases** | Integration and compliance testing for database fixtures |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### CustomerBuilder
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Testing.DataBuilders.CustomerBuilder` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Testing.DataBuilders` |
-| **Responsibility** | Test data builder and object mother for domain entities |
-| **Dependencies** | Testing, ADO.NET, Core |
-| **Use Cases** | Creating standardized test fixtures and domain models |
-| **Complexity Level** | Basic |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### ObjectMother
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Testing.DataBuilders.ObjectMother` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Testing.DataBuilders` |
-| **Responsibility** | Test data builder and object mother for domain entities |
-| **Dependencies** | Testing, ADO.NET, Core |
-| **Use Cases** | Creating standardized test fixtures and domain models |
-| **Complexity Level** | Basic |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### OrderBuilder
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Testing.DataBuilders.OrderBuilder` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Testing.DataBuilders` |
-| **Responsibility** | Test data builder and object mother for domain entities |
-| **Dependencies** | Testing, ADO.NET, Core |
-| **Use Cases** | Creating standardized test fixtures and domain models |
-| **Complexity Level** | Basic |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### ProductBuilder
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Testing.DataBuilders.ProductBuilder` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Testing.DataBuilders` |
-| **Responsibility** | Test data builder and object mother for domain entities |
-| **Dependencies** | Testing, ADO.NET, Core |
-| **Use Cases** | Creating standardized test fixtures and domain models |
-| **Complexity Level** | Basic |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### TestEntity
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Testing.DataBuilders.TestEntity` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Testing.DataBuilders` |
-| **Responsibility** | Testing domain entity or utility for TestEntity |
-| **Dependencies** | Testing, ADO.NET, Core |
-| **Use Cases** | Test fixture domain entity |
-| **Complexity Level** | Basic |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### UserBuilder
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Testing.DataBuilders.UserBuilder` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Testing.DataBuilders` |
-| **Responsibility** | Test data builder and object mother for domain entities |
-| **Dependencies** | Testing, ADO.NET, Core |
-| **Use Cases** | Creating standardized test fixtures and domain models |
-| **Complexity Level** | Basic |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### DiagnosticActivityScope
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Testing.DiagnosticActivityScope` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Testing` |
-| **Responsibility** | Testing domain entity or utility for DiagnosticActivityScope |
-| **Dependencies** | Testing, ADO.NET, Core |
-| **Use Cases** | Test fixture domain entity |
-| **Complexity Level** | Basic |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### Address
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Testing.Domain.Address` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Testing.Domain` |
-| **Responsibility** | Testing domain entity or utility for Address |
-| **Dependencies** | Testing, ADO.NET, Core |
-| **Use Cases** | Test fixture domain entity |
-| **Complexity Level** | Basic |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### AuditLog
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Testing.Domain.AuditLog` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Testing.Domain` |
-| **Responsibility** | Testing domain entity or utility for AuditLog |
-| **Dependencies** | Testing, ADO.NET, Core |
-| **Use Cases** | Test fixture domain entity |
-| **Complexity Level** | Basic |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### Category
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Testing.Domain.Category` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Testing.Domain` |
-| **Responsibility** | Testing domain entity or utility for Category |
-| **Dependencies** | Testing, ADO.NET, Core |
-| **Use Cases** | Test fixture domain entity |
-| **Complexity Level** | Basic |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### CrudUser
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Testing.Domain.CrudUser` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Testing.Domain` |
-| **Responsibility** | Testing domain entity or utility for CrudUser |
-| **Dependencies** | Testing, ADO.NET, Core |
-| **Use Cases** | Test fixture domain entity |
-| **Complexity Level** | Basic |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### Customer
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Testing.Domain.Customer` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Testing.Domain` |
-| **Responsibility** | Testing domain entity or utility for Customer |
-| **Dependencies** | Testing, ADO.NET, Core |
-| **Use Cases** | Test fixture domain entity |
-| **Complexity Level** | Basic |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### Invoice
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Testing.Domain.Invoice` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Testing.Domain` |
-| **Responsibility** | Testing domain entity or utility for Invoice |
-| **Dependencies** | Testing, ADO.NET, Core |
-| **Use Cases** | Test fixture domain entity |
-| **Complexity Level** | Basic |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### OracleCrudUser
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Testing.Domain.OracleCrudUser` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Testing.Domain` |
-| **Responsibility** | Testing domain entity or utility for OracleCrudUser |
-| **Dependencies** | Testing, ADO.NET, Core |
-| **Use Cases** | Test fixture domain entity |
-| **Complexity Level** | Basic |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### Order
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Testing.Domain.Order` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Testing.Domain` |
-| **Responsibility** | Testing domain entity or utility for Order |
-| **Dependencies** | Testing, ADO.NET, Core |
-| **Use Cases** | Test fixture domain entity |
-| **Complexity Level** | Basic |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### OrderItem
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Testing.Domain.OrderItem` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Testing.Domain` |
-| **Responsibility** | Testing domain entity or utility for OrderItem |
-| **Dependencies** | Testing, ADO.NET, Core |
-| **Use Cases** | Test fixture domain entity |
-| **Complexity Level** | Basic |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### Payment
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Testing.Domain.Payment` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Testing.Domain` |
-| **Responsibility** | Testing domain entity or utility for Payment |
-| **Dependencies** | Testing, ADO.NET, Core |
-| **Use Cases** | Test fixture domain entity |
-| **Complexity Level** | Basic |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### Product
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Testing.Domain.Product` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Testing.Domain` |
-| **Responsibility** | Testing domain entity or utility for Product |
-| **Dependencies** | Testing, ADO.NET, Core |
-| **Use Cases** | Test fixture domain entity |
-| **Complexity Level** | Basic |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### Role
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Testing.Domain.Role` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Testing.Domain` |
-| **Responsibility** | Testing domain entity or utility for Role |
-| **Dependencies** | Testing, ADO.NET, Core |
-| **Use Cases** | Test fixture domain entity |
-| **Complexity Level** | Basic |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### TestUser
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Testing.Domain.TestUser` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Testing.Domain` |
-| **Responsibility** | Testing domain entity or utility for TestUser |
-| **Dependencies** | Testing, ADO.NET, Core |
-| **Use Cases** | Test fixture domain entity |
-| **Complexity Level** | Basic |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### User
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Testing.Domain.User` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Testing.Domain` |
-| **Responsibility** | Testing domain entity or utility for User |
-| **Dependencies** | Testing, ADO.NET, Core |
-| **Use Cases** | Test fixture domain entity |
-| **Complexity Level** | Basic |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### UserRole
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Testing.Domain.UserRole` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Testing.Domain` |
-| **Responsibility** | Testing domain entity or utility for UserRole |
-| **Dependencies** | Testing, ADO.NET, Core |
-| **Use Cases** | Test fixture domain entity |
-| **Complexity Level** | Basic |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### DummyEntity
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Testing.DummyEntity` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Testing` |
-| **Responsibility** | Testing domain entity or utility for DummyEntity |
-| **Dependencies** | Testing, ADO.NET, Core |
-| **Use Cases** | Test fixture domain entity |
-| **Complexity Level** | Basic |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### GoldenFileAssert
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Testing.GoldenFileAssert` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Testing` |
-| **Responsibility** | Assertion utilities for SQL equality, parameter matching, and golden file snapshots |
-| **Dependencies** | Testing, ADO.NET, Core |
-| **Use Cases** | Unit test assertions on generated SQL queries |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage — QueryAssert / SnapshotAssert) |
-
-### CrudTestsBase`1
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Testing.Infrastructure.CrudTestsBase`1` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Testing.Infrastructure` |
-| **Responsibility** | Reusable base test harness verifying CRUD operations across database fixtures |
-| **Dependencies** | Testing, ADO.NET, Core |
-| **Use Cases** | Integration and compliance testing for database fixtures |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### DatabaseFixture
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Testing.Infrastructure.DatabaseFixture` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Testing.Infrastructure` |
-| **Responsibility** | Database fixture lifecycle manager providing isolated test schemas and connections |
-| **Dependencies** | Testing, ADO.NET, Core |
-| **Use Cases** | Test lifecycle management across SQLite, SQL Server, PostgreSQL, MySQL, and Oracle |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### IntegrationTestBase
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Testing.Infrastructure.IntegrationTestBase` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Testing.Infrastructure` |
-| **Responsibility** | Database fixture lifecycle manager providing isolated test schemas and connections |
-| **Dependencies** | Testing, ADO.NET, Core |
-| **Use Cases** | Test lifecycle management across SQLite, SQL Server, PostgreSQL, MySQL, and Oracle |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### MySqlFixture
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Testing.Infrastructure.MySqlFixture` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Testing.Infrastructure` |
-| **Responsibility** | Database fixture lifecycle manager providing isolated test schemas and connections |
-| **Dependencies** | Testing, ADO.NET, Core |
-| **Use Cases** | Test lifecycle management across SQLite, SQL Server, PostgreSQL, MySQL, and Oracle |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### OracleBooleanHandler
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Testing.Infrastructure.OracleBooleanHandler` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Testing.Infrastructure` |
-| **Responsibility** | Testing domain entity or utility for OracleBooleanHandler |
-| **Dependencies** | Testing, ADO.NET, Core |
-| **Use Cases** | Test fixture domain entity |
-| **Complexity Level** | Basic |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### OracleFixture
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Testing.Infrastructure.OracleFixture` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Testing.Infrastructure` |
-| **Responsibility** | Database fixture lifecycle manager providing isolated test schemas and connections |
-| **Dependencies** | Testing, ADO.NET, Core |
-| **Use Cases** | Test lifecycle management across SQLite, SQL Server, PostgreSQL, MySQL, and Oracle |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### PostgreSqlFixture
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Testing.Infrastructure.PostgreSqlFixture` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Testing.Infrastructure` |
-| **Responsibility** | Database fixture lifecycle manager providing isolated test schemas and connections |
-| **Dependencies** | Testing, ADO.NET, Core |
-| **Use Cases** | Test lifecycle management across SQLite, SQL Server, PostgreSQL, MySQL, and Oracle |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### SqliteFixture
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Testing.Infrastructure.SqliteFixture` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Testing.Infrastructure` |
-| **Responsibility** | Database fixture lifecycle manager providing isolated test schemas and connections |
-| **Dependencies** | Testing, ADO.NET, Core |
-| **Use Cases** | Test lifecycle management across SQLite, SQL Server, PostgreSQL, MySQL, and Oracle |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### SqlServerFixture
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Testing.Infrastructure.SqlServerFixture` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Testing.Infrastructure` |
-| **Responsibility** | Database fixture lifecycle manager providing isolated test schemas and connections |
-| **Dependencies** | Testing, ADO.NET, Core |
-| **Use Cases** | Test lifecycle management across SQLite, SQL Server, PostgreSQL, MySQL, and Oracle |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### MockSqlCompiler
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Testing.MockSqlCompiler` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Testing` |
-| **Responsibility** | Testing domain entity or utility for MockSqlCompiler |
-| **Dependencies** | Testing, ADO.NET, Core |
-| **Use Cases** | Test fixture domain entity |
-| **Complexity Level** | Basic |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### QueryAssert
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Testing.QueryAssert` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Testing` |
-| **Responsibility** | Assertion utilities for SQL equality, parameter matching, and golden file snapshots |
-| **Dependencies** | Testing, ADO.NET, Core |
-| **Use Cases** | Unit test assertions on generated SQL queries |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage — QueryAssert / SnapshotAssert) |
-
-### QueryComparer
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Testing.QueryComparer` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Testing` |
-| **Responsibility** | AST and SQL structural comparison utility |
-| **Dependencies** | Testing, ADO.NET, Core |
-| **Use Cases** | Verifying AST equivalence during test execution |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### QueryComparerResult
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Testing.QueryComparerResult` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Testing` |
-| **Responsibility** | AST and SQL structural comparison utility |
-| **Dependencies** | Testing, ADO.NET, Core |
-| **Use Cases** | Verifying AST equivalence during test execution |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### QueryTestingExtensions
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Testing.QueryTestingExtensions` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Testing` |
-| **Responsibility** | Testing domain entity or utility for QueryTestingExtensions |
-| **Dependencies** | Testing, ADO.NET, Core |
-| **Use Cases** | Test fixture domain entity |
-| **Complexity Level** | Basic |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### StandardDataset
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Testing.Seeders.StandardDataset` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Testing.Seeders` |
-| **Responsibility** | Seed dataset generator creating realistic test records with deterministic RNG |
-| **Dependencies** | Testing, ADO.NET, Core |
-| **Use Cases** | Seeding benchmark and integration test databases |
-| **Complexity Level** | Basic |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### TestDataSeeder
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Testing.Seeders.TestDataSeeder` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Testing.Seeders` |
-| **Responsibility** | Seed dataset generator creating realistic test records with deterministic RNG |
-| **Dependencies** | Testing, ADO.NET, Core |
-| **Use Cases** | Seeding benchmark and integration test databases |
-| **Complexity Level** | Basic |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### SnapshotAssert
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Testing.SnapshotAssert` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Testing` |
-| **Responsibility** | Assertion utilities for SQL equality, parameter matching, and golden file snapshots |
-| **Dependencies** | Testing, ADO.NET, Core |
-| **Use Cases** | Unit test assertions on generated SQL queries |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage — QueryAssert / SnapshotAssert) |
-
-### ThreeColumnEntity
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Testing.ThreeColumnEntity` |
-| **Namespace** | `EricksonLopez.SqlBuilder.Testing` |
-| **Responsibility** | Testing domain entity or utility for ThreeColumnEntity |
-| **Dependencies** | Testing, ADO.NET, Core |
-| **Use Cases** | Test fixture domain entity |
-| **Complexity Level** | Basic |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### UpdateQuery`1
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.UpdateQuery`1` |
-| **Namespace** | `EricksonLopez.SqlBuilder` |
-| **Responsibility** | Core library component |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 01: QuickStart / Level 06: ErrorHandling — Sql.Update<T>) |
-
-### Window
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.Window` |
-| **Namespace** | `EricksonLopez.SqlBuilder` |
-| **Responsibility** | Core library component |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 11: ComprehensiveApiCoverage) |
-
-### WindowBuilder`1
-
-| Field | Description |
-|---|---|
-| **Name** | `EricksonLopez.SqlBuilder.WindowBuilder`1` |
-| **Namespace** | `EricksonLopez.SqlBuilder` |
-| **Responsibility** | Core library component |
-| **Dependencies** | Core |
-| **Use Cases** | General usage |
-| **Complexity Level** | Intermediate |
-| **Existing Example** | Yes (Level 03: RealUseCases — Window Functions) |
-
+# Public API Inventory — EricksonLopez.SqlBuilder
+
+Exhaustive AST-extracted public API inventory across all 16 `src/` packages (core, abstractions, 6 dialect compilers/renderers, AOT executors, Dapper, pagination, OpenTelemetry, testing harness, Roslyn analyzers, and incremental source generators).
+
+- **Total Catalogued Public Symbols**: 1576
+- **Source of Truth**: Extracted directly from `src/` C# syntax trees and XML documentation.
+- **Showcase Parity**: Every runtime, adapter, and testing contract is mapped 1:1 to `samples/EricksonLopez.SqlBuilder.Showcase/Levels/Level00_*.cs` through `Level11_*.cs` (`100.00%` AST method coverage); Roslyn analyzers and source generators are wired via `OutputItemType="Analyzer"`.
+
+| Package | Namespace | Name & Signature | Kind | Responsibility & Invariant | Dependencies | Use Cases | Complexity | Existing Example |
+|---|---|---|---|---|---|---|---|---|
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `public abstract class AotSqlRendererBase` | `Class` | Provides a base implementation for an AOT-compatible SQL renderer that generates SQL statements using pooled buffers (pool-rented, not allocation-free for SQL assembly) and zero-allocation data materialization for the IDataReader → T hot path. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level07_HighThroughputAndScalability.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `AotSqlRendererBase.Compiler : ISqlCompiler` | `Property` | Gets the SQL compiler that handles dialect-specific generation. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level07_HighThroughputAndScalability.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `AotSqlRendererBase(ISqlCompiler compiler)` | `Constructor` | Initializes a new instance of the class with the specified SQL compiler. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level07_HighThroughputAndScalability.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `AotSqlRendererBase.Escape(string identifier) -> string` | `Method` | Escapes the specified database identifier according to the current SQL dialect. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level07_HighThroughputAndScalability.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `AotSqlRendererBase.RenderInsert<T>(T entity, Span<bool> insertMask) -> SqlResult` | `Method` | Method in `EricksonLopez.SqlBuilder` preserving AST/dialect contract invariants. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level07_HighThroughputAndScalability.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `AotSqlRendererBase.RenderUpdate<T>(T entity, Span<bool> setMask, Span<bool> whereMask) -> SqlResult` | `Method` | Method in `EricksonLopez.SqlBuilder` preserving AST/dialect contract invariants. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level07_HighThroughputAndScalability.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `AotSqlRendererBase.RenderBulkInsert<T>( IEnumerable<T> entities, List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>> rules, int batchSize) -> BulkSqlResult` | `Method` | Method in `EricksonLopez.SqlBuilder` preserving AST/dialect contract invariants. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level05_ExecutionMechanicsAndBatching.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `AotSqlRendererBase.RenderBulkUpdate<T>( IEnumerable<T> entities, List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>> rules, int batchSize) -> BulkSqlResult` | `Method` | Method in `EricksonLopez.SqlBuilder` preserving AST/dialect contract invariants. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level07_HighThroughputAndScalability.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `AotSqlRendererBase.RenderBulkMerge<T>( IEnumerable<T> entities, List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>> rules, int batchSize) -> BulkSqlResult` | `Method` | Method in `EricksonLopez.SqlBuilder` preserving AST/dialect contract invariants. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level07_HighThroughputAndScalability.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `AotSqlRendererBase.RenderBulkUpsert<T>( IEnumerable<T> entities, List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>> rules, int batchSize) -> BulkSqlResult` | `Method` | Method in `EricksonLopez.SqlBuilder` preserving AST/dialect contract invariants. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level07_HighThroughputAndScalability.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `AotSqlRendererBase.RenderBulkInsertIgnore<T>( IEnumerable<T> entities, List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>> rules, int batchSize) -> BulkSqlResult` | `Method` | Method in `EricksonLopez.SqlBuilder` preserving AST/dialect contract invariants. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level07_HighThroughputAndScalability.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder.Builders.Bulk` | `public sealed class BulkBuilder<T>` | `Class` | Provides a fluent API for configuring and constructing highly optimized AOT-compatible bulk SQL operations. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level05_ExecutionMechanicsAndBatching.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder.Builders.Bulk` | `BulkBuilder<T>.WithBatchSize(int batchSize) -> BulkBuilder<T>` | `Method` | Configures the maximum number of entities to process in a single bulk batch. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level05_ExecutionMechanicsAndBatching.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder.Builders.Bulk` | `BulkBuilder<T>.IgnoreNulls() -> BulkBuilder<T>` | `Method` | Configures the bulk operation to exclude properties that have null values from the SQL statement. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level05_ExecutionMechanicsAndBatching.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder.Builders.Bulk` | `BulkBuilder<T>.Only(params int[] columns) -> BulkBuilder<T>` | `Method` | Configures the bulk operation to include only the specified columns. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level05_ExecutionMechanicsAndBatching.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder.Builders.Bulk` | `BulkBuilder<T>.ExcludeGenerated() -> BulkBuilder<T>` | `Method` | Configures the bulk operation to exclude database-generated columns (e.g., identity columns, computed columns). | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level05_ExecutionMechanicsAndBatching.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder.Builders.Bulk` | `BulkBuilder<T>.Insert() -> IBulkOperation<T>` | `Method` | Finalizes the configuration and creates a bulk INSERT operation. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level05_ExecutionMechanicsAndBatching.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder.Builders.Bulk` | `BulkBuilder<T>.Update() -> IBulkOperation<T>` | `Method` | Finalizes the configuration and creates a bulk UPDATE operation. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level05_ExecutionMechanicsAndBatching.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder.Builders.Bulk` | `BulkBuilder<T>.Merge() -> IBulkOperation<T>` | `Method` | Finalizes the configuration and creates a bulk MERGE operation. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level05_ExecutionMechanicsAndBatching.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder.Builders.Bulk` | `BulkBuilder<T>.Upsert() -> IBulkOperation<T>` | `Method` | Finalizes the configuration and creates a bulk UPSERT (insert or update) operation. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level05_ExecutionMechanicsAndBatching.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder.Builders.Bulk` | `BulkBuilder<T>.InsertIgnore() -> IBulkOperation<T>` | `Method` | Finalizes the configuration and creates a bulk INSERT IGNORE operation. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level05_ExecutionMechanicsAndBatching.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder.Builders` | `public sealed class CaseExpressionBuilder` | `Class` | Provides a fluent builder for constructing SQL CASE expressions. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder.Builders` | `CaseExpressionBuilder.When(string whenSql, params object?[] parameters) -> CaseExpressionBuilder` | `Method` | Adds a WHEN condition to the CASE expression. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder.Builders` | `CaseExpressionBuilder.Then(string thenSql, params object?[] parameters) -> CaseExpressionBuilder` | `Method` | Adds a THEN result to the preceding WHEN condition. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder.Builders` | `CaseExpressionBuilder.Else(string elseSql, params object?[] parameters) -> CaseExpressionBuilder` | `Method` | Sets the ELSE result of the CASE expression. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder.Builders` | `CaseExpressionBuilder.As(string alias) -> CaseExpressionBuilder` | `Method` | Sets the column alias for the CASE expression result (AS alias). | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder.Builders` | `CaseExpressionBuilder.Build() -> CaseNode` | `Method` | Builds and returns the AST node. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder.Builders` | `CaseExpressionBuilder.implicit operator CaseNode(CaseExpressionBuilder builder)` | `ConversionOperator` | Converts a instance to a . | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder.Builders.Insert` | `public class InsertBuilder<T>` | `Class` | Provides a builder for constructing AOT-compatible, single-entity INSERT queries dynamically based on entity metadata. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder.Builders.Insert` | `InsertBuilder<T>.Entity : T` | `Property` | Gets the entity instance being inserted. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Basic | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder.Builders.Insert` | `InsertBuilder<T>(T entity)` | `Constructor` | Initializes a new instance of the class using the specified entity. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Basic | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder.Builders.Insert` | `InsertBuilder<T>.AddRule(IColumnSelectionRule<T> rule) -> void` | `Method` | Adds a custom column selection rule to the insert operation. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder.Builders.Insert` | `InsertBuilder<T>.IgnoreNulls() -> InsertBuilder<T>` | `Method` | Configures the insert operation to exclude properties that have values. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder.Builders.Insert` | `InsertBuilder<T>.Only(params int[] columns) -> InsertBuilder<T>` | `Method` | Configures the insert operation to include only the specified columns. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder.Builders.Insert` | `InsertBuilder<T>.Except(params int[] columns) -> InsertBuilder<T>` | `Method` | Configures the insert operation to explicitly exclude the specified columns. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder.Builders.Insert` | `InsertBuilder<T>.Build(ISqlRenderer dialect) -> SqlResult` | `Method` | Finalizes the configuration and compiles the insert query using the specified renderer. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder.Builders.Update` | `public class UpdateBuilder<T>` | `Class` | Provides a builder for constructing AOT-compatible, single-entity UPDATE queries dynamically based on entity metadata. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder.Builders.Update` | `UpdateBuilder<T>.Entity : T` | `Property` | Gets the entity instance containing the updated state. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Basic | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder.Builders.Update` | `UpdateBuilder<T>(T entity)` | `Constructor` | Initializes a new instance of the class using the specified entity. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Basic | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder.Builders.Update` | `UpdateBuilder<T>.AddRule(IColumnSelectionRule<T> rule) -> void` | `Method` | Adds a custom column selection rule to the update operation. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder.Builders.Update` | `UpdateBuilder<T>.IgnoreNulls() -> UpdateBuilder<T>` | `Method` | Configures the update operation to exclude properties that have values. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder.Builders.Update` | `UpdateBuilder<T>.Only(params int[] columns) -> UpdateBuilder<T>` | `Method` | Configures the update operation to include only the specified columns in the SET clause. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder.Builders.Update` | `UpdateBuilder<T>.Except(params int[] columns) -> UpdateBuilder<T>` | `Method` | Configures the update operation to explicitly exclude the specified columns from the SET clause. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder.Builders.Update` | `UpdateBuilder<T>.Build(ISqlRenderer dialect) -> SqlResult` | `Method` | Finalizes the configuration and compiles the update query using the specified renderer. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder.ColumnSelection` | `public ref struct ColumnSelectionEngine<TEntity>` | `Struct` | Provides a high-performance, allocation-free engine for executing column selection rules. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level07_HighThroughputAndScalability.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder.ColumnSelection` | `ColumnSelectionEngine<TEntity>.SelectColumns( TEntity entity, SqlOperation operation, ReadOnlySpan<IColumnSelectionRule<TEntity>> rules, Span<bool> resultMask) -> void` | `StaticMethod` | Executes a set of column selection rules in phase order to determine the final bitmask of included columns. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level07_HighThroughputAndScalability.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder.ColumnSelection.Rules` | `public readonly struct ExceptColumnsRule<TEntity>` | `ReadOnlyStruct` | Represents a column selection rule that explicitly excludes specific columns from the SQL operation. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder.ColumnSelection.Rules` | `ExceptColumnsRule<TEntity>.Phase : RulePhase` | `Property` | Property in `EricksonLopez.SqlBuilder` preserving AST/dialect contract invariants. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Basic | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder.ColumnSelection.Rules` | `ExceptColumnsRule<TEntity>(int[] deniedIndexes)` | `Constructor` | Initializes a new instance of the struct. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Basic | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder.ColumnSelection.Rules` | `ExceptColumnsRule<TEntity>.Apply(ref ColumnSelectionContext<TEntity> context) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder` preserving AST/dialect contract invariants. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level03_RealWorldDomainScenarios.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder.ColumnSelection.Rules` | `public readonly struct ExcludeGeneratedRule<TEntity>` | `ReadOnlyStruct` | Represents a column selection rule that automatically excludes database-generated columns (such as identity or computed columns) from the SQL operation. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder.ColumnSelection.Rules` | `ExcludeGeneratedRule<TEntity>.Phase : RulePhase` | `Property` | Property in `EricksonLopez.SqlBuilder` preserving AST/dialect contract invariants. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Basic | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder.ColumnSelection.Rules` | `ExcludeGeneratedRule<TEntity>.Apply(ref ColumnSelectionContext<TEntity> context) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder` preserving AST/dialect contract invariants. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level07_HighThroughputAndScalability.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder.ColumnSelection.Rules` | `public readonly struct ExcludePrimaryKeysRule<TEntity>` | `ReadOnlyStruct` | Represents a column selection rule that automatically excludes primary key columns from the SQL operation. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder.ColumnSelection.Rules` | `ExcludePrimaryKeysRule<TEntity>.Phase : RulePhase` | `Property` | Property in `EricksonLopez.SqlBuilder` preserving AST/dialect contract invariants. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Basic | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder.ColumnSelection.Rules` | `ExcludePrimaryKeysRule<TEntity>.Apply(ref ColumnSelectionContext<TEntity> context) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder` preserving AST/dialect contract invariants. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level03_RealWorldDomainScenarios.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder.ColumnSelection.Rules` | `public readonly struct IgnoreNullsRule<TEntity>` | `ReadOnlyStruct` | Represents a column selection rule that dynamically excludes any columns whose underlying property value is . | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder.ColumnSelection.Rules` | `IgnoreNullsRule<TEntity>.Phase : RulePhase` | `Property` | Property in `EricksonLopez.SqlBuilder` preserving AST/dialect contract invariants. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Basic | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder.ColumnSelection.Rules` | `IgnoreNullsRule<TEntity>.Apply(ref ColumnSelectionContext<TEntity> context) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder` preserving AST/dialect contract invariants. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level03_RealWorldDomainScenarios.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder.ColumnSelection.Rules` | `public readonly struct OnlyColumnsRule<TEntity>` | `ReadOnlyStruct` | Represents a column selection rule that acts as a whitelist, excluding any columns not explicitly specified. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder.ColumnSelection.Rules` | `OnlyColumnsRule<TEntity>.Phase : RulePhase` | `Property` | Property in `EricksonLopez.SqlBuilder` preserving AST/dialect contract invariants. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Basic | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder.ColumnSelection.Rules` | `OnlyColumnsRule<TEntity>(int[] allowedIndexes)` | `Constructor` | Initializes a new instance of the struct. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Basic | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder.ColumnSelection.Rules` | `OnlyColumnsRule<TEntity>.Apply(ref ColumnSelectionContext<TEntity> context) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder` preserving AST/dialect contract invariants. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level03_RealWorldDomainScenarios.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `public static class CursorPaginationExtensions` | `Class` | Provides extension methods for implementing keyset (cursor-based) pagination. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level07_HighThroughputAndScalability.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `CursorPaginationExtensions.Seek<T>( this SelectQuery<T> query, Expression<Func<T, object>> column, object lastValue, bool ascending = true, int limit = 10) -> SelectQuery<T>` | `ExtensionMethod` | Applies cursor-based pagination (seek method) to the query using the specified column and reference value. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level07_HighThroughputAndScalability.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `public sealed record DeleteQuery<T>` | `Record` | Represents a DELETE query syntax tree builder for the specified entity type. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level06_FaultModelsAndErrorHandling.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `DeleteQuery<T>.Tag : string?` | `Property` | Gets the optional tag associated with this query for diagnostics or interception. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Basic | Yes (Levels/Level06_FaultModelsAndErrorHandling.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `DeleteQuery<T>.WithTag(string tag) -> DeleteQuery<T>` | `Method` | Creates a new with the specified diagnostic tag. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `DeleteQuery<T>.Nodes : System.Collections.Immutable.ImmutableArray<ISqlNode>` | `Property` | Gets the collection of nodes that compose the abstract syntax tree of this query. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level06_FaultModelsAndErrorHandling.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `DeleteQuery<T>.AddNode(ISqlNode node) -> DeleteQuery<T>` | `Method` | Appends the specified node to the query AST. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `DeleteQuery<T>.Build(ISqlCompiler compiler) -> SqlResult` | `Method` | Compiles the abstract syntax tree into an executable SQL string and its parameters. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level06_FaultModelsAndErrorHandling.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `DeleteQuery<T>.Delete(string? tableName = null) -> IDeleteFromBuilder<T>` | `Method` | Specifies the target table for the DELETE operation. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level06_FaultModelsAndErrorHandling.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `DeleteQuery<T>.Using(string tableName, string? alias = null) -> IDeleteFromBuilder<T>` | `Method` | Specifies an additional source table for the DELETE operation (USING clause). | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `DeleteQuery<T>.Using<TOther>(string? alias = null) -> IDeleteFromBuilder<T>` | `Method` | Specifies an additional strongly-typed source table for the DELETE operation (USING clause). | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `DeleteQuery<T>.Join(string tableName, string alias, string on) -> IDeleteFromBuilder<T>` | `Method` | Appends an INNER JOIN clause to the query. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `DeleteQuery<T>.Join<TOther>(System.Linq.Expressions.Expression<System.Func<T, TOther, bool>> onExpression) -> IDeleteFromBuilder<T>` | `Method` | Appends a strongly-typed INNER JOIN clause to the query based on a predicate. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `DeleteQuery<T>.Where(System.Linq.Expressions.Expression<System.Func<T, bool>> predicate) -> IDeleteWhereBuilder<T>` | `Method` | Appends a WHERE clause to filter the rows to delete using a predicate expression. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level06_FaultModelsAndErrorHandling.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `DeleteQuery<T>.Where(FormattableString condition) -> IDeleteWhereBuilder<T>` | `Method` | Appends a raw SQL WHERE clause to filter the rows to delete. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level06_FaultModelsAndErrorHandling.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `DeleteQuery<T>.WhereAll() -> IDeleteWhereBuilder<T>` | `Method` | Explicitly indicates that the delete should apply to all rows without filtering. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level06_FaultModelsAndErrorHandling.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `DeleteQuery<T>.WhereExists(ISqlQuery subquery) -> IDeleteWhereBuilder<T>` | `Method` | Appends a WHERE EXISTS (subquery) condition to the DELETE statement. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `DeleteQuery<T>.WhereNotExists(ISqlQuery subquery) -> IDeleteWhereBuilder<T>` | `Method` | Appends a WHERE NOT EXISTS (subquery) condition to the DELETE statement. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `DeleteQuery<T>.And(System.Linq.Expressions.Expression<System.Func<T, bool>> predicate) -> IDeleteWhereBuilder<T>` | `Method` | Appends an AND logical condition to the current WHERE clause using a predicate expression. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level06_FaultModelsAndErrorHandling.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `DeleteQuery<T>.Or(System.Linq.Expressions.Expression<System.Func<T, bool>> predicate) -> IDeleteWhereBuilder<T>` | `Method` | Appends an OR logical condition to the current WHERE clause using a predicate expression. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `DeleteQuery<T>.Returning(params string[] columns) -> IDeleteWhereBuilder<T>` | `Method` | Specifies the columns to return from the deleted rows. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `DeleteQuery<T>.Returning<TResult>(System.Linq.Expressions.Expression<System.Func<T, TResult>> selector) -> IDeleteWhereBuilder<T>` | `Method` | Specifies the columns to return from the deleted rows using a predicate expression. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `public static class DiffUpdateExtensions` | `Class` | Provides extension methods for generating UPDATE statements based on entity state differences. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level03_RealWorldDomainScenarios.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `DiffUpdateExtensions.ApplyDiff<T>( this IUpdateSetBuilder<T> builder, T originalEntity, T currentEntity) -> IUpdateWhereBuilder<T>` | `ExtensionMethod` | Applies SET assignments to the UPDATE query by comparing the original and current state of the entity. Only properties that have changed will generate a SET assignment. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level03_RealWorldDomainScenarios.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `public static class DynamicSortingExtensions` | `Class` | Provides extension methods for applying dynamic sorting to queries using string-based column names. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `DynamicSortingExtensions.OrderByDynamic<T>(this SelectQuery<T> query, string sortBy, bool descending = false) -> SelectQuery<T>` | `ExtensionMethod` | Appends an ORDER BY clause to the query using a string-based column name or property name. Safely resolves the property to its database column name using the entity's metadata cache. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder.Filters` | `public static class FilterExtensions` | `Class` | Provides extension methods for applying instances to queries. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder.Filters` | `FilterExtensions.ApplyFilter<TEntity>(this SelectQuery<TEntity> query, ISqlFilter<TEntity>? filter) -> SelectQuery<TEntity>` | `ExtensionMethod` | Applies the specified filter to the query. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder.Filters` | `FilterExtensions.ApplyFilters<TEntity>(this SelectQuery<TEntity> query, params ISqlFilter<TEntity>[] filters) -> SelectQuery<TEntity>` | `ExtensionMethod` | Applies a collection of filters sequentially to the query. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder.Filters` | `public interface ISqlFilter<TEntity>` | `Interface` | Defines a contract for applying modular, reusable filtering logic to a . | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder.Filters` | `ISqlFilter<TEntity>.Apply(SelectQuery<TEntity> query) -> SelectQuery<TEntity>` | `Method` | Applies the filtering logic to the specified query. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `public sealed record InsertQuery<T>` | `Record` | Represents an INSERT query syntax tree builder for the specified entity type. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level01_QuickStart.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `InsertQuery<T>.Tag : string?` | `Property` | Gets the optional tag associated with this query for diagnostics or interception. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Basic | Yes (Levels/Level01_QuickStart.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `InsertQuery<T>.WithTag(string tag) -> InsertQuery<T>` | `Method` | Creates a new with the specified diagnostic tag. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `InsertQuery<T>.Nodes : System.Collections.Immutable.ImmutableArray<ISqlNode>` | `Property` | Gets the collection of nodes that compose the abstract syntax tree of this query. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level01_QuickStart.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `InsertQuery<T>.AddNode(ISqlNode node) -> InsertQuery<T>` | `Method` | Appends the specified node to the query AST. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `InsertQuery<T>.Build(ISqlCompiler compiler) -> SqlResult` | `Method` | Compiles the abstract syntax tree into an executable SQL string and its parameters. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level01_QuickStart.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `InsertQuery<T>.Into(string tableName) -> InsertQuery<T>` | `Method` | Specifies the target table for the insertion. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `InsertQuery<T>.Values(T entity, bool ignoreNulls = true) -> InsertQuery<T>` | `Method` | Appends the values to insert based on the properties of the provided entity. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level03_RealWorldDomainScenarios.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `InsertQuery<T>.Values(params object?[] values) -> InsertQuery<T>` | `Method` | Appends the specified raw values to the insertion. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level03_RealWorldDomainScenarios.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `InsertQuery<T>.Bulk(IEnumerable<T> entities, bool ignoreNulls = false) -> InsertQuery<T>` | `Method` | Appends multiple sets of values for bulk insertion based on the provided collection of entities. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `InsertQuery<T>.DefaultValues() -> InsertQuery<T>` | `Method` | Configures the insertion to use default values for all columns. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level03_RealWorldDomainScenarios.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `InsertQuery<T>.Returning(params string[] columns) -> InsertQuery<T>` | `Method` | Specifies the columns to return from the inserted row. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level01_QuickStart.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `InsertQuery<T>.Returning<TResult>(Expression<Func<T, TResult>> selector) -> InsertQuery<T>` | `Method` | Specifies the columns to return from the inserted row using a predicate expression. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level01_QuickStart.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `InsertQuery<T>.OnConflict(params string[]? columns) -> InsertQuery<T>` | `Method` | Specifies the columns that define a conflict target for UPSERT operations. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `InsertQuery<T>.OnConflict(Expression<Func<T, object>> keySelector) -> InsertQuery<T>` | `Method` | Specifies the columns that define a conflict target for UPSERT operations using a predicate expression. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `InsertQuery<T>.DoNothing() -> InsertQuery<T>` | `Method` | Configures the conflict resolution to ignore the insertion if a conflict occurs. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `InsertQuery<T>.DoUpdate(Expression<Func<T, object>> updateSelector) -> InsertQuery<T>` | `Method` | Configures the conflict resolution to update specific columns if a conflict occurs. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `InsertQuery<T>.DoUpdate(FormattableString sql) -> InsertQuery<T>` | `Method` | Configures the conflict resolution to perform a raw SQL update if a conflict occurs. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `InsertQuery<T>.FromSelect(ISqlQuery selectQuery, params string[] columns) -> InsertQuery<T>` | `Method` | Configures this INSERT query to use the results of a SELECT query as the source data. Generates: INSERT INTO table [(columns)] SELECT .... | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder.Metadata` | `public enum ColumnFlags` | `Enum` | Specifies the characteristics of a database column mapped from an entity property. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Strongly-typed query/compiler option flags | Basic | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder.Metadata` | `ColumnFlags.None = 0` | `EnumMember` | Indicates no special characteristics. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Strongly-typed query/compiler option flags | Basic | Yes (Levels/Level03_RealWorldDomainScenarios.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder.Metadata` | `ColumnFlags.PrimaryKey = 1 << 0` | `EnumMember` | Indicates that the column is part of the primary key. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Strongly-typed query/compiler option flags | Basic | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder.Metadata` | `ColumnFlags.Generated = 1 << 1` | `EnumMember` | Indicates that the column value is generated by the database upon insertion. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Strongly-typed query/compiler option flags | Basic | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder.Metadata` | `ColumnFlags.Nullable = 1 << 2` | `EnumMember` | Indicates that the column allows null values. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Strongly-typed query/compiler option flags | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder.Metadata` | `ColumnFlags.GeneratedAlways = 1 << 3` | `EnumMember` | Indicates that the column is always generated by the database (e.g. Identity). | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Strongly-typed query/compiler option flags | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder.Metadata` | `ColumnFlags.Computed = 1 << 4` | `EnumMember` | Indicates that the column is a computed column. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Strongly-typed query/compiler option flags | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder.Metadata` | `public sealed class ColumnMetadata` | `Class` | Represents metadata for a single entity property mapped to a database column. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder.Metadata` | `ColumnMetadata.ColumnName : string` | `Property` | Gets the name of the column in the database. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Basic | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder.Metadata` | `ColumnMetadata.PropertyName : string` | `Property` | Gets the name of the property on the entity class. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Basic | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder.Metadata` | `ColumnMetadata.Flags : ColumnFlags` | `Property` | Gets the bitwise flags describing the column's characteristics. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Basic | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder.Metadata` | `ColumnMetadata(string columnName, string propertyName, ColumnFlags flags)` | `Constructor` | Initializes a new instance of the class. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Basic | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder.Metadata` | `public readonly record struct ColumnToken` | `RecordStruct` | Represents a lightweight identifier for a specific column within an entity's metadata structure. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder.Metadata` | `public static class EntityMetadataResolver` | `Class` | Provides efficient and AOT-friendly access to entity metadata generated by the Source Generator. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder.Metadata` | `EntityMetadataResolver.Get<T>() -> IEntityMetadata<T>` | `StaticMethod` | Retrieves the static metadata instance for the specified entity type. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder.Metadata` | `public interface IEntityMetadata<T>` | `Interface` | Defines the structure of metadata required to perform zero-allocation SQL operations on an entity type. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder.Metadata` | `IEntityMetadata<T>.TableName : string` | `Property` | Gets the name of the database table associated with the entity. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Basic | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder.Metadata` | `IEntityMetadata<T>.Columns : ReadOnlySpan<ColumnMetadata>` | `Property` | Gets a read-only span of metadata for all columns mapped to the entity. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Basic | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder.Metadata` | `IEntityMetadata<T>.IsNull(T entity, int columnIndex) -> bool` | `Method` | Determines whether the value of the specified column for the given entity instance is . | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder.Metadata` | `IEntityMetadata<T>.IsDefault(T entity, int columnIndex) -> bool` | `Method` | Determines whether the value of the specified column for the given entity instance is its default value. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder.Metadata` | `IEntityMetadata<T>.GetBoxedValue(T entity, int columnIndex) -> object?` | `Method` | Retrieves the value of the specified column from the given entity instance, boxed as an object. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder.Metadata` | `IEntityMetadata<T>.ExtractColumnArrays( ReadOnlySpan<T> entities, ReadOnlySpan<bool> activeColumns, EricksonLopez.SqlBuilder.Abstractions.IParameterManager parameters) -> void` | `Method` | Transposes a batch of entities into individual column arrays and registers them with the parameter manager. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder.Metadata` | `public interface IEntityMetadataProvider<T>` | `Interface` | Defines a contract for entity types that expose AOT-compatible static metadata. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder.Metadata` | `IEntityMetadataProvider<T>.Metadata : IEntityMetadata<T>` | `Property` | Gets the static, AOT-optimized metadata instance for the entity type. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Basic | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `public static class Param` | `Class` | Provides factory methods for creating explicitly typed SQL parameters. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `Param.Json(object value) -> SqlParameter` | `StaticMethod` | Creates a SQL parameter explicitly marked as the 'json' database type. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `Param.Jsonb(object value) -> SqlParameter` | `StaticMethod` | Creates a SQL parameter explicitly marked as the 'jsonb' database type (PostgreSQL specific). | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `Param.Array<T>(T[] values) -> SqlParameter` | `StaticMethod` | Creates a SQL parameter containing an array of values. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level03_RealWorldDomainScenarios.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `Param.In<T>(IEnumerable<T> values) -> SqlParameter` | `StaticMethod` | Creates a SQL parameter optimized for IN clause expansion. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `Param.Composite(object value, string compositeTypeName) -> SqlParameter` | `StaticMethod` | Creates a SQL parameter explicitly marked with a custom composite type name. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `Param.EnumAsString<TEnum>(TEnum value) -> SqlParameter` | `StaticMethod` | Creates a SQL parameter that converts the specified enumeration value to its string representation. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `public sealed record QueryContract` | `Record` | Represents the verifiable shape of a compiled query. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level10_EnterpriseArchitecture.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `public static class QueryContractExtensions` | `Class` | Provides extension methods for generating query contracts. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level10_EnterpriseArchitecture.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `QueryContractExtensions.GetContract(this IAstQuery query) -> QueryContract` | `ExtensionMethod` | Generates a contract representing the verifiable structural shape of the specified query. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level10_EnterpriseArchitecture.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `public sealed record RawQuery` | `Record` | Represents a raw SQL query that is always fully parameterized. Unlike Dapper's raw string approach, never accepts string concatenation and enforces NativeAOT-safe parameter passing. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `RawQuery.Tag : string?` | `Property` | Gets the optional tag associated with this query for diagnostics or interception. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Basic | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `RawQuery.WithTag(string tag) -> RawQuery` | `Method` | Creates a new with the specified diagnostic tag. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `RawQuery.RawSql : string` | `Property` | Gets the parameterized SQL command text. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Basic | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `RawQuery.Parameters : object?` | `Property` | Gets the parameters associated with this query. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Basic | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `RawQuery(SqlInterpolatedStringHandler sql)` | `Constructor` | Initializes a new instance of the class from a compile-time interpolated SQL expression. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Basic | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `RawQuery(FormattableString sql)` | `Constructor` | Initializes a new instance of the class from an interpolated SQL string. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Basic | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `RawQuery(string sql, object? parameters = null)` | `Constructor` | Initializes a new instance of the class from a SQL string and parameter collection. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Basic | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `RawQuery.Build(ISqlCompiler compiler) -> SqlResult` | `Method` | Compiles the raw query into an executable SQL string and its parameters. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `public sealed record SelectQuery<T>` | `Record` | Represents a SELECT query syntax tree builder for the specified entity type. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SelectQuery<T>.Tag : string?` | `Property` | Gets the optional tag associated with this query for diagnostics or interception. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Basic | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SelectQuery<T>.WithTag(string tag) -> SelectQuery<T>` | `Method` | Creates a new with the specified diagnostic tag. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SelectQuery<T>.Nodes : System.Collections.Immutable.ImmutableArray<ISqlNode>` | `Property` | Gets the collection of nodes that compose the abstract syntax tree of this query. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SelectQuery<T>.AddNode(ISqlNode node) -> SelectQuery<T>` | `Method` | Appends the specified node to the query AST. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SelectQuery<T>.Build(ISqlCompiler compiler) -> SqlResult` | `Method` | Compiles the abstract syntax tree into an executable SQL string and its parameters. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SelectQuery<T>.Select(params string[] columns) -> SelectQuery<T>` | `Method` | Specifies the columns to project in the SELECT clause. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SelectQuery<T>.Select<TResult>(Expression<Func<T, TResult>> selector) -> SelectQuery<T>` | `Method` | Specifies the projection for the SELECT clause using an expression. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SelectQuery<T>.Select(ISqlQuery subquery, string alias) -> SelectQuery<T>` | `Method` | Specifies a scalar subquery projection for the SELECT clause. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SelectQuery<T>.RawSelect(FormattableString sql) -> SelectQuery<T>` | `Method` | Specifies a raw SQL projection for the SELECT clause. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level03_RealWorldDomainScenarios.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SelectQuery<T>.AsCount(string alias = "count") -> SelectQuery<T>` | `Method` | Projects a COUNT(*) aggregation. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level03_RealWorldDomainScenarios.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SelectQuery<T>.AsSum(string column, string? alias = null) -> SelectQuery<T>` | `Method` | Projects a SUM(column) aggregation. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level03_RealWorldDomainScenarios.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SelectQuery<T>.AsAvg(string column, string? alias = null) -> SelectQuery<T>` | `Method` | Projects an AVG(column) aggregation. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level03_RealWorldDomainScenarios.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SelectQuery<T>.AsMin(string column, string? alias = null) -> SelectQuery<T>` | `Method` | Projects a MIN(column) aggregation. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level03_RealWorldDomainScenarios.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SelectQuery<T>.AsMax(string column, string? alias = null) -> SelectQuery<T>` | `Method` | Projects a MAX(column) aggregation. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level03_RealWorldDomainScenarios.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SelectQuery<T>.Select(params EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowFunctionNode[] windows) -> SelectQuery<T>` | `Method` | Appends one or more window function expressions to the SELECT clause. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SelectQuery<T>.Distinct() -> SelectQuery<T>` | `Method` | Applies the DISTINCT modifier to the current SELECT projection to eliminate duplicate rows. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SelectQuery<T>.From(string tableName, string? alias = null) -> SelectQuery<T>` | `Method` | Specifies the primary table to query from. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SelectQuery<T>.From(ISqlQuery query, string alias) -> SelectQuery<T>` | `Method` | Specifies a subquery as the primary data source. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SelectQuery<T>.Alias(string alias) -> SelectQuery<T>` | `Method` | Applies an alias to the current query when used as a subquery. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SelectQuery<T>.Join(string tableName, string alias, string on) -> SelectQuery<T>` | `Method` | Appends an INNER JOIN clause to the query. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SelectQuery<T>.Join<TOther>(Expression<Func<T, TOther, bool>> on) -> SelectQuery<T>` | `Method` | Appends a strongly-typed INNER JOIN clause to the query based on a predicate. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SelectQuery<T>.InnerJoin(string tableName, string alias, string on) -> SelectQuery<T>` | `Method` | Appends an INNER JOIN clause to the query. This overload is an explicit alias for and produces identical SQL. Prefer for strongly-typed joins using entity expressions. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SelectQuery<T>.LeftJoin(string tableName, string alias, string on) -> SelectQuery<T>` | `Method` | Appends a LEFT OUTER JOIN clause to the query. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SelectQuery<T>.RightJoin(string tableName, string alias, string on) -> SelectQuery<T>` | `Method` | Appends a RIGHT OUTER JOIN clause to the query. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SelectQuery<T>.CrossJoin(string tableName, string alias) -> SelectQuery<T>` | `Method` | Appends a CROSS JOIN clause to the query. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SelectQuery<T>.FullJoin(string tableName, string alias, string on) -> SelectQuery<T>` | `Method` | Appends a FULL OUTER JOIN clause to the query. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SelectQuery<T>.RawJoin(FormattableString joinSql) -> SelectQuery<T>` | `Method` | Appends a raw SQL JOIN clause to the query. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SelectQuery<T>.LateralJoin(IAstQuery subquery, string alias, string? on = null) -> SelectQuery<T>` | `Method` | Appends a LATERAL JOIN clause (INNER JOIN LATERAL) to the query. The subquery is evaluated per-row of the outer query, like a correlated subquery. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SelectQuery<T>.LateralJoin<TSub>(IAstQuery subquery, string alias, Expression<Func<T, TSub, bool>> on) -> SelectQuery<T>` | `Method` | Appends a LATERAL JOIN clause (INNER JOIN LATERAL) with a typed ON expression. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SelectQuery<T>.LateralJoin<TSub>(Func<SelectQuery<TSub>, IAstQuery> subqueryFactory, string alias, string? on = null) -> SelectQuery<T>` | `Method` | Appends a LATERAL JOIN clause constructed via a fluent subquery factory. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SelectQuery<T>.LateralJoin<TSub>(Func<SelectQuery<TSub>, IAstQuery> subqueryFactory, string alias, Expression<Func<T, TSub, bool>> on) -> SelectQuery<T>` | `Method` | Appends a LATERAL JOIN clause constructed via a fluent subquery factory with a typed ON expression. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SelectQuery<T>.LateralLeftJoin(IAstQuery subquery, string alias, string? on = null) -> SelectQuery<T>` | `Method` | Appends a LEFT LATERAL JOIN clause (LEFT JOIN LATERAL) to the query. Rows from the outer query that have no match in the lateral subquery are preserved. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SelectQuery<T>.LateralLeftJoin<TSub>(IAstQuery subquery, string alias, Expression<Func<T, TSub, bool>> on) -> SelectQuery<T>` | `Method` | Appends a LEFT LATERAL JOIN clause (LEFT JOIN LATERAL) with a typed ON expression. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SelectQuery<T>.LateralLeftJoin<TSub>(Func<SelectQuery<TSub>, IAstQuery> subqueryFactory, string alias, string? on = null) -> SelectQuery<T>` | `Method` | Appends a LEFT LATERAL JOIN clause constructed via a fluent subquery factory. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SelectQuery<T>.LateralLeftJoin<TSub>(Func<SelectQuery<TSub>, IAstQuery> subqueryFactory, string alias, Expression<Func<T, TSub, bool>> on) -> SelectQuery<T>` | `Method` | Appends a LEFT LATERAL JOIN clause constructed via a fluent subquery factory with a typed ON expression. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SelectQuery<T>.JoinSubquery(IAstQuery subquery, string alias, string? on = null) -> SelectQuery<T>` | `Method` | Appends a JOIN to a subquery (non-lateral, standard INNER JOIN with subquery in parentheses). | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SelectQuery<T>.JoinSubquery<TSub>(IAstQuery subquery, string alias, Expression<Func<T, TSub, bool>> on) -> SelectQuery<T>` | `Method` | Appends a JOIN to a subquery with a typed ON expression. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SelectQuery<T>.LeftJoinSubquery(IAstQuery subquery, string alias, string? on = null) -> SelectQuery<T>` | `Method` | Appends a LEFT JOIN to a subquery (non-lateral). | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SelectQuery<T>.LeftJoinSubquery<TSub>(IAstQuery subquery, string alias, Expression<Func<T, TSub, bool>> on) -> SelectQuery<T>` | `Method` | Appends a LEFT JOIN to a subquery with a typed ON expression. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SelectQuery<T>.Where(Expression<Func<T, bool>> predicate) -> SelectQuery<T>` | `Method` | Appends a WHERE clause to the query using a predicate expression. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SelectQuery<T>.Where(FormattableString condition) -> SelectQuery<T>` | `Method` | Appends a raw SQL WHERE clause to the query. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SelectQuery<T>.WhereColumns(string column1, string @operator, string column2) -> SelectQuery<T>` | `Method` | Appends a comparison between two columns to the WHERE clause. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level03_RealWorldDomainScenarios.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SelectQuery<T>.WhereDate(string column, string @operator, object value) -> SelectQuery<T>` | `Method` | Appends a date comparison condition to the WHERE clause. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level03_RealWorldDomainScenarios.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SelectQuery<T>.WhereYear(string column, string @operator, int year) -> SelectQuery<T>` | `Method` | Appends a year comparison predicate to the WHERE clause. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level03_RealWorldDomainScenarios.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SelectQuery<T>.WhereMonth(string column, string @operator, int month) -> SelectQuery<T>` | `Method` | Appends a month comparison predicate to the WHERE clause. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level03_RealWorldDomainScenarios.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SelectQuery<T>.WhereDay(string column, string @operator, int day) -> SelectQuery<T>` | `Method` | Appends a day comparison predicate to the WHERE clause. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level03_RealWorldDomainScenarios.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SelectQuery<T>.And(Expression<Func<T, bool>> predicate) -> SelectQuery<T>` | `Method` | Appends an AND logical condition to the current WHERE clause using a predicate expression. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level03_RealWorldDomainScenarios.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SelectQuery<T>.Or(Expression<Func<T, bool>> predicate) -> SelectQuery<T>` | `Method` | Appends an OR logical condition to the current WHERE clause using a predicate expression. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SelectQuery<T>.WhereExists(ISqlQuery subquery) -> SelectQuery<T>` | `Method` | Appends a WHERE EXISTS (subquery) condition to the query. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SelectQuery<T>.WhereNotExists(ISqlQuery subquery) -> SelectQuery<T>` | `Method` | Appends a WHERE NOT EXISTS (subquery) condition to the query. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SelectQuery<T>.OrExists(ISqlQuery subquery) -> SelectQuery<T>` | `Method` | Appends an OR EXISTS (subquery) condition to the query. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SelectQuery<T>.OrNotExists(ISqlQuery subquery) -> SelectQuery<T>` | `Method` | Appends an OR NOT EXISTS (subquery) condition to the query. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SelectQuery<T>.GroupBy(params string[] columns) -> SelectQuery<T>` | `Method` | Appends a GROUP BY clause to the query to aggregate results. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level03_RealWorldDomainScenarios.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SelectQuery<T>.GroupByRollup(params string[] columns) -> SelectQuery<T>` | `Method` | Appends a GROUP BY ROLLUP clause to the query for hierarchical subtotal aggregations. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level03_RealWorldDomainScenarios.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SelectQuery<T>.GroupByCube(params string[] columns) -> SelectQuery<T>` | `Method` | Appends a GROUP BY CUBE clause to the query for multidimensional aggregations. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level03_RealWorldDomainScenarios.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SelectQuery<T>.GroupingSets(params IReadOnlyList<string>[] sets) -> SelectQuery<T>` | `Method` | Appends a GROUP BY GROUPING SETS clause to the query for explicit multi-level aggregations. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level03_RealWorldDomainScenarios.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SelectQuery<T>.Having(Expression<Func<T, bool>> predicate) -> SelectQuery<T>` | `Method` | Appends a HAVING clause to filter aggregated results using a predicate expression. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level03_RealWorldDomainScenarios.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SelectQuery<T>.OrHaving(Expression<Func<T, bool>> predicate) -> SelectQuery<T>` | `Method` | Appends an OR logical condition to the current HAVING clause using a predicate expression. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level03_RealWorldDomainScenarios.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SelectQuery<T>.Having(FormattableString condition) -> SelectQuery<T>` | `Method` | Appends a raw SQL HAVING clause to filter aggregated results. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level03_RealWorldDomainScenarios.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SelectQuery<T>.OrHaving(FormattableString condition) -> SelectQuery<T>` | `Method` | Appends a raw SQL OR condition to the current HAVING clause. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level03_RealWorldDomainScenarios.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SelectQuery<T>.OrderBy(Expression<Func<T, object>> keySelector) -> SelectQuery<T>` | `Method` | Appends an ORDER BY clause to sort the results in ascending order. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SelectQuery<T>.OrderBy(Expression<Func<T, object>> keySelector, NullsPosition nulls) -> SelectQuery<T>` | `Method` | Appends an ORDER BY clause to sort the results in ascending order with explicit NULL placement. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SelectQuery<T>.OrderByDescending(Expression<Func<T, object>> keySelector) -> SelectQuery<T>` | `Method` | Appends an ORDER BY clause to sort the results in descending order. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SelectQuery<T>.OrderByDescending(Expression<Func<T, object>> keySelector, NullsPosition nulls) -> SelectQuery<T>` | `Method` | Appends an ORDER BY clause to sort the results in descending order with explicit NULL placement. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SelectQuery<T>.ThenBy(Expression<Func<T, object>> keySelector) -> SelectQuery<T>` | `Method` | Appends a subsequent sort condition in ascending order. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level03_RealWorldDomainScenarios.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SelectQuery<T>.ThenBy(Expression<Func<T, object>> keySelector, NullsPosition nulls) -> SelectQuery<T>` | `Method` | Appends a subsequent sort condition in ascending order with explicit NULL placement. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level03_RealWorldDomainScenarios.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SelectQuery<T>.ThenByDescending(Expression<Func<T, object>> keySelector) -> SelectQuery<T>` | `Method` | Appends a subsequent sort condition in descending order. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level03_RealWorldDomainScenarios.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SelectQuery<T>.ThenByDescending(Expression<Func<T, object>> keySelector, NullsPosition nulls) -> SelectQuery<T>` | `Method` | Appends a subsequent sort condition in descending order with explicit NULL placement. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level03_RealWorldDomainScenarios.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SelectQuery<T>.OrderBy(FormattableString sql) -> SelectQuery<T>` | `Method` | Appends a raw SQL ORDER BY clause to sort the results in ascending order. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SelectQuery<T>.OrderByDescending(FormattableString sql) -> SelectQuery<T>` | `Method` | Appends a raw SQL ORDER BY clause to sort the results in descending order. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SelectQuery<T>.Limit(int limit) -> SelectQuery<T>` | `Method` | Restricts the maximum number of rows returned by the query. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SelectQuery<T>.Offset(int offset) -> SelectQuery<T>` | `Method` | Specifies the number of rows to skip before returning results. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SelectQuery<T>.CTE(string name, ISqlQuery query) -> SelectQuery<T>` | `Method` | Defines a Common Table Expression (CTE) for the query. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level03_RealWorldDomainScenarios.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SelectQuery<T>.CTE(string name, ISqlQuery query, MaterializationHint hint) -> SelectQuery<T>` | `Method` | Defines a Common Table Expression (CTE) for the query with an explicit materialization hint. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level03_RealWorldDomainScenarios.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SelectQuery<T>.RecursiveCTE(string name, ISqlQuery query) -> SelectQuery<T>` | `Method` | Defines a recursive Common Table Expression (CTE) for the query. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level03_RealWorldDomainScenarios.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SelectQuery<T>.RecursiveCTE(string name, ISqlQuery query, MaterializationHint hint) -> SelectQuery<T>` | `Method` | Defines a recursive Common Table Expression (CTE) for the query with an explicit materialization hint. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level03_RealWorldDomainScenarios.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SelectQuery<T>.Window(string name, string[]? partitionBy = null, string[]? orderBy = null) -> SelectQuery<T>` | `Method` | Defines a named window specification for window functions. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level03_RealWorldDomainScenarios.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SelectQuery<T>.Union(ISqlQuery query) -> SelectQuery<T>` | `Method` | Appends a UNION set operation to combine results with another query, eliminating duplicates. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SelectQuery<T>.UnionAll(ISqlQuery query) -> SelectQuery<T>` | `Method` | Appends a UNION ALL set operation to combine results with another query, retaining duplicates. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SelectQuery<T>.Intersect(ISqlQuery query) -> SelectQuery<T>` | `Method` | Appends an INTERSECT set operation to return only the rows present in both query results. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SelectQuery<T>.IntersectAll(ISqlQuery query) -> SelectQuery<T>` | `Method` | Appends an INTERSECT ALL set operation to return matching rows from both queries, preserving duplicates. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SelectQuery<T>.Except(ISqlQuery query) -> SelectQuery<T>` | `Method` | Appends an EXCEPT set operation to return rows from the current query that are not present in the specified query. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SelectQuery<T>.ExceptAll(ISqlQuery query) -> SelectQuery<T>` | `Method` | Appends an EXCEPT ALL set operation to return rows from the current query not present in the specified query, preserving duplicate counts. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SelectQuery<T>.WindowPage(int pageNumber, int pageSize, string orderByColumn, bool descending = false) -> SelectQuery<T>` | `Method` | Applies Window-based pagination (ROW_NUMBER) using the specified column for ordering. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level07_HighThroughputAndScalability.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SelectQuery<T>.CrossApply(IAstQuery subquery, string alias) -> SelectQuery<T>` | `Method` | Appends a CROSS APPLY clause (SQL Server) / INNER JOIN LATERAL (PostgreSQL) to the query. CROSS APPLY returns only rows from the outer query that have matching rows in the correlated subquery. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SelectQuery<T>.CrossApply<TSub>(Func<SelectQuery<TSub>, IAstQuery> subqueryFactory, string alias) -> SelectQuery<T>` | `Method` | Appends a CROSS APPLY clause constructed via a fluent subquery factory. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SelectQuery<T>.OuterApply(IAstQuery subquery, string alias) -> SelectQuery<T>` | `Method` | Appends an OUTER APPLY clause (SQL Server) / LEFT JOIN LATERAL (PostgreSQL) to the query. OUTER APPLY preserves rows from the outer query even when the correlated subquery returns no rows. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SelectQuery<T>.OuterApply<TSub>(Func<SelectQuery<TSub>, IAstQuery> subqueryFactory, string alias) -> SelectQuery<T>` | `Method` | Appends an OUTER APPLY clause constructed via a fluent subquery factory. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SelectQuery<T>.SelectCase(System.Func<Builders.CaseExpressionBuilder, Builders.CaseExpressionBuilder> configure) -> SelectQuery<T>` | `Method` | Adds a CASE expression column to the SELECT clause using a fluent builder. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SelectQuery<T>.SelectCase(Abstractions.Nodes.CaseNode caseNode) -> SelectQuery<T>` | `Method` | Adds a pre-built directly to the SELECT clause. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SelectQuery<T>.SeekAfter(params CursorKey[] keys) -> SelectQuery<T>` | `Method` | Applies a forward composite keyset cursor, seeking rows that come after the specified anchor keys. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level07_HighThroughputAndScalability.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SelectQuery<T>.SeekBefore(params CursorKey[] keys) -> SelectQuery<T>` | `Method` | Applies a backward composite keyset cursor, seeking rows that come before the specified anchor keys. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level07_HighThroughputAndScalability.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `public static class Sql` | `Class` | Provides entry points and static factory methods for constructing type-safe SQL queries. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `Sql.From<T>() -> SelectQuery<T>` | `StaticMethod` | Creates a new SELECT query for the specified entity type. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `Sql.From<T>(string tableName) -> SelectQuery<T>` | `StaticMethod` | Creates a new SELECT query for the specified entity type with an explicitly specified table name. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `Sql.Insert<T>(T entity) -> InsertQuery<T>` | `StaticMethod` | Creates a new INSERT query for the specified entity. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `Sql.BulkInsert<T>(IEnumerable<T> entities) -> InsertQuery<T>` | `StaticMethod` | Creates a new bulk INSERT query for the specified entities. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `Sql.Bulk<T>(IEnumerable<T> entities) -> EricksonLopez.SqlBuilder.Builders.Bulk.BulkBuilder<T>` | `StaticMethod` | Creates a highly optimized bulk operation builder for a collection of entities. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `Sql.Update<T>() -> EricksonLopez.SqlBuilder.Abstractions.IUpdateSetBuilder<T>` | `StaticMethod` | Creates a new UPDATE query for the specified entity type. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `Sql.Update<T>(T entity) -> EricksonLopez.SqlBuilder.Abstractions.IUpdateSetBuilder<T>` | `StaticMethod` | Creates a new UPDATE query for the specified entity. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `Sql.Delete<T>() -> EricksonLopez.SqlBuilder.Abstractions.IDeleteFromBuilder<T>` | `StaticMethod` | Creates a new DELETE query for the specified entity type. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `Sql.InsertFrom<T>(ISqlQuery selectQuery, params string[] columns) -> InsertQuery<T>` | `StaticMethod` | Creates an INSERT INTO ... SELECT query, inserting the results of a SELECT into the target table. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `Sql.Raw(SqlInterpolatedStringHandler sql) -> RawQuery` | `StaticMethod` | Creates a parameterized raw SQL query from a compile-time interpolated string expression. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `Sql.Raw(System.FormattableString sql) -> RawQuery` | `StaticMethod` | Creates a raw SQL query from a . | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `Sql.Raw(string sql, object? parameters = null) -> RawQuery` | `StaticMethod` | Creates a raw SQL query from a string and optional parameters. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `Sql.RegisterTypeHandler<T>(EricksonLopez.SqlBuilder.Abstractions.ITypeHandler handler) -> void` | `StaticMethod` | Registers a custom type handler for the specified type. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `Sql.ILike(this string value, string pattern) -> bool` | `ExtensionMethod` | Evaluates if a string matches a pattern (case-insensitive) for SQL translation. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `Sql.Any<TItem>(this TItem value, IEnumerable<TItem> collection) -> bool` | `ExtensionMethod` | Evaluates if a value is equal to any element in the specified collection. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `Sql.All<TItem>(this TItem value, IEnumerable<TItem> collection) -> bool` | `ExtensionMethod` | Evaluates if a value is equal to all elements in the specified collection. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `Sql.Between<TItem>(this TItem value, TItem from, TItem to) -> bool` | `ExtensionMethod` | Evaluates if a value is inclusively between two bounds. Translates to SQL: column BETWEEN @from AND @to. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `Sql.Coalesce<TItem>(this TItem? value, TItem fallback) -> TItem` | `ExtensionMethod` | Returns the first non-null value from the provided column and the fallback. Translates to SQL: COALESCE(column, @fallback). | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `Sql.Coalesce<TItem>(TItem? val1, TItem? val2, TItem fallback) -> TItem` | `StaticMethod` | Returns the first non-null value among the provided values. Translates to SQL: COALESCE(val1, val2, fallback). | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `Sql.IsDistinctFrom<TItem>(TItem left, TItem right) -> bool` | `StaticMethod` | Evaluates if two values are distinct, treating NULL as a comparable value (null-safe inequality). Translates to SQL: left IS DISTINCT FROM right. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `Sql.IsNotDistinctFrom<TItem>(TItem left, TItem right) -> bool` | `StaticMethod` | Evaluates if two values are not distinct, treating NULL as a comparable value (null-safe equality). Translates to SQL: left IS NOT DISTINCT FROM right. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `Sql.NullIf<TItem>(TItem? value, TItem? target) -> TItem?` | `StaticMethod` | Returns NULL if both arguments are equal, otherwise returns the first argument. Translates to SQL: NULLIF(value, target). | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `Sql.Outer<TEntity, TProp>(System.Linq.Expressions.Expression<System.Func<TEntity, TProp>> column) -> TProp` | `StaticMethod` | References an outer query column inside a correlated subquery or LATERAL join. Translates to SQL referencing the outer table's column identifier. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `public static class SqlBuilderDiagnostics` | `Class` | Provides the diagnostic activity source and metrics for OpenTelemetry instrumentation. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SqlBuilderDiagnostics.SourceName : string` | `Constant` | Represents the name of the diagnostic source. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SqlBuilderDiagnostics.ActivitySource : ActivitySource` | `Field` | Gets the primary that emits diagnostic traces. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SqlBuilderDiagnostics.Meter : Meter` | `Property` | Gets the primary that emits diagnostic metrics. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Basic | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SqlBuilderDiagnostics.QueryExecutionCounter : Counter<long>` | `Property` | Gets the counter metric for the total number of SQL queries executed. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Basic | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SqlBuilderDiagnostics.QueryDurationHistogram : Histogram<double>` | `Property` | Gets the histogram metric for tracking the duration of SQL queries in milliseconds. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Basic | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SqlBuilderDiagnostics.SlowQueryCounter : Counter<long>` | `Property` | Gets the counter metric for the total number of slow SQL queries executed. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Basic | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SqlBuilderDiagnostics.ErrorQueryCounter : Counter<long>` | `Property` | Gets the counter metric for the total number of SQL query execution errors. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Basic | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SqlBuilderDiagnostics.LogParameters : bool` | `Property` | Gets or sets a value indicating whether parameter values are included in telemetry tags. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Basic | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SqlBuilderDiagnostics.LoggerFactory : Microsoft.Extensions.Logging.ILoggerFactory?` | `Property` | Gets or sets the optional logger factory that captures slow queries and error logging. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Basic | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SqlBuilderDiagnostics.SlowQueryThresholdMs : int` | `Property` | Gets or sets the threshold in milliseconds to consider a query as slow. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Basic | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `public abstract class SqlCompilerBase` | `Class` | Provides the base implementation for a SQL compiler that translates AST nodes into executable SQL queries. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SqlCompilerBase()` | `Constructor` | Initializes a new instance of the class. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Basic | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SqlCompilerBase.SupportsCapability(ProviderCapability capability) -> bool` | `Method` | Method in `EricksonLopez.SqlBuilder` preserving AST/dialect contract invariants. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SqlCompilerBase.CreateParameterManager() -> IParameterManager` | `Method` | Creates a new parameter manager for storing SQL parameters during compilation. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SqlCompilerBase.Compile(ISqlQuery query) -> SqlResult` | `Method` | Compiles the specified query AST into an executable SQL string and parameters. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SqlCompilerBase.Compile(ISqlQuery query, IParameterManager? existingParameters) -> SqlResult` | `Method` | Compiles the specified query AST using an optional existing parameter manager. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SqlCompilerBase.Escape(string identifier) -> string` | `Method` | Escapes a SQL identifier, safely handling qualified names containing dots (e.g., 'schema.table'). | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level07_HighThroughputAndScalability.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SqlCompilerBase.EscapeIdentifier(System.Text.StringBuilder sb, System.ReadOnlySpan<char> identifier) -> void` | `Method` | Escapes a raw identifier span and appends it directly to the provided . | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level07_HighThroughputAndScalability.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SqlCompilerBase.EscapeIdentifier(string identifier) -> string` | `Method` | Escapes a raw SQL identifier string. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level07_HighThroughputAndScalability.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SqlCompilerBase.AotRenderer : ISqlRenderer` | `Property` | Gets the AOT-compatible SQL renderer for generating bulk queries and non-AST based queries. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SqlCompilerBase.RenderInsert<T>(T entity, Span<bool> insertMask) -> SqlResult` | `Method` | Method in `EricksonLopez.SqlBuilder` preserving AST/dialect contract invariants. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level07_HighThroughputAndScalability.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SqlCompilerBase.RenderUpdate<T>(T entity, Span<bool> setMask, Span<bool> whereMask) -> SqlResult` | `Method` | Method in `EricksonLopez.SqlBuilder` preserving AST/dialect contract invariants. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level07_HighThroughputAndScalability.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SqlCompilerBase.RenderBulkInsert<T>( IEnumerable<T> entities, List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>> rules, int batchSize) -> EricksonLopez.SqlBuilder.Builders.Bulk.Operations.BulkSqlResult` | `Method` | Method in `EricksonLopez.SqlBuilder` preserving AST/dialect contract invariants. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level05_ExecutionMechanicsAndBatching.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SqlCompilerBase.RenderBulkUpdate<T>( IEnumerable<T> entities, List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>> rules, int batchSize) -> EricksonLopez.SqlBuilder.Builders.Bulk.Operations.BulkSqlResult` | `Method` | Method in `EricksonLopez.SqlBuilder` preserving AST/dialect contract invariants. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level07_HighThroughputAndScalability.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SqlCompilerBase.RenderBulkMerge<T>( IEnumerable<T> entities, List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>> rules, int batchSize) -> EricksonLopez.SqlBuilder.Builders.Bulk.Operations.BulkSqlResult` | `Method` | Method in `EricksonLopez.SqlBuilder` preserving AST/dialect contract invariants. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level07_HighThroughputAndScalability.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SqlCompilerBase.RenderBulkUpsert<T>( IEnumerable<T> entities, List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>> rules, int batchSize) -> EricksonLopez.SqlBuilder.Builders.Bulk.Operations.BulkSqlResult` | `Method` | Method in `EricksonLopez.SqlBuilder` preserving AST/dialect contract invariants. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level07_HighThroughputAndScalability.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SqlCompilerBase.RenderBulkInsertIgnore<T>( IEnumerable<T> entities, List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>> rules, int batchSize) -> EricksonLopez.SqlBuilder.Builders.Bulk.Operations.BulkSqlResult` | `Method` | Method in `EricksonLopez.SqlBuilder` preserving AST/dialect contract invariants. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level07_HighThroughputAndScalability.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `public class SqlExpressionVisitor` | `Class` | Provides an expression visitor that traverses LINQ expression trees and translates them into SQL string representations. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SqlExpressionVisitor(StringBuilder sql, IParameterManager parameters, Func<string, string>? escapeFunc = null)` | `Constructor` | Initializes a new instance of the class. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SqlExpressionVisitor.Parse(Expression expression) -> void` | `Method` | Parses the specified expression and appends its translated SQL equivalent to the string builder. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SqlExpressionVisitor.Visit(Expression? node) -> Expression?` | `Method` | Dispatches the expression to one of the more specialized visit methods. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SqlExpressionVisitor.VisitLambda<T>(Expression<T> node) -> Expression` | `Method` | Method in `EricksonLopez.SqlBuilder` preserving AST/dialect contract invariants. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SqlExpressionVisitor.VisitUnary(UnaryExpression node) -> Expression` | `Method` | Method in `EricksonLopez.SqlBuilder` preserving AST/dialect contract invariants. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SqlExpressionVisitor.VisitBinary(BinaryExpression node) -> Expression` | `Method` | Method in `EricksonLopez.SqlBuilder` preserving AST/dialect contract invariants. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SqlExpressionVisitor.VisitMember(MemberExpression node) -> Expression` | `Method` | Method in `EricksonLopez.SqlBuilder` preserving AST/dialect contract invariants. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SqlExpressionVisitor.VisitConstant(ConstantExpression node) -> Expression` | `Method` | Method in `EricksonLopez.SqlBuilder` preserving AST/dialect contract invariants. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SqlExpressionVisitor.VisitMethodCall(MethodCallExpression node) -> Expression` | `Method` | Method in `EricksonLopez.SqlBuilder` preserving AST/dialect contract invariants. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `public ref struct SqlInterpolatedStringHandler` | `Struct` | Provides a compile-time interpolated string handler that safely parameterizes interpolated SQL expressions passed to and , preventing accidental binding to raw overloads. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SqlInterpolatedStringHandler(int literalLength, int formattedCount)` | `Constructor` | Initializes a new instance of the struct. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Basic | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SqlInterpolatedStringHandler.AppendLiteral(string value) -> void` | `Method` | Appends a constant SQL literal segment from the interpolated string template. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SqlInterpolatedStringHandler.AppendFormatted<T>(T value) -> void` | `Method` | Binds an interpolated value as a named SQL parameter and appends its placeholder token. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SqlInterpolatedStringHandler.AppendFormatted<T>(T value, string? format) -> void` | `Method` | Binds an interpolated value with a format specifier as a named SQL parameter and appends its placeholder token. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SqlInterpolatedStringHandler.AppendFormatted<T>(T value, int alignment) -> void` | `Method` | Binds an interpolated value with an alignment specifier as a named SQL parameter and appends its placeholder token. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SqlInterpolatedStringHandler.AppendFormatted<T>(T value, int alignment, string? format) -> void` | `Method` | Binds an interpolated value with alignment and format specifiers as a named SQL parameter and appends its placeholder token. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `public readonly struct SqlParameter` | `ReadOnlyStruct` | Represents a parameterized value used in SQL queries with optional type metadata. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SqlParameter.Value : object?` | `Property` | Gets the raw value of the parameter. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SqlParameter.DbType : DbType?` | `Property` | Gets the optional database type to explicitly map the parameter. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SqlParameter.DatabaseTypeName : string?` | `Property` | Gets the optional provider-specific database type name (e.g., "jsonb"). | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SqlParameter(object? value, DbType? dbType = null, string? dbTypeName = null)` | `Constructor` | Initializes a new instance of the struct with the specified value and optional type metadata. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `public static class SqlQueryFingerprintExtensions` | `Class` | Provides extension methods for calculating deterministic query fingerprints. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `SqlQueryFingerprintExtensions.GetFingerprint(this ISqlQuery query) -> string` | `ExtensionMethod` | Computes a deterministic cryptographic fingerprint of the query's Abstract Syntax Tree (AST). | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level10_EnterpriseArchitecture.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `public sealed record UpdateQuery<T>` | `Record` | Represents an UPDATE query syntax tree builder for the specified entity type. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level06_FaultModelsAndErrorHandling.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `UpdateQuery<T>.Tag : string?` | `Property` | Gets the optional tag associated with this query for diagnostics or interception. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Basic | Yes (Levels/Level06_FaultModelsAndErrorHandling.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `UpdateQuery<T>.WithTag(string tag) -> UpdateQuery<T>` | `Method` | Creates a new with the specified diagnostic tag. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level10_EnterpriseArchitecture.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `UpdateQuery<T>.Nodes : System.Collections.Immutable.ImmutableArray<ISqlNode>` | `Property` | Gets the collection of nodes that compose the abstract syntax tree of this query. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level06_FaultModelsAndErrorHandling.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `UpdateQuery<T>.AddNode(ISqlNode node) -> UpdateQuery<T>` | `Method` | Appends the specified node to the query AST. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `UpdateQuery<T>.Build(ISqlCompiler compiler) -> SqlResult` | `Method` | Compiles the abstract syntax tree into an executable SQL string and its parameters. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level06_FaultModelsAndErrorHandling.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `UpdateQuery<T>.Update(string? tableName = null) -> UpdateQuery<T>` | `Method` | Specifies the target table to update. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level06_FaultModelsAndErrorHandling.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `UpdateQuery<T>.Set(T entity, bool ignoreNulls = false) -> IUpdateSetBuilder<T>` | `Method` | Appends SET clauses based on the properties of the provided entity, excluding primary key and generated columns. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level06_FaultModelsAndErrorHandling.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `UpdateQuery<T>.Set<TProperty>(System.Linq.Expressions.Expression<System.Func<T, TProperty>> property, TProperty value) -> IUpdateSetBuilder<T>` | `Method` | Appends a SET clause for a specific property using an expression. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level06_FaultModelsAndErrorHandling.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `UpdateQuery<T>.Set(FormattableString sql) -> IUpdateSetBuilder<T>` | `Method` | Appends a raw SQL SET assignment. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level06_FaultModelsAndErrorHandling.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `UpdateQuery<T>.From(string tableName, string? alias = null) -> IUpdateSetBuilder<T>` | `Method` | Specifies an additional source table for the UPDATE operation (FROM clause). | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level10_EnterpriseArchitecture.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `UpdateQuery<T>.Join(string tableName, string alias, string on) -> IUpdateSetBuilder<T>` | `Method` | Appends an INNER JOIN clause to the query. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level10_EnterpriseArchitecture.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `UpdateQuery<T>.Join<TOther>(System.Linq.Expressions.Expression<System.Func<T, TOther, bool>> onExpression) -> IUpdateSetBuilder<T>` | `Method` | Appends a strongly-typed INNER JOIN clause to the query based on a predicate. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level10_EnterpriseArchitecture.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `UpdateQuery<T>.Where(System.Linq.Expressions.Expression<System.Func<T, bool>> predicate) -> IUpdateWhereBuilder<T>` | `Method` | Appends a WHERE clause to filter the rows to update using a predicate expression. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level06_FaultModelsAndErrorHandling.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `UpdateQuery<T>.Where(FormattableString condition) -> IUpdateWhereBuilder<T>` | `Method` | Appends a raw SQL WHERE clause to filter the rows to update. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level06_FaultModelsAndErrorHandling.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `UpdateQuery<T>.WhereAll() -> IUpdateWhereBuilder<T>` | `Method` | Explicitly indicates that the update should apply to all rows without filtering. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level06_FaultModelsAndErrorHandling.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `UpdateQuery<T>.WhereExists(ISqlQuery subquery) -> IUpdateWhereBuilder<T>` | `Method` | Appends a WHERE EXISTS (subquery) condition to the UPDATE statement. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `UpdateQuery<T>.WhereNotExists(ISqlQuery subquery) -> IUpdateWhereBuilder<T>` | `Method` | Appends a WHERE NOT EXISTS (subquery) condition to the UPDATE statement. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `UpdateQuery<T>.And(System.Linq.Expressions.Expression<System.Func<T, bool>> predicate) -> IUpdateWhereBuilder<T>` | `Method` | Appends an AND logical condition to the current WHERE clause using a predicate expression. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level06_FaultModelsAndErrorHandling.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `UpdateQuery<T>.Or(System.Linq.Expressions.Expression<System.Func<T, bool>> predicate) -> IUpdateWhereBuilder<T>` | `Method` | Appends an OR logical condition to the current WHERE clause using a predicate expression. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level10_EnterpriseArchitecture.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `UpdateQuery<T>.Returning(params string[] columns) -> IUpdateWhereBuilder<T>` | `Method` | Specifies the columns to return from the updated rows. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `UpdateQuery<T>.Returning<TResult>(System.Linq.Expressions.Expression<System.Func<T, TResult>> selector) -> IUpdateWhereBuilder<T>` | `Method` | Specifies the columns to return from the updated rows using a predicate expression. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `UpdateQuery<T>.WithConcurrencyToken<TToken>( System.Linq.Expressions.Expression<System.Func<T, TToken>> tokenSelector, TToken expectedValue) -> IUpdateWhereBuilder<T>` | `Method` | Appends an optimistic concurrency check to the UPDATE statement. Generates AND {column} = @expectedValue in the WHERE clause and SET {column} = {column} + 1 for integer tokens. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level06_FaultModelsAndErrorHandling.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `UpdateQuery<T>.WithConcurrencyToken<TToken>( System.Linq.Expressions.Expression<System.Func<T, TToken>> tokenSelector, TToken expectedValue, TToken newValue) -> IUpdateWhereBuilder<T>` | `Method` | Appends an optimistic concurrency check to the UPDATE statement with an explicit new token value. Generates AND {column} = @expectedValue in WHERE and SET {column} = @newValue. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level06_FaultModelsAndErrorHandling.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `public static class Window` | `Class` | Provides factory methods for creating typed window function builders. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level03_RealWorldDomainScenarios.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `Window.RowNumber<T>() -> WindowBuilder<T>` | `StaticMethod` | Creates a ROW_NUMBER() window function builder. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level03_RealWorldDomainScenarios.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `Window.Rank<T>() -> WindowBuilder<T>` | `StaticMethod` | Creates a RANK() window function builder. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level03_RealWorldDomainScenarios.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `Window.DenseRank<T>() -> WindowBuilder<T>` | `StaticMethod` | Creates a DENSE_RANK() window function builder. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level03_RealWorldDomainScenarios.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `Window.Ntile<T>(int buckets) -> WindowBuilder<T>` | `StaticMethod` | Creates a NTILE(n) window function builder. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level03_RealWorldDomainScenarios.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `Window.Lag<T, TCol>(Expression<Func<T, TCol>> column, int offset = 1, object? defaultValue = null) -> WindowBuilder<T>` | `StaticMethod` | Creates a LAG(column, offset) window function builder. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level03_RealWorldDomainScenarios.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `Window.Lead<T, TCol>(Expression<Func<T, TCol>> column, int offset = 1, object? defaultValue = null) -> WindowBuilder<T>` | `StaticMethod` | Creates a LEAD(column, offset) window function builder. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level03_RealWorldDomainScenarios.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `Window.Sum<T, TCol>(Expression<Func<T, TCol>> column) -> WindowBuilder<T>` | `StaticMethod` | Creates a SUM(column) OVER window function builder. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level03_RealWorldDomainScenarios.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `Window.Avg<T, TCol>(Expression<Func<T, TCol>> column) -> WindowBuilder<T>` | `StaticMethod` | Creates an AVG(column) OVER window function builder. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level03_RealWorldDomainScenarios.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `Window.Count<T>() -> WindowBuilder<T>` | `StaticMethod` | Creates a COUNT(*) OVER window function builder. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level03_RealWorldDomainScenarios.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `Window.Min<T, TCol>(Expression<Func<T, TCol>> column) -> WindowBuilder<T>` | `StaticMethod` | Creates a MIN(column) OVER window function builder. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level03_RealWorldDomainScenarios.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `Window.Max<T, TCol>(Expression<Func<T, TCol>> column) -> WindowBuilder<T>` | `StaticMethod` | Creates a MAX(column) OVER window function builder. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level03_RealWorldDomainScenarios.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `Window.FirstValue<T, TCol>(Expression<Func<T, TCol>> column) -> WindowBuilder<T>` | `StaticMethod` | Creates a FIRST_VALUE(column) OVER window function builder. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level03_RealWorldDomainScenarios.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `Window.LastValue<T, TCol>(Expression<Func<T, TCol>> column) -> WindowBuilder<T>` | `StaticMethod` | Creates a LAST_VALUE(column) OVER window function builder. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level03_RealWorldDomainScenarios.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `Window.CumeDist<T>() -> WindowBuilder<T>` | `StaticMethod` | Creates a CUME_DIST() window function builder. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level03_RealWorldDomainScenarios.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `Window.PercentRank<T>() -> WindowBuilder<T>` | `StaticMethod` | Creates a PERCENT_RANK() window function builder. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level03_RealWorldDomainScenarios.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `Window.NthValue<T, TCol>(Expression<Func<T, TCol>> column, int n) -> WindowBuilder<T>` | `StaticMethod` | Creates a NTH_VALUE(column, n) window function builder. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level03_RealWorldDomainScenarios.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `Window.StdDev<T, TCol>(Expression<Func<T, TCol>> column) -> WindowBuilder<T>` | `StaticMethod` | Creates a STDDEV_SAMP(column) OVER window function builder. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level03_RealWorldDomainScenarios.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `Window.Variance<T, TCol>(Expression<Func<T, TCol>> column) -> WindowBuilder<T>` | `StaticMethod` | Creates a VARIANCE(column) OVER window function builder. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level03_RealWorldDomainScenarios.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `public sealed class WindowBuilder<TEntity>` | `Class` | Provides a fluent builder for inline window function expressions. Use static factory methods to start a chain, then call to produce a that can be passed to . | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level03_RealWorldDomainScenarios.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `WindowBuilder<TEntity>.PartitionBy<TKey>(Expression<Func<TEntity, TKey>> columnSelector) -> WindowBuilder<TEntity>` | `Method` | Adds a PARTITION BY column using a typed expression. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level03_RealWorldDomainScenarios.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `WindowBuilder<TEntity>.OrderBy<TKey>(Expression<Func<TEntity, TKey>> columnSelector) -> WindowBuilder<TEntity>` | `Method` | Adds an ORDER BY column (ascending) using a typed expression. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `WindowBuilder<TEntity>.OrderByDescending<TKey>(Expression<Func<TEntity, TKey>> columnSelector) -> WindowBuilder<TEntity>` | `Method` | Adds an ORDER BY column (descending) using a typed expression. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `WindowBuilder<TEntity>.PartitionBy(string columnName) -> WindowBuilder<TEntity>` | `Method` | Adds a PARTITION BY column by raw column name (snake_case). | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level03_RealWorldDomainScenarios.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `WindowBuilder<TEntity>.OrderBy(string columnName) -> WindowBuilder<TEntity>` | `Method` | Adds an ORDER BY column (ascending) by raw column name. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `WindowBuilder<TEntity>.OrderByDescending(string columnName) -> WindowBuilder<TEntity>` | `Method` | Adds an ORDER BY column (descending) by raw column name. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `WindowBuilder<TEntity>.Filter(Expression<Func<TEntity, bool>> filterPredicate) -> WindowBuilder<TEntity>` | `Method` | Adds a FILTER (WHERE ...) clause using a typed boolean LINQ predicate. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level03_RealWorldDomainScenarios.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `WindowBuilder<TEntity>.Filter(FormattableString rawCondition) -> WindowBuilder<TEntity>` | `Method` | Adds a FILTER (WHERE ...) clause using an interpolated string. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level03_RealWorldDomainScenarios.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `WindowBuilder<TEntity>.Filter(string rawCondition, params object?[] parameters) -> WindowBuilder<TEntity>` | `Method` | Adds a FILTER (WHERE ...) clause using raw SQL and parameters. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level03_RealWorldDomainScenarios.cs) |
+| `EricksonLopez.SqlBuilder` | `EricksonLopez.SqlBuilder` | `WindowBuilder<TEntity>.As(string alias) -> WindowFunctionNode` | `Method` | Finalizes the window function expression with the given alias. | `Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Annotations` | `public class DatabaseGeneratedAttribute` | `Class` | Specifies that a property's value is generated by the database (e.g., identity or default values). | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Annotations` | `public class GeneratedColumnAttribute` | `Class` | Specifies that a property represents a computed or generated column in the database. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Annotations` | `public interface ISqlEntity` | `Interface` | Defines the contract for an entity that is mapped to a SQL database table. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Annotations` | `ISqlEntity.GetTableName() -> string` | `Method` | Gets the name of the mapped database table. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Annotations` | `ISqlEntity.GetColumnNames() -> string[]` | `Method` | Gets the column names mapped to the entity properties, excluding generated ones. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Annotations` | `ISqlEntity.GetValues() -> object?[]` | `Method` | Gets the current values of the entity properties, excluding generated ones. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Annotations` | `ISqlEntity.GetAllColumnNames() -> string[]` | `Method` | Gets all column names mapped to the entity properties, including generated ones. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Annotations` | `ISqlEntity.GetAllValues() -> object?[]` | `Method` | Gets all current values of the entity properties, including generated ones. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Annotations` | `ISqlEntity.GetPropertyMap() -> IReadOnlyDictionary<string, string>` | `Method` | Gets a mapping from property names to their corresponding database column names. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Annotations` | `ISqlEntity.GetIndexedColumns() -> string[]` | `Method` | Gets the names of the columns that are indexed. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Annotations` | `public class IndexedAttribute` | `Class` | Specifies that a property represents a column that is indexed in the database. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Annotations` | `public class PostgreSqlCompositeTypeAttribute` | `Class` | Specifies that a class represents a PostgreSQL composite type. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Annotations` | `PostgreSqlCompositeTypeAttribute.TypeName : string` | `Property` | Gets the name of the composite type. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Annotations` | `PostgreSqlCompositeTypeAttribute(string typeName)` | `Constructor` | Initializes a new instance of the class. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Annotations` | `public class PostgreSqlEnumAttribute` | `Class` | Specifies that an enum or property represents a PostgreSQL enum type. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Annotations` | `PostgreSqlEnumAttribute.TypeName : string` | `Property` | Gets the name of the enum type in PostgreSQL. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Annotations` | `PostgreSqlEnumAttribute(string typeName)` | `Constructor` | Initializes a new instance of the class. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Annotations` | `public class SqlEntityAttribute` | `Class` | Specifies that a class is a SQL entity mapped to a specific table. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Annotations` | `SqlEntityAttribute.TableName : string` | `Property` | Gets the name of the database table. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Annotations` | `SqlEntityAttribute(string tableName)` | `Constructor` | Initializes a new instance of the class. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Builders.Bulk` | `public sealed class BulkInsertResult<T>` | `Class` | Represents the result of a native bulk INSERT operation. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Builders.Bulk` | `BulkInsertResult<T>.RowsAffected : int` | `Property` | Gets the total number of rows that were inserted. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Builders.Bulk` | `BulkInsertResult<T>.InsertedEntities : IReadOnlyList<T>` | `Property` | Gets the collection of inserted entities with their identity columns populated. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Builders.Bulk` | `BulkInsertResult<T>(int rowsAffected, IReadOnlyList<T> insertedEntities)` | `Constructor` | Initializes a new instance of . | `EricksonLopez.Result` | Immutable AST query construction and compilation | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Builders.Bulk` | `BulkInsertResult<T>.WithoutIdentities(int rowsAffected) -> BulkInsertResult<T>` | `StaticMethod` | Creates a for operations that do not return identity values. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Builders.Bulk` | `public sealed class BulkOptions` | `Class` | Represents configuration options for native bulk insert operations. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Builders.Bulk` | `BulkOptions.ReturnIdentities : bool` | `Property` | Gets or sets a value indicating whether the database-generated identity values should be read back and populated on the inserted entities. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Basic | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Builders.Bulk` | `BulkOptions.BatchSize : int` | `Property` | Gets or sets the maximum number of rows to process in a single batch. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Basic | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Builders.Bulk` | `BulkOptions.TimeoutSeconds : int` | `Property` | Gets or sets the number of seconds for the operation to complete before it times out. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Basic | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Builders.Bulk` | `BulkOptions.Default : BulkOptions` | `Property` | Gets the default instance with all default values. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Basic | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Builders.Bulk.Operations` | `public sealed class BulkSqlResult` | `Class` | Represents the result of a bulk SQL compilation, which may be split into multiple execution batches. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level05_ExecutionMechanicsAndBatching.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Builders.Bulk.Operations` | `BulkSqlResult.Batches : IReadOnlyList<SqlResult>` | `Property` | Gets the list of generated SQL batches, where each batch represents a single SQL command. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Basic | Yes (Levels/Level05_ExecutionMechanicsAndBatching.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Builders.Bulk.Operations` | `BulkSqlResult(IReadOnlyList<SqlResult> batches)` | `Constructor` | Initializes a new instance of the class. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Basic | Yes (Levels/Level05_ExecutionMechanicsAndBatching.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Builders.Bulk.Operations` | `public interface IBulkOperation<T>` | `Interface` | Defines a contract for constructing a bulk SQL operation and delegating its compilation to a dialect-specific renderer. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level05_ExecutionMechanicsAndBatching.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Builders.Bulk.Operations` | `IBulkOperation<T>.Build(ISqlRenderer dialect) -> BulkSqlResult` | `Method` | Builds and compiles the bulk SQL operation using the provided renderer. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level05_ExecutionMechanicsAndBatching.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Builders.Bulk.Operations` | `public interface IEntitySource<out T>` | `Interface` | Exposes the underlying entities associated with a bulk operation. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level05_ExecutionMechanicsAndBatching.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Builders.Bulk.Operations` | `IEntitySource<out T>.Entities : IEnumerable<T>` | `Property` | Gets the entities involved in the bulk operation. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Basic | Yes (Levels/Level05_ExecutionMechanicsAndBatching.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Builders` | `public interface ISqlRenderer` | `Interface` | Defines a contract for rendering SQL operations based on entity metadata and selected column masks. Dialect-specific renderers provide optimized, AOT-compatible SQL generation. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Builders` | `ISqlRenderer.RenderInsert<T>(T entity, Span<bool> insertMask) -> SqlResult` | `Method` | Renders an INSERT statement for a single entity. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level07_HighThroughputAndScalability.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Builders` | `ISqlRenderer.RenderUpdate<T>(T entity, Span<bool> setMask, Span<bool> whereMask) -> SqlResult` | `Method` | Renders an UPDATE statement for a single entity. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level07_HighThroughputAndScalability.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Builders` | `ISqlRenderer.RenderBulkInsert<T>( IEnumerable<T> entities, List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>> rules, int batchSize) -> EricksonLopez.SqlBuilder.Builders.Bulk.Operations.BulkSqlResult` | `Method` | Renders a batch of bulk INSERT statements for a collection of entities. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Builders` | `ISqlRenderer.RenderBulkUpdate<T>( IEnumerable<T> entities, List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>> rules, int batchSize) -> EricksonLopez.SqlBuilder.Builders.Bulk.Operations.BulkSqlResult` | `Method` | Renders a batch of bulk UPDATE statements for a collection of entities. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Builders` | `ISqlRenderer.RenderBulkMerge<T>( IEnumerable<T> entities, List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>> rules, int batchSize) -> EricksonLopez.SqlBuilder.Builders.Bulk.Operations.BulkSqlResult` | `Method` | Renders a batch of bulk MERGE statements for a collection of entities. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Builders` | `ISqlRenderer.RenderBulkUpsert<T>( IEnumerable<T> entities, List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>> rules, int batchSize) -> EricksonLopez.SqlBuilder.Builders.Bulk.Operations.BulkSqlResult` | `Method` | Renders a batch of bulk UPSERT statements for a collection of entities. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Builders` | `ISqlRenderer.RenderBulkInsertIgnore<T>( IEnumerable<T> entities, List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>> rules, int batchSize) -> EricksonLopez.SqlBuilder.Builders.Bulk.Operations.BulkSqlResult` | `Method` | Renders a batch of bulk INSERT IGNORE statements for a collection of entities. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.ColumnSelection` | `public ref struct ColumnSelectionContext<TEntity>` | `Struct` | Provides contextual information during the execution of column selection rules. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.ColumnSelection` | `ColumnSelectionContext<TEntity>.Entity : TEntity` | `Property` | Gets the entity instance being evaluated. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Basic | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.ColumnSelection` | `ColumnSelectionContext<TEntity>.Snapshot : TEntity?` | `Property` | Gets an optional snapshot entity representing the original state for diff-based updates. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Basic | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.ColumnSelection` | `ColumnSelectionContext<TEntity>.Operation : SqlOperation` | `Property` | Gets the type of SQL operation being built (e.g., Insert, Update). | `EricksonLopez.Result` | Immutable AST query construction and compilation | Basic | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.ColumnSelection` | `ColumnSelectionContext<TEntity>.IncludedColumns : Span<bool>` | `Property` | Gets a mutable span representing a bitmask of columns. True indicates inclusion, False indicates exclusion. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Basic | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.ColumnSelection` | `ColumnSelectionContext<TEntity>(TEntity entity, SqlOperation operation, Span<bool> includedColumns, TEntity? snapshot = default)` | `Constructor` | Initializes a new instance of the struct. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Basic | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.ColumnSelection` | `ColumnSelectionContext<TEntity>.Exclude(ColumnToken token) -> void` | `Method` | Explicitly excludes a specific column from the final SQL statement. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.ColumnSelection` | `ColumnSelectionContext<TEntity>.Include(ColumnToken token) -> void` | `Method` | Explicitly includes a specific column in the final SQL statement. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.ColumnSelection` | `ColumnSelectionContext<TEntity>.IsNull(int index) -> bool` | `Method` | Determines whether the value of the specified column index is null. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.ColumnSelection` | `ColumnSelectionContext<TEntity>.IsDefault(int index) -> bool` | `Method` | Determines whether the value of the specified column index is its default value. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.ColumnSelection` | `ColumnSelectionContext<TEntity>.AreEqual(int index) -> bool` | `Method` | Determines whether the value of the specified column index is equal to the value in the snapshot. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.ColumnSelection` | `public interface IColumnSelectionRule<TEntity>` | `Interface` | Defines a contract for rules that determine which entity columns are included in a SQL statement. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level07_HighThroughputAndScalability.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.ColumnSelection` | `IColumnSelectionRule<TEntity>.Phase : RulePhase` | `Property` | Gets the execution phase indicating when this rule should be evaluated by the engine. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Basic | Yes (Levels/Level07_HighThroughputAndScalability.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.ColumnSelection` | `IColumnSelectionRule<TEntity>.Apply(ref ColumnSelectionContext<TEntity> context) -> void` | `Method` | Applies the selection logic to the given execution context. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level07_HighThroughputAndScalability.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.ColumnSelection` | `public enum RulePhase` | `Enum` | Defines the sequence phases in which column selection rules are evaluated. Rules in lower phases execute before rules in higher phases. | `EricksonLopez.Result` | Strongly-typed query/compiler option flags | Basic | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.ColumnSelection` | `RulePhase.Phase1Baseline = 0` | `EnumMember` | Specifies the initial phase establishing the baseline selection (e.g., OnlyColumnsRule). | `EricksonLopez.Result` | Strongly-typed query/compiler option flags | Basic | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.ColumnSelection` | `RulePhase.Phase2Structural = 1` | `EnumMember` | Specifies the phase evaluating structural metadata attributes (e.g., ExcludeGenerated, ExcludePrimaryKeys). | `EricksonLopez.Result` | Strongly-typed query/compiler option flags | Basic | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.ColumnSelection` | `RulePhase.Phase3ValueBased = 2` | `EnumMember` | Specifies the phase evaluating runtime property values (e.g., IgnoreNulls, IgnoreDefaults). | `EricksonLopez.Result` | Strongly-typed query/compiler option flags | Basic | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.ColumnSelection` | `RulePhase.Phase4Overrides = 3` | `EnumMember` | Specifies the final phase applying explicit user overrides (e.g., ExceptColumnsRule). | `EricksonLopez.Result` | Strongly-typed query/compiler option flags | Basic | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `public sealed class DbConcurrencyException` | `Class` | Represents the exception thrown when an optimistic concurrency conflict is detected during an UPDATE operation. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level06_FaultModelsAndErrorHandling.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `DbConcurrencyException.RowsAffected : int` | `Property` | Gets the number of rows affected by the update operation (expected to be 0). | `EricksonLopez.Result` | Immutable AST query construction and compilation | Basic | Yes (Levels/Level06_FaultModelsAndErrorHandling.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `DbConcurrencyException.EntityTypeName : string` | `Property` | Gets the name of the entity type for which the concurrency conflict occurred. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Basic | Yes (Levels/Level06_FaultModelsAndErrorHandling.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `DbConcurrencyException(string entityTypeName, int rowsAffected = 0)` | `Constructor` | Initializes a new instance of the class with entity type information. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Basic | Yes (Levels/Level06_FaultModelsAndErrorHandling.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `DbConcurrencyException(string entityTypeName, int rowsAffected, Exception innerException)` | `Constructor` | Initializes a new instance of the class with a specified inner exception. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Basic | Yes (Levels/Level06_FaultModelsAndErrorHandling.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Exceptions` | `public class SqlBuilderException` | `Class` | Represents the base exception type for all errors raised within the SqlBuilder ecosystem. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level06_FaultModelsAndErrorHandling.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Exceptions` | `SqlBuilderException(string message)` | `Constructor` | Initializes a new instance of the class with a specified error message. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Basic | Yes (Levels/Level06_FaultModelsAndErrorHandling.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Exceptions` | `SqlBuilderException(string message, Exception innerException)` | `Constructor` | Initializes a new instance of the class with a specified error message and inner exception. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Basic | Yes (Levels/Level06_FaultModelsAndErrorHandling.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Exceptions` | `public class SqlSafetyException` | `Class` | Exception thrown when a query violates safety guardrails (e.g. unconstrained mutations or injection attempts). | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level06_FaultModelsAndErrorHandling.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Exceptions` | `SqlSafetyException(string message)` | `Constructor` | Initializes a new instance of the class with a specified error message. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Basic | Yes (Levels/Level06_FaultModelsAndErrorHandling.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Exceptions` | `SqlSafetyException(string message, Exception innerException)` | `Constructor` | Initializes a new instance of the class with a specified error message and inner exception. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Basic | Yes (Levels/Level06_FaultModelsAndErrorHandling.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Exceptions` | `public class SqlSyntaxException` | `Class` | Exception thrown when an abstract syntax tree contains conflicting, incomplete, or unsupported SQL constructs. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level06_FaultModelsAndErrorHandling.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Exceptions` | `SqlSyntaxException(string message)` | `Constructor` | Initializes a new instance of the class with a specified error message. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Basic | Yes (Levels/Level06_FaultModelsAndErrorHandling.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Exceptions` | `SqlSyntaxException(string message, Exception innerException)` | `Constructor` | Initializes a new instance of the class with a specified error message and inner exception. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Basic | Yes (Levels/Level06_FaultModelsAndErrorHandling.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Exceptions` | `public class SqlValidationException` | `Class` | Represents the exception thrown when a SQL query Abstract Syntax Tree fails structural validation prior to compilation. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level06_FaultModelsAndErrorHandling.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Exceptions` | `SqlValidationException(string message)` | `Constructor` | Initializes a new instance of the class with a specified error message. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Basic | Yes (Levels/Level06_FaultModelsAndErrorHandling.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Exceptions` | `SqlValidationException(string message, Exception innerException)` | `Constructor` | Initializes a new instance of the class with a specified error message and inner exception. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Basic | Yes (Levels/Level06_FaultModelsAndErrorHandling.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `public interface IAstQuery` | `Interface` | Defines an immutable SQL query composed of Abstract Syntax Tree (AST) nodes. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `IAstQuery.Nodes : IReadOnlyList<ISqlNode>` | `Property` | Gets the list of nodes that compose the SQL query. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `public interface IBulkSerializer<T>` | `Interface` | Defines a serializer that extracts entity property values into an array for high-performance bulk operations. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `IBulkSerializer<T>.Serialize(T entity, object?[] values) -> void` | `Method` | Serializes the property values of the specified entity into a target array. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `public interface IDeleteFromBuilder<T>` | `Interface` | Defines the initial stage of a DELETE query construction where table sources, joins, and using clauses can be specified. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `IDeleteFromBuilder<T>.Where(Expression<Func<T, bool>> predicate) -> IDeleteWhereBuilder<T>` | `Method` | Adds a WHERE clause to the DELETE statement using a strongly-typed LINQ predicate. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `IDeleteFromBuilder<T>.Where(FormattableString condition) -> IDeleteWhereBuilder<T>` | `Method` | Adds a WHERE clause to the DELETE statement using a parameterized formattable string. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `IDeleteFromBuilder<T>.WhereExists(ISqlQuery subquery) -> IDeleteWhereBuilder<T>` | `Method` | Adds a WHERE EXISTS (subquery) condition to the DELETE statement. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `IDeleteFromBuilder<T>.WhereNotExists(ISqlQuery subquery) -> IDeleteWhereBuilder<T>` | `Method` | Adds a WHERE NOT EXISTS (subquery) condition to the DELETE statement. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `IDeleteFromBuilder<T>.WhereAll() -> IDeleteWhereBuilder<T>` | `Method` | Explicitly allows the delete query to execute without a WHERE clause, deleting all rows in the table. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level06_FaultModelsAndErrorHandling.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `public interface IDeleteWhereBuilder<T>` | `Interface` | Defines the final stage of a DELETE query construction containing at least one condition or explicit whole-table delete directive. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level01_QuickStart.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `IDeleteWhereBuilder<T>.And(Expression<Func<T, bool>> predicate) -> IDeleteWhereBuilder<T>` | `Method` | Appends an AND condition to the existing WHERE clause. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `IDeleteWhereBuilder<T>.Or(Expression<Func<T, bool>> predicate) -> IDeleteWhereBuilder<T>` | `Method` | Appends an OR condition to the existing WHERE clause. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `IDeleteWhereBuilder<T>.Returning(params string[] columns) -> IDeleteWhereBuilder<T>` | `Method` | Specifies columns to return after the delete operation completes. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level01_QuickStart.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `IDeleteWhereBuilder<T>.Returning<TResult>(Expression<Func<T, TResult>> selector) -> IDeleteWhereBuilder<T>` | `Method` | Specifies properties to return after the delete operation completes, using a strongly-typed selector. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level01_QuickStart.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `public interface IParameterManager` | `Interface` | Defines a parameter collection and naming manager used during SQL statement compilation. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `IParameterManager.Add(object? value) -> string` | `Method` | Adds a parameter value and returns its generated parameter name in the dialect's syntax. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `IParameterManager.AddNamed(string name, object? value) -> string` | `Method` | Adds a named parameter value and returns its formatted parameter name in the dialect's syntax. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `IParameterManager.GetParameters() -> IReadOnlyDictionary<string, object?>` | `Method` | Gets the read-only dictionary of all registered parameters. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `public interface IQueryFingerprinter` | `Interface` | Defines a contract for contributing Abstract Syntax Tree (AST) components to a deterministic query fingerprint. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `IQueryFingerprinter.Contribute(string? value) -> void` | `Method` | Contributes a string component to the query fingerprint. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `IQueryFingerprinter.Contribute(int value) -> void` | `Method` | Contributes a numeric value to the query fingerprint. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `IQueryFingerprinter.Contribute(bool value) -> void` | `Method` | Contributes a boolean value to the query fingerprint. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `IQueryFingerprinter.Contribute(Type? type) -> void` | `Method` | Contributes the type name to the query fingerprint. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `public interface ISqlCompiler` | `Interface` | Defines the compiler that translates an into a compiled . | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `ISqlCompiler.Compile(ISqlQuery query) -> SqlResult` | `Method` | Compiles the specified SQL query into an executable result. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `ISqlCompiler.Compile(ISqlQuery query, IParameterManager? existingParameters) -> SqlResult` | `Method` | Compiles the specified SQL query using an existing parameter manager. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `ISqlCompiler.Escape(string identifier) -> string` | `Method` | Escapes an identifier according to the specific database dialect rules. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `ISqlCompiler.EscapeIdentifier(string identifier) -> string` | `Method` | Escapes an identifier only if it contains special characters or keywords, according to dialect rules. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `ISqlCompiler.CreateParameterManager() -> IParameterManager` | `Method` | Creates a new parameter manager suitable for this compiler's dialect. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `ISqlCompiler.SupportsCapability(ProviderCapability capability) -> bool` | `Method` | Determines whether the compiler and target database provider support a specific capability. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `public interface ISqlNode` | `Interface` | Defines a node within the SQL Abstract Syntax Tree (AST). | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `ISqlNode.Accept(ISqlVisitor visitor) -> void` | `Method` | Accepts a visitor to perform double-dispatch traversal of the AST. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `ISqlNode.ContributeToFingerprint(IQueryFingerprinter fingerprinter) -> void` | `Method` | Contributes the structure of this node to a deterministic cryptographic fingerprint. Values and parameter arguments are ignored to ensure the fingerprint only reflects the AST shape. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `public interface ISqlQuery` | `Interface` | Defines an immutable SQL query that can be compiled into an executable statement. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `ISqlQuery.Build(ISqlCompiler compiler) -> SqlResult` | `Method` | Builds the SQL query using the specified compiler. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `ISqlQuery.Tag : string?` | `Property` | Gets the optional telemetry/instrumentation tag associated with this query. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `ISqlQuery.ContributeToFingerprint(IQueryFingerprinter fingerprinter) -> void` | `Method` | Contributes the structure of this query to a deterministic cryptographic fingerprint. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `public interface ISqlVisitor` | `Interface` | Defines a visitor for SQL AST nodes, enabling double-dispatch without coupling to a concrete implementation. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `ISqlVisitor.Visit(CteNode node) -> void` | `Method` | Visits a representing a Common Table Expression. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `ISqlVisitor.Visit(DeleteNode node) -> void` | `Method` | Visits a representing the target table of a DELETE statement. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `ISqlVisitor.Visit(FromNode node) -> void` | `Method` | Visits a representing the primary FROM clause. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `ISqlVisitor.Visit(SubqueryFromNode node) -> void` | `Method` | Visits a representing a subquery used as the FROM data source. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `ISqlVisitor.Visit(UnnestNode node) -> void` | `Method` | Visits an representing an UNNEST array expansion clause. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `ISqlVisitor.Visit(GroupByNode node) -> void` | `Method` | Visits a representing the GROUP BY clause. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `ISqlVisitor.Visit(ExpressionHavingNode node) -> void` | `Method` | Visits an representing a HAVING clause derived from a LINQ expression. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `ISqlVisitor.Visit(RawHavingNode node) -> void` | `Method` | Visits a representing a raw SQL HAVING clause. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `ISqlVisitor.Visit(InsertNode node) -> void` | `Method` | Visits an representing the INSERT INTO header clause. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `ISqlVisitor.Visit(ValuesNode node) -> void` | `Method` | Visits a representing the VALUES clause of an INSERT statement. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `ISqlVisitor.Visit(ReturningNode node) -> void` | `Method` | Visits a representing the RETURNING or OUTPUT clause. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `ISqlVisitor.Visit(OnConflictNode node) -> void` | `Method` | Visits an representing the ON CONFLICT clause of an INSERT statement. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `ISqlVisitor.Visit(DefaultValuesNode node) -> void` | `Method` | Visits a representing an INSERT DEFAULT VALUES clause. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `ISqlVisitor.Visit(JoinNode node) -> void` | `Method` | Visits a representing a typed JOIN clause. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `ISqlVisitor.Visit(RawJoinNode node) -> void` | `Method` | Visits a representing a raw SQL JOIN clause. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `ISqlVisitor.Visit(SubqueryJoinNode node) -> void` | `Method` | Visits a representing a JOIN to a subquery or lateral subquery. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `ISqlVisitor.Visit(LimitOffsetNode node) -> void` | `Method` | Visits a representing the LIMIT and OFFSET pagination clauses. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `ISqlVisitor.Visit(ScalarSubquerySelectNode node) -> void` | `Method` | Visits a representing a scalar subquery in the SELECT projection. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `ISqlVisitor.Visit(OrderByNode node) -> void` | `Method` | Visits an representing the primary ORDER BY clause. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `ISqlVisitor.Visit(ThenByNode node) -> void` | `Method` | Visits a representing a secondary sort clause. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `ISqlVisitor.Visit(RawOrderByNode node) -> void` | `Method` | Visits a representing a raw SQL ORDER BY clause. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `ISqlVisitor.Visit(SelectNode node) -> void` | `Method` | Visits a representing a standard SELECT column projection. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `ISqlVisitor.Visit(ExpressionSelectNode node) -> void` | `Method` | Visits an representing a LINQ expression-based SELECT projection. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `ISqlVisitor.Visit(QueryAliasNode node) -> void` | `Method` | Visits a representing an alias assigned to the outer query. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `ISqlVisitor.Visit(DistinctOnNode node) -> void` | `Method` | Visits a representing a PostgreSQL DISTINCT ON clause. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `ISqlVisitor.Visit(RawSelectNode node) -> void` | `Method` | Visits a representing a raw SQL SELECT clause. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `ISqlVisitor.Visit(SetOperationNode node) -> void` | `Method` | Visits a representing a set operation such as UNION, INTERSECT, or EXCEPT. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `ISqlVisitor.Visit(UpdateNode node) -> void` | `Method` | Visits an representing the UPDATE table target clause. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `ISqlVisitor.Visit(SetNode node) -> void` | `Method` | Visits a representing a single SET assignment in an UPDATE statement. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `ISqlVisitor.Visit(ExpressionWhereNode node) -> void` | `Method` | Visits an representing a WHERE clause derived from a LINQ expression. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `ISqlVisitor.Visit(RawWhereNode node) -> void` | `Method` | Visits a representing a raw SQL WHERE clause. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `ISqlVisitor.Visit(ExistsWhereNode node) -> void` | `Method` | Visits an representing a WHERE EXISTS or WHERE NOT EXISTS subquery condition. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `ISqlVisitor.Visit(ConcurrencyTokenNode node) -> void` | `Method` | Visits a representing the optimistic concurrency token check. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `ISqlVisitor.Visit(WindowNode node) -> void` | `Method` | Visits a representing a named window specification. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `ISqlVisitor.Visit(WindowPageNode node) -> void` | `Method` | Visits a representing a ROW_NUMBER-based window pagination clause. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `ISqlVisitor.Visit(WindowFunctionNode node) -> void` | `Method` | Visits a representing a window function expression in the SELECT clause. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `ISqlVisitor.Visit(CaseNode node) -> void` | `Method` | Visits a representing a CASE expression in the SELECT clause. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `ISqlVisitor.Visit(InsertSelectNode node) -> void` | `Method` | Visits an representing an INSERT INTO ... SELECT statement. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `ISqlVisitor.Visit(CompositeCursorNode node) -> void` | `Method` | Visits a representing a composite keyset cursor predicate. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `ISqlVisitor.VisitExtension(SqlExtensionNode node) -> void` | `Method` | Extension point for processing unknown or custom nodes. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `ISqlVisitor.VisitUnknown(ISqlNode node) -> void` | `Method` | Handles a node type that is not recognized by this visitor. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `public interface ITypeHandler` | `Interface` | Defines a handler for converting custom types to and from database parameters. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `ITypeHandler.SetValue(System.Data.IDbDataParameter parameter, object? value) -> void` | `Method` | Sets the value of a parameter using the custom type. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `ITypeHandler.Parse(System.Type destinationType, object? value) -> object?` | `Method` | Parses a database value back to the custom type. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `public interface IUpdateSetBuilder<T>` | `Interface` | Defines the SET stage of an UPDATE query where column modifications and optional JOIN/WHERE clauses can be configured. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level10_EnterpriseArchitecture.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `IUpdateSetBuilder<T>.Set<TProperty>(Expression<Func<T, TProperty>> property, TProperty value) -> IUpdateSetBuilder<T>` | `Method` | Sets a specific property to a new value. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level10_EnterpriseArchitecture.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `IUpdateSetBuilder<T>.Set(FormattableString sql) -> IUpdateSetBuilder<T>` | `Method` | Specifies a custom SQL string for the SET clause. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level10_EnterpriseArchitecture.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `IUpdateSetBuilder<T>.From(string tableName, string? alias = null) -> IUpdateSetBuilder<T>` | `Method` | Adds a FROM clause for the UPDATE statement, useful in PostgreSQL updates with joins. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level10_EnterpriseArchitecture.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `IUpdateSetBuilder<T>.Join(string tableName, string alias, string on) -> IUpdateSetBuilder<T>` | `Method` | Adds a JOIN clause to the UPDATE statement. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level10_EnterpriseArchitecture.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `IUpdateSetBuilder<T>.Join<TOther>(Expression<Func<T, TOther, bool>> onExpression) -> IUpdateSetBuilder<T>` | `Method` | Adds a strongly-typed JOIN clause using a LINQ expression. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level10_EnterpriseArchitecture.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `IUpdateSetBuilder<T>.Where(Expression<Func<T, bool>> predicate) -> IUpdateWhereBuilder<T>` | `Method` | Adds a WHERE clause to the UPDATE statement using a LINQ expression. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level10_EnterpriseArchitecture.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `IUpdateSetBuilder<T>.Where(FormattableString condition) -> IUpdateWhereBuilder<T>` | `Method` | Adds a WHERE clause to the UPDATE statement using a formattable string. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level10_EnterpriseArchitecture.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `IUpdateSetBuilder<T>.WhereExists(ISqlQuery subquery) -> IUpdateWhereBuilder<T>` | `Method` | Adds a WHERE EXISTS (subquery) condition to the UPDATE statement. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `IUpdateSetBuilder<T>.WhereNotExists(ISqlQuery subquery) -> IUpdateWhereBuilder<T>` | `Method` | Adds a WHERE NOT EXISTS (subquery) condition to the UPDATE statement. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `IUpdateSetBuilder<T>.WhereAll() -> IUpdateWhereBuilder<T>` | `Method` | Explicitly allows the update query to execute without a WHERE clause, updating all rows in the table. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level06_FaultModelsAndErrorHandling.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `IUpdateSetBuilder<T>.WithConcurrencyToken<TToken>(Expression<Func<T, TToken>> tokenSelector, TToken expectedValue) -> IUpdateWhereBuilder<T>` | `Method` | Appends an optimistic concurrency check with auto-increment behavior on the concurrency token. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level10_EnterpriseArchitecture.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `IUpdateSetBuilder<T>.WithConcurrencyToken<TToken>(Expression<Func<T, TToken>> tokenSelector, TToken expectedValue, TToken newValue) -> IUpdateWhereBuilder<T>` | `Method` | Appends an optimistic concurrency check with an explicit new token value. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level10_EnterpriseArchitecture.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `public interface IUpdateWhereBuilder<T>` | `Interface` | Defines the final stage of an UPDATE query construction containing at least one condition or explicit whole-table update directive. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `IUpdateWhereBuilder<T>.And(Expression<Func<T, bool>> predicate) -> IUpdateWhereBuilder<T>` | `Method` | Appends an AND condition to the existing WHERE clause. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `IUpdateWhereBuilder<T>.Or(Expression<Func<T, bool>> predicate) -> IUpdateWhereBuilder<T>` | `Method` | Appends an OR condition to the existing WHERE clause. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `IUpdateWhereBuilder<T>.Returning(params string[] columns) -> IUpdateWhereBuilder<T>` | `Method` | Specifies columns to return after the update operation completes. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `IUpdateWhereBuilder<T>.Returning<TResult>(Expression<Func<T, TResult>> selector) -> IUpdateWhereBuilder<T>` | `Method` | Specifies properties to return after the update operation completes, using a strongly-typed selector. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `IUpdateWhereBuilder<T>.WithConcurrencyToken<TToken>(Expression<Func<T, TToken>> tokenSelector, TToken expectedValue) -> IUpdateWhereBuilder<T>` | `Method` | Appends an optimistic concurrency check with auto-increment behavior on the concurrency token. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `IUpdateWhereBuilder<T>.WithConcurrencyToken<TToken>(Expression<Func<T, TToken>> tokenSelector, TToken expectedValue, TToken newValue) -> IUpdateWhereBuilder<T>` | `Method` | Appends an optimistic concurrency check with an explicit new token value. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Metadata` | `public enum ColumnFlags` | `Enum` | Specifies flags that describe the behavior and characteristics of a database column. | `EricksonLopez.Result` | Strongly-typed query/compiler option flags | Basic | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Metadata` | `ColumnFlags.None = 0` | `EnumMember` | Indicates that no special column flags are applied. | `EricksonLopez.Result` | Strongly-typed query/compiler option flags | Basic | Yes (Levels/Level03_RealWorldDomainScenarios.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Metadata` | `ColumnFlags.PrimaryKey = 1 << 0` | `EnumMember` | Indicates that the column forms part of the primary key. | `EricksonLopez.Result` | Strongly-typed query/compiler option flags | Basic | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Metadata` | `ColumnFlags.Identity = 1 << 1` | `EnumMember` | Indicates that the column is an identity or auto-incrementing column. | `EricksonLopez.Result` | Strongly-typed query/compiler option flags | Basic | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Metadata` | `ColumnFlags.GeneratedAlways = 1 << 2` | `EnumMember` | Indicates that the column value is always generated by the database. | `EricksonLopez.Result` | Strongly-typed query/compiler option flags | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Metadata` | `ColumnFlags.Computed = 1 << 3` | `EnumMember` | Indicates that the column is a computed or virtual column. | `EricksonLopez.Result` | Strongly-typed query/compiler option flags | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Metadata` | `ColumnFlags.Nullable = 1 << 4` | `EnumMember` | Indicates that the column permits null values. | `EricksonLopez.Result` | Strongly-typed query/compiler option flags | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Metadata` | `public readonly record struct ColumnMetadata` | `RecordStruct` | Provides metadata for a database column associated with an entity property. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Metadata` | `ColumnMetadata.HasFlag(ColumnFlags flag) -> bool` | `Method` | Determines whether the column has the specified flag. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Metadata` | `public readonly record struct ColumnToken` | `RecordStruct` | Represents a lightweight token identifying a column index for metadata operations. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Metadata` | `public interface IStaticEntityMetadata<TEntity>` | `Interface` | Defines the static metadata and operations required for AOT-optimized query generation for a specific entity type. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Metadata` | `IStaticEntityMetadata<TEntity>.TableName : string` | `Property` | Gets the name of the database table associated with the entity. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Basic | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Metadata` | `IStaticEntityMetadata<TEntity>.ColumnCount : int` | `Property` | Gets the total number of columns mapped for the entity. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Basic | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Metadata` | `IStaticEntityMetadata<TEntity>.GetColumns() -> ReadOnlySpan<ColumnMetadata>` | `StaticMethod` | Retrieves a read-only span containing the metadata for all mapped columns. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Metadata` | `IStaticEntityMetadata<TEntity>.IsNull(TEntity entity, int columnIndex) -> bool` | `StaticMethod` | Determines whether the value of the specified column is null for the given entity. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Metadata` | `IStaticEntityMetadata<TEntity>.IsDefault(TEntity entity, int columnIndex) -> bool` | `StaticMethod` | Determines whether the value of the specified column is the default value for the given entity. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Metadata` | `IStaticEntityMetadata<TEntity>.AreEqual(TEntity entity, TEntity snapshot, int columnIndex) -> bool` | `StaticMethod` | Determines whether the value of the specified column is equal between the current entity and a snapshot. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Metadata` | `IStaticEntityMetadata<TEntity>.GetColumnName(int columnIndex) -> string` | `StaticMethod` | Retrieves the database column name for the specified column index. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Metadata` | `IStaticEntityMetadata<TEntity>.BindParameter(TEntity entity, int columnIndex, IParameterManager parameters) -> string` | `StaticMethod` | Binds the value of the specified column to the provided parameter manager and returns the parameter name. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Metadata` | `IStaticEntityMetadata<TEntity>.ExtractColumnArrays( ReadOnlySpan<TEntity> entities, ReadOnlySpan<bool> activeColumns, IParameterManager parameters) -> void` | `StaticMethod` | Extracts a batch of entities into column-based arrays and binds them to the parameter manager. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Metadata` | `IStaticEntityMetadata<TEntity>.FromReader(System.Data.IDataReader reader) -> TEntity` | `StaticMethod` | Reads and parses a single entity instance from an active row. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Metadata` | `IStaticEntityMetadata<TEntity>.GetReaderParser() -> Func<System.Data.IDataReader, TEntity>` | `StaticMethod` | Returns a high-performance, reusable reader parser delegate for . | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Metadata` | `public enum SqlOperation` | `Enum` | Specifies the type of SQL operation being constructed or executed. | `EricksonLopez.Result` | Strongly-typed query/compiler option flags | Basic | Yes (Levels/Level07_HighThroughputAndScalability.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Metadata` | `SqlOperation.Select = 0` | `EnumMember` | Represents a data retrieval operation (SELECT). | `EricksonLopez.Result` | Strongly-typed query/compiler option flags | Basic | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Metadata` | `SqlOperation.Insert = 1` | `EnumMember` | Represents a data insertion operation (INSERT). | `EricksonLopez.Result` | Strongly-typed query/compiler option flags | Basic | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Metadata` | `SqlOperation.Update = 2` | `EnumMember` | Represents a data modification operation (UPDATE). | `EricksonLopez.Result` | Strongly-typed query/compiler option flags | Basic | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Metadata` | `SqlOperation.Delete = 3` | `EnumMember` | Represents a data deletion operation (DELETE). | `EricksonLopez.Result` | Strongly-typed query/compiler option flags | Basic | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Metadata` | `SqlOperation.Merge = 4` | `EnumMember` | Represents a data merge or upsert operation (MERGE). | `EricksonLopez.Result` | Strongly-typed query/compiler option flags | Basic | Yes (Levels/Level05_ExecutionMechanicsAndBatching.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `public sealed record CaseNode` | `Record` | Represents a SQL CASE expression node for use inside a SELECT or WHERE clause. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `CaseNode.Accept(ISqlVisitor visitor) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `public record CaseWhenBranch` | `Record` | Represents a single WHEN ... THEN ... branch within a CASE expression. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `public sealed record CompositeCursorNode` | `Record` | Represents a composite keyset cursor node for multi-column keyset pagination. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `CompositeCursorNode.Accept(ISqlVisitor visitor) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `public sealed record ConcurrencyTokenNode` | `Record` | Represents an optimistic concurrency check appended to an UPDATE statement. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `ConcurrencyTokenNode.Accept(ISqlVisitor visitor) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `public sealed record CteNode` | `Record` | Represents a Common Table Expression (CTE) clause in a SQL query. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `CteNode.Accept(ISqlVisitor visitor) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `public record CursorKey` | `Record` | Represents a key column used in composite cursor (keyset) pagination. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level07_HighThroughputAndScalability.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `public sealed record DefaultValuesNode` | `Record` | Represents a DEFAULT VALUES clause in an INSERT statement. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `DefaultValuesNode.Accept(ISqlVisitor visitor) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `public sealed record DeleteNode` | `Record` | Represents a DELETE clause specifying the target table. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `DeleteNode.Accept(ISqlVisitor visitor) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `DeleteNode.ContributeToFingerprint(IQueryFingerprinter fingerprinter) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `public sealed record DistinctOnNode` | `Record` | Represents a DISTINCT ON clause supported in PostgreSQL. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `DistinctOnNode.Accept(ISqlVisitor visitor) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `DistinctOnNode.ContributeToFingerprint(IQueryFingerprinter fingerprinter) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `public sealed record ExistsWhereNode` | `Record` | Represents a WHERE EXISTS (subquery) condition. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `ExistsWhereNode.Accept(ISqlVisitor visitor) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `public sealed record ExpressionHavingNode` | `Record` | Represents a HAVING clause constructed from a LINQ expression. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `ExpressionHavingNode.Accept(ISqlVisitor visitor) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `ExpressionHavingNode.ContributeToFingerprint(IQueryFingerprinter fingerprinter) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `public sealed record ExpressionSelectNode` | `Record` | Represents a SELECT clause derived from a LINQ projection expression. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `ExpressionSelectNode.Accept(ISqlVisitor visitor) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `ExpressionSelectNode.ContributeToFingerprint(IQueryFingerprinter fingerprinter) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `public sealed record ExpressionWhereNode` | `Record` | Represents a WHERE condition based on a strongly-typed LINQ expression. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `ExpressionWhereNode.Accept(ISqlVisitor visitor) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `ExpressionWhereNode.ContributeToFingerprint(IQueryFingerprinter fingerprinter) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `public sealed record FromNode` | `Record` | Represents a standard FROM clause for a table or view. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `FromNode.Accept(ISqlVisitor visitor) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `FromNode.ContributeToFingerprint(IQueryFingerprinter fingerprinter) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `public sealed record GroupByNode` | `Record` | Represents a GROUP BY clause in a SQL query. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `GroupByNode.Accept(ISqlVisitor visitor) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `GroupByNode.ContributeToFingerprinter(IQueryFingerprinter fingerprinter) -> void` | `Method` | Contributes the structure of this node to a deterministic cryptographic fingerprint. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `GroupByNode.ContributeToFingerprint(IQueryFingerprinter fingerprinter) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `public enum GroupByType` | `Enum` | Specifies the type of aggregation grouping in a GROUP BY clause. | `EricksonLopez.Result` | Strongly-typed query/compiler option flags | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `GroupByType.Standard = 0` | `EnumMember` | Standard GROUP BY column list. | `EricksonLopez.Result` | Strongly-typed query/compiler option flags | Basic | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `GroupByType.Rollup = 1` | `EnumMember` | Hierarchical ROLLUP aggregation (GROUP BY ROLLUP(c1, c2)). | `EricksonLopez.Result` | Strongly-typed query/compiler option flags | Basic | Yes (Levels/Level03_RealWorldDomainScenarios.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `GroupByType.Cube = 2` | `EnumMember` | Multidimensional CUBE aggregation (GROUP BY CUBE(c1, c2)). | `EricksonLopez.Result` | Strongly-typed query/compiler option flags | Basic | Yes (Levels/Level03_RealWorldDomainScenarios.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `GroupByType.GroupingSets = 3` | `EnumMember` | Explicit GROUPING SETS aggregation (GROUP BY GROUPING SETS ((c1), (c2))). | `EricksonLopez.Result` | Strongly-typed query/compiler option flags | Basic | Yes (Levels/Level03_RealWorldDomainScenarios.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `public sealed record InsertNode` | `Record` | Represents the INTO part of an INSERT statement specifying target table and columns. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `InsertNode.Accept(ISqlVisitor visitor) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `InsertNode.ContributeToFingerprint(IQueryFingerprinter fingerprinter) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `public sealed record InsertSelectNode` | `Record` | Represents an INSERT INTO ... SELECT ... statement, which inserts rows derived from a SELECT query. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `InsertSelectNode.Accept(ISqlVisitor visitor) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `public sealed record JoinNode` | `Record` | Represents a JOIN clause in a SQL query. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `JoinNode.Accept(ISqlVisitor visitor) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `JoinNode.ContributeToFingerprint(IQueryFingerprinter fingerprinter) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `public enum JoinType` | `Enum` | Specifies the type of a SQL JOIN clause. | `EricksonLopez.Result` | Strongly-typed query/compiler option flags | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `JoinType.Inner` | `EnumMember` | Specifies an INNER JOIN operation. | `EricksonLopez.Result` | Strongly-typed query/compiler option flags | Basic | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `JoinType.Left` | `EnumMember` | Specifies a LEFT OUTER JOIN operation. | `EricksonLopez.Result` | Strongly-typed query/compiler option flags | Basic | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `JoinType.Right` | `EnumMember` | Specifies a RIGHT OUTER JOIN operation. | `EricksonLopez.Result` | Strongly-typed query/compiler option flags | Basic | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `JoinType.Cross` | `EnumMember` | Specifies a CROSS JOIN operation. | `EricksonLopez.Result` | Strongly-typed query/compiler option flags | Basic | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `JoinType.Full` | `EnumMember` | Specifies a FULL OUTER JOIN operation. | `EricksonLopez.Result` | Strongly-typed query/compiler option flags | Basic | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `JoinType.CrossApply` | `EnumMember` | Specifies a CROSS APPLY or INNER JOIN LATERAL operation. | `EricksonLopez.Result` | Strongly-typed query/compiler option flags | Basic | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `JoinType.OuterApply` | `EnumMember` | Specifies an OUTER APPLY or LEFT JOIN LATERAL operation. | `EricksonLopez.Result` | Strongly-typed query/compiler option flags | Basic | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `public sealed record LimitOffsetNode` | `Record` | Represents a LIMIT and/or OFFSET clause for query pagination. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `LimitOffsetNode.Limit : int?` | `Property` | Gets the maximum number of rows to return. means no limit is applied. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `LimitOffsetNode.Offset : int?` | `Property` | Gets the number of rows to skip before beginning to return rows. means no offset is applied. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `LimitOffsetNode(int? limit, int? offset)` | `Constructor` | Initializes a new instance of the record. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `LimitOffsetNode.Deconstruct(out int? limit, out int? offset) -> void` | `Method` | Deconstructs the node into its limit and offset components. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `LimitOffsetNode.Accept(ISqlVisitor visitor) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `LimitOffsetNode.ContributeToFingerprint(IQueryFingerprinter fingerprinter) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `public enum MaterializationHint` | `Enum` | Specifies the materialization behavior of a Common Table Expression (CTE) in supporting dialects (e.g. PostgreSQL 12+). | `EricksonLopez.Result` | Strongly-typed query/compiler option flags | Basic | Yes (Levels/Level03_RealWorldDomainScenarios.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `MaterializationHint.Default = 0` | `EnumMember` | Default materialization behavior determined by the SQL query planner. | `EricksonLopez.Result` | Strongly-typed query/compiler option flags | Basic | Yes (Levels/Level01_QuickStart.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `MaterializationHint.Materialized = 1` | `EnumMember` | Forces the CTE to be materialized as a temporary physical table (MATERIALIZED). | `EricksonLopez.Result` | Strongly-typed query/compiler option flags | Basic | Yes (Levels/Level03_RealWorldDomainScenarios.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `MaterializationHint.NotMaterialized = 2` | `EnumMember` | Forces the CTE to be inlined into the outer query where possible (NOT MATERIALIZED). | `EricksonLopez.Result` | Strongly-typed query/compiler option flags | Basic | Yes (Levels/Level03_RealWorldDomainScenarios.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `public enum NullsPosition` | `Enum` | Controls the placement of NULL values within an ORDER BY clause. | `EricksonLopez.Result` | Strongly-typed query/compiler option flags | Basic | Yes (Levels/Level03_RealWorldDomainScenarios.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `NullsPosition.None` | `EnumMember` | Use the database default (no explicit NULLS clause). | `EricksonLopez.Result` | Strongly-typed query/compiler option flags | Basic | Yes (Levels/Level03_RealWorldDomainScenarios.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `NullsPosition.First` | `EnumMember` | Place NULL values before non-NULL values (NULLS FIRST). | `EricksonLopez.Result` | Strongly-typed query/compiler option flags | Basic | Yes (Levels/Level03_RealWorldDomainScenarios.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `NullsPosition.Last` | `EnumMember` | Place NULL values after non-NULL values (NULLS LAST). | `EricksonLopez.Result` | Strongly-typed query/compiler option flags | Basic | Yes (Levels/Level03_RealWorldDomainScenarios.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `public sealed record OnConflictNode` | `Record` | Represents an ON CONFLICT clause that governs upsert operations. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `OnConflictNode.Accept(ISqlVisitor visitor) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `public record OrderByNode` | `Record` | Represents a primary ORDER BY sorting clause based on a LINQ expression. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `OrderByNode.Accept(ISqlVisitor visitor) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `OrderByNode.ContributeToFingerprint(IQueryFingerprinter fingerprinter) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `public sealed record QueryAliasNode` | `Record` | Represents an alias assigned to the overall query. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `QueryAliasNode.Accept(ISqlVisitor visitor) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `QueryAliasNode.ContributeToFingerprint(IQueryFingerprinter fingerprinter) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `public sealed record RawHavingNode` | `Record` | Represents a raw SQL HAVING clause. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `RawHavingNode.Accept(ISqlVisitor visitor) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `RawHavingNode.ContributeToFingerprint(IQueryFingerprinter fingerprinter) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `public sealed record RawJoinNode` | `Record` | Represents a completely raw JOIN clause. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `RawJoinNode.Accept(ISqlVisitor visitor) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `RawJoinNode.ContributeToFingerprint(IQueryFingerprinter fingerprinter) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `public sealed record RawOrderByNode` | `Record` | Represents a raw SQL ORDER BY sorting clause. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `RawOrderByNode.Accept(ISqlVisitor visitor) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `RawOrderByNode.ContributeToFingerprint(IQueryFingerprinter fingerprinter) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `public sealed record RawSelectNode` | `Record` | Represents a raw SQL SELECT clause. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `RawSelectNode.Accept(ISqlVisitor visitor) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `RawSelectNode.ContributeToFingerprint(IQueryFingerprinter fingerprinter) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `public sealed record RawWhereNode` | `Record` | Represents a raw SQL WHERE condition. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `RawWhereNode.Accept(ISqlVisitor visitor) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `RawWhereNode.ContributeToFingerprint(IQueryFingerprinter fingerprinter) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `public sealed record ReturningNode` | `Record` | Represents a RETURNING clause used to retrieve column values from mutated rows. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `ReturningNode.Accept(ISqlVisitor visitor) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `ReturningNode.ContributeToFingerprint(IQueryFingerprinter fingerprinter) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `public sealed record ScalarSubquerySelectNode` | `Record` | Represents a scalar subquery projection in the SELECT clause (e.g. (SELECT COUNT(*) FROM ...) AS alias). | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `ScalarSubquerySelectNode.Accept(ISqlVisitor visitor) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `ScalarSubquerySelectNode.ContributeToFingerprint(IQueryFingerprinter fingerprinter) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `public sealed record SelectNode` | `Record` | Represents a standard SELECT clause specifying one or more column names. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `SelectNode.Accept(ISqlVisitor visitor) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `SelectNode.ContributeToFingerprint(IQueryFingerprinter fingerprinter) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `public sealed record SetNode` | `Record` | Represents a single column assignment in a SET clause of an UPDATE statement. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `SetNode.Accept(ISqlVisitor visitor) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `SetNode.ContributeToFingerprint(IQueryFingerprinter fingerprinter) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `public sealed record SetOperationNode` | `Record` | Represents a set operation (e.g., UNION, INTERSECT, EXCEPT) combining two queries. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `SetOperationNode.Accept(ISqlVisitor visitor) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `public abstract record SqlExtensionNode` | `Record` | Serves as the base class for dialect-specific or custom AST nodes, allowing extensions beyond the core SQL standard. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `SqlExtensionNode.Accept(ISqlVisitor visitor) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `public sealed record SubqueryFromNode` | `Record` | Represents a FROM clause containing a subquery. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `SubqueryFromNode.Accept(ISqlVisitor visitor) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `SubqueryFromNode.ContributeToFingerprint(IQueryFingerprinter fingerprinter) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `public sealed record SubqueryJoinNode` | `Record` | Represents a subquery JOIN clause. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `SubqueryJoinNode.Accept(ISqlVisitor visitor) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `SubqueryJoinNode.ContributeToFingerprint(IQueryFingerprinter fingerprinter) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `public sealed record ThenByNode` | `Record` | Represents a secondary (or subsequent) sorting clause, typically matching a THEN BY operation. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `ThenByNode.Accept(ISqlVisitor visitor) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `ThenByNode.ContributeToFingerprint(IQueryFingerprinter fingerprinter) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `public sealed record UnnestNode` | `Record` | Represents a FROM clause that unnests an array (common in PostgreSQL). | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `UnnestNode.Accept(ISqlVisitor visitor) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `UnnestNode.ContributeToFingerprint(IQueryFingerprinter fingerprinter) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `public sealed record UpdateNode` | `Record` | Represents the target table clause of an UPDATE statement. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `UpdateNode.Accept(ISqlVisitor visitor) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `UpdateNode.ContributeToFingerprint(IQueryFingerprinter fingerprinter) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `public sealed record ValuesNode` | `Record` | Represents the VALUES clause of an INSERT statement containing multiple sets of values. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `ValuesNode.Accept(ISqlVisitor visitor) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `public sealed record WindowFunctionNode` | `Record` | Represents a window function expression in a SELECT clause (inline OVER clause). | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `WindowFunctionNode.Accept(ISqlVisitor visitor) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `public sealed record WindowNode` | `Record` | Represents a WINDOW clause in a SQL query. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `WindowNode.Accept(ISqlVisitor visitor) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `public sealed record WindowPageNode` | `Record` | Represents a specialized node that uses window functions to perform offset-based pagination. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions.Nodes` | `WindowPageNode.Accept(ISqlVisitor visitor) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `public enum ProviderCapability` | `Enum` | Represents specific capabilities that a SQL provider might or might not support. | `EricksonLopez.Result` | Strongly-typed query/compiler option flags | Basic | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `ProviderCapability.None = 0` | `EnumMember` | No special capabilities. | `EricksonLopez.Result` | Strongly-typed query/compiler option flags | Basic | Yes (Levels/Level03_RealWorldDomainScenarios.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `ProviderCapability.Apply = 1 << 0` | `EnumMember` | Supports CROSS APPLY and OUTER APPLY. | `EricksonLopez.Result` | Strongly-typed query/compiler option flags | Basic | Yes (Levels/Level03_RealWorldDomainScenarios.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `ProviderCapability.Lateral = 1 << 1` | `EnumMember` | Supports INNER JOIN LATERAL and LEFT JOIN LATERAL. | `EricksonLopez.Result` | Strongly-typed query/compiler option flags | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `ProviderCapability.Returning = 1 << 2` | `EnumMember` | Supports INSERT ... RETURNING or OUTPUT. | `EricksonLopez.Result` | Strongly-typed query/compiler option flags | Basic | Yes (Levels/Level01_QuickStart.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `ProviderCapability.Merge = 1 << 3` | `EnumMember` | Supports the MERGE (UPSERT) statement. | `EricksonLopez.Result` | Strongly-typed query/compiler option flags | Basic | Yes (Levels/Level05_ExecutionMechanicsAndBatching.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `ProviderCapability.WindowFunctions = 1 << 4` | `EnumMember` | Supports Window Functions (OVER, PARTITION BY, etc.). | `EricksonLopez.Result` | Strongly-typed query/compiler option flags | Advanced | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `ProviderCapability.Cte = 1 << 5` | `EnumMember` | Supports Common Table Expressions (WITH). | `EricksonLopez.Result` | Strongly-typed query/compiler option flags | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `public sealed class RequiresCapabilityAttribute` | `Class` | Specifies that a method or class requires a specific database provider capability to function correctly. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `RequiresCapabilityAttribute.Capability : ProviderCapability` | `Property` | Gets the required provider capability. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `RequiresCapabilityAttribute(ProviderCapability capability)` | `Constructor` | Initializes a new instance of the class. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `public sealed record SqlResult` | `Record` | Represents the final, immutable SQL result ready to be consumed by Dapper or another execution engine. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Intermediate | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `public abstract class SqlVisitorBase` | `Class` | Provides a base implementation of where all virtual Visit methods are empty stubs. Derived classes can override only the specific nodes they care about. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `SqlVisitorBase.Visit(CteNode node) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `SqlVisitorBase.Visit(DeleteNode node) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `SqlVisitorBase.Visit(FromNode node) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `SqlVisitorBase.Visit(SubqueryFromNode node) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `SqlVisitorBase.Visit(UnnestNode node) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `SqlVisitorBase.Visit(GroupByNode node) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `SqlVisitorBase.Visit(ExpressionHavingNode node) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `SqlVisitorBase.Visit(RawHavingNode node) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `SqlVisitorBase.Visit(InsertNode node) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `SqlVisitorBase.Visit(ValuesNode node) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `SqlVisitorBase.Visit(ReturningNode node) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `SqlVisitorBase.Visit(OnConflictNode node) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `SqlVisitorBase.Visit(DefaultValuesNode node) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `SqlVisitorBase.Visit(JoinNode node) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `SqlVisitorBase.Visit(RawJoinNode node) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `SqlVisitorBase.Visit(SubqueryJoinNode node) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `SqlVisitorBase.Visit(LimitOffsetNode node) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `SqlVisitorBase.Visit(ScalarSubquerySelectNode node) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `SqlVisitorBase.Visit(OrderByNode node) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `SqlVisitorBase.Visit(ThenByNode node) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `SqlVisitorBase.Visit(RawOrderByNode node) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `SqlVisitorBase.Visit(SelectNode node) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `SqlVisitorBase.Visit(ExpressionSelectNode node) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `SqlVisitorBase.Visit(QueryAliasNode node) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `SqlVisitorBase.Visit(DistinctOnNode node) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `SqlVisitorBase.Visit(RawSelectNode node) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `SqlVisitorBase.Visit(SetOperationNode node) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `SqlVisitorBase.Visit(UpdateNode node) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `SqlVisitorBase.Visit(SetNode node) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `SqlVisitorBase.Visit(ExpressionWhereNode node) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `SqlVisitorBase.Visit(RawWhereNode node) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `SqlVisitorBase.Visit(ExistsWhereNode node) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `SqlVisitorBase.Visit(ConcurrencyTokenNode node) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `SqlVisitorBase.Visit(WindowNode node) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `SqlVisitorBase.Visit(WindowPageNode node) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `SqlVisitorBase.Visit(WindowFunctionNode node) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `SqlVisitorBase.Visit(CaseNode node) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `SqlVisitorBase.Visit(InsertSelectNode node) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `SqlVisitorBase.Visit(CompositeCursorNode node) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `SqlVisitorBase.VisitExtension(SqlExtensionNode node) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Abstractions` | `EricksonLopez.SqlBuilder.Abstractions` | `SqlVisitorBase.VisitUnknown(ISqlNode node) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Abstractions` preserving AST/dialect contract invariants. | `EricksonLopez.Result` | Immutable AST query construction and compilation | Advanced | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `public class BatchSizeExceedsMaxAnalyzer` | `Class` | Detects when .WithBatchSize(n) is called with a value that exceeds the known maximum for the target database provider (ELSB006). | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `BatchSizeExceedsMaxAnalyzer.DiagnosticId : string` | `Constant` | Represents the diagnostic identifier for ELSB006. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `BatchSizeExceedsMaxAnalyzer.SupportedDiagnostics : ImmutableArray<DiagnosticDescriptor>` | `Property` | Property in `EricksonLopez.SqlBuilder.Analyzers` preserving AST/dialect contract invariants. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `BatchSizeExceedsMaxAnalyzer.Initialize(AnalysisContext context) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Analyzers` preserving AST/dialect contract invariants. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `public class CartesianJoinAnalyzer` | `Class` | Detects join clauses that are missing an ON condition, which would produce a Cartesian product. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `CartesianJoinAnalyzer.DiagnosticId : string` | `Constant` | Gets the diagnostic identifier emitted by this analyzer. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `CartesianJoinAnalyzer.SupportedDiagnostics : ImmutableArray<DiagnosticDescriptor>` | `Property` | Property in `EricksonLopez.SqlBuilder.Analyzers` preserving AST/dialect contract invariants. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `CartesianJoinAnalyzer.Initialize(AnalysisContext context) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Analyzers` preserving AST/dialect contract invariants. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `public class DapperCompilerAnalyzer` | `Class` | Analyzes invocations of Dapper extensions to ensure a compiler is registered. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `DapperCompilerAnalyzer.DiagnosticId : string` | `Constant` | Gets the diagnostic identifier emitted when a Dapper execution call uses a compiler that has not been registered. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `DapperCompilerAnalyzer.SupportedDiagnostics : ImmutableArray<DiagnosticDescriptor>` | `Property` | Property in `EricksonLopez.SqlBuilder.Analyzers` preserving AST/dialect contract invariants. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `DapperCompilerAnalyzer.Initialize(AnalysisContext context) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Analyzers` preserving AST/dialect contract invariants. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `public class DeleteWithoutWhereAnalyzer` | `Class` | Analyzes DELETE statements to ensure they have a WHERE clause (ESQL001). Analyzes UPDATE statements to ensure they have a WHERE clause (ESQL003). | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `DeleteWithoutWhereAnalyzer.DeleteDiagnosticId : string` | `Constant` | Gets the diagnostic identifier emitted when a DELETE query has no WHERE clause. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `DeleteWithoutWhereAnalyzer.UpdateDiagnosticId : string` | `Constant` | Gets the diagnostic identifier emitted when an UPDATE query has no WHERE clause. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `DeleteWithoutWhereAnalyzer.SupportedDiagnostics : ImmutableArray<DiagnosticDescriptor>` | `Property` | Property in `EricksonLopez.SqlBuilder.Analyzers` preserving AST/dialect contract invariants. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `DeleteWithoutWhereAnalyzer.Initialize(AnalysisContext context) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Analyzers` preserving AST/dialect contract invariants. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `public class DeleteWithoutWhereCodeFix` | `Class` | Provides a code fix to append a .Where() clause or acknowledge the unbounded operation. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `DeleteWithoutWhereCodeFix.FixableDiagnosticIds : ImmutableArray<string>` | `Property` | Property in `EricksonLopez.SqlBuilder.Analyzers` preserving AST/dialect contract invariants. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `DeleteWithoutWhereCodeFix.GetFixAllProvider() -> FixAllProvider` | `Method` | Method in `EricksonLopez.SqlBuilder.Analyzers` preserving AST/dialect contract invariants. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `DeleteWithoutWhereCodeFix.RegisterCodeFixesAsync(CodeFixContext context) -> Task` | `Method` | Method in `EricksonLopez.SqlBuilder.Analyzers` preserving AST/dialect contract invariants. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `public class DialectSpecificOverloadAnalyzer` | `Class` | Warns when a method decorated with [RequiresCapability] is invoked without a compiler known to support the required dialect capability. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `DialectSpecificOverloadAnalyzer.DiagnosticId : string` | `Constant` | Gets the diagnostic identifier emitted by this analyzer. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `DialectSpecificOverloadAnalyzer.SupportedDiagnostics : ImmutableArray<DiagnosticDescriptor>` | `Property` | Property in `EricksonLopez.SqlBuilder.Analyzers` preserving AST/dialect contract invariants. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `DialectSpecificOverloadAnalyzer.Initialize(AnalysisContext context) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Analyzers` preserving AST/dialect contract invariants. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `public class DynamicIdentifierAnalyzer` | `Class` | Detects usage of dynamic SQL identifiers (table names, column names) constructed via string concatenation or interpolation without an explicit allowlist, which can lead to SQL injection vulnerabilities (ELSB004). | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `DynamicIdentifierAnalyzer.DiagnosticId : string` | `Constant` | Represents the diagnostic identifier for ELSB004. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `DynamicIdentifierAnalyzer.SupportedDiagnostics : ImmutableArray<DiagnosticDescriptor>` | `Property` | Property in `EricksonLopez.SqlBuilder.Analyzers` preserving AST/dialect contract invariants. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `DynamicIdentifierAnalyzer.Initialize(AnalysisContext context) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Analyzers` preserving AST/dialect contract invariants. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `public class JoinConditionAnalyzer` | `Class` | Analyzes JOIN clauses to ensure conditions reference both tables. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `JoinConditionAnalyzer.DiagnosticId : string` | `Constant` | Gets the diagnostic identifier emitted when a JOIN clause is missing its ON condition. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `JoinConditionAnalyzer.SupportedDiagnostics : ImmutableArray<DiagnosticDescriptor>` | `Property` | Property in `EricksonLopez.SqlBuilder.Analyzers` preserving AST/dialect contract invariants. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `JoinConditionAnalyzer.Initialize(AnalysisContext context) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Analyzers` preserving AST/dialect contract invariants. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `public class LargeOffsetAnalyzer` | `Class` | Analyzes queries for large OFFSET values which degrade performance. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `LargeOffsetAnalyzer.DiagnosticId : string` | `Constant` | Gets the diagnostic identifier emitted when a query uses a large OFFSET value that may degrade performance. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `LargeOffsetAnalyzer.SupportedDiagnostics : ImmutableArray<DiagnosticDescriptor>` | `Property` | Property in `EricksonLopez.SqlBuilder.Analyzers` preserving AST/dialect contract invariants. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `LargeOffsetAnalyzer.Initialize(AnalysisContext context) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Analyzers` preserving AST/dialect contract invariants. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `public class LikeWildcardAnalyzer` | `Class` | Analyzes LIKE queries for missing wildcard characters. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `LikeWildcardAnalyzer.DiagnosticIdNoWildcard : string` | `Constant` | Gets the diagnostic identifier emitted when LIKE is used without any wildcard character. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `LikeWildcardAnalyzer.DiagnosticIdLeadingWildcard : string` | `Constant` | Gets the diagnostic identifier emitted when LIKE is used with a leading wildcard that prevents index use. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `LikeWildcardAnalyzer.SupportedDiagnostics : ImmutableArray<DiagnosticDescriptor>` | `Property` | Property in `EricksonLopez.SqlBuilder.Analyzers` preserving AST/dialect contract invariants. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `LikeWildcardAnalyzer.Initialize(AnalysisContext context) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Analyzers` preserving AST/dialect contract invariants. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `public class MergeQueryAnalyzer` | `Class` | Detects usage of Sql.Merge<T>() or MergeQuery<T> and warns to use dialect-native OnConflict() or Sql.Raw() instead (ESQL026 / ADR-025). | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `MergeQueryAnalyzer.DiagnosticId : string` | `Constant` | Represents the diagnostic identifier for ESQL026. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `MergeQueryAnalyzer.SupportedDiagnostics : ImmutableArray<DiagnosticDescriptor>` | `Property` | Property in `EricksonLopez.SqlBuilder.Analyzers` preserving AST/dialect contract invariants. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `MergeQueryAnalyzer.Initialize(AnalysisContext context) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Analyzers` preserving AST/dialect contract invariants. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `public class MissingColumnAnalyzer` | `Class` | Analyzes queries for missing columns in strongly-typed entities. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `MissingColumnAnalyzer.DiagnosticId : string` | `Constant` | Gets the diagnostic identifier emitted when a SELECT references a column that does not exist on the entity. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `MissingColumnAnalyzer.SupportedDiagnostics : ImmutableArray<DiagnosticDescriptor>` | `Property` | Property in `EricksonLopez.SqlBuilder.Analyzers` preserving AST/dialect contract invariants. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `MissingColumnAnalyzer.Initialize(AnalysisContext context) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Analyzers` preserving AST/dialect contract invariants. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `public class MissingIndexAnalyzer` | `Class` | Analyzes WHERE clauses to warn if filtering by an unindexed column. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `MissingIndexAnalyzer.DiagnosticId : string` | `Constant` | Gets the diagnostic identifier emitted when a WHERE clause filters on a column that lacks a database index. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `MissingIndexAnalyzer.SupportedDiagnostics : ImmutableArray<DiagnosticDescriptor>` | `Property` | Property in `EricksonLopez.SqlBuilder.Analyzers` preserving AST/dialect contract invariants. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `MissingIndexAnalyzer.Initialize(AnalysisContext context) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Analyzers` preserving AST/dialect contract invariants. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `public class MissingSourceGeneratorAnalyzer` | `Class` | ESQL021 — Warns when a type is annotated with [SqlEntity] but the Source Generator package (EricksonLopez.SqlBuilder.SourceGenerators) is not referenced. Without the generator, the library falls back to reflection-based metadata which: 1. Breaks NativeAOT publishing. 2. Degrades startup performance. 3. May silently produce incorrect column names in trimmed builds. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `MissingSourceGeneratorAnalyzer.DiagnosticId : string` | `Constant` | Gets the diagnostic identifier emitted when a [SqlEntity] type is missing the Source Generator package reference. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `MissingSourceGeneratorAnalyzer.SupportedDiagnostics : ImmutableArray<DiagnosticDescriptor>` | `Property` | Property in `EricksonLopez.SqlBuilder.Analyzers` preserving AST/dialect contract invariants. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `MissingSourceGeneratorAnalyzer.Initialize(AnalysisContext context) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Analyzers` preserving AST/dialect contract invariants. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `public class QueryPerformanceAnalyzer` | `Class` | Analyzes IN clauses for excessive argument counts. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `QueryPerformanceAnalyzer.DiagnosticId : string` | `Constant` | Gets the diagnostic identifier emitted when a query exhibits a known performance anti-pattern. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `QueryPerformanceAnalyzer.SupportedDiagnostics : ImmutableArray<DiagnosticDescriptor>` | `Property` | Property in `EricksonLopez.SqlBuilder.Analyzers` preserving AST/dialect contract invariants. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `QueryPerformanceAnalyzer.Initialize(AnalysisContext context) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Analyzers` preserving AST/dialect contract invariants. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `public class RawStringOverloadAnalyzer` | `Class` | Detects usage of the unsafe Sql.Raw(string sql, ...) overload and warns to use Sql.Raw(FormattableString) instead to prevent SQL injection vulnerabilities (ESQL011). | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `RawStringOverloadAnalyzer.DiagnosticId : string` | `Constant` | Represents the diagnostic identifier for ESQL011. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `RawStringOverloadAnalyzer.SupportedDiagnostics : ImmutableArray<DiagnosticDescriptor>` | `Property` | Property in `EricksonLopez.SqlBuilder.Analyzers` preserving AST/dialect contract invariants. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `RawStringOverloadAnalyzer.Initialize(AnalysisContext context) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Analyzers` preserving AST/dialect contract invariants. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `public class RedundantWhereAnalyzer` | `Class` | Analyzes WHERE clauses to detect redundant conditions (e.g. 1 = 1). | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `RedundantWhereAnalyzer.DiagnosticId : string` | `Constant` | Gets the diagnostic identifier emitted when a WHERE clause condition is always true or always false. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `RedundantWhereAnalyzer.SupportedDiagnostics : ImmutableArray<DiagnosticDescriptor>` | `Property` | Property in `EricksonLopez.SqlBuilder.Analyzers` preserving AST/dialect contract invariants. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `RedundantWhereAnalyzer.Initialize(AnalysisContext context) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Analyzers` preserving AST/dialect contract invariants. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `public class RetryInsideTransactionAnalyzer` | `Class` | Detects when a Polly resilience pipeline's ExecuteAsync lambda contains a direct call to CommitAsync on an IUnitOfWork, which is an anti-pattern that can cause data corruption on retry (ESQL005). | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `RetryInsideTransactionAnalyzer.DiagnosticId : string` | `Constant` | Represents the diagnostic identifier for ESQL012. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `RetryInsideTransactionAnalyzer.SupportedDiagnostics : ImmutableArray<DiagnosticDescriptor>` | `Property` | Property in `EricksonLopez.SqlBuilder.Analyzers` preserving AST/dialect contract invariants. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `RetryInsideTransactionAnalyzer.Initialize(AnalysisContext context) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Analyzers` preserving AST/dialect contract invariants. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `public sealed class SchemaValidator` | `Class` | Provides base support for schema-aware validation in analyzers. Reads 'sqlbuilder-schema.json' from AdditionalFiles if provided (opt-in). | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `SchemaValidator.IsActive : bool` | `Property` | Gets a value indicating whether schema validation is active. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `SchemaValidator.Load(AnalyzerOptions options) -> SchemaValidator` | `StaticMethod` | Loads schema validation settings from analyzer options. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `SchemaValidator.IsTableValid(string tableName) -> bool` | `Method` | Determines whether the specified table exists in the schema. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `public class SelectStarAnalyzer` | `Class` | Analyzes queries for explicit use of '*' which is not recommended. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `SelectStarAnalyzer.DiagnosticId : string` | `Constant` | Gets the diagnostic identifier emitted when a SELECT * projection is used without an explicit column list. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `SelectStarAnalyzer.SupportedDiagnostics : ImmutableArray<DiagnosticDescriptor>` | `Property` | Property in `EricksonLopez.SqlBuilder.Analyzers` preserving AST/dialect contract invariants. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `SelectStarAnalyzer.Initialize(AnalysisContext context) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Analyzers` preserving AST/dialect contract invariants. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `public class SelectStarCodeFix` | `Class` | Provides a code fix to replace '*' with specific columns. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `SelectStarCodeFix.FixableDiagnosticIds : ImmutableArray<string>` | `Property` | Property in `EricksonLopez.SqlBuilder.Analyzers` preserving AST/dialect contract invariants. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `SelectStarCodeFix.GetFixAllProvider() -> FixAllProvider` | `Method` | Method in `EricksonLopez.SqlBuilder.Analyzers` preserving AST/dialect contract invariants. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `SelectStarCodeFix.RegisterCodeFixesAsync(CodeFixContext context) -> Task` | `Method` | Method in `EricksonLopez.SqlBuilder.Analyzers` preserving AST/dialect contract invariants. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `public class SqlKataMigrationAnalyzer` | `Class` | Detects usages of the legacy SqlKata new Query(...) pattern and suggests migrating them to the equivalent Sql.From(...) call. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `SqlKataMigrationAnalyzer.DiagnosticId : string` | `Constant` | Gets the diagnostic identifier emitted by this analyzer. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `SqlKataMigrationAnalyzer.SupportedDiagnostics : ImmutableArray<DiagnosticDescriptor>` | `Property` | Property in `EricksonLopez.SqlBuilder.Analyzers` preserving AST/dialect contract invariants. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `SqlKataMigrationAnalyzer.Initialize(AnalysisContext context) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Analyzers` preserving AST/dialect contract invariants. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `public class SqlKataMigrationCodeFixProvider` | `Class` | Provides a code fix that replaces legacy SqlKata new Query(...) instantiations with the equivalent Sql.From(...) call, as reported by . | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `SqlKataMigrationCodeFixProvider.FixableDiagnosticIds : ImmutableArray<string>` | `Property` | Gets the diagnostic IDs this provider can fix. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `SqlKataMigrationCodeFixProvider.GetFixAllProvider() -> FixAllProvider` | `Method` | Method in `EricksonLopez.SqlBuilder.Analyzers` preserving AST/dialect contract invariants. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `SqlKataMigrationCodeFixProvider.RegisterCodeFixesAsync(CodeFixContext context) -> Task` | `Method` | Method in `EricksonLopez.SqlBuilder.Analyzers` preserving AST/dialect contract invariants. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `public class SyncOnUiThreadAnalyzer` | `Class` | Detects synchronous database execution methods called in contexts where an asynchronous alternative is available, helping prevent UI thread blocking. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `SyncOnUiThreadAnalyzer.DiagnosticId : string` | `Constant` | Gets the diagnostic identifier emitted by this analyzer. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `SyncOnUiThreadAnalyzer.SupportedDiagnostics : ImmutableArray<DiagnosticDescriptor>` | `Property` | Property in `EricksonLopez.SqlBuilder.Analyzers` preserving AST/dialect contract invariants. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `SyncOnUiThreadAnalyzer.Initialize(AnalysisContext context) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Analyzers` preserving AST/dialect contract invariants. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `public class TypeMapRegistrationAnalyzer` | `Class` | Detects usages of SqlMapper.AddTypeMap and reminds consumers to verify that all required Dapper type maps are registered at application startup. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `TypeMapRegistrationAnalyzer.DiagnosticId : string` | `Constant` | Gets the diagnostic identifier emitted by this analyzer. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `TypeMapRegistrationAnalyzer.SupportedDiagnostics : ImmutableArray<DiagnosticDescriptor>` | `Property` | Property in `EricksonLopez.SqlBuilder.Analyzers` preserving AST/dialect contract invariants. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `TypeMapRegistrationAnalyzer.Initialize(AnalysisContext context) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Analyzers` preserving AST/dialect contract invariants. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `public class UnsafeStringConcatenationAnalyzer` | `Class` | Analyzes Raw SQL queries for unsafe string concatenation that could lead to SQL injection. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `UnsafeStringConcatenationAnalyzer.DiagnosticId : string` | `Constant` | Gets the diagnostic identifier emitted when raw string concatenation is used to build a SQL fragment, risking injection. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `UnsafeStringConcatenationAnalyzer.SupportedDiagnostics : ImmutableArray<DiagnosticDescriptor>` | `Property` | Property in `EricksonLopez.SqlBuilder.Analyzers` preserving AST/dialect contract invariants. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `UnsafeStringConcatenationAnalyzer.Initialize(AnalysisContext context) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Analyzers` preserving AST/dialect contract invariants. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `public class UnsafeStringConcatenationCodeFix` | `Class` | Provides a code fix to convert unsafe string concatenation to safe string interpolation. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `UnsafeStringConcatenationCodeFix.FixableDiagnosticIds : ImmutableArray<string>` | `Property` | Property in `EricksonLopez.SqlBuilder.Analyzers` preserving AST/dialect contract invariants. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `UnsafeStringConcatenationCodeFix.GetFixAllProvider() -> FixAllProvider` | `Method` | Method in `EricksonLopez.SqlBuilder.Analyzers` preserving AST/dialect contract invariants. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Analyzers` | `EricksonLopez.SqlBuilder.Analyzers` | `UnsafeStringConcatenationCodeFix.RegisterCodeFixesAsync(CodeFixContext context) -> Task` | `Method` | Method in `EricksonLopez.SqlBuilder.Analyzers` preserving AST/dialect contract invariants. | `Microsoft.CodeAnalysis.CSharp` | Compile-time SQL safety, security, and performance analysis | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Aot` | `EricksonLopez.SqlBuilder.Aot` | `public static class AotConnectionExtensions` | `Class` | Provides NativeAOT-compatible extension methods on that compile SQL builder queries and execute them in a single fluent call, with no reflection. | `SqlBuilder`, `Abstractions` | Reflection-free Native AOT SQL command execution | Advanced | Yes (Levels/Level05_ExecutionMechanicsAndBatching.cs) |
+| `EricksonLopez.SqlBuilder.Aot` | `EricksonLopez.SqlBuilder.Aot` | `AotConnectionExtensions.AotQueryAsync<T>( this IDbConnection connection, ISqlQuery query, ISqlCompiler compiler, IDbTransaction? transaction = null, int commandTimeout = 30, CancellationToken cancellationToken = default) -> Task<IReadOnlyList<T>>` | `ExtensionMethod` | Compiles and executes the query, automatically resolving the source-generated IDataReader parser from with zero reflection. | `SqlBuilder`, `Abstractions` | Reflection-free Native AOT SQL command execution | Advanced | Yes (Levels/Level05_ExecutionMechanicsAndBatching.cs) |
+| `EricksonLopez.SqlBuilder.Aot` | `EricksonLopez.SqlBuilder.Aot` | `AotConnectionExtensions.AotQueryAsync<T>( this IDbConnection connection, ISqlQuery query, ISqlCompiler compiler, Func<IDataReader, T> mapper, IDbTransaction? transaction = null, int commandTimeout = 30, CancellationToken cancellationToken = default) -> Task<IReadOnlyList<T>>` | `ExtensionMethod` | Compiles the query and executes it, returning all results mapped via the source-generated . No reflection is used. | `SqlBuilder`, `Abstractions` | Reflection-free Native AOT SQL command execution | Advanced | Yes (Levels/Level05_ExecutionMechanicsAndBatching.cs) |
+| `EricksonLopez.SqlBuilder.Aot` | `EricksonLopez.SqlBuilder.Aot` | `AotConnectionExtensions.AotQueryFirstOrDefaultAsync<T>( this IDbConnection connection, ISqlQuery query, ISqlCompiler compiler, IDbTransaction? transaction = null, int commandTimeout = 30, CancellationToken cancellationToken = default) -> Task<T?>` | `ExtensionMethod` | Compiles and executes the query, automatically resolving the source-generated parser, returning the first match or . | `SqlBuilder`, `Abstractions` | Reflection-free Native AOT SQL command execution | Advanced | Yes (Levels/Level05_ExecutionMechanicsAndBatching.cs) |
+| `EricksonLopez.SqlBuilder.Aot` | `EricksonLopez.SqlBuilder.Aot` | `AotConnectionExtensions.AotQueryFirstOrDefaultAsync<T>( this IDbConnection connection, ISqlQuery query, ISqlCompiler compiler, Func<IDataReader, T> mapper, IDbTransaction? transaction = null, int commandTimeout = 30, CancellationToken cancellationToken = default) -> Task<T?>` | `ExtensionMethod` | Compiles and executes the query, returning the first match or . | `SqlBuilder`, `Abstractions` | Reflection-free Native AOT SQL command execution | Advanced | Yes (Levels/Level05_ExecutionMechanicsAndBatching.cs) |
+| `EricksonLopez.SqlBuilder.Aot` | `EricksonLopez.SqlBuilder.Aot` | `AotConnectionExtensions.AotQuerySingleAsync<T>( this IDbConnection connection, ISqlQuery query, ISqlCompiler compiler, IDbTransaction? transaction = null, int commandTimeout = 30, CancellationToken cancellationToken = default) -> Task<T>` | `ExtensionMethod` | Compiles and executes the query, automatically resolving the source-generated parser, returning exactly one result or throwing. | `SqlBuilder`, `Abstractions` | Reflection-free Native AOT SQL command execution | Advanced | Yes (Levels/Level05_ExecutionMechanicsAndBatching.cs) |
+| `EricksonLopez.SqlBuilder.Aot` | `EricksonLopez.SqlBuilder.Aot` | `AotConnectionExtensions.AotQuerySingleAsync<T>( this IDbConnection connection, ISqlQuery query, ISqlCompiler compiler, Func<IDataReader, T> mapper, IDbTransaction? transaction = null, int commandTimeout = 30, CancellationToken cancellationToken = default) -> Task<T>` | `ExtensionMethod` | Compiles and executes the query, returning exactly one result or throwing. | `SqlBuilder`, `Abstractions` | Reflection-free Native AOT SQL command execution | Advanced | Yes (Levels/Level05_ExecutionMechanicsAndBatching.cs) |
+| `EricksonLopez.SqlBuilder.Aot` | `EricksonLopez.SqlBuilder.Aot` | `AotConnectionExtensions.AotExecuteAsync( this IDbConnection connection, ISqlQuery query, ISqlCompiler compiler, IDbTransaction? transaction = null, int commandTimeout = 30, CancellationToken cancellationToken = default) -> Task<int>` | `ExtensionMethod` | Compiles and executes a non-query statement (INSERT, UPDATE, DELETE), returning rows affected. | `SqlBuilder`, `Abstractions` | Reflection-free Native AOT SQL command execution | Advanced | Yes (Levels/Level05_ExecutionMechanicsAndBatching.cs) |
+| `EricksonLopez.SqlBuilder.Aot` | `EricksonLopez.SqlBuilder.Aot` | `AotConnectionExtensions.AotQueryScalarAsync<TScalar>( this IDbConnection connection, ISqlQuery query, ISqlCompiler compiler, IDbTransaction? transaction = null, int commandTimeout = 30, CancellationToken cancellationToken = default) -> Task<TScalar?>` | `ExtensionMethod` | Compiles the query and returns a scalar value (first column, first row). | `SqlBuilder`, `Abstractions` | Reflection-free Native AOT SQL command execution | Advanced | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Aot` | `EricksonLopez.SqlBuilder.Aot` | `AotConnectionExtensions.AotQueryAsync<T>( this IDbConnection connection, SqlResult result, IDbTransaction? transaction = null, int commandTimeout = 30, CancellationToken cancellationToken = default) -> Task<IReadOnlyList<T>>` | `ExtensionMethod` | Executes a pre-compiled without re-compiling, automatically resolving the source-generated parser. | `SqlBuilder`, `Abstractions` | Reflection-free Native AOT SQL command execution | Advanced | Yes (Levels/Level05_ExecutionMechanicsAndBatching.cs) |
+| `EricksonLopez.SqlBuilder.Aot` | `EricksonLopez.SqlBuilder.Aot` | `AotConnectionExtensions.AotQueryFirstOrDefaultAsync<T>( this IDbConnection connection, SqlResult result, IDbTransaction? transaction = null, int commandTimeout = 30, CancellationToken cancellationToken = default) -> Task<T?>` | `ExtensionMethod` | Executes a pre-compiled without re-compiling, automatically resolving the source-generated parser, returning the first match or . | `SqlBuilder`, `Abstractions` | Reflection-free Native AOT SQL command execution | Advanced | Yes (Levels/Level05_ExecutionMechanicsAndBatching.cs) |
+| `EricksonLopez.SqlBuilder.Aot` | `EricksonLopez.SqlBuilder.Aot` | `AotConnectionExtensions.AotQuerySingleAsync<T>( this IDbConnection connection, SqlResult result, IDbTransaction? transaction = null, int commandTimeout = 30, CancellationToken cancellationToken = default) -> Task<T>` | `ExtensionMethod` | Executes a pre-compiled without re-compiling, automatically resolving the source-generated parser, returning exactly one result or throwing. | `SqlBuilder`, `Abstractions` | Reflection-free Native AOT SQL command execution | Advanced | Yes (Levels/Level05_ExecutionMechanicsAndBatching.cs) |
+| `EricksonLopez.SqlBuilder.Aot` | `EricksonLopez.SqlBuilder.Aot` | `AotConnectionExtensions.AotQueryAsync<T>( this IDbConnection connection, SqlResult result, Func<IDataReader, T> mapper, IDbTransaction? transaction = null, int commandTimeout = 30, CancellationToken cancellationToken = default) -> Task<IReadOnlyList<T>>` | `ExtensionMethod` | Executes a pre-compiled without re-compiling — useful when the same compiled SQL is reused multiple times. | `SqlBuilder`, `Abstractions` | Reflection-free Native AOT SQL command execution | Advanced | Yes (Levels/Level05_ExecutionMechanicsAndBatching.cs) |
+| `EricksonLopez.SqlBuilder.Aot` | `EricksonLopez.SqlBuilder.Aot` | `AotConnectionExtensions.AotExecuteAsync( this IDbConnection connection, SqlResult result, IDbTransaction? transaction = null, int commandTimeout = 30, CancellationToken cancellationToken = default) -> Task<int>` | `ExtensionMethod` | Executes a pre-compiled non-query — useful when the compiled SQL is cached. | `SqlBuilder`, `Abstractions` | Reflection-free Native AOT SQL command execution | Advanced | Yes (Levels/Level05_ExecutionMechanicsAndBatching.cs) |
+| `EricksonLopez.SqlBuilder.Aot` | `EricksonLopez.SqlBuilder.Aot` | `public static class AotQueryExecutor` | `Class` | Provides a reflection-free, NativeAOT-compatible query execution layer over using source-generated entity mappers produced by [SqlEntity] and the SQL Builder DSL. | `SqlBuilder`, `Abstractions` | Reflection-free Native AOT SQL command execution | Advanced | Yes (Levels/Level05_ExecutionMechanicsAndBatching.cs) |
+| `EricksonLopez.SqlBuilder.Aot` | `EricksonLopez.SqlBuilder.Aot` | `AotQueryExecutor.QueryAsync<T>( IDbConnection connection, SqlResult result, Func<IDataReader, T> mapper, IDbTransaction? transaction = null, int commandTimeout = 30, CancellationToken cancellationToken = default) -> Task<IReadOnlyList<T>>` | `StaticMethod` | Executes the compiled SQL query against the connection and materializes results using a source-generated entity mapper — with no reflection. | `SqlBuilder`, `Abstractions` | Reflection-free Native AOT SQL command execution | Advanced | Yes (Levels/Level05_ExecutionMechanicsAndBatching.cs) |
+| `EricksonLopez.SqlBuilder.Aot` | `EricksonLopez.SqlBuilder.Aot` | `AotQueryExecutor.QueryFirstOrDefaultAsync<T>( IDbConnection connection, SqlResult result, Func<IDataReader, T> mapper, IDbTransaction? transaction = null, int commandTimeout = 30, CancellationToken cancellationToken = default) -> Task<T?>` | `StaticMethod` | Executes the SQL query and returns the first result, or if none. | `SqlBuilder`, `Abstractions` | Reflection-free Native AOT SQL command execution | Advanced | Yes (Levels/Level05_ExecutionMechanicsAndBatching.cs) |
+| `EricksonLopez.SqlBuilder.Aot` | `EricksonLopez.SqlBuilder.Aot` | `AotQueryExecutor.QuerySingleAsync<T>( IDbConnection connection, SqlResult result, Func<IDataReader, T> mapper, IDbTransaction? transaction = null, int commandTimeout = 30, CancellationToken cancellationToken = default) -> Task<T>` | `StaticMethod` | Executes the SQL query and returns a single result, throwing if none or more than one are found. | `SqlBuilder`, `Abstractions` | Reflection-free Native AOT SQL command execution | Advanced | Yes (Levels/Level05_ExecutionMechanicsAndBatching.cs) |
+| `EricksonLopez.SqlBuilder.Aot` | `EricksonLopez.SqlBuilder.Aot` | `AotQueryExecutor.ExecuteAsync( IDbConnection connection, SqlResult result, IDbTransaction? transaction = null, int commandTimeout = 30, CancellationToken cancellationToken = default) -> Task<int>` | `StaticMethod` | Executes a non-query SQL statement (INSERT, UPDATE, DELETE) and returns the number of rows affected. | `SqlBuilder`, `Abstractions` | Reflection-free Native AOT SQL command execution | Advanced | Yes (Levels/Level05_ExecutionMechanicsAndBatching.cs) |
+| `EricksonLopez.SqlBuilder.Aot` | `EricksonLopez.SqlBuilder.Aot` | `AotQueryExecutor.QueryScalarAsync<TScalar>( IDbConnection connection, SqlResult result, IDbTransaction? transaction = null, int commandTimeout = 30, CancellationToken cancellationToken = default) -> Task<TScalar?>` | `StaticMethod` | Executes the SQL query and returns the first column of the first row, cast to . Returns the default value if the result set is empty or the value is . | `SqlBuilder`, `Abstractions` | Reflection-free Native AOT SQL command execution | Advanced | Yes (Levels/Level05_ExecutionMechanicsAndBatching.cs) |
+| `EricksonLopez.SqlBuilder.Dapper` | `EricksonLopez.SqlBuilder.Dapper` | `public readonly struct BoundSelectQuery<T>` | `ReadOnlyStruct` | Represents a select query bound to an open database connection. | `SqlBuilder`, `Dapper`, `EricksonLopez.Pagination` | Dapper execution, streaming, multi-mapping, and Result wrapping | Intermediate | Yes (Levels/Level01_QuickStart.cs) |
+| `EricksonLopez.SqlBuilder.Dapper` | `EricksonLopez.SqlBuilder.Dapper` | `BoundSelectQuery<T>.Query : SelectQuery<T>` | `Property` | Gets the underlying select query. | `SqlBuilder`, `Dapper`, `EricksonLopez.Pagination` | Dapper execution, streaming, multi-mapping, and Result wrapping | Basic | Yes (Levels/Level01_QuickStart.cs) |
+| `EricksonLopez.SqlBuilder.Dapper` | `EricksonLopez.SqlBuilder.Dapper` | `BoundSelectQuery<T>.Connection : IDbConnection` | `Property` | Gets the database connection bound to this query. | `SqlBuilder`, `Dapper`, `EricksonLopez.Pagination` | Dapper execution, streaming, multi-mapping, and Result wrapping | Basic | Yes (Levels/Level01_QuickStart.cs) |
+| `EricksonLopez.SqlBuilder.Dapper` | `EricksonLopez.SqlBuilder.Dapper` | `BoundSelectQuery<T>(SelectQuery<T> query, IDbConnection connection)` | `Constructor` | Initializes a new instance of the class. | `SqlBuilder`, `Dapper`, `EricksonLopez.Pagination` | Dapper execution, streaming, multi-mapping, and Result wrapping | Basic | Yes (Levels/Level01_QuickStart.cs) |
+| `EricksonLopez.SqlBuilder.Dapper` | `EricksonLopez.SqlBuilder.Dapper` | `BoundSelectQuery<T>.Tag : string?` | `Property` | Property in `EricksonLopez.SqlBuilder.Dapper` preserving AST/dialect contract invariants. | `SqlBuilder`, `Dapper`, `EricksonLopez.Pagination` | Dapper execution, streaming, multi-mapping, and Result wrapping | Basic | Yes (Levels/Level01_QuickStart.cs) |
+| `EricksonLopez.SqlBuilder.Dapper` | `EricksonLopez.SqlBuilder.Dapper` | `BoundSelectQuery<T>.Build(ISqlCompiler compiler) -> SqlResult` | `Method` | Method in `EricksonLopez.SqlBuilder.Dapper` preserving AST/dialect contract invariants. | `SqlBuilder`, `Dapper`, `EricksonLopez.Pagination` | Dapper execution, streaming, multi-mapping, and Result wrapping | Intermediate | Yes (Levels/Level01_QuickStart.cs) |
+| `EricksonLopez.SqlBuilder.Dapper` | `EricksonLopez.SqlBuilder.Dapper` | `BoundSelectQuery<T>.Where(System.Linq.Expressions.Expression<Func<T, bool>> predicate) -> BoundSelectQuery<T>` | `Method` | Method in `EricksonLopez.SqlBuilder.Dapper` preserving AST/dialect contract invariants. | `SqlBuilder`, `Dapper`, `EricksonLopez.Pagination` | Dapper execution, streaming, multi-mapping, and Result wrapping | Intermediate | Yes (Levels/Level01_QuickStart.cs) |
+| `EricksonLopez.SqlBuilder.Dapper` | `EricksonLopez.SqlBuilder.Dapper` | `BoundSelectQuery<T>.Where(FormattableString condition) -> BoundSelectQuery<T>` | `Method` | Adds a raw WHERE condition to the query. | `SqlBuilder`, `Dapper`, `EricksonLopez.Pagination` | Dapper execution, streaming, multi-mapping, and Result wrapping | Intermediate | Yes (Levels/Level01_QuickStart.cs) |
+| `EricksonLopez.SqlBuilder.Dapper` | `EricksonLopez.SqlBuilder.Dapper` | `BoundSelectQuery<T>.And(System.Linq.Expressions.Expression<Func<T, bool>> predicate) -> BoundSelectQuery<T>` | `Method` | Appends an AND predicate to the WHERE clause. | `SqlBuilder`, `Dapper`, `EricksonLopez.Pagination` | Dapper execution, streaming, multi-mapping, and Result wrapping | Intermediate | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder.Dapper` | `EricksonLopez.SqlBuilder.Dapper` | `BoundSelectQuery<T>.Or(System.Linq.Expressions.Expression<Func<T, bool>> predicate) -> BoundSelectQuery<T>` | `Method` | Appends an OR predicate to the WHERE clause. | `SqlBuilder`, `Dapper`, `EricksonLopez.Pagination` | Dapper execution, streaming, multi-mapping, and Result wrapping | Intermediate | Yes (Levels/Level01_QuickStart.cs) |
+| `EricksonLopez.SqlBuilder.Dapper` | `EricksonLopez.SqlBuilder.Dapper` | `BoundSelectQuery<T>.OrderBy(System.Linq.Expressions.Expression<Func<T, object>> keySelector) -> BoundSelectQuery<T>` | `Method` | Adds an ORDER BY clause in ascending order. | `SqlBuilder`, `Dapper`, `EricksonLopez.Pagination` | Dapper execution, streaming, multi-mapping, and Result wrapping | Intermediate | Yes (Levels/Level01_QuickStart.cs) |
+| `EricksonLopez.SqlBuilder.Dapper` | `EricksonLopez.SqlBuilder.Dapper` | `BoundSelectQuery<T>.OrderByDescending(System.Linq.Expressions.Expression<Func<T, object>> keySelector) -> BoundSelectQuery<T>` | `Method` | Adds an ORDER BY clause in descending order. | `SqlBuilder`, `Dapper`, `EricksonLopez.Pagination` | Dapper execution, streaming, multi-mapping, and Result wrapping | Intermediate | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder.Dapper` | `EricksonLopez.SqlBuilder.Dapper` | `BoundSelectQuery<T>.Paginate(int pageNumber, int pageSize) -> BoundSelectQuery<T>` | `Method` | Applies LIMIT/OFFSET pagination to the query. | `SqlBuilder`, `Dapper`, `EricksonLopez.Pagination` | Dapper execution, streaming, multi-mapping, and Result wrapping | Intermediate | Yes (Levels/Level03_RealWorldDomainScenarios.cs) |
+| `EricksonLopez.SqlBuilder.Dapper` | `EricksonLopez.SqlBuilder.Dapper` | `BoundSelectQuery<T>.ProjectTo<TResult>() -> BoundSelectQuery<TResult>` | `Method` | Projects this query to a different result type. | `SqlBuilder`, `Dapper`, `EricksonLopez.Pagination` | Dapper execution, streaming, multi-mapping, and Result wrapping | Intermediate | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.Dapper` | `EricksonLopez.SqlBuilder.Dapper` | `BoundSelectQuery<T>.ToResultAsync(IDbTransaction? transaction = null) -> Task<Result<IReadOnlyList<T>>>` | `Method` | Executes the query and returns a containing a read-only list of items, or an error. | `SqlBuilder`, `Dapper`, `EricksonLopez.Pagination` | Dapper execution, streaming, multi-mapping, and Result wrapping | Intermediate | Yes (Levels/Level01_QuickStart.cs) |
+| `EricksonLopez.SqlBuilder.Dapper` | `EricksonLopez.SqlBuilder.Dapper` | `BoundSelectQuery<T>.ToPagedListAsync(int pageNumber, int pageSize, IDbTransaction? transaction = null) -> Task<Result<IPagedList<T>>>` | `Method` | Executes the query with pagination and returns a containing the paged list, or an error. | `SqlBuilder`, `Dapper`, `EricksonLopez.Pagination` | Dapper execution, streaming, multi-mapping, and Result wrapping | Intermediate | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Dapper` | `EricksonLopez.SqlBuilder.Dapper` | `BoundSelectQuery<T>.ToStreamAsync(IDbTransaction? transaction = null, CancellationToken cancellationToken = default) -> IAsyncEnumerable<T>` | `Method` | Executes the query and returns an unbuffered asynchronous stream of items. | `SqlBuilder`, `Dapper`, `EricksonLopez.Pagination` | Dapper execution, streaming, multi-mapping, and Result wrapping | Intermediate | Yes (Levels/Level05_ExecutionMechanicsAndBatching.cs) |
+| `EricksonLopez.SqlBuilder.Dapper` | `EricksonLopez.SqlBuilder.Dapper` | `public static class ConnectionSqlExtensions` | `Class` | Provides extension methods on for starting a fluent SQL builder chain. | `SqlBuilder`, `Dapper`, `EricksonLopez.Pagination` | Dapper execution, streaming, multi-mapping, and Result wrapping | Intermediate | Yes (Levels/Level01_QuickStart.cs) |
+| `EricksonLopez.SqlBuilder.Dapper` | `EricksonLopez.SqlBuilder.Dapper` | `ConnectionSqlExtensions.Sql(this IDbConnection connection) -> SqlBuilderConnectionContext` | `ExtensionMethod` | Initiates a SQL builder context on the current connection. | `SqlBuilder`, `Dapper`, `EricksonLopez.Pagination` | Dapper execution, streaming, multi-mapping, and Result wrapping | Intermediate | Yes (Levels/Level01_QuickStart.cs) |
+| `EricksonLopez.SqlBuilder.Dapper` | `EricksonLopez.SqlBuilder.Dapper` | `ConnectionSqlExtensions.Paginate<T>(this SelectQuery<T> query, int pageNumber, int pageSize) -> SelectQuery<T>` | `ExtensionMethod` | Applies pagination limits to the specified select query. | `SqlBuilder`, `Dapper`, `EricksonLopez.Pagination` | Dapper execution, streaming, multi-mapping, and Result wrapping | Intermediate | Yes (Levels/Level03_RealWorldDomainScenarios.cs) |
+| `EricksonLopez.SqlBuilder.Dapper` | `EricksonLopez.SqlBuilder.Dapper` | `ConnectionSqlExtensions.ProjectTo<T, TResult>(this SelectQuery<T> query) -> SelectQuery<TResult>` | `ExtensionMethod` | Projects a select query to a different result type while preserving the query structure. | `SqlBuilder`, `Dapper`, `EricksonLopez.Pagination` | Dapper execution, streaming, multi-mapping, and Result wrapping | Intermediate | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.Dapper` | `EricksonLopez.SqlBuilder.Dapper` | `ConnectionSqlExtensions.ToResultAsync<T>( this SelectQuery<T> query, IDbConnection connection, IDbTransaction? transaction = null) -> Task<Result<IReadOnlyList<T>>>` | `ExtensionMethod` | Executes the select query asynchronously and returns a standardized . | `SqlBuilder`, `Dapper`, `EricksonLopez.Pagination` | Dapper execution, streaming, multi-mapping, and Result wrapping | Intermediate | Yes (Levels/Level01_QuickStart.cs) |
+| `EricksonLopez.SqlBuilder.Dapper` | `EricksonLopez.SqlBuilder.Dapper` | `ConnectionSqlExtensions.ToStreamAsync<T>( this SelectQuery<T> query, IDbConnection connection, IDbTransaction? transaction = null, CancellationToken cancellationToken = default) -> IAsyncEnumerable<T>` | `ExtensionMethod` | Executes the select query asynchronously and returns an unbuffered asynchronous stream of items. | `SqlBuilder`, `Dapper`, `EricksonLopez.Pagination` | Dapper execution, streaming, multi-mapping, and Result wrapping | Intermediate | Yes (Levels/Level05_ExecutionMechanicsAndBatching.cs) |
+| `EricksonLopez.SqlBuilder.Dapper` | `EricksonLopez.SqlBuilder.Dapper` | `ConnectionSqlExtensions.ToPagedListAsync<T>( this SelectQuery<T> query, IDbConnection connection, int pageNumber, int pageSize, IDbTransaction? transaction = null) -> Task<Result<IPagedList<T>>>` | `ExtensionMethod` | Executes a paginated query asynchronously, including a total count calculation, and returns a with . | `SqlBuilder`, `Dapper`, `EricksonLopez.Pagination` | Dapper execution, streaming, multi-mapping, and Result wrapping | Intermediate | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.Dapper` | `EricksonLopez.SqlBuilder.Dapper` | `public static class DapperConcurrencyExtensions` | `Class` | Extension methods for optimistic concurrency execution with Dapper. | `SqlBuilder`, `Dapper`, `EricksonLopez.Pagination` | Dapper execution, streaming, multi-mapping, and Result wrapping | Intermediate | Yes (Levels/Level06_FaultModelsAndErrorHandling.cs) |
+| `EricksonLopez.SqlBuilder.Dapper` | `EricksonLopez.SqlBuilder.Dapper` | `DapperConcurrencyExtensions.ExecuteWithConcurrencyCheckAsync<T>( this IDbConnection connection, EricksonLopez.SqlBuilder.Abstractions.ISqlQuery query, ISqlCompiler compiler, IDbTransaction? transaction = null, int? commandTimeout = null) -> Task<int>` | `ExtensionMethod` | Executes an UPDATE query compiled with WithConcurrencyToken and throws if the update affects zero rows. | `SqlBuilder`, `Dapper`, `EricksonLopez.Pagination` | Dapper execution, streaming, multi-mapping, and Result wrapping | Intermediate | Yes (Levels/Level06_FaultModelsAndErrorHandling.cs) |
+| `EricksonLopez.SqlBuilder.Dapper` | `EricksonLopez.SqlBuilder.Dapper` | `DapperConcurrencyExtensions.ExecuteWithConcurrencyCheckAsync<T>( this IDbConnection connection, EricksonLopez.SqlBuilder.Abstractions.ISqlQuery query, IDbTransaction? transaction = null, int? commandTimeout = null) -> Task<int>` | `ExtensionMethod` | Executes an UPDATE query compiled with WithConcurrencyToken and throws if the update affects zero rows. Uses the connection's registered compiler automatically. | `SqlBuilder`, `Dapper`, `EricksonLopez.Pagination` | Dapper execution, streaming, multi-mapping, and Result wrapping | Intermediate | Yes (Levels/Level06_FaultModelsAndErrorHandling.cs) |
+| `EricksonLopez.SqlBuilder.Dapper` | `EricksonLopez.SqlBuilder.Dapper` | `public static class DapperExtensions` | `Class` | Provides extension methods integrating EricksonLopez.SqlBuilder with Dapper. | `SqlBuilder`, `Dapper`, `EricksonLopez.Pagination` | Dapper execution, streaming, multi-mapping, and Result wrapping | Intermediate | Yes (Levels/Level01_QuickStart.cs) |
+| `EricksonLopez.SqlBuilder.Dapper` | `EricksonLopez.SqlBuilder.Dapper` | `DapperExtensions.RegisterCompiler<TConnection>(System.Func<ISqlCompiler> compilerFactory) -> void` | `StaticMethod` | Registers an ISqlCompiler factory for a specific IDbConnection type. This allows the extension methods to dynamically resolve the correct SQL dialect at runtime. | `SqlBuilder`, `Dapper`, `EricksonLopez.Pagination` | Dapper execution, streaming, multi-mapping, and Result wrapping | Intermediate | Yes (Levels/Level01_QuickStart.cs) |
+| `EricksonLopez.SqlBuilder.Dapper` | `EricksonLopez.SqlBuilder.Dapper` | `DapperExtensions.RegisterTypeHandler<T>(EricksonLopez.SqlBuilder.Abstractions.ITypeHandler handler) -> void` | `StaticMethod` | Registers a custom type handler with both and Dapper's simultaneously. | `SqlBuilder`, `Dapper`, `EricksonLopez.Pagination` | Dapper execution, streaming, multi-mapping, and Result wrapping | Intermediate | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder.Dapper` | `EricksonLopez.SqlBuilder.Dapper` | `DapperExtensions.GetCompiler(IDbConnection connection) -> ISqlCompiler` | `StaticMethod` | Retrieves the registered for the specified connection's runtime type. | `SqlBuilder`, `Dapper`, `EricksonLopez.Pagination` | Dapper execution, streaming, multi-mapping, and Result wrapping | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Dapper` | `EricksonLopez.SqlBuilder.Dapper` | `DapperExtensions.QueryAsync<T>( this IDbConnection connection, ISqlQuery query, IDbTransaction? transaction = null, CancellationToken cancellationToken = default) -> Task<IEnumerable<T>>` | `ExtensionMethod` | Asynchronously executes a query and maps the results to strongly typed objects. | `SqlBuilder`, `Dapper`, `EricksonLopez.Pagination` | Dapper execution, streaming, multi-mapping, and Result wrapping | Intermediate | Yes (Levels/Level01_QuickStart.cs) |
+| `EricksonLopez.SqlBuilder.Dapper` | `EricksonLopez.SqlBuilder.Dapper` | `DapperExtensions.QueryStreamAsync<T>( this IDbConnection connection, ISqlQuery query, IDbTransaction? transaction = null, [System.Runtime.CompilerServices.EnumeratorCancellation] CancellationToken cancellationToken = default) -> IAsyncEnumerable<T>` | `ExtensionMethod` | Asynchronously executes a query and yields results as an unbuffered asynchronous stream. | `SqlBuilder`, `Dapper`, `EricksonLopez.Pagination` | Dapper execution, streaming, multi-mapping, and Result wrapping | Intermediate | Yes (Levels/Level05_ExecutionMechanicsAndBatching.cs) |
+| `EricksonLopez.SqlBuilder.Dapper` | `EricksonLopez.SqlBuilder.Dapper` | `DapperExtensions.ExecuteAsync( this IDbConnection connection, ISqlQuery query, IDbTransaction? transaction = null, CancellationToken cancellationToken = default) -> Task<int>` | `ExtensionMethod` | Asynchronously executes a non-query SQL command and returns the number of rows affected. | `SqlBuilder`, `Dapper`, `EricksonLopez.Pagination` | Dapper execution, streaming, multi-mapping, and Result wrapping | Intermediate | Yes (Levels/Level01_QuickStart.cs) |
+| `EricksonLopez.SqlBuilder.Dapper` | `EricksonLopez.SqlBuilder.Dapper` | `DapperExtensions.Query<T>( this IDbConnection connection, ISqlQuery query, IDbTransaction? transaction = null) -> IEnumerable<T>` | `ExtensionMethod` | Synchronously executes a query and maps the results to strongly typed objects. | `SqlBuilder`, `Dapper`, `EricksonLopez.Pagination` | Dapper execution, streaming, multi-mapping, and Result wrapping | Intermediate | Yes (Levels/Level01_QuickStart.cs) |
+| `EricksonLopez.SqlBuilder.Dapper` | `EricksonLopez.SqlBuilder.Dapper` | `DapperExtensions.Execute( this IDbConnection connection, ISqlQuery query, IDbTransaction? transaction = null) -> int` | `ExtensionMethod` | Synchronously executes a non-query SQL command and returns the number of rows affected. | `SqlBuilder`, `Dapper`, `EricksonLopez.Pagination` | Dapper execution, streaming, multi-mapping, and Result wrapping | Intermediate | Yes (Levels/Level01_QuickStart.cs) |
+| `EricksonLopez.SqlBuilder.Dapper` | `EricksonLopez.SqlBuilder.Dapper` | `DapperExtensions.RegisterBulkStrategy(IBulkStrategy strategy) -> void` | `StaticMethod` | Registers a native bulk strategy for a specific database provider. | `SqlBuilder`, `Dapper`, `EricksonLopez.Pagination` | Dapper execution, streaming, multi-mapping, and Result wrapping | Intermediate | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Dapper` | `EricksonLopez.SqlBuilder.Dapper` | `DapperExtensions.BulkInsertAsync<T>(this IDbConnection connection, IEnumerable<T> entities, IDbTransaction? transaction = null, CancellationToken cancellationToken = default) -> Task<int>` | `ExtensionMethod` | Bulk inserts a collection of entities using the most appropriate registered native strategy, falling back to a parameterized batch insert. | `SqlBuilder`, `Dapper`, `EricksonLopez.Pagination` | Dapper execution, streaming, multi-mapping, and Result wrapping | Intermediate | Yes (Levels/Level05_ExecutionMechanicsAndBatching.cs) |
+| `EricksonLopez.SqlBuilder.Dapper` | `EricksonLopez.SqlBuilder.Dapper` | `DapperExtensions.BulkUpdateAsync<T>(this IDbConnection connection, ISqlQuery query, IEnumerable<T> entities, IDbTransaction? transaction = null, CancellationToken cancellationToken = default) -> Task<int>` | `ExtensionMethod` | Bulk updates a collection of entities using the specified template query. | `SqlBuilder`, `Dapper`, `EricksonLopez.Pagination` | Dapper execution, streaming, multi-mapping, and Result wrapping | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Dapper` | `EricksonLopez.SqlBuilder.Dapper` | `DapperExtensions.BulkDeleteAsync<T>(this IDbConnection connection, ISqlQuery query, IEnumerable<T> entities, IDbTransaction? transaction = null, CancellationToken cancellationToken = default) -> Task<int>` | `ExtensionMethod` | Bulk deletes a collection of entities using the specified template query. | `SqlBuilder`, `Dapper`, `EricksonLopez.Pagination` | Dapper execution, streaming, multi-mapping, and Result wrapping | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Dapper` | `EricksonLopez.SqlBuilder.Dapper` | `DapperExtensions.QuerySequentialAsync<T>(this IDbConnection connection, ISqlQuery query, System.Func<IDataReader, T> mapper, IDbTransaction? transaction = null, CancellationToken cancellationToken = default) -> Task<IEnumerable<T>>` | `ExtensionMethod` | Asynchronously executes a query using and maps rows using a custom reader delegate. | `SqlBuilder`, `Dapper`, `EricksonLopez.Pagination` | Dapper execution, streaming, multi-mapping, and Result wrapping | Intermediate | Yes (Levels/Level05_ExecutionMechanicsAndBatching.cs) |
+| `EricksonLopez.SqlBuilder.Dapper` | `EricksonLopez.SqlBuilder.Dapper` | `DapperExtensions.QueryAotAsync<T>( this IDbConnection connection, ISqlQuery query, System.Func<IDataReader, T> mapper, IDbTransaction? transaction = null, CancellationToken cancellationToken = default) -> Task<IEnumerable<T>>` | `ExtensionMethod` | Asynchronously executes a query without reflection-based mapping, delegating row hydration to the provided delegate. | `SqlBuilder`, `Dapper`, `EricksonLopez.Pagination` | Dapper execution, streaming, multi-mapping, and Result wrapping | Intermediate | Yes (Levels/Level05_ExecutionMechanicsAndBatching.cs) |
+| `EricksonLopez.SqlBuilder.Dapper` | `EricksonLopez.SqlBuilder.Dapper` | `DapperExtensions.QueryFirstOrDefaultAotAsync<T>( this IDbConnection connection, ISqlQuery query, System.Func<IDataReader, T> mapper, IDbTransaction? transaction = null, CancellationToken cancellationToken = default) -> Task<T?>` | `ExtensionMethod` | Asynchronously executes a query without reflection-based mapping and returns the first result, or if the result set is empty. | `SqlBuilder`, `Dapper`, `EricksonLopez.Pagination` | Dapper execution, streaming, multi-mapping, and Result wrapping | Intermediate | Yes (Levels/Level05_ExecutionMechanicsAndBatching.cs) |
+| `EricksonLopez.SqlBuilder.Dapper` | `EricksonLopez.SqlBuilder.Dapper` | `public static class DapperMultiMappingExtensions` | `Class` | Provides multi-mapping extension methods for , allowing split-on multi-entity mapping using objects. | `SqlBuilder`, `Dapper`, `EricksonLopez.Pagination` | Dapper execution, streaming, multi-mapping, and Result wrapping | Intermediate | Yes (Levels/Level05_ExecutionMechanicsAndBatching.cs) |
+| `EricksonLopez.SqlBuilder.Dapper` | `EricksonLopez.SqlBuilder.Dapper` | `DapperMultiMappingExtensions.QueryAsync<TFirst, TSecond, TReturn>( this IDbConnection connection, ISqlQuery query, Func<TFirst, TSecond, TReturn> map, string splitOn = "Id", IDbTransaction? transaction = null, bool buffered = true, CancellationToken cancellationToken = default) -> Task<IEnumerable<TReturn>>` | `ExtensionMethod` | Asynchronously executes a JOIN query and maps results to two entity types. | `SqlBuilder`, `Dapper`, `EricksonLopez.Pagination` | Dapper execution, streaming, multi-mapping, and Result wrapping | Intermediate | Yes (Levels/Level01_QuickStart.cs) |
+| `EricksonLopez.SqlBuilder.Dapper` | `EricksonLopez.SqlBuilder.Dapper` | `DapperMultiMappingExtensions.Query<TFirst, TSecond, TReturn>( this IDbConnection connection, ISqlQuery query, Func<TFirst, TSecond, TReturn> map, string splitOn = "Id", IDbTransaction? transaction = null, bool buffered = true) -> IEnumerable<TReturn>` | `ExtensionMethod` | Synchronously executes a JOIN query and maps results to two entity types. | `SqlBuilder`, `Dapper`, `EricksonLopez.Pagination` | Dapper execution, streaming, multi-mapping, and Result wrapping | Intermediate | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder.Dapper` | `EricksonLopez.SqlBuilder.Dapper` | `DapperMultiMappingExtensions.QueryAsync<TFirst, TSecond, TThird, TReturn>( this IDbConnection connection, ISqlQuery query, Func<TFirst, TSecond, TThird, TReturn> map, string splitOn = "Id", IDbTransaction? transaction = null, bool buffered = true, CancellationToken cancellationToken = default) -> Task<IEnumerable<TReturn>>` | `ExtensionMethod` | Asynchronously executes a JOIN query and maps results to three entity types. | `SqlBuilder`, `Dapper`, `EricksonLopez.Pagination` | Dapper execution, streaming, multi-mapping, and Result wrapping | Intermediate | Yes (Levels/Level01_QuickStart.cs) |
+| `EricksonLopez.SqlBuilder.Dapper` | `EricksonLopez.SqlBuilder.Dapper` | `DapperMultiMappingExtensions.Query<TFirst, TSecond, TThird, TReturn>( this IDbConnection connection, ISqlQuery query, Func<TFirst, TSecond, TThird, TReturn> map, string splitOn = "Id", IDbTransaction? transaction = null, bool buffered = true) -> IEnumerable<TReturn>` | `ExtensionMethod` | Synchronously executes a JOIN query and maps results to three entity types. | `SqlBuilder`, `Dapper`, `EricksonLopez.Pagination` | Dapper execution, streaming, multi-mapping, and Result wrapping | Intermediate | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder.Dapper` | `EricksonLopez.SqlBuilder.Dapper` | `DapperMultiMappingExtensions.QueryAsync<TFirst, TSecond, TThird, TFourth, TReturn>( this IDbConnection connection, ISqlQuery query, Func<TFirst, TSecond, TThird, TFourth, TReturn> map, string splitOn = "Id", IDbTransaction? transaction = null, bool buffered = true, CancellationToken cancellationToken = default) -> Task<IEnumerable<TReturn>>` | `ExtensionMethod` | Asynchronously executes a JOIN query and maps results to four entity types. | `SqlBuilder`, `Dapper`, `EricksonLopez.Pagination` | Dapper execution, streaming, multi-mapping, and Result wrapping | Intermediate | Yes (Levels/Level01_QuickStart.cs) |
+| `EricksonLopez.SqlBuilder.Dapper` | `EricksonLopez.SqlBuilder.Dapper` | `DapperMultiMappingExtensions.Query<TFirst, TSecond, TThird, TFourth, TReturn>( this IDbConnection connection, ISqlQuery query, Func<TFirst, TSecond, TThird, TFourth, TReturn> map, string splitOn = "Id", IDbTransaction? transaction = null, bool buffered = true) -> IEnumerable<TReturn>` | `ExtensionMethod` | Synchronously executes a JOIN query and maps results to four entity types. | `SqlBuilder`, `Dapper`, `EricksonLopez.Pagination` | Dapper execution, streaming, multi-mapping, and Result wrapping | Intermediate | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder.Dapper` | `EricksonLopez.SqlBuilder.Dapper` | `DapperMultiMappingExtensions.QueryAsync<TFirst, TSecond, TThird, TFourth, TFifth, TReturn>( this IDbConnection connection, ISqlQuery query, Func<TFirst, TSecond, TThird, TFourth, TFifth, TReturn> map, string splitOn = "Id", IDbTransaction? transaction = null, bool buffered = true, CancellationToken cancellationToken = default) -> Task<IEnumerable<TReturn>>` | `ExtensionMethod` | Asynchronously executes a JOIN query and maps results to five entity types. | `SqlBuilder`, `Dapper`, `EricksonLopez.Pagination` | Dapper execution, streaming, multi-mapping, and Result wrapping | Intermediate | Yes (Levels/Level01_QuickStart.cs) |
+| `EricksonLopez.SqlBuilder.Dapper` | `EricksonLopez.SqlBuilder.Dapper` | `DapperMultiMappingExtensions.Query<TFirst, TSecond, TThird, TFourth, TFifth, TReturn>( this IDbConnection connection, ISqlQuery query, Func<TFirst, TSecond, TThird, TFourth, TFifth, TReturn> map, string splitOn = "Id", IDbTransaction? transaction = null, bool buffered = true) -> IEnumerable<TReturn>` | `ExtensionMethod` | Synchronously executes a JOIN query and maps results to five entity types. | `SqlBuilder`, `Dapper`, `EricksonLopez.Pagination` | Dapper execution, streaming, multi-mapping, and Result wrapping | Intermediate | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder.Dapper` | `EricksonLopez.SqlBuilder.Dapper` | `DapperMultiMappingExtensions.QueryAsync<TFirst, TSecond, TThird, TFourth, TFifth, TSixth, TReturn>( this IDbConnection connection, ISqlQuery query, Func<TFirst, TSecond, TThird, TFourth, TFifth, TSixth, TReturn> map, string splitOn = "Id", IDbTransaction? transaction = null, bool buffered = true, CancellationToken cancellationToken = default) -> Task<IEnumerable<TReturn>>` | `ExtensionMethod` | Asynchronously executes a JOIN query and maps results to six entity types. | `SqlBuilder`, `Dapper`, `EricksonLopez.Pagination` | Dapper execution, streaming, multi-mapping, and Result wrapping | Intermediate | Yes (Levels/Level01_QuickStart.cs) |
+| `EricksonLopez.SqlBuilder.Dapper` | `EricksonLopez.SqlBuilder.Dapper` | `DapperMultiMappingExtensions.Query<TFirst, TSecond, TThird, TFourth, TFifth, TSixth, TReturn>( this IDbConnection connection, ISqlQuery query, Func<TFirst, TSecond, TThird, TFourth, TFifth, TSixth, TReturn> map, string splitOn = "Id", IDbTransaction? transaction = null, bool buffered = true) -> IEnumerable<TReturn>` | `ExtensionMethod` | Synchronously executes a JOIN query and maps results to six entity types. | `SqlBuilder`, `Dapper`, `EricksonLopez.Pagination` | Dapper execution, streaming, multi-mapping, and Result wrapping | Intermediate | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder.Dapper` | `EricksonLopez.SqlBuilder.Dapper` | `DapperMultiMappingExtensions.QueryAsync<TFirst, TSecond, TThird, TFourth, TFifth, TSixth, TSeventh, TReturn>( this IDbConnection connection, ISqlQuery query, Func<TFirst, TSecond, TThird, TFourth, TFifth, TSixth, TSeventh, TReturn> map, string splitOn = "Id", IDbTransaction? transaction = null, bool buffered = true, CancellationToken cancellationToken = default) -> Task<IEnumerable<TReturn>>` | `ExtensionMethod` | Asynchronously executes a JOIN query and maps results to seven entity types. This is the maximum typed overload supported by Dapper. | `SqlBuilder`, `Dapper`, `EricksonLopez.Pagination` | Dapper execution, streaming, multi-mapping, and Result wrapping | Intermediate | Yes (Levels/Level01_QuickStart.cs) |
+| `EricksonLopez.SqlBuilder.Dapper` | `EricksonLopez.SqlBuilder.Dapper` | `DapperMultiMappingExtensions.Query<TFirst, TSecond, TThird, TFourth, TFifth, TSixth, TSeventh, TReturn>( this IDbConnection connection, ISqlQuery query, Func<TFirst, TSecond, TThird, TFourth, TFifth, TSixth, TSeventh, TReturn> map, string splitOn = "Id", IDbTransaction? transaction = null, bool buffered = true) -> IEnumerable<TReturn>` | `ExtensionMethod` | Synchronously executes a JOIN query and maps results to seven entity types. This is the maximum typed overload supported by Dapper. | `SqlBuilder`, `Dapper`, `EricksonLopez.Pagination` | Dapper execution, streaming, multi-mapping, and Result wrapping | Intermediate | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder.Dapper` | `EricksonLopez.SqlBuilder.Dapper` | `public static class DapperPaginationExtensions` | `Class` | Provides extension methods on for executing paginated SQL queries. | `SqlBuilder`, `Dapper`, `EricksonLopez.Pagination` | Dapper execution, streaming, multi-mapping, and Result wrapping | Intermediate | Yes (Levels/Level03_RealWorldDomainScenarios.cs) |
+| `EricksonLopez.SqlBuilder.Dapper` | `EricksonLopez.SqlBuilder.Dapper` | `DapperPaginationExtensions.QueryPagedAsync<T>( this IDbConnection connection, SelectQuery<T> query, PaginationParameters parameters, bool countTotal = true, IDbTransaction? transaction = null, CancellationToken cancellationToken = default) -> Task<IPagedList<T>>` | `ExtensionMethod` | Executes a with pagination, returning a . If is true, it will execute a separate COUNT query first. | `SqlBuilder`, `Dapper`, `EricksonLopez.Pagination` | Dapper execution, streaming, multi-mapping, and Result wrapping | Intermediate | Yes (Levels/Level03_RealWorldDomainScenarios.cs) |
+| `EricksonLopez.SqlBuilder.Dapper` | `EricksonLopez.SqlBuilder.Dapper` | `public interface IBulkStrategy` | `Interface` | Defines a native strategy for performing bulk insert operations against a specific database provider. | `SqlBuilder`, `Dapper`, `EricksonLopez.Pagination` | Dapper execution, streaming, multi-mapping, and Result wrapping | Intermediate | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Dapper` | `EricksonLopez.SqlBuilder.Dapper` | `IBulkStrategy.CanHandle(IDbConnection connection) -> bool` | `Method` | Determines whether this strategy can handle the specified connection. | `SqlBuilder`, `Dapper`, `EricksonLopez.Pagination` | Dapper execution, streaming, multi-mapping, and Result wrapping | Intermediate | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Dapper` | `EricksonLopez.SqlBuilder.Dapper` | `IBulkStrategy.BulkInsertAsync<T>(IDbConnection connection, IEnumerable<T> entities, IDbTransaction? transaction = null, CancellationToken cancellationToken = default) -> Task<int>` | `Method` | Asynchronously inserts a collection of entities using a native bulk mechanism. | `SqlBuilder`, `Dapper`, `EricksonLopez.Pagination` | Dapper execution, streaming, multi-mapping, and Result wrapping | Intermediate | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Dapper` | `EricksonLopez.SqlBuilder.Dapper` | `public sealed class JsonbTypeHandler<T>` | `Class` | Provides a Dapper type handler for PostgreSQL JSONB columns that serializes and deserializes objects using . | `SqlBuilder`, `Dapper`, `EricksonLopez.Pagination` | Dapper execution, streaming, multi-mapping, and Result wrapping | Intermediate | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.Dapper` | `EricksonLopez.SqlBuilder.Dapper` | `JsonbTypeHandler<T>.SetValue(IDbDataParameter parameter, T? value) -> void` | `Method` | Serializes the value to a JSON string and assigns it to the parameter, also setting the JSONB database type. | `SqlBuilder`, `Dapper`, `EricksonLopez.Pagination` | Dapper execution, streaming, multi-mapping, and Result wrapping | Intermediate | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder.Dapper` | `EricksonLopez.SqlBuilder.Dapper` | `JsonbTypeHandler<T>.Parse(object value) -> T?` | `Method` | Deserializes a JSONB string value from the database back to an instance of . | `SqlBuilder`, `Dapper`, `EricksonLopez.Pagination` | Dapper execution, streaming, multi-mapping, and Result wrapping | Intermediate | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder.Dapper` | `EricksonLopez.SqlBuilder.Dapper` | `public static class PostgreSqlTypeHandlerRegistrar` | `Class` | Convenience methods for registering PostgreSQL specific type handlers. | `SqlBuilder`, `Dapper`, `EricksonLopez.Pagination` | Dapper execution, streaming, multi-mapping, and Result wrapping | Intermediate | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.Dapper` | `EricksonLopez.SqlBuilder.Dapper` | `PostgreSqlTypeHandlerRegistrar.RegisterJsonbHandler<T>() -> void` | `StaticMethod` | Registers a JSONB type handler for the specified type. Call once per type at application startup. | `SqlBuilder`, `Dapper`, `EricksonLopez.Pagination` | Dapper execution, streaming, multi-mapping, and Result wrapping | Intermediate | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.Dapper` | `EricksonLopez.SqlBuilder.Dapper` | `PostgreSqlTypeHandlerRegistrar.RegisterJsonbHandlers(params Action[] registrations) -> void` | `StaticMethod` | Executes a sequence of handler registration delegates, each registering a JSONB type handler. | `SqlBuilder`, `Dapper`, `EricksonLopez.Pagination` | Dapper execution, streaming, multi-mapping, and Result wrapping | Intermediate | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.Dapper` | `EricksonLopez.SqlBuilder.Dapper` | `public readonly struct SqlBuilderConnectionContext` | `ReadOnlyStruct` | Encapsulates a database connection with its default SQL compiler. | `SqlBuilder`, `Dapper`, `EricksonLopez.Pagination` | Dapper execution, streaming, multi-mapping, and Result wrapping | Intermediate | Yes (Levels/Level01_QuickStart.cs) |
+| `EricksonLopez.SqlBuilder.Dapper` | `EricksonLopez.SqlBuilder.Dapper` | `SqlBuilderConnectionContext(IDbConnection connection)` | `Constructor` | Initializes a new instance of the struct. | `SqlBuilder`, `Dapper`, `EricksonLopez.Pagination` | Dapper execution, streaming, multi-mapping, and Result wrapping | Basic | Yes (Levels/Level01_QuickStart.cs) |
+| `EricksonLopez.SqlBuilder.Dapper` | `EricksonLopez.SqlBuilder.Dapper` | `SqlBuilderConnectionContext.Select<T>() -> BoundSelectQuery<T>` | `Method` | Starts a SELECT query for the specified entity type. | `SqlBuilder`, `Dapper`, `EricksonLopez.Pagination` | Dapper execution, streaming, multi-mapping, and Result wrapping | Intermediate | Yes (Levels/Level01_QuickStart.cs) |
+| `EricksonLopez.SqlBuilder.Dapper` | `EricksonLopez.SqlBuilder.Dapper` | `SqlBuilderConnectionContext.Insert<T>(T entity) -> InsertQuery<T>` | `Method` | Creates an INSERT query for the specified entity. | `SqlBuilder`, `Dapper`, `EricksonLopez.Pagination` | Dapper execution, streaming, multi-mapping, and Result wrapping | Intermediate | Yes (Levels/Level01_QuickStart.cs) |
+| `EricksonLopez.SqlBuilder.Dapper` | `EricksonLopez.SqlBuilder.Dapper` | `SqlBuilderConnectionContext.Update<T>() -> EricksonLopez.SqlBuilder.Abstractions.IUpdateSetBuilder<T>` | `Method` | Creates an UPDATE query builder for the specified entity type. | `SqlBuilder`, `Dapper`, `EricksonLopez.Pagination` | Dapper execution, streaming, multi-mapping, and Result wrapping | Intermediate | Yes (Levels/Level01_QuickStart.cs) |
+| `EricksonLopez.SqlBuilder.Dapper` | `EricksonLopez.SqlBuilder.Dapper` | `SqlBuilderConnectionContext.Update<T>(T entity) -> EricksonLopez.SqlBuilder.Abstractions.IUpdateSetBuilder<T>` | `Method` | Creates an UPDATE query builder initialized with the values of the specified entity. | `SqlBuilder`, `Dapper`, `EricksonLopez.Pagination` | Dapper execution, streaming, multi-mapping, and Result wrapping | Intermediate | Yes (Levels/Level01_QuickStart.cs) |
+| `EricksonLopez.SqlBuilder.Dapper` | `EricksonLopez.SqlBuilder.Dapper` | `SqlBuilderConnectionContext.Delete<T>() -> EricksonLopez.SqlBuilder.Abstractions.IDeleteFromBuilder<T>` | `Method` | Creates a DELETE query builder for the specified entity type. | `SqlBuilder`, `Dapper`, `EricksonLopez.Pagination` | Dapper execution, streaming, multi-mapping, and Result wrapping | Intermediate | Yes (Levels/Level01_QuickStart.cs) |
+| `EricksonLopez.SqlBuilder.Dapper` | `EricksonLopez.SqlBuilder.Dapper` | `SqlBuilderConnectionContext.Connection : IDbConnection` | `Property` | Gets the underlying database connection. | `SqlBuilder`, `Dapper`, `EricksonLopez.Pagination` | Dapper execution, streaming, multi-mapping, and Result wrapping | Basic | Yes (Levels/Level01_QuickStart.cs) |
+| `EricksonLopez.SqlBuilder.Dapper` | `EricksonLopez.SqlBuilder.Dapper` | `public static class SqlBuilderDapperBulkExtensions` | `Class` | Provides Dapper extension methods for executing bulk SQL operations. | `SqlBuilder`, `Dapper`, `EricksonLopez.Pagination` | Dapper execution, streaming, multi-mapping, and Result wrapping | Intermediate | Yes (Levels/Level05_ExecutionMechanicsAndBatching.cs) |
+| `EricksonLopez.SqlBuilder.Dapper` | `EricksonLopez.SqlBuilder.Dapper` | `SqlBuilderDapperBulkExtensions.ExecuteBulkAsync( this IDbConnection connection, BulkSqlResult bulkResult, IDbTransaction? transaction = null, int? commandTimeout = null) -> Task<int>` | `ExtensionMethod` | Executes a Bulk operation asynchronously by iterating over its generated batches. | `SqlBuilder`, `Dapper`, `EricksonLopez.Pagination` | Dapper execution, streaming, multi-mapping, and Result wrapping | Intermediate | Yes (Levels/Level05_ExecutionMechanicsAndBatching.cs) |
+| `EricksonLopez.SqlBuilder.Dapper.Aot` | `EricksonLopez.SqlBuilder.Dapper.Aot` | `public static class AotDapperExtensions` | `Class` | Provides extension methods on for zero-reflection, NativeAOT-compatible SQL execution integrated with source-generated entity parsers and pre-compiled . | `SqlBuilder.Aot`, `SqlBuilder`, `Abstractions` | Reflection-free Native AOT SQL command execution | Advanced | Yes (Levels/Level05_ExecutionMechanicsAndBatching.cs) |
+| `EricksonLopez.SqlBuilder.Dapper.Aot` | `EricksonLopez.SqlBuilder.Dapper.Aot` | `AotDapperExtensions.AotQueryAsync<T>( this IDbConnection connection, SqlResult result, Func<IDataReader, T> mapper, IDbTransaction? transaction = null, int commandTimeout = 30, CancellationToken cancellationToken = default) -> Task<IReadOnlyList<T>>` | `ExtensionMethod` | Executes a pre-compiled query asynchronously without reflection, mapping rows to via the provided reader parser. | `SqlBuilder.Aot`, `SqlBuilder`, `Abstractions` | Reflection-free Native AOT SQL command execution | Advanced | Yes (Levels/Level05_ExecutionMechanicsAndBatching.cs) |
+| `EricksonLopez.SqlBuilder.Dapper.Aot` | `EricksonLopez.SqlBuilder.Dapper.Aot` | `AotDapperExtensions.AotQueryFirstOrDefaultAsync<T>( this IDbConnection connection, SqlResult result, Func<IDataReader, T> mapper, IDbTransaction? transaction = null, int commandTimeout = 30, CancellationToken cancellationToken = default) -> Task<T?>` | `ExtensionMethod` | Executes a pre-compiled query asynchronously without reflection, returning the first row mapped to or default. | `SqlBuilder.Aot`, `SqlBuilder`, `Abstractions` | Reflection-free Native AOT SQL command execution | Advanced | Yes (Levels/Level05_ExecutionMechanicsAndBatching.cs) |
+| `EricksonLopez.SqlBuilder.Dapper.Aot` | `EricksonLopez.SqlBuilder.Dapper.Aot` | `AotDapperExtensions.AotExecuteAsync( this IDbConnection connection, SqlResult result, IDbTransaction? transaction = null, int commandTimeout = 30, CancellationToken cancellationToken = default) -> Task<int>` | `ExtensionMethod` | Executes a pre-compiled non-query command (INSERT, UPDATE, DELETE) asynchronously without reflection. | `SqlBuilder.Aot`, `SqlBuilder`, `Abstractions` | Reflection-free Native AOT SQL command execution | Advanced | Yes (Levels/Level05_ExecutionMechanicsAndBatching.cs) |
+| `EricksonLopez.SqlBuilder.Dapper.Aot` | `EricksonLopez.SqlBuilder.Dapper.Aot` | `AotDapperExtensions.AotExecuteScalarAsync<T>( this IDbConnection connection, SqlResult result, IDbTransaction? transaction = null, int commandTimeout = 30, CancellationToken cancellationToken = default) -> Task<T?>` | `ExtensionMethod` | Executes a pre-compiled query and returns a single scalar value asynchronously without reflection. | `SqlBuilder.Aot`, `SqlBuilder`, `Abstractions` | Reflection-free Native AOT SQL command execution | Advanced | Yes (Levels/Level05_ExecutionMechanicsAndBatching.cs) |
+| `EricksonLopez.SqlBuilder.Dapper.Aot` | `EricksonLopez.SqlBuilder.Dapper.Aot` | `AotDapperExtensions.AotQueryAsync<T>( this IDbConnection connection, ISqlQuery query, ISqlCompiler compiler, Func<IDataReader, T> mapper, IDbTransaction? transaction = null, int commandTimeout = 30, CancellationToken cancellationToken = default) -> Task<IReadOnlyList<T>>` | `ExtensionMethod` | Compiles and executes a query asynchronously without reflection, mapping rows to via the provided reader parser. | `SqlBuilder.Aot`, `SqlBuilder`, `Abstractions` | Reflection-free Native AOT SQL command execution | Advanced | Yes (Levels/Level05_ExecutionMechanicsAndBatching.cs) |
+| `EricksonLopez.SqlBuilder.Dapper.Aot` | `EricksonLopez.SqlBuilder.Dapper.Aot` | `AotDapperExtensions.AotQueryFirstOrDefaultAsync<T>( this IDbConnection connection, ISqlQuery query, ISqlCompiler compiler, Func<IDataReader, T> mapper, IDbTransaction? transaction = null, int commandTimeout = 30, CancellationToken cancellationToken = default) -> Task<T?>` | `ExtensionMethod` | Compiles and executes a query asynchronously without reflection, returning the first row mapped to or default. | `SqlBuilder.Aot`, `SqlBuilder`, `Abstractions` | Reflection-free Native AOT SQL command execution | Advanced | Yes (Levels/Level05_ExecutionMechanicsAndBatching.cs) |
+| `EricksonLopez.SqlBuilder.Dapper.Aot` | `EricksonLopez.SqlBuilder.Dapper.Aot` | `AotDapperExtensions.AotExecuteAsync( this IDbConnection connection, ISqlQuery query, ISqlCompiler compiler, IDbTransaction? transaction = null, int commandTimeout = 30, CancellationToken cancellationToken = default) -> Task<int>` | `ExtensionMethod` | Compiles and executes a non-query command (INSERT, UPDATE, DELETE) asynchronously without reflection. | `SqlBuilder.Aot`, `SqlBuilder`, `Abstractions` | Reflection-free Native AOT SQL command execution | Advanced | Yes (Levels/Level05_ExecutionMechanicsAndBatching.cs) |
+| `EricksonLopez.SqlBuilder.Dapper.Aot` | `EricksonLopez.SqlBuilder.Dapper.Aot` | `AotDapperExtensions.AotExecuteScalarAsync<T>( this IDbConnection connection, ISqlQuery query, ISqlCompiler compiler, IDbTransaction? transaction = null, int commandTimeout = 30, CancellationToken cancellationToken = default) -> Task<T?>` | `ExtensionMethod` | Compiles and executes a query and returns a single scalar value asynchronously without reflection. | `SqlBuilder.Aot`, `SqlBuilder`, `Abstractions` | Reflection-free Native AOT SQL command execution | Advanced | Yes (Levels/Level05_ExecutionMechanicsAndBatching.cs) |
+| `EricksonLopez.SqlBuilder.MariaDb` | `EricksonLopez.SqlBuilder.MariaDb` | `public class MariaDbCompiler` | `Class` | Provides MariaDB-specific compilation and dialect rules. | `SqlBuilder`, `SqlBuilder.MySql` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder.MariaDb` | `EricksonLopez.SqlBuilder.MariaDb` | `MariaDbCompiler.SupportsCapability(ProviderCapability capability) -> bool` | `Method` | Method in `EricksonLopez.SqlBuilder.MariaDb` preserving AST/dialect contract invariants. | `SqlBuilder`, `SqlBuilder.MySql` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.MariaDb` | `EricksonLopez.SqlBuilder.MariaDb` | `MariaDbCompiler.CreateAotRenderer() -> ISqlRenderer` | `Method` | Method in `EricksonLopez.SqlBuilder.MariaDb` preserving AST/dialect contract invariants. | `SqlBuilder`, `SqlBuilder.MySql` | Dialect-specific AST compilation, escaping, and bulk rendering | Advanced | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder.MariaDb` | `EricksonLopez.SqlBuilder.MariaDb` | `public static class MariaDbExtensions` | `Class` | Provides extension methods for MariaDB-specific SQL features. | `SqlBuilder`, `SqlBuilder.MySql` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.MariaDb` | `EricksonLopez.SqlBuilder.MariaDb` | `MariaDbExtensions.WhereJsonExtract<T>( this SelectQuery<T> query, string column, string path, object value) -> SelectQuery<T>` | `ExtensionMethod` | Adds a raw WHERE clause using MariaDB JSON_EXTRACT function. Generates: WHERE JSON_EXTRACT(`column`, '$.path') = @p0. | `SqlBuilder`, `SqlBuilder.MySql` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.MariaDb` | `EricksonLopez.SqlBuilder.MariaDb` | `MariaDbExtensions.SelectJsonArrayAgg<T>( this SelectQuery<T> query, string column, string alias) -> SelectQuery<T>` | `ExtensionMethod` | Adds a SELECT clause using JSON_ARRAYAGG to aggregate column values into a JSON array. Generates: JSON_ARRAYAGG(`column`) AS `alias`. | `SqlBuilder`, `SqlBuilder.MySql` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.MariaDb` | `EricksonLopez.SqlBuilder.MariaDb` | `MariaDbExtensions.SelectJsonObjectAgg<T>( this SelectQuery<T> query, string keyColumn, string valueColumn, string alias) -> SelectQuery<T>` | `ExtensionMethod` | Adds a SELECT clause using JSON_OBJECTAGG to aggregate key-value pairs into a JSON object. Generates: JSON_OBJECTAGG(`keyColumn`, `valueColumn`) AS `alias`. | `SqlBuilder`, `SqlBuilder.MySql` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.MariaDb` | `EricksonLopez.SqlBuilder.MariaDb` | `MariaDbExtensions.WhereFullText<T>( this SelectQuery<T> query, string searchTerm, params string[] columns) -> SelectQuery<T>` | `ExtensionMethod` | Adds a WHERE MATCH AGAINST full-text search clause. Generates: WHERE MATCH(`col1`, `col2`) AGAINST (@p0 IN BOOLEAN MODE). | `SqlBuilder`, `SqlBuilder.MySql` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.MariaDb` | `EricksonLopez.SqlBuilder.MariaDb` | `MariaDbExtensions.BuildOnDuplicateKeyUpdate(params string[] columns) -> string` | `StaticMethod` | Generates the raw ON DUPLICATE KEY UPDATE assignment string for a set of columns. | `SqlBuilder`, `SqlBuilder.MySql` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.MariaDb` | `EricksonLopez.SqlBuilder.MariaDb` | `MariaDbExtensions.Page<T>(this SelectQuery<T> query, int pageNumber, int pageSize) -> SelectQuery<T>` | `ExtensionMethod` | Appends LIMIT / OFFSET pagination for a given 1-based page number and page size. | `SqlBuilder`, `SqlBuilder.MySql` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.MariaDb` | `EricksonLopez.SqlBuilder.MariaDb` | `public class MariaDbRenderer` | `Class` | Provides AOT-optimized SQL rendering for MariaDB. | `SqlBuilder`, `SqlBuilder.MySql` | Dialect-specific AST compilation, escaping, and bulk rendering | Advanced | Yes (Levels/Level07_HighThroughputAndScalability.cs) |
+| `EricksonLopez.SqlBuilder.MariaDb` | `EricksonLopez.SqlBuilder.MariaDb` | `MariaDbRenderer(ISqlCompiler compiler)` | `Constructor` | Initializes a new instance of the class. | `SqlBuilder`, `SqlBuilder.MySql` | Dialect-specific AST compilation, escaping, and bulk rendering | Advanced | Yes (Levels/Level07_HighThroughputAndScalability.cs) |
+| `EricksonLopez.SqlBuilder.MariaDb` | `EricksonLopez.SqlBuilder.MariaDb` | `MariaDbRenderer.RenderBulkInsert<T>( IEnumerable<T> entities, List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>> rules, int batchSize) -> BulkSqlResult` | `Method` | Method in `EricksonLopez.SqlBuilder.MariaDb` preserving AST/dialect contract invariants. | `SqlBuilder`, `SqlBuilder.MySql` | Dialect-specific AST compilation, escaping, and bulk rendering | Advanced | Yes (Levels/Level07_HighThroughputAndScalability.cs) |
+| `EricksonLopez.SqlBuilder.MariaDb` | `EricksonLopez.SqlBuilder.MariaDb` | `MariaDbRenderer.RenderBulkUpdate<T>( IEnumerable<T> entities, List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>> rules, int batchSize) -> BulkSqlResult` | `Method` | Method in `EricksonLopez.SqlBuilder.MariaDb` preserving AST/dialect contract invariants. | `SqlBuilder`, `SqlBuilder.MySql` | Dialect-specific AST compilation, escaping, and bulk rendering | Advanced | Yes (Levels/Level07_HighThroughputAndScalability.cs) |
+| `EricksonLopez.SqlBuilder.MariaDb` | `EricksonLopez.SqlBuilder.MariaDb` | `MariaDbRenderer.RenderBulkMerge<T>( IEnumerable<T> entities, List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>> rules, int batchSize) -> BulkSqlResult` | `Method` | Method in `EricksonLopez.SqlBuilder.MariaDb` preserving AST/dialect contract invariants. | `SqlBuilder`, `SqlBuilder.MySql` | Dialect-specific AST compilation, escaping, and bulk rendering | Advanced | Yes (Levels/Level07_HighThroughputAndScalability.cs) |
+| `EricksonLopez.SqlBuilder.MariaDb` | `EricksonLopez.SqlBuilder.MariaDb` | `MariaDbRenderer.RenderBulkUpsert<T>( IEnumerable<T> entities, List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>> rules, int batchSize) -> BulkSqlResult` | `Method` | Method in `EricksonLopez.SqlBuilder.MariaDb` preserving AST/dialect contract invariants. | `SqlBuilder`, `SqlBuilder.MySql` | Dialect-specific AST compilation, escaping, and bulk rendering | Advanced | Yes (Levels/Level07_HighThroughputAndScalability.cs) |
+| `EricksonLopez.SqlBuilder.MariaDb` | `EricksonLopez.SqlBuilder.MariaDb` | `MariaDbRenderer.RenderBulkInsertIgnore<T>( IEnumerable<T> entities, List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>> rules, int batchSize) -> BulkSqlResult` | `Method` | Method in `EricksonLopez.SqlBuilder.MariaDb` preserving AST/dialect contract invariants. | `SqlBuilder`, `SqlBuilder.MySql` | Dialect-specific AST compilation, escaping, and bulk rendering | Advanced | Yes (Levels/Level07_HighThroughputAndScalability.cs) |
+| `EricksonLopez.SqlBuilder.MySql` | `EricksonLopez.SqlBuilder.MySql` | `public static class MySqlBatchStrategy` | `Class` | Provides a high-performance native bulk INSERT strategy for MySQL using multi-row INSERT INTO ... VALUES (...), (...) batch statements via . | `SqlBuilder`, `MySqlConnector` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.MySql` | `EricksonLopez.SqlBuilder.MySql` | `MySqlBatchStrategy.BulkInsertAsync<T>( MySqlConnection connection, IEnumerable<T> entities, BulkOptions? options = null, MySqlTransaction? transaction = null, CancellationToken cancellationToken = default) -> Task<BulkInsertResult<T>>` | `StaticMethod` | Bulk-inserts a collection of entities into the MySQL table associated with using . | `SqlBuilder`, `MySqlConnector` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.MySql` | `EricksonLopez.SqlBuilder.MySql` | `MySqlBatchStrategy.BulkInsertAsync<T>( IDbConnection connection, IEnumerable<T> entities, BulkOptions? options = null, IDbTransaction? transaction = null, CancellationToken cancellationToken = default) -> Task<BulkInsertResult<T>>` | `StaticMethod` | Bulk-inserts a collection of entities using a generic database connection. | `SqlBuilder`, `MySqlConnector` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.MySql` | `EricksonLopez.SqlBuilder.MySql` | `public static class MySqlBulkMergeStrategy` | `Class` | Provides a high-performance native bulk MERGE (INSERT + UPDATE) strategy for MySQL/MariaDB using INSERT INTO ... ON DUPLICATE KEY UPDATE. | `SqlBuilder`, `MySqlConnector` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.MySql` | `EricksonLopez.SqlBuilder.MySql` | `MySqlBulkMergeStrategy.BulkMergeAsync<T>( MySqlConnection connection, IEnumerable<T> entities, BulkOptions? options = null, MySqlTransaction? transaction = null, CancellationToken cancellationToken = default) -> Task<BulkInsertResult<T>>` | `StaticMethod` | Bulk-merges a collection of entities into the MySQL table associated with using INSERT INTO ... VALUES (...) ON DUPLICATE KEY UPDATE .... | `SqlBuilder`, `MySqlConnector` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.MySql` | `EricksonLopez.SqlBuilder.MySql` | `MySqlBulkMergeStrategy.BulkMergeAsync<T>( IDbConnection connection, IEnumerable<T> entities, BulkOptions? options = null, IDbTransaction? transaction = null, CancellationToken cancellationToken = default) -> Task<BulkInsertResult<T>>` | `StaticMethod` | Bulk-merges a collection of entities using a generic database connection. | `SqlBuilder`, `MySqlConnector` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.MySql` | `EricksonLopez.SqlBuilder.MySql` | `public class MySqlCompiler` | `Class` | Provides MySQL specific compilation and dialect rules. | `SqlBuilder`, `MySqlConnector` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder.MySql` | `EricksonLopez.SqlBuilder.MySql` | `MySqlCompiler.EscapeIdentifier(string identifier) -> string` | `Method` | Method in `EricksonLopez.SqlBuilder.MySql` preserving AST/dialect contract invariants. | `SqlBuilder`, `MySqlConnector` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level07_HighThroughputAndScalability.cs) |
+| `EricksonLopez.SqlBuilder.MySql` | `EricksonLopez.SqlBuilder.MySql` | `MySqlCompiler.CreateParameterManager() -> IParameterManager` | `Method` | Method in `EricksonLopez.SqlBuilder.MySql` preserving AST/dialect contract invariants. | `SqlBuilder`, `MySqlConnector` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.MySql` | `EricksonLopez.SqlBuilder.MySql` | `MySqlCompiler.SupportsCapability(ProviderCapability capability) -> bool` | `Method` | Method in `EricksonLopez.SqlBuilder.MySql` preserving AST/dialect contract invariants. | `SqlBuilder`, `MySqlConnector` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.MySql` | `EricksonLopez.SqlBuilder.MySql` | `MySqlCompiler.EscapeIdentifier(System.Text.StringBuilder sb, System.ReadOnlySpan<char> identifier) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.MySql` preserving AST/dialect contract invariants. | `SqlBuilder`, `MySqlConnector` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level07_HighThroughputAndScalability.cs) |
+| `EricksonLopez.SqlBuilder.MySql` | `EricksonLopez.SqlBuilder.MySql` | `MySqlCompiler()` | `Constructor` | Initializes a new instance of the class. | `SqlBuilder`, `MySqlConnector` | Dialect-specific AST compilation, escaping, and bulk rendering | Basic | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder.MySql` | `EricksonLopez.SqlBuilder.MySql` | `MySqlCompiler.CreateAotRenderer() -> ISqlRenderer` | `Method` | Creates the AOT renderer for this compiler instance. Override in derived dialect compilers to provide a custom renderer. | `SqlBuilder`, `MySqlConnector` | Dialect-specific AST compilation, escaping, and bulk rendering | Advanced | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder.MySql` | `EricksonLopez.SqlBuilder.MySql` | `MySqlCompiler.AotRenderer : ISqlRenderer` | `Property` | Property in `EricksonLopez.SqlBuilder.MySql` preserving AST/dialect contract invariants. | `SqlBuilder`, `MySqlConnector` | Dialect-specific AST compilation, escaping, and bulk rendering | Advanced | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder.MySql` | `EricksonLopez.SqlBuilder.MySql` | `public static class MySqlExtensions` | `Class` | Provides extension methods for MySQL-specific SQL features. | `SqlBuilder`, `MySqlConnector` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.MySql` | `EricksonLopez.SqlBuilder.MySql` | `MySqlExtensions.WhereJsonExtract<T>( this SelectQuery<T> query, string column, string path, object value) -> SelectQuery<T>` | `ExtensionMethod` | Adds a raw WHERE clause using MySQL JSON_EXTRACT function. | `SqlBuilder`, `MySqlConnector` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.MySql` | `EricksonLopez.SqlBuilder.MySql` | `MySqlExtensions.SelectJsonArrayAgg<T>( this SelectQuery<T> query, string column, string alias) -> SelectQuery<T>` | `ExtensionMethod` | Adds a SELECT clause using JSON_ARRAYAGG to aggregate column values into a JSON array. | `SqlBuilder`, `MySqlConnector` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.MySql` | `EricksonLopez.SqlBuilder.MySql` | `MySqlExtensions.SelectJsonObjectAgg<T>( this SelectQuery<T> query, string keyColumn, string valueColumn, string alias) -> SelectQuery<T>` | `ExtensionMethod` | Adds a SELECT clause using JSON_OBJECTAGG to aggregate key-value pairs into a JSON object. | `SqlBuilder`, `MySqlConnector` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.MySql` | `EricksonLopez.SqlBuilder.MySql` | `MySqlExtensions.WhereFullText<T>( this SelectQuery<T> query, string searchTerm, params string[] columns) -> SelectQuery<T>` | `ExtensionMethod` | Adds a WHERE MATCH AGAINST full-text search clause in boolean mode. | `SqlBuilder`, `MySqlConnector` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.MySql` | `EricksonLopez.SqlBuilder.MySql` | `MySqlExtensions.BuildOnDuplicateKeyUpdate(params string[] columns) -> string` | `StaticMethod` | Generates the raw ON DUPLICATE KEY UPDATE assignment string for a set of columns. | `SqlBuilder`, `MySqlConnector` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.MySql` | `EricksonLopez.SqlBuilder.MySql` | `MySqlExtensions.Page<T>(this SelectQuery<T> query, int pageNumber, int pageSize) -> SelectQuery<T>` | `ExtensionMethod` | Appends LIMIT / OFFSET pagination for a given 1-based page number and page size. | `SqlBuilder`, `MySqlConnector` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.MySql` | `EricksonLopez.SqlBuilder.MySql` | `public class MySqlRenderer` | `Class` | Provides AOT-optimized SQL rendering for MySQL. | `SqlBuilder`, `MySqlConnector` | Dialect-specific AST compilation, escaping, and bulk rendering | Advanced | Yes (Levels/Level07_HighThroughputAndScalability.cs) |
+| `EricksonLopez.SqlBuilder.MySql` | `EricksonLopez.SqlBuilder.MySql` | `MySqlRenderer(ISqlCompiler compiler)` | `Constructor` | Initializes a new instance of the class. | `SqlBuilder`, `MySqlConnector` | Dialect-specific AST compilation, escaping, and bulk rendering | Advanced | Yes (Levels/Level07_HighThroughputAndScalability.cs) |
+| `EricksonLopez.SqlBuilder.MySql` | `EricksonLopez.SqlBuilder.MySql` | `MySqlRenderer.RenderBulkInsert<T>( IEnumerable<T> entities, List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>> rules, int batchSize) -> BulkSqlResult` | `Method` | Method in `EricksonLopez.SqlBuilder.MySql` preserving AST/dialect contract invariants. | `SqlBuilder`, `MySqlConnector` | Dialect-specific AST compilation, escaping, and bulk rendering | Advanced | Yes (Levels/Level07_HighThroughputAndScalability.cs) |
+| `EricksonLopez.SqlBuilder.MySql` | `EricksonLopez.SqlBuilder.MySql` | `MySqlRenderer.RenderBulkUpdate<T>( IEnumerable<T> entities, List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>> rules, int batchSize) -> BulkSqlResult` | `Method` | Method in `EricksonLopez.SqlBuilder.MySql` preserving AST/dialect contract invariants. | `SqlBuilder`, `MySqlConnector` | Dialect-specific AST compilation, escaping, and bulk rendering | Advanced | Yes (Levels/Level07_HighThroughputAndScalability.cs) |
+| `EricksonLopez.SqlBuilder.MySql` | `EricksonLopez.SqlBuilder.MySql` | `MySqlRenderer.RenderBulkMerge<T>( IEnumerable<T> entities, List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>> rules, int batchSize) -> BulkSqlResult` | `Method` | Method in `EricksonLopez.SqlBuilder.MySql` preserving AST/dialect contract invariants. | `SqlBuilder`, `MySqlConnector` | Dialect-specific AST compilation, escaping, and bulk rendering | Advanced | Yes (Levels/Level07_HighThroughputAndScalability.cs) |
+| `EricksonLopez.SqlBuilder.MySql` | `EricksonLopez.SqlBuilder.MySql` | `MySqlRenderer.RenderBulkUpsert<T>( IEnumerable<T> entities, List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>> rules, int batchSize) -> BulkSqlResult` | `Method` | Method in `EricksonLopez.SqlBuilder.MySql` preserving AST/dialect contract invariants. | `SqlBuilder`, `MySqlConnector` | Dialect-specific AST compilation, escaping, and bulk rendering | Advanced | Yes (Levels/Level07_HighThroughputAndScalability.cs) |
+| `EricksonLopez.SqlBuilder.MySql` | `EricksonLopez.SqlBuilder.MySql` | `MySqlRenderer.RenderBulkInsertIgnore<T>( IEnumerable<T> entities, List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>> rules, int batchSize) -> BulkSqlResult` | `Method` | Method in `EricksonLopez.SqlBuilder.MySql` preserving AST/dialect contract invariants. | `SqlBuilder`, `MySqlConnector` | Dialect-specific AST compilation, escaping, and bulk rendering | Advanced | Yes (Levels/Level07_HighThroughputAndScalability.cs) |
+| `EricksonLopez.SqlBuilder.OpenTelemetry` | `EricksonLopez.SqlBuilder.OpenTelemetry` | `public static class SqlBuilderInstrumentation` | `Class` | Provides OpenTelemetry instrumentation support for SQL query tracing. | `SqlBuilder`, `OpenTelemetry.Api` | Distributed query tracing and semantic span attributes | Intermediate | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.OpenTelemetry` | `EricksonLopez.SqlBuilder.OpenTelemetry` | `SqlBuilderInstrumentation.ActivitySourceName : string` | `Constant` | Gets the name of the used to emit SQL query traces. | `SqlBuilder`, `OpenTelemetry.Api` | Distributed query tracing and semantic span attributes | Intermediate | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.OpenTelemetry` | `EricksonLopez.SqlBuilder.OpenTelemetry` | `SqlBuilderInstrumentation.StartQueryActivity(ISqlQuery query, string databaseName = "Unknown", ISqlCompiler? compiler = null) -> Activity?` | `StaticMethod` | Starts an OpenTelemetry representing the execution of the specified SQL query. | `SqlBuilder`, `OpenTelemetry.Api` | Distributed query tracing and semantic span attributes | Intermediate | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.OpenTelemetry` | `EricksonLopez.SqlBuilder.OpenTelemetry` | `SqlBuilderInstrumentation.ResolveDbSystem(ISqlCompiler? compiler) -> string` | `StaticMethod` | Resolves the OpenTelemetry standard db.system attribute from the compiler implementation. | `SqlBuilder`, `OpenTelemetry.Api` | Distributed query tracing and semantic span attributes | Intermediate | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.Oracle` | `EricksonLopez.SqlBuilder.Oracle` | `public static class OracleBulkCopyStrategy` | `Class` | Provides a high-performance native bulk INSERT strategy for Oracle Database using (Oracle Direct Path load API). | `SqlBuilder`, `Oracle.ManagedDataAccess.Core` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Oracle` | `EricksonLopez.SqlBuilder.Oracle` | `OracleBulkCopyStrategy.BulkInsertAsync<T>( OracleConnection connection, IEnumerable<T> entities, BulkOptions? options = null, OracleTransaction? transaction = null, Action<OracleBulkCopy>? configure = null, CancellationToken cancellationToken = default) -> Task<BulkInsertResult<T>>` | `StaticMethod` | Asynchronously bulk-inserts a collection of entities into the Oracle table associated with using . | `SqlBuilder`, `Oracle.ManagedDataAccess.Core` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Oracle` | `EricksonLopez.SqlBuilder.Oracle` | `OracleBulkCopyStrategy.BulkInsertAsync<T>( IDbConnection connection, IEnumerable<T> entities, BulkOptions? options = null, IDbTransaction? transaction = null, Action<OracleBulkCopy>? configure = null, CancellationToken cancellationToken = default) -> Task<BulkInsertResult<T>>` | `StaticMethod` | Asynchronously bulk-inserts a collection of entities using a generic database connection. | `SqlBuilder`, `Oracle.ManagedDataAccess.Core` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Oracle` | `EricksonLopez.SqlBuilder.Oracle` | `OracleBulkCopyStrategy.BulkInsert<T>( OracleConnection connection, IEnumerable<T> entities, BulkOptions? options = null, OracleTransaction? transaction = null, Action<OracleBulkCopy>? configure = null) -> BulkInsertResult<T>` | `StaticMethod` | Synchronously bulk-inserts a collection of entities into the Oracle table associated with using . | `SqlBuilder`, `Oracle.ManagedDataAccess.Core` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Oracle` | `EricksonLopez.SqlBuilder.Oracle` | `OracleBulkCopyStrategy.BulkInsert<T>( IDbConnection connection, IEnumerable<T> entities, BulkOptions? options = null, IDbTransaction? transaction = null, Action<OracleBulkCopy>? configure = null) -> BulkInsertResult<T>` | `StaticMethod` | Synchronously bulk-inserts a collection of entities using a generic database connection. | `SqlBuilder`, `Oracle.ManagedDataAccess.Core` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Oracle` | `EricksonLopez.SqlBuilder.Oracle` | `OracleBulkCopyStrategy.ExecuteBulkCopy<T>( this IBulkOperation<T> operation, OracleConnection connection, string destinationTableName, Action<OracleBulkCopy>? configure = null) -> void` | `ExtensionMethod` | Executes a configured bulk insert operation against the specified Oracle destination table using . | `SqlBuilder`, `Oracle.ManagedDataAccess.Core` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Oracle` | `EricksonLopez.SqlBuilder.Oracle` | `public class OracleCompiler` | `Class` | Provides Oracle Database specific compilation and dialect rules. | `SqlBuilder`, `Oracle.ManagedDataAccess.Core` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder.Oracle` | `EricksonLopez.SqlBuilder.Oracle` | `OracleCompiler.CreateParameterManager() -> IParameterManager` | `Method` | Method in `EricksonLopez.SqlBuilder.Oracle` preserving AST/dialect contract invariants. | `SqlBuilder`, `Oracle.ManagedDataAccess.Core` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Oracle` | `EricksonLopez.SqlBuilder.Oracle` | `OracleCompiler.SupportsCapability(ProviderCapability capability) -> bool` | `Method` | Method in `EricksonLopez.SqlBuilder.Oracle` preserving AST/dialect contract invariants. | `SqlBuilder`, `Oracle.ManagedDataAccess.Core` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.Oracle` | `EricksonLopez.SqlBuilder.Oracle` | `OracleCompiler.EscapeIdentifier(string identifier) -> string` | `Method` | Method in `EricksonLopez.SqlBuilder.Oracle` preserving AST/dialect contract invariants. | `SqlBuilder`, `Oracle.ManagedDataAccess.Core` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level07_HighThroughputAndScalability.cs) |
+| `EricksonLopez.SqlBuilder.Oracle` | `EricksonLopez.SqlBuilder.Oracle` | `OracleCompiler.EscapeIdentifier(StringBuilder sb, ReadOnlySpan<char> identifier) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Oracle` preserving AST/dialect contract invariants. | `SqlBuilder`, `Oracle.ManagedDataAccess.Core` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level07_HighThroughputAndScalability.cs) |
+| `EricksonLopez.SqlBuilder.Oracle` | `EricksonLopez.SqlBuilder.Oracle` | `OracleCompiler.DialectVersion : OracleDialectVersion` | `Property` | Gets the Oracle Database dialect version targeted by this compiler instance. | `SqlBuilder`, `Oracle.ManagedDataAccess.Core` | Dialect-specific AST compilation, escaping, and bulk rendering | Basic | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder.Oracle` | `EricksonLopez.SqlBuilder.Oracle` | `OracleCompiler(OracleDialectVersion version = OracleDialectVersion.Oracle12cPlus)` | `Constructor` | Initializes a new instance of the class. | `SqlBuilder`, `Oracle.ManagedDataAccess.Core` | Dialect-specific AST compilation, escaping, and bulk rendering | Basic | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder.Oracle` | `EricksonLopez.SqlBuilder.Oracle` | `OracleCompiler.CreateAotRenderer() -> ISqlRenderer` | `Method` | Creates the AOT renderer for this compiler instance. Override in derived dialect compilers to provide a custom renderer. | `SqlBuilder`, `Oracle.ManagedDataAccess.Core` | Dialect-specific AST compilation, escaping, and bulk rendering | Advanced | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder.Oracle` | `EricksonLopez.SqlBuilder.Oracle` | `OracleCompiler.AotRenderer : ISqlRenderer` | `Property` | Property in `EricksonLopez.SqlBuilder.Oracle` preserving AST/dialect contract invariants. | `SqlBuilder`, `Oracle.ManagedDataAccess.Core` | Dialect-specific AST compilation, escaping, and bulk rendering | Advanced | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder.Oracle` | `EricksonLopez.SqlBuilder.Oracle` | `public enum OracleDialectVersion` | `Enum` | Specifies the target Oracle Database dialect version for SQL compilation. | `SqlBuilder`, `Oracle.ManagedDataAccess.Core` | Dialect-specific AST compilation, escaping, and bulk rendering | Basic | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder.Oracle` | `EricksonLopez.SqlBuilder.Oracle` | `OracleDialectVersion.Oracle12cPlus = 0` | `EnumMember` | Oracle Database 12c Release 1 (12.1) and newer. Uses native ANSI SQL:2008 standard OFFSET / FETCH NEXT ROWS pagination syntax. | `SqlBuilder`, `Oracle.ManagedDataAccess.Core` | Dialect-specific AST compilation, escaping, and bulk rendering | Basic | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder.Oracle` | `EricksonLopez.SqlBuilder.Oracle` | `OracleDialectVersion.Oracle11g = 1` | `EnumMember` | Oracle Database 11g Release 2 (11.2) and older. Emulates OFFSET and LIMIT pagination using ROWNUM nested subqueries. | `SqlBuilder`, `Oracle.ManagedDataAccess.Core` | Dialect-specific AST compilation, escaping, and bulk rendering | Basic | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder.Oracle` | `EricksonLopez.SqlBuilder.Oracle` | `public class OracleParameterManager` | `Class` | Custom parameter manager for Oracle that uses ':' prefix and translates booleans. | `SqlBuilder`, `Oracle.ManagedDataAccess.Core` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder.Oracle` | `EricksonLopez.SqlBuilder.Oracle` | `OracleParameterManager(string prefix = ":")` | `Constructor` | Initializes a new instance of the class. | `SqlBuilder`, `Oracle.ManagedDataAccess.Core` | Dialect-specific AST compilation, escaping, and bulk rendering | Basic | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder.Oracle` | `EricksonLopez.SqlBuilder.Oracle` | `OracleParameterManager.Add(object? value) -> string` | `Method` | Method in `EricksonLopez.SqlBuilder.Oracle` preserving AST/dialect contract invariants. | `SqlBuilder`, `Oracle.ManagedDataAccess.Core` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder.Oracle` | `EricksonLopez.SqlBuilder.Oracle` | `OracleParameterManager.Add<TParam>(TParam value) -> string` | `Method` | Adds a strongly-typed parameter to the manager. | `SqlBuilder`, `Oracle.ManagedDataAccess.Core` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder.Oracle` | `EricksonLopez.SqlBuilder.Oracle` | `OracleParameterManager.AddNamed(string name, object? value) -> string` | `Method` | Method in `EricksonLopez.SqlBuilder.Oracle` preserving AST/dialect contract invariants. | `SqlBuilder`, `Oracle.ManagedDataAccess.Core` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder.Oracle` | `EricksonLopez.SqlBuilder.Oracle` | `OracleParameterManager.GetParameters() -> IReadOnlyDictionary<string, object?>` | `Method` | Method in `EricksonLopez.SqlBuilder.Oracle` preserving AST/dialect contract invariants. | `SqlBuilder`, `Oracle.ManagedDataAccess.Core` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder.Oracle` | `EricksonLopez.SqlBuilder.Oracle` | `public class OracleRenderer` | `Class` | Provides AOT-optimized SQL rendering for Oracle Database. | `SqlBuilder`, `Oracle.ManagedDataAccess.Core` | Dialect-specific AST compilation, escaping, and bulk rendering | Advanced | Yes (Levels/Level07_HighThroughputAndScalability.cs) |
+| `EricksonLopez.SqlBuilder.Oracle` | `EricksonLopez.SqlBuilder.Oracle` | `OracleRenderer(ISqlCompiler compiler)` | `Constructor` | Initializes a new instance of the class. | `SqlBuilder`, `Oracle.ManagedDataAccess.Core` | Dialect-specific AST compilation, escaping, and bulk rendering | Advanced | Yes (Levels/Level07_HighThroughputAndScalability.cs) |
+| `EricksonLopez.SqlBuilder.Oracle` | `EricksonLopez.SqlBuilder.Oracle` | `OracleRenderer.RenderBulkInsert<T>( IEnumerable<T> entities, List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>> rules, int batchSize) -> BulkSqlResult` | `Method` | Method in `EricksonLopez.SqlBuilder.Oracle` preserving AST/dialect contract invariants. | `SqlBuilder`, `Oracle.ManagedDataAccess.Core` | Dialect-specific AST compilation, escaping, and bulk rendering | Advanced | Yes (Levels/Level07_HighThroughputAndScalability.cs) |
+| `EricksonLopez.SqlBuilder.Oracle` | `EricksonLopez.SqlBuilder.Oracle` | `OracleRenderer.RenderBulkUpdate<T>( IEnumerable<T> entities, List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>> rules, int batchSize) -> BulkSqlResult` | `Method` | Method in `EricksonLopez.SqlBuilder.Oracle` preserving AST/dialect contract invariants. | `SqlBuilder`, `Oracle.ManagedDataAccess.Core` | Dialect-specific AST compilation, escaping, and bulk rendering | Advanced | Yes (Levels/Level07_HighThroughputAndScalability.cs) |
+| `EricksonLopez.SqlBuilder.Oracle` | `EricksonLopez.SqlBuilder.Oracle` | `OracleRenderer.RenderBulkMerge<T>( IEnumerable<T> entities, List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>> rules, int batchSize) -> BulkSqlResult` | `Method` | Method in `EricksonLopez.SqlBuilder.Oracle` preserving AST/dialect contract invariants. | `SqlBuilder`, `Oracle.ManagedDataAccess.Core` | Dialect-specific AST compilation, escaping, and bulk rendering | Advanced | Yes (Levels/Level07_HighThroughputAndScalability.cs) |
+| `EricksonLopez.SqlBuilder.Oracle` | `EricksonLopez.SqlBuilder.Oracle` | `OracleRenderer.RenderBulkUpsert<T>( IEnumerable<T> entities, List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>> rules, int batchSize) -> BulkSqlResult` | `Method` | Method in `EricksonLopez.SqlBuilder.Oracle` preserving AST/dialect contract invariants. | `SqlBuilder`, `Oracle.ManagedDataAccess.Core` | Dialect-specific AST compilation, escaping, and bulk rendering | Advanced | Yes (Levels/Level07_HighThroughputAndScalability.cs) |
+| `EricksonLopez.SqlBuilder.Oracle` | `EricksonLopez.SqlBuilder.Oracle` | `OracleRenderer.RenderBulkInsertIgnore<T>( IEnumerable<T> entities, List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>> rules, int batchSize) -> BulkSqlResult` | `Method` | Method in `EricksonLopez.SqlBuilder.Oracle` preserving AST/dialect contract invariants. | `SqlBuilder`, `Oracle.ManagedDataAccess.Core` | Dialect-specific AST compilation, escaping, and bulk rendering | Advanced | Yes (Levels/Level07_HighThroughputAndScalability.cs) |
+| `EricksonLopez.SqlBuilder.Pagination` | `EricksonLopez.SqlBuilder.Pagination` | `public static class SqlBuilderPaginationExtensions` | `Class` | Provides extension methods for applying offset and keyset cursor pagination directly to AST queries. | `SqlBuilder`, `EricksonLopez.Pagination` | Offset and keyset cursor pagination composition | Intermediate | Yes (Levels/Level07_HighThroughputAndScalability.cs) |
+| `EricksonLopez.SqlBuilder.Pagination` | `EricksonLopez.SqlBuilder.Pagination` | `SqlBuilderPaginationExtensions.Paginate<T>(this SelectQuery<T> query, PaginationParameters parameters) -> SelectQuery<T>` | `ExtensionMethod` | Applies offset pagination limits and offsets to the query based on . | `SqlBuilder`, `EricksonLopez.Pagination` | Offset and keyset cursor pagination composition | Intermediate | Yes (Levels/Level07_HighThroughputAndScalability.cs) |
+| `EricksonLopez.SqlBuilder.Pagination` | `EricksonLopez.SqlBuilder.Pagination` | `SqlBuilderPaginationExtensions.Paginate<T>(this SelectQuery<T> query, int pageNumber, int pageSize) -> SelectQuery<T>` | `ExtensionMethod` | Applies offset pagination limits and offsets to the query using explicit page number and page size. | `SqlBuilder`, `EricksonLopez.Pagination` | Offset and keyset cursor pagination composition | Intermediate | Yes (Levels/Level07_HighThroughputAndScalability.cs) |
+| `EricksonLopez.SqlBuilder.Pagination` | `EricksonLopez.SqlBuilder.Pagination` | `SqlBuilderPaginationExtensions.ApplyCursor<T, TKey>( this SelectQuery<T> query, CursorPaginationParameters parameters, Expression<Func<T, TKey>> keySelector, ICursorEncoder? encoder = null, bool ascending = true) -> SelectQuery<T>` | `ExtensionMethod` | Applies keyset cursor pagination to the query using the specified cursor key selector. | `SqlBuilder`, `EricksonLopez.Pagination` | Offset and keyset cursor pagination composition | Intermediate | Yes (Levels/Level07_HighThroughputAndScalability.cs) |
+| `EricksonLopez.SqlBuilder.Pagination` | `EricksonLopez.SqlBuilder.Pagination` | `SqlBuilderPaginationExtensions.ToCursorPagedList<T, TKey>( this IReadOnlyList<T> items, CursorPaginationParameters parameters, Func<T, TKey> keySelector, ICursorEncoder? encoder = null) -> CursorPagedList<T>` | `ExtensionMethod` | Materializes a fetched collection into a strongly-typed . | `SqlBuilder`, `EricksonLopez.Pagination` | Offset and keyset cursor pagination composition | Intermediate | Yes (Levels/Level07_HighThroughputAndScalability.cs) |
+| `EricksonLopez.SqlBuilder.Pagination` | `EricksonLopez.SqlBuilder.Pagination` | `SqlBuilderPaginationExtensions.ToPagedList<T>( this IEnumerable<T> items, int totalCount, PaginationParameters parameters) -> PagedList<T>` | `ExtensionMethod` | Materializes a collection and total count into a strongly-typed . | `SqlBuilder`, `EricksonLopez.Pagination` | Offset and keyset cursor pagination composition | Intermediate | Yes (Levels/Level07_HighThroughputAndScalability.cs) |
+| `EricksonLopez.SqlBuilder.Pagination` | `EricksonLopez.SqlBuilder.Pagination` | `SqlBuilderPaginationExtensions.ToPagedList<T>( this IEnumerable<T> items, int totalCount, int pageNumber, int pageSize) -> PagedList<T>` | `ExtensionMethod` | Materializes a collection and total count into a strongly-typed . | `SqlBuilder`, `EricksonLopez.Pagination` | Offset and keyset cursor pagination composition | Intermediate | Yes (Levels/Level07_HighThroughputAndScalability.cs) |
+| `EricksonLopez.SqlBuilder.PostgreSql` | `EricksonLopez.SqlBuilder.PostgreSql` | `public sealed record CopyNode` | `Record` | Represents the AST node for a PostgreSQL COPY FROM operation. | `SqlBuilder`, `Npgsql` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.PostgreSql` | `EricksonLopez.SqlBuilder.PostgreSql` | `CopyNode.Accept(ISqlVisitor visitor) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.PostgreSql` preserving AST/dialect contract invariants. | `SqlBuilder`, `Npgsql` | Dialect-specific AST compilation, escaping, and bulk rendering | Advanced | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.PostgreSql` | `EricksonLopez.SqlBuilder.PostgreSql` | `public sealed record CopyQuery<T>` | `Record` | Represents a PostgreSQL COPY FROM STDIN statement for high-performance bulk inserts. | `SqlBuilder`, `Npgsql` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.PostgreSql` | `EricksonLopez.SqlBuilder.PostgreSql` | `CopyQuery<T>.Nodes : ImmutableList<ISqlNode>` | `Property` | Property in `EricksonLopez.SqlBuilder.PostgreSql` preserving AST/dialect contract invariants. | `SqlBuilder`, `Npgsql` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.PostgreSql` | `EricksonLopez.SqlBuilder.PostgreSql` | `CopyQuery<T>.Tag : string?` | `Property` | Property in `EricksonLopez.SqlBuilder.PostgreSql` preserving AST/dialect contract invariants. | `SqlBuilder`, `Npgsql` | Dialect-specific AST compilation, escaping, and bulk rendering | Basic | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.PostgreSql` | `EricksonLopez.SqlBuilder.PostgreSql` | `CopyQuery<T>()` | `Constructor` | Initializes a new instance of using all mapped columns of the entity. | `SqlBuilder`, `Npgsql` | Dialect-specific AST compilation, escaping, and bulk rendering | Basic | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.PostgreSql` | `EricksonLopez.SqlBuilder.PostgreSql` | `CopyQuery<T>(IEnumerable<string> columns)` | `Constructor` | Initializes a new instance of with specific target columns. | `SqlBuilder`, `Npgsql` | Dialect-specific AST compilation, escaping, and bulk rendering | Basic | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.PostgreSql` | `EricksonLopez.SqlBuilder.PostgreSql` | `CopyQuery<T>.Build(ISqlCompiler compiler) -> SqlResult` | `Method` | Method in `EricksonLopez.SqlBuilder.PostgreSql` preserving AST/dialect contract invariants. | `SqlBuilder`, `Npgsql` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.PostgreSql` | `EricksonLopez.SqlBuilder.PostgreSql` | `public static class NpgsqlBulkMergeStrategy` | `Class` | Provides a high-performance native bulk MERGE (INSERT + UPDATE) strategy for PostgreSQL using INSERT INTO ... ON CONFLICT DO UPDATE SET (UPSERT). | `SqlBuilder`, `Npgsql` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.PostgreSql` | `EricksonLopez.SqlBuilder.PostgreSql` | `NpgsqlBulkMergeStrategy.BulkMergeAsync<T>( NpgsqlConnection connection, IEnumerable<T> entities, BulkOptions? options = null, NpgsqlTransaction? transaction = null, CancellationToken cancellationToken = default) -> Task<BulkInsertResult<T>>` | `StaticMethod` | Bulk-merges a collection of entities into the PostgreSQL table associated with using INSERT INTO ... ON CONFLICT (pk) DO UPDATE SET .... | `SqlBuilder`, `Npgsql` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.PostgreSql` | `EricksonLopez.SqlBuilder.PostgreSql` | `NpgsqlBulkMergeStrategy.BulkMergeAsync<T>( IDbConnection connection, IEnumerable<T> entities, BulkOptions? options = null, IDbTransaction? transaction = null, CancellationToken cancellationToken = default) -> Task<BulkInsertResult<T>>` | `StaticMethod` | Bulk-merges a collection of entities using a generic database connection. | `SqlBuilder`, `Npgsql` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.PostgreSql` | `EricksonLopez.SqlBuilder.PostgreSql` | `public static class NpgsqlCopyStrategy` | `Class` | Provides a high-performance native bulk INSERT strategy for PostgreSQL using the COPY binary protocol via . | `SqlBuilder`, `Npgsql` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.PostgreSql` | `EricksonLopez.SqlBuilder.PostgreSql` | `NpgsqlCopyStrategy.BulkInsertAsync<T>( NpgsqlConnection connection, IEnumerable<T> entities, BulkOptions? options = null, NpgsqlTransaction? transaction = null, CancellationToken cancellationToken = default) -> Task<BulkInsertResult<T>>` | `StaticMethod` | Bulk-inserts a collection of entities into the PostgreSQL table associated with using the binary COPY protocol. | `SqlBuilder`, `Npgsql` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.PostgreSql` | `EricksonLopez.SqlBuilder.PostgreSql` | `NpgsqlCopyStrategy.BulkInsertAsync<T>( NpgsqlConnection connection, IEnumerable<T> entities, BulkOptions? options, NpgsqlTransaction? transaction, string? targetTableOverride, CancellationToken cancellationToken = default) -> Task<BulkInsertResult<T>>` | `StaticMethod` | Bulk-inserts a collection of entities into the specified target table (or 's default table when is ) using the binary COPY protocol. | `SqlBuilder`, `Npgsql` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.PostgreSql` | `EricksonLopez.SqlBuilder.PostgreSql` | `NpgsqlCopyStrategy.BulkInsertAsync<T>( IDbConnection connection, IEnumerable<T> entities, BulkOptions? options = null, IDbTransaction? transaction = null, CancellationToken cancellationToken = default) -> Task<BulkInsertResult<T>>` | `StaticMethod` | Bulk-inserts a collection of entities using a generic database connection. | `SqlBuilder`, `Npgsql` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.PostgreSql` | `EricksonLopez.SqlBuilder.PostgreSql` | `public static class PgSql` | `Class` | Provides PostgreSQL-specific operators for building SQL expressions (e.g., ILIKE, ANY, ALL). | `SqlBuilder`, `Npgsql` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.PostgreSql` | `EricksonLopez.SqlBuilder.PostgreSql` | `PgSql.ILike(string column, string pattern) -> bool` | `StaticMethod` | Defines an ILike operator for SQL expressions in PostgreSQL. | `SqlBuilder`, `Npgsql` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.PostgreSql` | `EricksonLopez.SqlBuilder.PostgreSql` | `PgSql.Any<TItem>(TItem value, IEnumerable<TItem> collection) -> bool` | `StaticMethod` | Defines an ANY operator for SQL expressions in PostgreSQL. | `SqlBuilder`, `Npgsql` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.PostgreSql` | `EricksonLopez.SqlBuilder.PostgreSql` | `PgSql.All<TItem>(TItem value, IEnumerable<TItem> collection) -> bool` | `StaticMethod` | Defines an ALL operator for SQL expressions in PostgreSQL. | `SqlBuilder`, `Npgsql` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.PostgreSql` | `EricksonLopez.SqlBuilder.PostgreSql` | `public class PostgreSqlCompiler` | `Class` | Provides PostgreSQL-specific SQL compilation and dialect rules. | `SqlBuilder`, `Npgsql` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder.PostgreSql` | `EricksonLopez.SqlBuilder.PostgreSql` | `PostgreSqlCompiler()` | `Constructor` | Initializes a new instance of the class. | `SqlBuilder`, `Npgsql` | Dialect-specific AST compilation, escaping, and bulk rendering | Basic | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder.PostgreSql` | `EricksonLopez.SqlBuilder.PostgreSql` | `PostgreSqlCompiler.AotRenderer : ISqlRenderer` | `Property` | Property in `EricksonLopez.SqlBuilder.PostgreSql` preserving AST/dialect contract invariants. | `SqlBuilder`, `Npgsql` | Dialect-specific AST compilation, escaping, and bulk rendering | Advanced | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder.PostgreSql` | `EricksonLopez.SqlBuilder.PostgreSql` | `PostgreSqlCompiler.CreateParameterManager() -> IParameterManager` | `Method` | Method in `EricksonLopez.SqlBuilder.PostgreSql` preserving AST/dialect contract invariants. | `SqlBuilder`, `Npgsql` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.PostgreSql` | `EricksonLopez.SqlBuilder.PostgreSql` | `PostgreSqlCompiler.SupportsCapability(ProviderCapability capability) -> bool` | `Method` | Method in `EricksonLopez.SqlBuilder.PostgreSql` preserving AST/dialect contract invariants. | `SqlBuilder`, `Npgsql` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.PostgreSql` | `EricksonLopez.SqlBuilder.PostgreSql` | `PostgreSqlCompiler.EscapeIdentifier(string identifier) -> string` | `Method` | Method in `EricksonLopez.SqlBuilder.PostgreSql` preserving AST/dialect contract invariants. | `SqlBuilder`, `Npgsql` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level07_HighThroughputAndScalability.cs) |
+| `EricksonLopez.SqlBuilder.PostgreSql` | `EricksonLopez.SqlBuilder.PostgreSql` | `PostgreSqlCompiler.EscapeIdentifier(StringBuilder sb, ReadOnlySpan<char> identifier) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.PostgreSql` preserving AST/dialect contract invariants. | `SqlBuilder`, `Npgsql` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level07_HighThroughputAndScalability.cs) |
+| `EricksonLopez.SqlBuilder.PostgreSql` | `EricksonLopez.SqlBuilder.PostgreSql` | `public static class PostgreSqlDapperExtensions` | `Class` | Provides PostgreSQL-specific extension methods for Dapper connections. | `SqlBuilder`, `Npgsql` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.PostgreSql` | `EricksonLopez.SqlBuilder.PostgreSql` | `PostgreSqlDapperExtensions.BulkCopyAsync<T>(this NpgsqlConnection connection, IEnumerable<T> entities, CancellationToken cancellationToken = default) -> Task` | `ExtensionMethod` | Executes a high-performance binary bulk copy using PostgreSQL COPY protocol. Requires NpgsqlConnection. | `SqlBuilder`, `Npgsql` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.PostgreSql` | `EricksonLopez.SqlBuilder.PostgreSql` | `PostgreSqlDapperExtensions.BulkCopyAsync<T>(this System.Data.IDbConnection connection, IEnumerable<T> entities, CancellationToken cancellationToken = default) -> Task` | `ExtensionMethod` | Executes a high-performance binary bulk copy using PostgreSQL COPY protocol via IDbConnection interface. | `SqlBuilder`, `Npgsql` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.PostgreSql` | `EricksonLopez.SqlBuilder.PostgreSql` | `PostgreSqlDapperExtensions.BulkInsertUnnestAsync<T>( this IDbConnection connection, IEnumerable<T> entities, DbTransaction? transaction = null, CancellationToken cancellationToken = default) -> Task<int>` | `ExtensionMethod` | Executes a bulk INSERT using PostgreSQL's UNNEST function with array parameters. | `SqlBuilder`, `Npgsql` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.PostgreSql` | `EricksonLopez.SqlBuilder.PostgreSql` | `public static class PostgreSqlExtensions` | `Class` | Provides PostgreSQL-specific SQL extensions for building queries. | `SqlBuilder`, `Npgsql` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.PostgreSql` | `EricksonLopez.SqlBuilder.PostgreSql` | `PostgreSqlExtensions.DistinctOn<T>(this SelectQuery<T> query, params string[] columns) -> SelectQuery<T>` | `ExtensionMethod` | Adds a DISTINCT ON clause to the query. | `SqlBuilder`, `Npgsql` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.PostgreSql` | `EricksonLopez.SqlBuilder.PostgreSql` | `PostgreSqlExtensions.WhereILike<T>(this SelectQuery<T> query, string column, string pattern) -> SelectQuery<T>` | `ExtensionMethod` | Adds an ILIKE condition for case-insensitive pattern matching. | `SqlBuilder`, `Npgsql` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.PostgreSql` | `EricksonLopez.SqlBuilder.PostgreSql` | `PostgreSqlExtensions.WhereJsonbContains<T>(this SelectQuery<T> query, string column, string json) -> SelectQuery<T>` | `ExtensionMethod` | Adds a JSONB @> condition to check if the column contains the specified JSON payload. | `SqlBuilder`, `Npgsql` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.PostgreSql` | `EricksonLopez.SqlBuilder.PostgreSql` | `PostgreSqlExtensions.WhereJsonbExists<T>(this SelectQuery<T> query, string column, string key) -> SelectQuery<T>` | `ExtensionMethod` | Adds a JSONB ? condition to check if a specific key exists at the top level. | `SqlBuilder`, `Npgsql` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.PostgreSql` | `EricksonLopez.SqlBuilder.PostgreSql` | `PostgreSqlExtensions.WhereAny<T>(this SelectQuery<T> query, string column, object array) -> SelectQuery<T>` | `ExtensionMethod` | Adds an = ANY() condition against an array. | `SqlBuilder`, `Npgsql` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.PostgreSql` | `EricksonLopez.SqlBuilder.PostgreSql` | `PostgreSqlExtensions.WhereAll<T>(this SelectQuery<T> query, string column, object array) -> SelectQuery<T>` | `ExtensionMethod` | Adds an = ALL() condition against an array. | `SqlBuilder`, `Npgsql` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level06_FaultModelsAndErrorHandling.cs) |
+| `EricksonLopez.SqlBuilder.PostgreSql` | `EricksonLopez.SqlBuilder.PostgreSql` | `PostgreSqlExtensions.WhereArrayContains<T>(this SelectQuery<T> query, string column, object array) -> SelectQuery<T>` | `ExtensionMethod` | Adds an array @> condition to check if an array column contains elements. | `SqlBuilder`, `Npgsql` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.PostgreSql` | `EricksonLopez.SqlBuilder.PostgreSql` | `PostgreSqlExtensions.WhereArrayOverlaps<T>(this SelectQuery<T> query, string column, object array) -> SelectQuery<T>` | `ExtensionMethod` | Adds an array && condition to check for overlap between two arrays. | `SqlBuilder`, `Npgsql` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.PostgreSql` | `EricksonLopez.SqlBuilder.PostgreSql` | `PostgreSqlExtensions.WhereJsonPath<T>(this SelectQuery<T> query, string column, string path) -> SelectQuery<T>` | `ExtensionMethod` | Adds a JSONPATH @@ condition to check if a jsonpath expression matches. | `SqlBuilder`, `Npgsql` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.PostgreSql` | `EricksonLopez.SqlBuilder.PostgreSql` | `PostgreSqlExtensions.JoinLateral<T>(this SelectQuery<T> query, ISqlQuery subquery, string alias) -> SelectQuery<T>` | `ExtensionMethod` | Adds a LATERAL join to a subquery. | `SqlBuilder`, `Npgsql` | Dialect-specific AST compilation, escaping, and bulk rendering | Advanced | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.PostgreSql` | `EricksonLopez.SqlBuilder.PostgreSql` | `PostgreSqlExtensions.FromUnnest<T>(this SelectQuery<T> query, string alias, params object[] arrays) -> SelectQuery<T>` | `ExtensionMethod` | Adds a FROM UNNEST() clause for one or more array parameters. | `SqlBuilder`, `Npgsql` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.PostgreSql` | `EricksonLopez.SqlBuilder.PostgreSql` | `PostgreSqlExtensions.SelectFilter<T>(this SelectQuery<T> query, System.FormattableString aggregate, System.FormattableString filter, string alias) -> SelectQuery<T>` | `ExtensionMethod` | Adds an aggregate function with a FILTER (WHERE ...) clause. | `SqlBuilder`, `Npgsql` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.PostgreSql` | `EricksonLopez.SqlBuilder.PostgreSql` | `PostgreSqlExtensions.WhereComposite<T>(this SelectQuery<T> query, string column, string compositeTypeName, params object[] properties) -> SelectQuery<T>` | `ExtensionMethod` | Adds a condition comparing against a strongly typed composite tuple. | `SqlBuilder`, `Npgsql` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.PostgreSql` | `EricksonLopez.SqlBuilder.PostgreSql` | `PostgreSqlExtensions.WherePgEnum<T>(this SelectQuery<T> query, string column, string enumTypeName, object enumValue) -> SelectQuery<T>` | `ExtensionMethod` | Adds a condition comparing against a custom PostgreSQL enum type. | `SqlBuilder`, `Npgsql` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.PostgreSql` | `EricksonLopez.SqlBuilder.PostgreSql` | `public class PostgreSqlRenderer` | `Class` | Provides AOT-optimized SQL rendering for PostgreSQL, utilizing bulk UNNEST operations and specific syntax. | `SqlBuilder`, `Npgsql` | Dialect-specific AST compilation, escaping, and bulk rendering | Advanced | Yes (Levels/Level05_ExecutionMechanicsAndBatching.cs) |
+| `EricksonLopez.SqlBuilder.PostgreSql` | `EricksonLopez.SqlBuilder.PostgreSql` | `PostgreSqlRenderer(ISqlCompiler compiler)` | `Constructor` | Initializes a new instance of the class. | `SqlBuilder`, `Npgsql` | Dialect-specific AST compilation, escaping, and bulk rendering | Advanced | Yes (Levels/Level05_ExecutionMechanicsAndBatching.cs) |
+| `EricksonLopez.SqlBuilder.PostgreSql` | `EricksonLopez.SqlBuilder.PostgreSql` | `PostgreSqlRenderer.RenderInsert<T>(T entity, Span<bool> insertMask) -> SqlResult` | `Method` | Method in `EricksonLopez.SqlBuilder.PostgreSql` preserving AST/dialect contract invariants. | `SqlBuilder`, `Npgsql` | Dialect-specific AST compilation, escaping, and bulk rendering | Advanced | Yes (Levels/Level07_HighThroughputAndScalability.cs) |
+| `EricksonLopez.SqlBuilder.PostgreSql` | `EricksonLopez.SqlBuilder.PostgreSql` | `PostgreSqlRenderer.RenderUpdate<T>(T entity, Span<bool> setMask, Span<bool> whereMask) -> SqlResult` | `Method` | Method in `EricksonLopez.SqlBuilder.PostgreSql` preserving AST/dialect contract invariants. | `SqlBuilder`, `Npgsql` | Dialect-specific AST compilation, escaping, and bulk rendering | Advanced | Yes (Levels/Level07_HighThroughputAndScalability.cs) |
+| `EricksonLopez.SqlBuilder.PostgreSql` | `EricksonLopez.SqlBuilder.PostgreSql` | `PostgreSqlRenderer.RenderBulkInsert<T>( IEnumerable<T> entities, List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>> rules, int batchSize) -> BulkSqlResult` | `Method` | Method in `EricksonLopez.SqlBuilder.PostgreSql` preserving AST/dialect contract invariants. | `SqlBuilder`, `Npgsql` | Dialect-specific AST compilation, escaping, and bulk rendering | Advanced | Yes (Levels/Level05_ExecutionMechanicsAndBatching.cs) |
+| `EricksonLopez.SqlBuilder.PostgreSql` | `EricksonLopez.SqlBuilder.PostgreSql` | `PostgreSqlRenderer.RenderBulkUpdate<T>( IEnumerable<T> entities, List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>> rules, int batchSize) -> BulkSqlResult` | `Method` | Method in `EricksonLopez.SqlBuilder.PostgreSql` preserving AST/dialect contract invariants. | `SqlBuilder`, `Npgsql` | Dialect-specific AST compilation, escaping, and bulk rendering | Advanced | Yes (Levels/Level07_HighThroughputAndScalability.cs) |
+| `EricksonLopez.SqlBuilder.PostgreSql` | `EricksonLopez.SqlBuilder.PostgreSql` | `PostgreSqlRenderer.RenderBulkMerge<T>( IEnumerable<T> entities, List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>> rules, int batchSize) -> BulkSqlResult` | `Method` | Method in `EricksonLopez.SqlBuilder.PostgreSql` preserving AST/dialect contract invariants. | `SqlBuilder`, `Npgsql` | Dialect-specific AST compilation, escaping, and bulk rendering | Advanced | Yes (Levels/Level07_HighThroughputAndScalability.cs) |
+| `EricksonLopez.SqlBuilder.PostgreSql` | `EricksonLopez.SqlBuilder.PostgreSql` | `PostgreSqlRenderer.RenderBulkUpsert<T>( IEnumerable<T> entities, List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>> rules, int batchSize) -> BulkSqlResult` | `Method` | Method in `EricksonLopez.SqlBuilder.PostgreSql` preserving AST/dialect contract invariants. | `SqlBuilder`, `Npgsql` | Dialect-specific AST compilation, escaping, and bulk rendering | Advanced | Yes (Levels/Level07_HighThroughputAndScalability.cs) |
+| `EricksonLopez.SqlBuilder.PostgreSql` | `EricksonLopez.SqlBuilder.PostgreSql` | `PostgreSqlRenderer.RenderBulkInsertIgnore<T>( IEnumerable<T> entities, List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>> rules, int batchSize) -> BulkSqlResult` | `Method` | Method in `EricksonLopez.SqlBuilder.PostgreSql` preserving AST/dialect contract invariants. | `SqlBuilder`, `Npgsql` | Dialect-specific AST compilation, escaping, and bulk rendering | Advanced | Yes (Levels/Level07_HighThroughputAndScalability.cs) |
+| `EricksonLopez.SqlBuilder.SourceGenerators` | `EricksonLopez.SqlBuilder.SourceGenerators` | `public class FilterGenerator` | `Class` | Generates strongly-typed filter extension methods and ISqlFilter<T> DTO classes for SQL entities. | `Microsoft.CodeAnalysis.CSharp`, `PolySharp` | Compile-time AOT metadata, filters, and reader generation | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.SourceGenerators` | `EricksonLopez.SqlBuilder.SourceGenerators` | `FilterGenerator.Initialize(IncrementalGeneratorInitializationContext context) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.SourceGenerators` preserving AST/dialect contract invariants. | `Microsoft.CodeAnalysis.CSharp`, `PolySharp` | Compile-time AOT metadata, filters, and reader generation | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.SourceGenerators` | `EricksonLopez.SqlBuilder.SourceGenerators` | `public class MultiMapDescriptorGenerator` | `Class` | Generates compile-time multi-map metadata methods for entity types annotated with [SqlEntity]. For each entity, emits a GetMultiMapReaderFactory() static method that returns a Func<System.Data.IDataReader, object> — a reflection-free factory for NativeAOT and stream reader execution paths. | `Microsoft.CodeAnalysis.CSharp`, `PolySharp` | Compile-time AOT metadata, filters, and reader generation | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.SourceGenerators` | `EricksonLopez.SqlBuilder.SourceGenerators` | `MultiMapDescriptorGenerator.Initialize(IncrementalGeneratorInitializationContext context) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.SourceGenerators` preserving AST/dialect contract invariants. | `Microsoft.CodeAnalysis.CSharp`, `PolySharp` | Compile-time AOT metadata, filters, and reader generation | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.SourceGenerators` | `EricksonLopez.SqlBuilder.SourceGenerators` | `public class SqlEntityGenerator` | `Class` | Generates boilerplate AOT metadata, hydration logic, and column definitions for SQL entities. | `Microsoft.CodeAnalysis.CSharp`, `PolySharp` | Compile-time AOT metadata, filters, and reader generation | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.SourceGenerators` | `EricksonLopez.SqlBuilder.SourceGenerators` | `SqlEntityGenerator.Initialize(IncrementalGeneratorInitializationContext context) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.SourceGenerators` preserving AST/dialect contract invariants. | `Microsoft.CodeAnalysis.CSharp`, `PolySharp` | Compile-time AOT metadata, filters, and reader generation | Advanced | Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs) |
+| `EricksonLopez.SqlBuilder.SqlServer` | `EricksonLopez.SqlBuilder.SqlServer` | `public static class SqlBulkCopyStrategy` | `Class` | Provides a high-performance native bulk INSERT strategy for SQL Server using (TDS bulk load protocol). | `SqlBuilder`, `Microsoft.Data.SqlClient` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.SqlServer` | `EricksonLopez.SqlBuilder.SqlServer` | `SqlBulkCopyStrategy.BulkInsertAsync<T>( SqlConnection connection, IEnumerable<T> entities, BulkOptions? options = null, SqlTransaction? transaction = null, CancellationToken cancellationToken = default) -> Task<BulkInsertResult<T>>` | `StaticMethod` | Bulk-inserts a collection of entities into the SQL Server table associated with using . | `SqlBuilder`, `Microsoft.Data.SqlClient` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.SqlServer` | `EricksonLopez.SqlBuilder.SqlServer` | `SqlBulkCopyStrategy.BulkInsertAsync<T>( IDbConnection connection, IEnumerable<T> entities, BulkOptions? options = null, IDbTransaction? transaction = null, CancellationToken cancellationToken = default) -> Task<BulkInsertResult<T>>` | `StaticMethod` | Bulk-inserts a collection of entities using a generic database connection. | `SqlBuilder`, `Microsoft.Data.SqlClient` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.SqlServer` | `EricksonLopez.SqlBuilder.SqlServer` | `public static class SqlBulkMergeStrategy` | `Class` | Provides a high-performance native bulk MERGE (INSERT + UPDATE) strategy for SQL Server. | `SqlBuilder`, `Microsoft.Data.SqlClient` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.SqlServer` | `EricksonLopez.SqlBuilder.SqlServer` | `SqlBulkMergeStrategy.BulkMergeAsync<T>( SqlConnection connection, IEnumerable<T> entities, BulkOptions? options = null, SqlTransaction? transaction = null, CancellationToken cancellationToken = default) -> Task<BulkInsertResult<T>>` | `StaticMethod` | Bulk-merges a collection of entities into the SQL Server table associated with using a staging-table + MERGE pattern. | `SqlBuilder`, `Microsoft.Data.SqlClient` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.SqlServer` | `EricksonLopez.SqlBuilder.SqlServer` | `SqlBulkMergeStrategy.BulkMergeAsync<T>( IDbConnection connection, IEnumerable<T> entities, BulkOptions? options = null, IDbTransaction? transaction = null, CancellationToken cancellationToken = default) -> Task<BulkInsertResult<T>>` | `StaticMethod` | Bulk-merges a collection of entities using a generic database connection. | `SqlBuilder`, `Microsoft.Data.SqlClient` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.SqlServer` | `EricksonLopez.SqlBuilder.SqlServer` | `public class SqlServerCompiler` | `Class` | Provides SQL Server (T-SQL) specific compilation and dialect rules. | `SqlBuilder`, `Microsoft.Data.SqlClient` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder.SqlServer` | `EricksonLopez.SqlBuilder.SqlServer` | `SqlServerCompiler.EscapeIdentifier(string identifier) -> string` | `Method` | Method in `EricksonLopez.SqlBuilder.SqlServer` preserving AST/dialect contract invariants. | `SqlBuilder`, `Microsoft.Data.SqlClient` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level07_HighThroughputAndScalability.cs) |
+| `EricksonLopez.SqlBuilder.SqlServer` | `EricksonLopez.SqlBuilder.SqlServer` | `SqlServerCompiler.SupportsCapability(ProviderCapability capability) -> bool` | `Method` | Method in `EricksonLopez.SqlBuilder.SqlServer` preserving AST/dialect contract invariants. | `SqlBuilder`, `Microsoft.Data.SqlClient` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.SqlServer` | `EricksonLopez.SqlBuilder.SqlServer` | `SqlServerCompiler.EscapeIdentifier(StringBuilder sb, ReadOnlySpan<char> identifier) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.SqlServer` preserving AST/dialect contract invariants. | `SqlBuilder`, `Microsoft.Data.SqlClient` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level07_HighThroughputAndScalability.cs) |
+| `EricksonLopez.SqlBuilder.SqlServer` | `EricksonLopez.SqlBuilder.SqlServer` | `SqlServerCompiler()` | `Constructor` | Initializes a new instance of the class. | `SqlBuilder`, `Microsoft.Data.SqlClient` | Dialect-specific AST compilation, escaping, and bulk rendering | Basic | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder.SqlServer` | `EricksonLopez.SqlBuilder.SqlServer` | `SqlServerCompiler.AotRenderer : ISqlRenderer` | `Property` | Property in `EricksonLopez.SqlBuilder.SqlServer` preserving AST/dialect contract invariants. | `SqlBuilder`, `Microsoft.Data.SqlClient` | Dialect-specific AST compilation, escaping, and bulk rendering | Advanced | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder.SqlServer` | `EricksonLopez.SqlBuilder.SqlServer` | `SqlServerCompiler.CreateParameterManager() -> IParameterManager` | `Method` | Method in `EricksonLopez.SqlBuilder.SqlServer` preserving AST/dialect contract invariants. | `SqlBuilder`, `Microsoft.Data.SqlClient` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.SqlServer` | `EricksonLopez.SqlBuilder.SqlServer` | `public class SqlServerRenderer` | `Class` | Provides AOT-optimized SQL rendering for SQL Server. | `SqlBuilder`, `Microsoft.Data.SqlClient` | Dialect-specific AST compilation, escaping, and bulk rendering | Advanced | Yes (Levels/Level07_HighThroughputAndScalability.cs) |
+| `EricksonLopez.SqlBuilder.SqlServer` | `EricksonLopez.SqlBuilder.SqlServer` | `SqlServerRenderer(ISqlCompiler compiler)` | `Constructor` | Initializes a new instance of the class. | `SqlBuilder`, `Microsoft.Data.SqlClient` | Dialect-specific AST compilation, escaping, and bulk rendering | Advanced | Yes (Levels/Level07_HighThroughputAndScalability.cs) |
+| `EricksonLopez.SqlBuilder.SqlServer` | `EricksonLopez.SqlBuilder.SqlServer` | `SqlServerRenderer.RenderBulkInsert<T>( IEnumerable<T> entities, List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>> rules, int batchSize) -> BulkSqlResult` | `Method` | Method in `EricksonLopez.SqlBuilder.SqlServer` preserving AST/dialect contract invariants. | `SqlBuilder`, `Microsoft.Data.SqlClient` | Dialect-specific AST compilation, escaping, and bulk rendering | Advanced | Yes (Levels/Level07_HighThroughputAndScalability.cs) |
+| `EricksonLopez.SqlBuilder.SqlServer` | `EricksonLopez.SqlBuilder.SqlServer` | `SqlServerRenderer.RenderBulkUpdate<T>( IEnumerable<T> entities, List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>> rules, int batchSize) -> BulkSqlResult` | `Method` | Method in `EricksonLopez.SqlBuilder.SqlServer` preserving AST/dialect contract invariants. | `SqlBuilder`, `Microsoft.Data.SqlClient` | Dialect-specific AST compilation, escaping, and bulk rendering | Advanced | Yes (Levels/Level07_HighThroughputAndScalability.cs) |
+| `EricksonLopez.SqlBuilder.SqlServer` | `EricksonLopez.SqlBuilder.SqlServer` | `SqlServerRenderer.RenderBulkMerge<T>( IEnumerable<T> entities, List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>> rules, int batchSize) -> BulkSqlResult` | `Method` | Method in `EricksonLopez.SqlBuilder.SqlServer` preserving AST/dialect contract invariants. | `SqlBuilder`, `Microsoft.Data.SqlClient` | Dialect-specific AST compilation, escaping, and bulk rendering | Advanced | Yes (Levels/Level07_HighThroughputAndScalability.cs) |
+| `EricksonLopez.SqlBuilder.SqlServer` | `EricksonLopez.SqlBuilder.SqlServer` | `SqlServerRenderer.RenderBulkUpsert<T>( IEnumerable<T> entities, List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>> rules, int batchSize) -> BulkSqlResult` | `Method` | Method in `EricksonLopez.SqlBuilder.SqlServer` preserving AST/dialect contract invariants. | `SqlBuilder`, `Microsoft.Data.SqlClient` | Dialect-specific AST compilation, escaping, and bulk rendering | Advanced | Yes (Levels/Level07_HighThroughputAndScalability.cs) |
+| `EricksonLopez.SqlBuilder.SqlServer` | `EricksonLopez.SqlBuilder.SqlServer` | `SqlServerRenderer.RenderBulkInsertIgnore<T>( IEnumerable<T> entities, List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>> rules, int batchSize) -> BulkSqlResult` | `Method` | Method in `EricksonLopez.SqlBuilder.SqlServer` preserving AST/dialect contract invariants. | `SqlBuilder`, `Microsoft.Data.SqlClient` | Dialect-specific AST compilation, escaping, and bulk rendering | Advanced | Yes (Levels/Level07_HighThroughputAndScalability.cs) |
+| `EricksonLopez.SqlBuilder.Sqlite` | `EricksonLopez.SqlBuilder.Sqlite` | `public class SqliteCompiler` | `Class` | Provides SQLite specific compilation and dialect rules. | `SqlBuilder` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder.Sqlite` | `EricksonLopez.SqlBuilder.Sqlite` | `SqliteCompiler.EscapeIdentifier(string identifier) -> string` | `Method` | Method in `EricksonLopez.SqlBuilder.Sqlite` preserving AST/dialect contract invariants. | `SqlBuilder` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level07_HighThroughputAndScalability.cs) |
+| `EricksonLopez.SqlBuilder.Sqlite` | `EricksonLopez.SqlBuilder.Sqlite` | `SqliteCompiler.CreateParameterManager() -> IParameterManager` | `Method` | Method in `EricksonLopez.SqlBuilder.Sqlite` preserving AST/dialect contract invariants. | `SqlBuilder` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level08_ExtensibilityAndSeams.cs) |
+| `EricksonLopez.SqlBuilder.Sqlite` | `EricksonLopez.SqlBuilder.Sqlite` | `SqliteCompiler.SupportsCapability(ProviderCapability capability) -> bool` | `Method` | Method in `EricksonLopez.SqlBuilder.Sqlite` preserving AST/dialect contract invariants. | `SqlBuilder` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.Sqlite` | `EricksonLopez.SqlBuilder.Sqlite` | `SqliteCompiler.EscapeIdentifier(StringBuilder sb, ReadOnlySpan<char> identifier) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Sqlite` preserving AST/dialect contract invariants. | `SqlBuilder` | Dialect-specific AST compilation, escaping, and bulk rendering | Intermediate | Yes (Levels/Level07_HighThroughputAndScalability.cs) |
+| `EricksonLopez.SqlBuilder.Sqlite` | `EricksonLopez.SqlBuilder.Sqlite` | `SqliteCompiler()` | `Constructor` | Initializes a new instance of the class. | `SqlBuilder` | Dialect-specific AST compilation, escaping, and bulk rendering | Basic | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder.Sqlite` | `EricksonLopez.SqlBuilder.Sqlite` | `SqliteCompiler.AotRenderer : ISqlRenderer` | `Property` | Property in `EricksonLopez.SqlBuilder.Sqlite` preserving AST/dialect contract invariants. | `SqlBuilder` | Dialect-specific AST compilation, escaping, and bulk rendering | Advanced | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder.Sqlite` | `EricksonLopez.SqlBuilder.Sqlite` | `public class SqliteRenderer` | `Class` | Provides AOT-optimized SQL rendering for SQLite. | `SqlBuilder` | Dialect-specific AST compilation, escaping, and bulk rendering | Advanced | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder.Sqlite` | `EricksonLopez.SqlBuilder.Sqlite` | `SqliteRenderer(ISqlCompiler compiler)` | `Constructor` | Initializes a new instance of the class. | `SqlBuilder` | Dialect-specific AST compilation, escaping, and bulk rendering | Advanced | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder.Sqlite` | `EricksonLopez.SqlBuilder.Sqlite` | `SqliteRenderer.RenderBulkInsert<T>( IEnumerable<T> entities, List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>> rules, int batchSize) -> BulkSqlResult` | `Method` | Method in `EricksonLopez.SqlBuilder.Sqlite` preserving AST/dialect contract invariants. | `SqlBuilder` | Dialect-specific AST compilation, escaping, and bulk rendering | Advanced | Yes (Levels/Level07_HighThroughputAndScalability.cs) |
+| `EricksonLopez.SqlBuilder.Sqlite` | `EricksonLopez.SqlBuilder.Sqlite` | `SqliteRenderer.RenderBulkUpdate<T>( IEnumerable<T> entities, List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>> rules, int batchSize) -> BulkSqlResult` | `Method` | Method in `EricksonLopez.SqlBuilder.Sqlite` preserving AST/dialect contract invariants. | `SqlBuilder` | Dialect-specific AST compilation, escaping, and bulk rendering | Advanced | Yes (Levels/Level07_HighThroughputAndScalability.cs) |
+| `EricksonLopez.SqlBuilder.Sqlite` | `EricksonLopez.SqlBuilder.Sqlite` | `SqliteRenderer.RenderBulkMerge<T>( IEnumerable<T> entities, List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>> rules, int batchSize) -> BulkSqlResult` | `Method` | Method in `EricksonLopez.SqlBuilder.Sqlite` preserving AST/dialect contract invariants. | `SqlBuilder` | Dialect-specific AST compilation, escaping, and bulk rendering | Advanced | Yes (Levels/Level07_HighThroughputAndScalability.cs) |
+| `EricksonLopez.SqlBuilder.Sqlite` | `EricksonLopez.SqlBuilder.Sqlite` | `SqliteRenderer.RenderBulkUpsert<T>( IEnumerable<T> entities, List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>> rules, int batchSize) -> BulkSqlResult` | `Method` | Method in `EricksonLopez.SqlBuilder.Sqlite` preserving AST/dialect contract invariants. | `SqlBuilder` | Dialect-specific AST compilation, escaping, and bulk rendering | Advanced | Yes (Levels/Level07_HighThroughputAndScalability.cs) |
+| `EricksonLopez.SqlBuilder.Sqlite` | `EricksonLopez.SqlBuilder.Sqlite` | `SqliteRenderer.RenderBulkInsertIgnore<T>( IEnumerable<T> entities, List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>> rules, int batchSize) -> BulkSqlResult` | `Method` | Method in `EricksonLopez.SqlBuilder.Sqlite` preserving AST/dialect contract invariants. | `SqlBuilder` | Dialect-specific AST compilation, escaping, and bulk rendering | Advanced | Yes (Levels/Level07_HighThroughputAndScalability.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Abstractions` | `public abstract class CrudTestsBase<TFixture>` | `Class` | Provides an abstract suite of database-agnostic CRUD integration tests. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Abstractions` | `CrudTestsBase<TFixture>.Fixture : TFixture` | `Property` | Gets the database fixture providing connections and compiler for these tests. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Abstractions` | `CrudTestsBase<TFixture>(TFixture fixture)` | `Constructor` | Initializes a new instance of the class with the specified fixture. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Abstractions` | `CrudTestsBase<TFixture>.Select_AllCustomers_ShouldReturn100Records() -> Task` | `Method` | Verifies that selecting all customers returns all seeded customer records. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Abstractions` | `CrudTestsBase<TFixture>.Select_ActiveCustomers_ShouldReturnSubset() -> Task` | `Method` | Verifies that filtering customers by active status returns only active records. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Abstractions` | `CrudTestsBase<TFixture>.Select_CustomerById_ShouldReturnExactlyOne() -> Task` | `Method` | Verifies that querying a customer by primary key returns exactly one matching record. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Abstractions` | `CrudTestsBase<TFixture>.Select_NonExistentCustomer_ShouldReturnNull() -> Task` | `Method` | Verifies that querying a non-existent customer by identifier returns . | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Abstractions` | `CrudTestsBase<TFixture>.Select_Paginated_ShouldReturnCorrectPage() -> Task` | `Method` | Verifies that paginating customer queries with limit and offset returns the expected page size. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Abstractions` | `CrudTestsBase<TFixture>.Select_OrderedByNameDescending_ShouldReturnSortedResults() -> Task` | `Method` | Verifies that ordering customers by name descending produces sorted results. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Abstractions` | `CrudTestsBase<TFixture>.Select_AllProducts_ShouldReturn500Records() -> Task` | `Method` | Verifies that selecting all products returns all seeded product records. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Abstractions` | `CrudTestsBase<TFixture>.Select_ProductsAboveMinPrice_ShouldFilterCorrectly() -> Task` | `Method` | Verifies that filtering products above a minimum price returns only matching products. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Abstractions` | `CrudTestsBase<TFixture>.Select_NonDeletedOrders_ShouldReturnMostOrders() -> Task` | `Method` | Verifies that querying non-deleted orders excludes soft-deleted records. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Abstractions` | `CrudTestsBase<TFixture>.Select_OrdersByCustomer_ShouldReturnExactCount() -> Task` | `Method` | Verifies that filtering orders by customer identifier returns the exact count of customer orders. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Abstractions` | `CrudTestsBase<TFixture>.Select_OrderItems_ShouldHaveAtLeast1000Records() -> Task` | `Method` | Verifies that selecting order items returns at least one thousand seeded records. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Abstractions` | `CrudTestsBase<TFixture>.Select_SpecificColumns_ShouldReturnPartialData() -> Task` | `Method` | Verifies that selecting specific columns returns partial entity projections. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Abstractions` | `CrudTestsBase<TFixture>.Select_Distinct_ShouldReturnUniqueStatuses() -> Task` | `Method` | Verifies that selecting distinct column values returns deduplicated results. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Abstractions` | `CrudTestsBase<TFixture>.Select_CountAggregate_ShouldReturnAtLeast100() -> Task` | `Method` | Verifies that calculating a COUNT aggregate returns at least one hundred customer rows. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Abstractions` | `CrudTestsBase<TFixture>.Select_InnerJoin_OrdersWithCustomers_ShouldReturnJoinedRows() -> Task` | `Method` | Verifies that inner joining orders with customers produces joined result rows. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Abstractions` | `CrudTestsBase<TFixture>.Insert_NewCustomer_ShouldPersistToDatabase() -> Task` | `Method` | Verifies that inserting a new customer persists the record into the database. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Abstractions` | `CrudTestsBase<TFixture>.Insert_MultipleCustomers_ShouldAllPersist() -> Task` | `Method` | Verifies that batch inserting multiple customers persists all inserted records. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Abstractions` | `CrudTestsBase<TFixture>.Update_CustomerName_ShouldPersistChange() -> Task` | `Method` | Verifies that updating a customer name persists the modified value in the database. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Abstractions` | `CrudTestsBase<TFixture>.Update_DeactivateCustomer_ShouldSetIsActiveFalse() -> Task` | `Method` | Verifies that deactivating a customer updates the active flag to false. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Abstractions` | `CrudTestsBase<TFixture>.Delete_Customer_ShouldRemoveFromDatabase() -> Task` | `Method` | Verifies that deleting a customer removes the record from the database. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Abstractions` | `CrudTestsBase<TFixture>.SoftDelete_Order_ShouldSetIsDeletedFlag() -> Task` | `Method` | Verifies that soft deleting an order sets the deletion flag. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Abstractions` | `CrudTestsBase<TFixture>.Transaction_Commit_ShouldPersistChanges() -> Task` | `Method` | Verifies that committed database transactions persist inserted changes. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Abstractions` | `CrudTestsBase<TFixture>.Transaction_Rollback_ShouldDiscardChanges() -> Task` | `Method` | Verifies that rolled back database transactions discard pending changes. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Abstractions` | `CrudTestsBase<TFixture>.Select_EmptyResult_ShouldReturnEmptyList() -> Task` | `Method` | Verifies that querying with a non-matching predicate returns an empty collection. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Abstractions` | `CrudTestsBase<TFixture>.Select_NullablePhone_ShouldHandleNullsWithoutException() -> Task` | `Method` | Verifies that querying nullable columns handles null values without errors. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Abstractions` | `CrudTestsBase<TFixture>.Select_GroupByStatus_ShouldReturnGroupCounts() -> Task` | `Method` | Verifies that grouping rows by status computes correct aggregate counts per group. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Abstractions` | `CrudTestsBase<TFixture>.Select_MaxProductPrice_ShouldBePositive() -> Task` | `Method` | Verifies that calculating the MAX price aggregate produces a positive value. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Abstractions` | `CrudTestsBase<TFixture>.Select_SumOrderRevenue_ShouldBePositive() -> Task` | `Method` | Verifies that calculating the SUM of order total amounts produces a positive total. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Abstractions` | `CrudTestsBase<TFixture>.Select_WithCTE_ActiveProducts_ShouldWork() -> Task` | `Method` | Verifies that queries using common table expressions execute successfully. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Abstractions` | `CrudTestsBase<TFixture>.Select_1000OrdersWithinTimeout_ShouldComplete() -> Task` | `Method` | Verifies that retrieving one thousand order records completes within acceptable time limits. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.DataBuilders` | `public sealed class CustomerBuilder` | `Class` | Provides a fluent test data builder for creating instances. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.DataBuilders` | `CustomerBuilder.Create() -> CustomerBuilder` | `StaticMethod` | Creates a new instance of the class. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.DataBuilders` | `CustomerBuilder.WithId(int id) -> CustomerBuilder` | `Method` | Sets the identifier for the customer being built. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.DataBuilders` | `CustomerBuilder.WithName(string name) -> CustomerBuilder` | `Method` | Sets the name for the customer being built. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.DataBuilders` | `CustomerBuilder.WithEmail(string email) -> CustomerBuilder` | `Method` | Sets the email address for the customer being built. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.DataBuilders` | `CustomerBuilder.WithPhone(string phone) -> CustomerBuilder` | `Method` | Sets the phone number for the customer being built. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.DataBuilders` | `CustomerBuilder.WithActive(bool isActive) -> CustomerBuilder` | `Method` | Sets the active status for the customer being built. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.DataBuilders` | `CustomerBuilder.Build() -> Customer` | `Method` | Builds and returns a new instance with the configured values. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.DataBuilders` | `public static class ObjectMother` | `Class` | Provides pre-configured domain entity instances for testing scenarios. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.DataBuilders` | `ObjectMother.CreateUser(int id = 1, string name = "TestUser", bool isActive = true) -> User` | `StaticMethod` | Creates a pre-configured instance with optional overrides. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.DataBuilders` | `ObjectMother.CreateTestEntity(int id = 1, string name = "TestEntity", bool isActive = true) -> TestEntity` | `StaticMethod` | Creates a pre-configured instance with optional overrides. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.DataBuilders` | `ObjectMother.CreateProduct(int id = 1, string name = "Laptop", decimal price = 999.99m, int stock = 50, int categoryId = 1) -> Product` | `StaticMethod` | Creates a pre-configured instance with optional overrides. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.DataBuilders` | `ObjectMother.CreateOrder(int id = 1, int customerId = 1, decimal totalAmount = 150.00m, string status = "pending") -> Order` | `StaticMethod` | Creates a pre-configured instance with optional overrides. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.DataBuilders` | `ObjectMother.CreateOrderItem(int id = 1, int orderId = 1, int productId = 1, int quantity = 2, decimal unitPrice = 75.00m) -> OrderItem` | `StaticMethod` | Creates a pre-configured instance with optional overrides. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.DataBuilders` | `ObjectMother.CreateCustomer(int id = 1, string name = "Acme Corp", string email = "contact@acme.com", bool isActive = true) -> Customer` | `StaticMethod` | Creates a pre-configured instance with optional overrides. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.DataBuilders` | `ObjectMother.CreateAddress(int id = 1, int customerId = 1, string addressType = "shipping") -> Address` | `StaticMethod` | Creates a pre-configured instance with optional overrides. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.DataBuilders` | `ObjectMother.CreateCategory(int id = 1, string name = "Electronics") -> Category` | `StaticMethod` | Creates a pre-configured instance with optional overrides. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.DataBuilders` | `ObjectMother.CreateInvoice(int id = 1, int orderId = 1, decimal amount = 150.00m) -> Invoice` | `StaticMethod` | Creates a pre-configured instance with optional overrides. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.DataBuilders` | `ObjectMother.CreatePayment(int id = 1, int invoiceId = 1, decimal amount = 150.00m) -> Payment` | `StaticMethod` | Creates a pre-configured instance with optional overrides. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.DataBuilders` | `ObjectMother.CreateAuditLog(int id = 1, string entityName = "User", string action = "CREATE") -> AuditLog` | `StaticMethod` | Creates a pre-configured instance with optional overrides. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.DataBuilders` | `public sealed class OrderBuilder` | `Class` | Provides a fluent test data builder for creating instances. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.DataBuilders` | `OrderBuilder.Create() -> OrderBuilder` | `StaticMethod` | Creates a new instance of the class. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.DataBuilders` | `OrderBuilder.WithId(int id) -> OrderBuilder` | `Method` | Sets the identifier for the order being built. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.DataBuilders` | `OrderBuilder.WithCustomerId(int customerId) -> OrderBuilder` | `Method` | Sets the customer identifier for the order being built. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.DataBuilders` | `OrderBuilder.WithStatus(string status) -> OrderBuilder` | `Method` | Sets the order lifecycle status for the order being built. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.DataBuilders` | `OrderBuilder.WithTotalAmount(decimal totalAmount) -> OrderBuilder` | `Method` | Sets the total monetary amount for the order being built. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.DataBuilders` | `OrderBuilder.WithCurrency(string currency) -> OrderBuilder` | `Method` | Sets the currency code for the order being built. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.DataBuilders` | `OrderBuilder.WithDeleted(bool isDeleted) -> OrderBuilder` | `Method` | Sets a value indicating whether the order being built is marked as soft-deleted. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.DataBuilders` | `OrderBuilder.Build() -> Order` | `Method` | Builds and returns a new instance with the configured values. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.DataBuilders` | `public sealed class ProductBuilder` | `Class` | Provides a fluent test data builder for creating instances. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.DataBuilders` | `ProductBuilder.Create() -> ProductBuilder` | `StaticMethod` | Creates a new instance of the class. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.DataBuilders` | `ProductBuilder.WithId(int id) -> ProductBuilder` | `Method` | Sets the identifier for the product being built. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.DataBuilders` | `ProductBuilder.WithCategoryId(int categoryId) -> ProductBuilder` | `Method` | Sets the category identifier for the product being built. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.DataBuilders` | `ProductBuilder.WithName(string name) -> ProductBuilder` | `Method` | Sets the name for the product being built. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.DataBuilders` | `ProductBuilder.WithSku(string sku) -> ProductBuilder` | `Method` | Sets the SKU code for the product being built. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.DataBuilders` | `ProductBuilder.WithPrice(decimal price) -> ProductBuilder` | `Method` | Sets the selling price for the product being built. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.DataBuilders` | `ProductBuilder.WithCostPrice(decimal costPrice) -> ProductBuilder` | `Method` | Sets the cost price for the product being built. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.DataBuilders` | `ProductBuilder.WithStock(int stock) -> ProductBuilder` | `Method` | Sets the available stock count for the product being built. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.DataBuilders` | `ProductBuilder.WithActive(bool isActive) -> ProductBuilder` | `Method` | Sets a value indicating whether the product being built is active. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.DataBuilders` | `ProductBuilder.Build() -> Product` | `Method` | Builds and returns the configured instance. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.DataBuilders` | `public partial class TestEntity` | `Class` | Represents a simple test entity designed for generic query tests. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.DataBuilders` | `TestEntity.Id : int` | `Property` | Gets or sets the primary key identifier of the test entity. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.DataBuilders` | `TestEntity.Name : string` | `Property` | Gets or sets the name of the test entity. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.DataBuilders` | `TestEntity.IsActive : bool` | `Property` | Gets or sets a value indicating whether the test entity is active. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.DataBuilders` | `public sealed class UserBuilder` | `Class` | Provides a fluent test data builder for creating instances. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.DataBuilders` | `UserBuilder.Create() -> UserBuilder` | `StaticMethod` | Creates a new instance of the class. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.DataBuilders` | `UserBuilder.WithId(int id) -> UserBuilder` | `Method` | Sets the identifier for the user being built. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.DataBuilders` | `UserBuilder.WithUsername(string username) -> UserBuilder` | `Method` | Sets the username for the user being built, and automatically derives an email address. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.DataBuilders` | `UserBuilder.WithEmail(string email) -> UserBuilder` | `Method` | Sets the email address for the user being built. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.DataBuilders` | `UserBuilder.WithActive(bool isActive) -> UserBuilder` | `Method` | Sets a value indicating whether the user being built is active. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.DataBuilders` | `UserBuilder.WithFailedLoginAttempts(int count) -> UserBuilder` | `Method` | Sets the count of failed login attempts for the user being built. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.DataBuilders` | `UserBuilder.WithCreatedAt(DateTime createdAt) -> UserBuilder` | `Method` | Sets the creation timestamp for the user being built. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.DataBuilders` | `UserBuilder.Build() -> User` | `Method` | Builds and returns the configured instance. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing` | `public sealed class DiagnosticActivityScope` | `Class` | Scoped test fixture for capturing OpenTelemetry and System.Diagnostics Activities during testing. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing` | `DiagnosticActivityScope.Activities : IReadOnlyCollection<Activity>` | `Property` | Gets all activities captured during the lifetime of this scope. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing` | `DiagnosticActivityScope.Start(string sourceName = "EricksonLopez.SqlBuilder") -> DiagnosticActivityScope` | `StaticMethod` | Starts capturing activities from the specified ActivitySource name. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing` | `DiagnosticActivityScope.Dispose() -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Testing` preserving AST/dialect contract invariants. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `public partial class Address` | `Class` | Represents a shipping or billing address associated with a customer. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `Address.Id : int` | `Property` | Gets or sets the primary key identifier of the address. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `Address.CustomerId : int` | `Property` | Gets or sets the identifier of the customer associated with this address. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `Address.Street : string` | `Property` | Gets or sets the street line of the address. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `Address.City : string` | `Property` | Gets or sets the city of the address. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `Address.State : string` | `Property` | Gets or sets the state, province, or region of the address. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `Address.Country : string` | `Property` | Gets or sets the country of the address. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `Address.PostalCode : string` | `Property` | Gets or sets the postal code or ZIP code of the address. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `Address.AddressType : string` | `Property` | Gets or sets the address type classification, such as shipping or billing. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `Address.IsDefault : bool` | `Property` | Gets or sets a value indicating whether this is the default address for the customer. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `public partial class AuditLog` | `Class` | Represents an immutable audit trail record for entity changes. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level10_EnterpriseArchitecture.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `AuditLog.Id : long` | `Property` | Gets or sets the primary key identifier of the audit log entry. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level10_EnterpriseArchitecture.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `AuditLog.EntityName : string` | `Property` | Gets or sets the name of the entity associated with the audited action. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level10_EnterpriseArchitecture.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `AuditLog.EntityId : string` | `Property` | Gets or sets the string representation of the modified entity identifier. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level10_EnterpriseArchitecture.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `AuditLog.Action : string` | `Property` | Gets or sets the audited database action, such as INSERT, UPDATE, or DELETE. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level10_EnterpriseArchitecture.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `AuditLog.OldValues : string?` | `Property` | Gets or sets the serialized JSON representation of the entity state before the change. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level10_EnterpriseArchitecture.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `AuditLog.NewValues : string?` | `Property` | Gets or sets the serialized JSON representation of the entity state after the change. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level10_EnterpriseArchitecture.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `AuditLog.ChangedFields : string?` | `Property` | Gets or sets the serialized JSON array containing the names of modified fields. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level10_EnterpriseArchitecture.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `AuditLog.UserId : int?` | `Property` | Gets or sets the identifier of the user who performed the action. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level10_EnterpriseArchitecture.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `AuditLog.IpAddress : string?` | `Property` | Gets or sets the IP address of the client that originated the change. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level10_EnterpriseArchitecture.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `AuditLog.UserAgent : string?` | `Property` | Gets or sets the client user-agent string that originated the change. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level10_EnterpriseArchitecture.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `AuditLog.Timestamp : DateTime` | `Property` | Gets or sets the UTC timestamp when the change occurred. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level10_EnterpriseArchitecture.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `AuditLog.CorrelationId : string?` | `Property` | Gets or sets the distributed tracing or request correlation identifier. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level10_EnterpriseArchitecture.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `public partial class Category` | `Class` | Represents a product category supporting hierarchical parent-child structure. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level03_RealWorldDomainScenarios.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `Category.Id : int` | `Property` | Gets or sets the primary key identifier of the category. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level03_RealWorldDomainScenarios.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `Category.Name : string` | `Property` | Gets or sets the display name of the category. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level03_RealWorldDomainScenarios.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `Category.Slug : string` | `Property` | Gets or sets the URL-friendly unique slug for the category. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level03_RealWorldDomainScenarios.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `Category.ParentCategoryId : int?` | `Property` | Gets or sets the optional parent category identifier for hierarchical categorization. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level03_RealWorldDomainScenarios.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `Category.IsActive : bool` | `Property` | Gets or sets a value indicating whether the category is currently active. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level03_RealWorldDomainScenarios.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `Category.SortOrder : int` | `Property` | Gets or sets the sequential display ordering index for the category. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level03_RealWorldDomainScenarios.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `public partial class CrudUser` | `Class` | Represents a user entity for integration CRUD tests. Maps to the 'users' table across integration test fixtures. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `CrudUser.Id : int` | `Property` | Gets or sets the primary key identifier of the user. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `CrudUser.Name : string` | `Property` | Gets or sets the full name of the user. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `CrudUser.Age : int` | `Property` | Gets or sets the age in years of the user. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `CrudUser.IsActive : bool` | `Property` | Gets or sets a value indicating whether the user is active. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `CrudUser.CreatedAt : DateTime` | `Property` | Gets or sets the UTC timestamp when the user was created. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `public partial class Customer` | `Class` | Represents a business customer (B2B or B2C). | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `Customer.Id : int` | `Property` | Gets or sets the primary key identifier of the customer. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `Customer.Name : string` | `Property` | Gets or sets the full legal or trade name of the customer. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `Customer.Email : string` | `Property` | Gets or sets the primary contact email address of the customer. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `Customer.Phone : string?` | `Property` | Gets or sets the contact telephone number of the customer. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `Customer.TaxId : string?` | `Property` | Gets or sets the tax identification or VAT number of the customer. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `Customer.IsActive : bool` | `Property` | Gets or sets a value indicating whether the customer account is active. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `Customer.CreatedAt : DateTime` | `Property` | Gets or sets the UTC timestamp when the customer record was created. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `Customer.UpdatedAt : DateTime?` | `Property` | Gets or sets the optional UTC timestamp when the customer record was last updated. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `public partial class Invoice` | `Class` | Represents a tax invoice issued for an order. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `Invoice.Id : int` | `Property` | Gets or sets the primary key identifier of the invoice. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `Invoice.OrderId : int` | `Property` | Gets or sets the identifier of the order associated with this invoice. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `Invoice.InvoiceNumber : string` | `Property` | Gets or sets the alphanumeric reference number assigned to the invoice. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `Invoice.Status : string` | `Property` | Gets or sets the status of the invoice, such as draft, issued, paid, overdue, or cancelled. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `Invoice.SubtotalAmount : decimal` | `Property` | Gets or sets the pre-tax subtotal amount of the invoice. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `Invoice.TaxAmount : decimal` | `Property` | Gets or sets the total tax amount applied to the invoice. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `Invoice.TotalAmount : decimal` | `Property` | Gets or sets the total amount payable on the invoice, including taxes. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `Invoice.PaidAmount : decimal` | `Property` | Gets or sets the amount that has been paid toward the invoice balance. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `Invoice.Currency : string` | `Property` | Gets or sets the three-letter ISO currency code for the invoice amounts. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `Invoice.IssuedAt : DateTime` | `Property` | Gets or sets the UTC timestamp when the invoice was issued. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `Invoice.DueAt : DateTime` | `Property` | Gets or sets the UTC timestamp by which payment on the invoice is due. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `Invoice.PaidAt : DateTime?` | `Property` | Gets or sets the optional UTC timestamp when the invoice was fully paid. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `Invoice.Notes : string?` | `Property` | Gets or sets optional remarks, payment terms, or notes on the invoice. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `public partial class OracleCrudUser` | `Class` | Represents a user entity for Oracle integration CRUD tests. Maps to the 'TEST_USERS' table in Oracle. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `OracleCrudUser.Id : int` | `Property` | Gets or sets the primary key identifier of the user. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `OracleCrudUser.Name : string` | `Property` | Gets or sets the full name of the user. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `OracleCrudUser.Age : int` | `Property` | Gets or sets the age in years of the user. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `OracleCrudUser.IsActive : bool` | `Property` | Gets or sets a value indicating whether the user is active. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `OracleCrudUser.CreatedAt : DateTime` | `Property` | Gets or sets the UTC timestamp when the user was created. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `public partial class Order` | `Class` | Represents a customer purchase order. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `Order.Id : int` | `Property` | Gets or sets the primary key identifier of the order. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `Order.CustomerId : int` | `Property` | Gets or sets the identifier of the customer who placed the order. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `Order.Status : string` | `Property` | Gets or sets the order lifecycle status, such as pending, confirmed, shipped, delivered, or cancelled. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `Order.Notes : string?` | `Property` | Gets or sets optional delivery or order instructions. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `Order.TotalAmount : decimal` | `Property` | Gets or sets the total monetary amount of the order, including taxes and discounts. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `Order.TaxAmount : decimal` | `Property` | Gets or sets the total tax amount applied to the order. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `Order.DiscountAmount : decimal` | `Property` | Gets or sets the total promotional discount amount deducted from the order. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `Order.Currency : string` | `Property` | Gets or sets the three-letter ISO currency code for the order amounts. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `Order.CreatedAt : DateTime` | `Property` | Gets or sets the UTC timestamp when the order was created. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `Order.ConfirmedAt : DateTime?` | `Property` | Gets or sets the optional UTC timestamp when the order was confirmed. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `Order.ShippedAt : DateTime?` | `Property` | Gets or sets the optional UTC timestamp when the order was dispatched. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `Order.DeliveredAt : DateTime?` | `Property` | Gets or sets the optional UTC timestamp when the order was delivered. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `Order.IsDeleted : bool` | `Property` | Gets or sets a value indicating whether the order has been soft-deleted. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `Order.DeletedAt : DateTime?` | `Property` | Gets or sets the optional UTC timestamp when the order was soft-deleted. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `public partial class OrderItem` | `Class` | Represents a line item in a customer order. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `OrderItem.Id : int` | `Property` | Gets or sets the primary key identifier of the order item. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `OrderItem.OrderId : int` | `Property` | Gets or sets the identifier of the order this item belongs to. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `OrderItem.ProductId : int` | `Property` | Gets or sets the identifier of the ordered product. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `OrderItem.Quantity : int` | `Property` | Gets or sets the number of units ordered. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `OrderItem.UnitPrice : decimal` | `Property` | Gets or sets the unit price of the product at the time of purchase. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `OrderItem.DiscountPercent : decimal` | `Property` | Gets or sets the discount percentage applied to this line item. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `OrderItem.TotalPrice : decimal` | `Property` | Gets or sets the calculated total line price after discounts. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `OrderItem.Notes : string?` | `Property` | Gets or sets optional item-level customization or notes. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `public partial class Payment` | `Class` | Represents a payment transaction applied to an invoice. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `Payment.Id : int` | `Property` | Gets or sets the primary key identifier of the payment. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `Payment.InvoiceId : int` | `Property` | Gets or sets the identifier of the invoice being paid. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `Payment.Amount : decimal` | `Property` | Gets or sets the monetary amount processed in the payment transaction. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `Payment.Method : string` | `Property` | Gets or sets the payment method used, such as credit_card, bank_transfer, paypal, or stripe. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `Payment.Status : string` | `Property` | Gets or sets the transaction status, such as pending, completed, failed, or refunded. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `Payment.TransactionRef : string?` | `Property` | Gets or sets the external transaction or gateway reference number. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `Payment.GatewayResponse : string?` | `Property` | Gets or sets the raw response payload returned by the payment gateway. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `Payment.PaidAt : DateTime` | `Property` | Gets or sets the UTC timestamp when the payment was processed. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `Payment.RefundedAt : DateTime?` | `Property` | Gets or sets the optional UTC timestamp when the payment was refunded. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `Payment.RefundedAmount : decimal?` | `Property` | Gets or sets the optional monetary amount that was refunded. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `public partial class Product` | `Class` | Represents a product in the catalog. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `Product.Id : int` | `Property` | Gets or sets the primary key identifier of the product. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `Product.CategoryId : int` | `Property` | Gets or sets the category identifier to which this product belongs. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `Product.Name : string` | `Property` | Gets or sets the display name of the product. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `Product.Sku : string` | `Property` | Gets or sets the Stock Keeping Unit (SKU) identifying the product variant. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `Product.Description : string?` | `Property` | Gets or sets optional descriptive text or marketing copy for the product. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `Product.Price : decimal` | `Property` | Gets or sets the retail sales price of the product. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `Product.CostPrice : decimal` | `Property` | Gets or sets the wholesale or acquisition cost price of the product. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `Product.Stock : int` | `Property` | Gets or sets the currently available inventory quantity in stock. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `Product.MinStock : int` | `Property` | Gets or sets the minimum inventory reorder threshold quantity. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `Product.IsActive : bool` | `Property` | Gets or sets a value indicating whether the product is active for sales. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `Product.CreatedAt : DateTime` | `Property` | Gets or sets the UTC timestamp when the product was created. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `Product.UpdatedAt : DateTime?` | `Property` | Gets or sets the optional UTC timestamp when the product was last updated. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `public partial class Role` | `Class` | Represents an authorization role. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level10_EnterpriseArchitecture.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `Role.Id : int` | `Property` | Gets or sets the primary key identifier of the role. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level10_EnterpriseArchitecture.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `Role.Name : string` | `Property` | Gets or sets the unique name of the role, such as admin, manager, or viewer. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level10_EnterpriseArchitecture.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `Role.Description : string?` | `Property` | Gets or sets an optional description explaining the responsibilities of the role. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level10_EnterpriseArchitecture.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `Role.Permissions : string` | `Property` | Gets or sets the serialized JSON array of permission strings granted to the role. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level10_EnterpriseArchitecture.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `Role.IsSystem : bool` | `Property` | Gets or sets a value indicating whether this is a built-in immutable system role. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level10_EnterpriseArchitecture.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `Role.CreatedAt : DateTime` | `Property` | Gets or sets the UTC timestamp when the role was created. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level10_EnterpriseArchitecture.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `public partial class TestUser` | `Class` | Represents a test user entity mapped to the test_users database table, used in integration and unit tests that exercise SQL generation and CRUD operations. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `TestUser.Id : int` | `Property` | Gets or sets the database-generated primary key identifier. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `TestUser.Name : string` | `Property` | Gets or sets the display name of the user. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `TestUser.Email : string` | `Property` | Gets or sets the email address of the user. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `TestUser.Age : int` | `Property` | Gets or sets the age of the user. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `TestUser.IsActive : bool` | `Property` | Gets or sets a value indicating whether the user account is active. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `TestUser.CreatedAt : DateTime` | `Property` | Gets or sets the UTC timestamp at which the user record was created. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `public partial class User` | `Class` | Represents an application user authentication identity. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `User.Id : int` | `Property` | Gets or sets the primary key identifier of the user. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `User.Username : string` | `Property` | Gets or sets the unique username for login authentication. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `User.Email : string` | `Property` | Gets or sets the primary email address of the user. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `User.PasswordHash : string` | `Property` | Gets or sets the secure cryptographic hash of the user's password. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `User.FirstName : string?` | `Property` | Gets or sets the optional first name of the user. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `User.LastName : string?` | `Property` | Gets or sets the optional last name or surname of the user. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `User.IsActive : bool` | `Property` | Gets or sets a value indicating whether the user account is active. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `User.EmailVerified : bool` | `Property` | Gets or sets a value indicating whether the user's email address has been verified. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `User.CreatedAt : DateTime` | `Property` | Gets or sets the UTC timestamp when the user account was registered. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `User.LastLoginAt : DateTime?` | `Property` | Gets or sets the optional UTC timestamp of the user's most recent login. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `User.LockedUntil : DateTime?` | `Property` | Gets or sets the optional UTC timestamp until which the user account is temporarily locked. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `User.FailedLoginAttempts : int` | `Property` | Gets or sets the count of consecutive failed authentication attempts. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level00_ConceptualFoundation.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `public partial class UserRole` | `Class` | Represents a junction table entry for a many-to-many user-role relationship. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `UserRole.UserId : int` | `Property` | Gets or sets the identifier of the assigned user. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `UserRole.RoleId : int` | `Property` | Gets or sets the identifier of the assigned role. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `UserRole.AssignedAt : DateTime` | `Property` | Gets or sets the UTC timestamp when the role was assigned to the user. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Domain` | `UserRole.AssignedByUserId : int?` | `Property` | Gets or sets the optional identifier of the administrator who assigned the role. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing` | `public class DummyEntity` | `Class` | Represents a minimal in-memory entity used exclusively in unit tests to exercise and contract paths. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing` | `DummyEntity.Id : int` | `Property` | Gets or sets the primary key identifier of the entity. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing` | `DummyEntity.Name : string` | `Property` | Gets or sets the name value of the entity. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing` | `DummyEntity.Version : int` | `Property` | Gets or sets a numeric version value for concurrency testing. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing` | `DummyEntity.RowGuid : Guid` | `Property` | Gets or sets a globally unique identifier associated with the entity. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing` | `DummyEntity.IsActive : bool` | `Property` | Gets or sets a value indicating whether the entity is considered active. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing` | `DummyEntity.GetTableName() -> string` | `Method` | Method in `EricksonLopez.SqlBuilder.Testing` preserving AST/dialect contract invariants. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing` | `DummyEntity.GetColumnNames() -> string[]` | `Method` | Method in `EricksonLopez.SqlBuilder.Testing` preserving AST/dialect contract invariants. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing` | `DummyEntity.GetValues() -> object?[]` | `Method` | Method in `EricksonLopez.SqlBuilder.Testing` preserving AST/dialect contract invariants. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing` | `DummyEntity.GetAllColumnNames() -> string[]` | `Method` | Method in `EricksonLopez.SqlBuilder.Testing` preserving AST/dialect contract invariants. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing` | `DummyEntity.GetAllValues() -> object?[]` | `Method` | Method in `EricksonLopez.SqlBuilder.Testing` preserving AST/dialect contract invariants. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing` | `DummyEntity.GetPropertyMap() -> IReadOnlyDictionary<string, string>` | `Method` | Method in `EricksonLopez.SqlBuilder.Testing` preserving AST/dialect contract invariants. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing` | `DummyEntity.GetIndexedColumns() -> string[]` | `Method` | Method in `EricksonLopez.SqlBuilder.Testing` preserving AST/dialect contract invariants. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing` | `DummyEntity.TableName : string` | `Property` | Gets the database table name for this entity type. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing` | `DummyEntity.ColumnCount : int` | `Property` | Gets the number of columns defined for this entity type. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing` | `DummyEntity.GetColumns() -> ReadOnlySpan<ColumnMetadata>` | `StaticMethod` | Returns the column metadata descriptors for the schema. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing` | `DummyEntity.IsNull(DummyEntity entity, int columnIndex) -> bool` | `StaticMethod` | StaticMethod in `EricksonLopez.SqlBuilder.Testing` preserving AST/dialect contract invariants. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing` | `DummyEntity.IsDefault(DummyEntity entity, int columnIndex) -> bool` | `StaticMethod` | StaticMethod in `EricksonLopez.SqlBuilder.Testing` preserving AST/dialect contract invariants. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing` | `DummyEntity.AreEqual(DummyEntity entity, DummyEntity snapshot, int columnIndex) -> bool` | `StaticMethod` | StaticMethod in `EricksonLopez.SqlBuilder.Testing` preserving AST/dialect contract invariants. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing` | `DummyEntity.GetColumnName(int columnIndex) -> string` | `StaticMethod` | Returns the column name for the specified zero-based column index. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing` | `DummyEntity.BindParameter(DummyEntity entity, int columnIndex, IParameterManager parameters) -> string` | `StaticMethod` | Adds the value of the specified column from the given entity to the parameter manager and returns the generated parameter placeholder. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing` | `DummyEntity.ExtractColumnArrays(ReadOnlySpan<DummyEntity> entities, ReadOnlySpan<bool> activeColumns, IParameterManager parameters) -> void` | `StaticMethod` | Extracts column value arrays from the given entity span and adds them to the parameter manager for bulk operations, respecting the active column mask. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing` | `DummyEntity.FromReader(System.Data.IDataReader reader) -> DummyEntity` | `StaticMethod` | Creates a new instance by reading from the specified data reader. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing` | `DummyEntity.GetReaderParser() -> Func<System.Data.IDataReader, DummyEntity>` | `StaticMethod` | Returns a delegate that creates a from a data reader row. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing` | `public static class GoldenFileAssert` | `Class` | Provides assertion helpers for comparing compiled SQL against Golden Files stored on disk. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing` | `GoldenFileAssert.MatchesGoldenFile( ISqlQuery query, ISqlCompiler compiler, string goldenFilePath, bool updateGoldenFiles = false, bool normalizeWhitespace = true) -> void` | `StaticMethod` | Verifies that the compiled SQL matches the content of a golden file. If the golden file does not exist and updateGoldenFiles is true, it creates or updates the golden file. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Infrastructure` | `public abstract class CrudTestsBase<TFixture>` | `Class` | Provides a reusable suite of CRUD integration tests for a given database fixture. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Infrastructure` | `CrudTestsBase<TFixture>.Fixture : TFixture` | `Property` | Gets the database fixture that provides connections and compiler for these tests. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Infrastructure` | `CrudTestsBase<TFixture>(TFixture fixture)` | `Constructor` | Initializes a new instance of with the specified fixture. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Infrastructure` | `CrudTestsBase<TFixture>.Insert_NewCustomer_ShouldPersistToDatabase() -> Task` | `Method` | Verifies that inserting a new customer persists the record into the database. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Infrastructure` | `CrudTestsBase<TFixture>.Update_CustomerName_ShouldPersistChange() -> Task` | `Method` | Verifies that updating a customer name persists the modified value in the database. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Infrastructure` | `CrudTestsBase<TFixture>.Delete_Customer_ShouldRemoveFromDatabase() -> Task` | `Method` | Verifies that deleting a customer removes the record from the database. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Infrastructure` | `CrudTestsBase<TFixture>.Select_CountAggregate_ShouldReturnExpectedRecords() -> Task` | `Method` | Verifies that counting rows from a customer query returns expected records. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Infrastructure` | `public abstract class DatabaseFixture` | `Class` | Provides an abstract base class for database test fixtures. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Infrastructure` | `DatabaseFixture.Data : StandardDataset` | `Property` | Gets the standard dataset shared across all tests in the fixture. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Infrastructure` | `DatabaseFixture.CreateConnection() -> IDbConnection` | `Method` | Creates a new open database connection for a test. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Infrastructure` | `DatabaseFixture.CreateCompiler() -> ISqlCompiler` | `Method` | Returns the SQL compiler for this database engine. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Infrastructure` | `DatabaseFixture.ConnectionString : string` | `Property` | Gets the connection string for this fixture. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Infrastructure` | `DatabaseFixture.EngineName : string` | `Property` | Gets the engine identifier for diagnostics and compiler registration. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Infrastructure` | `DatabaseFixture.InitializeAsync() -> Task` | `Method` | Starts the container if applicable, initializes the schema, and seeds test data. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Infrastructure` | `DatabaseFixture.DisposeAsync() -> Task` | `Method` | Stops and disposes the container. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Infrastructure` | `DatabaseFixture.StartContainerAsync() -> Task` | `Method` | Starts the database container asynchronously. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Infrastructure` | `DatabaseFixture.StopContainerAsync() -> Task` | `Method` | Stops the database container asynchronously. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Infrastructure` | `DatabaseFixture.InitializeSchemaAsync(System.Data.Common.DbConnection connection) -> Task` | `Method` | Executes the DDL script to create the schema. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Infrastructure` | `DatabaseFixture.SeedCoreDataAsync(System.Data.Common.DbConnection connection) -> Task` | `Method` | Seeds reference data including roles and categories. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Infrastructure` | `DatabaseFixture.SeedTestDataAsync(System.Data.Common.DbConnection connection) -> Task` | `Method` | Seeds the full test dataset using the standard dataset. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Infrastructure` | `DatabaseFixture.ExecuteWithRetryAsync( Func<Task> action, int maxRetries = 3, TimeSpan? delay = null) -> Task` | `StaticMethod` | Executes an asynchronous operation with retry logic for transient failures. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Infrastructure` | `DatabaseFixture.ReadDdlFile(string filename) -> string` | `StaticMethod` | Reads a DDL script file from embedded resources or disk. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Infrastructure` | `public abstract class IntegrationTestBase` | `Class` | Provides a reusable base for integration tests that require a live database connection. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Infrastructure` | `IntegrationTestBase.Connection : IDbConnection` | `Property` | Gets the active database connection for use within a test. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Infrastructure` | `IntegrationTestBase.Compiler : ISqlCompiler` | `Property` | Gets the SQL compiler associated with the target database dialect. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Infrastructure` | `IntegrationTestBase.CreateConnectionAsync() -> Task<IDbConnection>` | `Method` | Creates and returns an open database connection for the target database. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Infrastructure` | `IntegrationTestBase.InitializeDatabaseAsync() -> Task` | `Method` | Populates or migrates the test database schema before each test run. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Infrastructure` | `IntegrationTestBase.CleanupDatabaseAsync() -> Task` | `Method` | Removes test data or reverts any changes made during the test. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Infrastructure` | `IntegrationTestBase.InitializeAsync() -> Task` | `Method` | Initializes the test environment by creating the database connection and preparing the schema. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Infrastructure` | `IntegrationTestBase.DisposeAsync() -> Task` | `Method` | Disposes the database connection and cleans up after the test. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Infrastructure` | `public sealed class MySqlFixture` | `Class` | Represents a MySQL 8.0 test fixture backed by Testcontainers. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Infrastructure` | `MySqlFixture.ConnectionString : string` | `Property` | Property in `EricksonLopez.SqlBuilder.Testing` preserving AST/dialect contract invariants. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Infrastructure` | `MySqlFixture.EngineName : string` | `Property` | Property in `EricksonLopez.SqlBuilder.Testing` preserving AST/dialect contract invariants. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Infrastructure` | `MySqlFixture.CreateConnection() -> IDbConnection` | `Method` | Method in `EricksonLopez.SqlBuilder.Testing` preserving AST/dialect contract invariants. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Infrastructure` | `MySqlFixture.CreateCompiler() -> ISqlCompiler` | `Method` | Method in `EricksonLopez.SqlBuilder.Testing` preserving AST/dialect contract invariants. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Infrastructure` | `public sealed class OracleBooleanHandler` | `Class` | Dapper type handler that maps to Oracle NUMBER(1) integers. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Infrastructure` | `OracleBooleanHandler.SetValue(IDbDataParameter parameter, bool value) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Testing` preserving AST/dialect contract invariants. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Infrastructure` | `OracleBooleanHandler.Parse(object value) -> bool` | `Method` | Method in `EricksonLopez.SqlBuilder.Testing` preserving AST/dialect contract invariants. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level02_ConfigurationAndAotSerialization.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Infrastructure` | `public sealed class OracleFixture` | `Class` | Represents an Oracle Database test fixture backed by Testcontainers. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Infrastructure` | `OracleFixture.ConnectionString : string` | `Property` | Property in `EricksonLopez.SqlBuilder.Testing` preserving AST/dialect contract invariants. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Infrastructure` | `OracleFixture.EngineName : string` | `Property` | Property in `EricksonLopez.SqlBuilder.Testing` preserving AST/dialect contract invariants. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Infrastructure` | `OracleFixture.CreateConnection() -> IDbConnection` | `Method` | Method in `EricksonLopez.SqlBuilder.Testing` preserving AST/dialect contract invariants. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Infrastructure` | `OracleFixture.CreateCompiler() -> ISqlCompiler` | `Method` | Method in `EricksonLopez.SqlBuilder.Testing` preserving AST/dialect contract invariants. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Infrastructure` | `public sealed class PostgreSqlFixture` | `Class` | Represents a PostgreSQL test fixture backed by Testcontainers. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Infrastructure` | `PostgreSqlFixture.ConnectionString : string` | `Property` | Property in `EricksonLopez.SqlBuilder.Testing` preserving AST/dialect contract invariants. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Infrastructure` | `PostgreSqlFixture.EngineName : string` | `Property` | Property in `EricksonLopez.SqlBuilder.Testing` preserving AST/dialect contract invariants. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Infrastructure` | `PostgreSqlFixture.CreateConnection() -> IDbConnection` | `Method` | Method in `EricksonLopez.SqlBuilder.Testing` preserving AST/dialect contract invariants. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Infrastructure` | `PostgreSqlFixture.CreateCompiler() -> ISqlCompiler` | `Method` | Method in `EricksonLopez.SqlBuilder.Testing` preserving AST/dialect contract invariants. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Infrastructure` | `public sealed class SqlServerFixture` | `Class` | Represents a Microsoft SQL Server test fixture backed by Testcontainers. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Infrastructure` | `SqlServerFixture.ConnectionString : string` | `Property` | Property in `EricksonLopez.SqlBuilder.Testing` preserving AST/dialect contract invariants. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Infrastructure` | `SqlServerFixture.EngineName : string` | `Property` | Property in `EricksonLopez.SqlBuilder.Testing` preserving AST/dialect contract invariants. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Infrastructure` | `SqlServerFixture.CreateConnection() -> IDbConnection` | `Method` | Method in `EricksonLopez.SqlBuilder.Testing` preserving AST/dialect contract invariants. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Infrastructure` | `SqlServerFixture.CreateCompiler() -> ISqlCompiler` | `Method` | Method in `EricksonLopez.SqlBuilder.Testing` preserving AST/dialect contract invariants. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Infrastructure` | `public sealed class SqliteFixture` | `Class` | Represents a SQLite in-memory test fixture using a shared-cache connection. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Infrastructure` | `SqliteFixture.ConnectionString : string` | `Property` | Property in `EricksonLopez.SqlBuilder.Testing` preserving AST/dialect contract invariants. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Infrastructure` | `SqliteFixture.EngineName : string` | `Property` | Property in `EricksonLopez.SqlBuilder.Testing` preserving AST/dialect contract invariants. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Infrastructure` | `SqliteFixture.CreateConnection() -> IDbConnection` | `Method` | Method in `EricksonLopez.SqlBuilder.Testing` preserving AST/dialect contract invariants. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Infrastructure` | `SqliteFixture.CreateCompiler() -> ISqlCompiler` | `Method` | Method in `EricksonLopez.SqlBuilder.Testing` preserving AST/dialect contract invariants. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Infrastructure` | `SqliteFixture.Dispose() -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Testing` preserving AST/dialect contract invariants. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing` | `public class MockSqlCompiler` | `Class` | Provides a mock implementation of for testing purposes. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing` | `MockSqlCompiler.SupportsCapability(ProviderCapability capability) -> bool` | `Method` | Method in `EricksonLopez.SqlBuilder.Testing` preserving AST/dialect contract invariants. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing` | `MockSqlCompiler.Compile(ISqlQuery query) -> SqlResult` | `Method` | Method in `EricksonLopez.SqlBuilder.Testing` preserving AST/dialect contract invariants. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing` | `MockSqlCompiler.Compile(ISqlQuery query, IParameterManager? existingParameters) -> SqlResult` | `Method` | Method in `EricksonLopez.SqlBuilder.Testing` preserving AST/dialect contract invariants. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing` | `MockSqlCompiler.Escape(string identifier) -> string` | `Method` | Method in `EricksonLopez.SqlBuilder.Testing` preserving AST/dialect contract invariants. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level07_HighThroughputAndScalability.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing` | `MockSqlCompiler.EscapeIdentifier(string identifier) -> string` | `Method` | Method in `EricksonLopez.SqlBuilder.Testing` preserving AST/dialect contract invariants. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level07_HighThroughputAndScalability.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing` | `MockSqlCompiler.EscapeIdentifier(System.Text.StringBuilder sb, System.ReadOnlySpan<char> identifier) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Testing` preserving AST/dialect contract invariants. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level07_HighThroughputAndScalability.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing` | `MockSqlCompiler.CompileSelect(IReadOnlyList<ISqlNode> nodes, ISqlVisitor visitor) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Testing` preserving AST/dialect contract invariants. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Advanced | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing` | `MockSqlCompiler.CompileInsert(IReadOnlyList<ISqlNode> nodes, ISqlVisitor visitor) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Testing` preserving AST/dialect contract invariants. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Advanced | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing` | `MockSqlCompiler.CompileUpdate(IReadOnlyList<ISqlNode> nodes, ISqlVisitor visitor) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Testing` preserving AST/dialect contract invariants. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Advanced | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing` | `MockSqlCompiler.CompileDelete(IReadOnlyList<ISqlNode> nodes, ISqlVisitor visitor) -> void` | `Method` | Method in `EricksonLopez.SqlBuilder.Testing` preserving AST/dialect contract invariants. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Advanced | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing` | `MockSqlCompiler.CreateParameterManager() -> IParameterManager` | `Method` | Method in `EricksonLopez.SqlBuilder.Testing` preserving AST/dialect contract invariants. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing` | `public static class QueryAssert` | `Class` | Provides assertion helpers for validating SQL queries and parameters in unit tests. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing` | `QueryAssert.ParametersMatch(SqlResult result, params (string Key, object Value)[] expectedParams) -> void` | `StaticMethod` | Asserts that the parameters match the expected keys and values. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing` | `QueryAssert.VerifySql(SqlResult result, object? target = null) -> Task` | `StaticMethod` | Verifies the compiled SQL and parameters using Snapshot verification (Verify). | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing` | `QueryAssert.VerifySql(ISqlQuery query, ISqlCompiler compiler) -> Task` | `StaticMethod` | Compiles and verifies the SQL query using Snapshot verification. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing` | `QueryAssert.QueriesMatch(ISqlQuery expected, ISqlQuery actual, ISqlCompiler compiler, bool normalizeWhitespace = true) -> void` | `StaticMethod` | Asserts that two SQL queries generate equivalent SQL and parameters. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing` | `QueryAssert.SqlMatches(ISqlQuery query, ISqlCompiler compiler, string expectedSql) -> void` | `StaticMethod` | Asserts that the compiled query SQL matches the expected SQL. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing` | `QueryAssert.SqlMatchesPostgreSql(ISqlQuery query, string expectedSql) -> void` | `StaticMethod` | Compiles the query using the PostgreSQL compiler and asserts the SQL matches. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing` | `QueryAssert.SqlMatchesSqlServer(ISqlQuery query, string expectedSql) -> void` | `StaticMethod` | Compiles the query using the SQL Server compiler and asserts the SQL matches. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing` | `QueryAssert.SqlMatchesSqlite(ISqlQuery query, string expectedSql) -> void` | `StaticMethod` | Compiles the query using the SQLite compiler and asserts the SQL matches. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing` | `QueryAssert.SqlMatchesMySql(ISqlQuery query, string expectedSql) -> void` | `StaticMethod` | Compiles the query using the MySQL compiler and asserts the SQL matches. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing` | `QueryAssert.SqlMatchesOracle(ISqlQuery query, string expectedSql) -> void` | `StaticMethod` | Compiles the query using the Oracle compiler and asserts the SQL matches. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing` | `public static class QueryComparer` | `Class` | Provides comparison functionality between SQL queries, evaluating compiled SQL, AST structures, and parameters. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing` | `QueryComparer.Compare(ISqlQuery expected, ISqlQuery actual, ISqlCompiler compiler, bool normalizeWhitespace = true) -> QueryComparerResult` | `StaticMethod` | Compares two queries by compiling them and comparing their AST nodes, SQL strings, and parameters. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing` | `public class QueryComparerResult` | `Class` | Represents the result of comparing two SQL queries. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing` | `QueryComparerResult.AreEqual : bool` | `Property` | Gets a value indicating whether the queries are equal. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing` | `QueryComparerResult.Differences : IReadOnlyList<string>` | `Property` | Gets the list of differences between the queries. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing` | `QueryComparerResult(bool areEqual, IReadOnlyList<string> differences)` | `Constructor` | Initializes a new instance of . | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing` | `public static class QueryTestingExtensions` | `Class` | Provides extension methods for fluent testing of SQL queries. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing` | `QueryTestingExtensions.ShouldGenerate(this IAstQuery query, ISqlCompiler compiler, string expectedSql, params object?[] expectedParameters) -> void` | `ExtensionMethod` | Asserts that compiling the query generates the expected SQL and parameters. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing` | `QueryTestingExtensions.VerifyQueryAsync( this IAstQuery query, ISqlCompiler compiler, [System.Runtime.CompilerServices.CallerFilePath] string sourceFile = "") -> Task` | `ExtensionMethod` | Compiles the query and verifies it against a Snapshot. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Seeders` | `public sealed class StandardDataset` | `Class` | Represents a complete standard dataset for integration testing scenarios. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Seeders` | `StandardDataset.Customers : IReadOnlyList<Customer>` | `Property` | Gets the collection of seeded customer entities. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Seeders` | `StandardDataset.Categories : IReadOnlyList<Category>` | `Property` | Gets the collection of seeded category entities. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Seeders` | `StandardDataset.Products : IReadOnlyList<Product>` | `Property` | Gets the collection of seeded product entities. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Seeders` | `StandardDataset.Orders : IReadOnlyList<Order>` | `Property` | Gets the collection of seeded order entities. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Seeders` | `StandardDataset.OrderItems : IReadOnlyList<OrderItem>` | `Property` | Gets the collection of seeded order item entities. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Seeders` | `StandardDataset.Invoices : IReadOnlyList<Invoice>` | `Property` | Gets the collection of seeded invoice entities. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Seeders` | `StandardDataset.Payments : IReadOnlyList<Payment>` | `Property` | Gets the collection of seeded payment entities. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Seeders` | `StandardDataset( IReadOnlyList<Customer> customers, IReadOnlyList<Category> categories, IReadOnlyList<Product> products, IReadOnlyList<Order> orders, IReadOnlyList<OrderItem> orderItems, IReadOnlyList<Invoice> invoices, IReadOnlyList<Payment> payments)` | `Constructor` | Initializes a new instance of the class with the specified seeded entity collections. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Seeders` | `public static class TestDataSeeder` | `Class` | Generates realistic test data for integration tests using the Bogus library. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Seeders` | `TestDataSeeder.Customers(int count = 100, int seed = DefaultSeed) -> IReadOnlyList<Customer>` | `StaticMethod` | Generates a collection of fake entities. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Seeders` | `TestDataSeeder.Addresses(IReadOnlyList<Customer> customers, int seed = DefaultSeed) -> IReadOnlyList<Address>` | `StaticMethod` | Generates one to three entities per specified customer. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Seeders` | `TestDataSeeder.Categories() -> IReadOnlyList<Category>` | `StaticMethod` | Returns the standard ten-category hierarchy used in DDL seed data. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Seeders` | `TestDataSeeder.Products( int count = 500, IReadOnlyList<Category>? categories = null, int seed = DefaultSeed) -> IReadOnlyList<Product>` | `StaticMethod` | Generates a collection of fake entities. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Seeders` | `TestDataSeeder.Users(int count = 20, int seed = DefaultSeed) -> IReadOnlyList<User>` | `StaticMethod` | Generates a collection of fake entities. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Seeders` | `TestDataSeeder.Orders( int count = 1000, IReadOnlyList<Customer>? customers = null, int seed = DefaultSeed) -> IReadOnlyList<Order>` | `StaticMethod` | Generates a collection of fake entities. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Seeders` | `TestDataSeeder.OrderItems( int count = 5000, IReadOnlyList<Order>? orders = null, IReadOnlyList<Product>? products = null, int seed = DefaultSeed) -> IReadOnlyList<OrderItem>` | `StaticMethod` | Generates a collection of fake entities. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Seeders` | `TestDataSeeder.Invoices( IReadOnlyList<Order>? orders = null, int seed = DefaultSeed) -> IReadOnlyList<Invoice>` | `StaticMethod` | Generates records for confirmed, shipped, or delivered orders. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Seeders` | `TestDataSeeder.Payments( IReadOnlyList<Invoice>? invoices = null, int seed = DefaultSeed) -> IReadOnlyList<Payment>` | `StaticMethod` | Generates records for paid invoices. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing.Seeders` | `TestDataSeeder.Generate(int seed = DefaultSeed) -> StandardDataset` | `StaticMethod` | Generates the complete standard dataset containing customers, categories, products, orders, order items, invoices, and payments. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level09_SatellitePackagesAndAdapters.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing` | `public static class SnapshotAssert` | `Class` | Provides assertion helpers for verifying SQL queries against snapshot files. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing` | `SnapshotAssert.Verify(ISqlQuery query, ISqlCompiler compiler) -> Task` | `StaticMethod` | Verifies the compiled SQL and parameters of an ISqlQuery against a snapshot. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing` | `SnapshotAssert.Verify(SqlResult result) -> Task` | `StaticMethod` | Verifies a SqlResult against a snapshot. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing` | `SnapshotAssert.MatchesSnapshot(ISqlQuery query, ISqlCompiler compiler, string snapshotSql, bool normalizeWhitespace = true) -> void` | `StaticMethod` | Compares the compiled SQL against an inline or file snapshot string. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing` | `SnapshotAssert.VerifyContract(IAstQuery query) -> Task` | `StaticMethod` | Verifies the structural contract of an ISqlQuery against a snapshot using Verify. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing` | `SnapshotAssert.MatchesContract(IAstQuery query, string expectedFingerprint) -> void` | `StaticMethod` | Compares the structural contract of an ISqlQuery against an expected fingerprint. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing` | `public class ThreeColumnEntity` | `Class` | Represents a three-column static entity designed for testing dialect render methods with explicit column casings. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing` | `ThreeColumnEntity.Id : string` | `Property` | Gets or sets the identifier value. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing` | `ThreeColumnEntity.Name : string` | `Property` | Gets or sets the name value. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing` | `ThreeColumnEntity.Status : string` | `Property` | Gets or sets the status value. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing` | `ThreeColumnEntity.TableName : string` | `Property` | Property in `EricksonLopez.SqlBuilder.Testing` preserving AST/dialect contract invariants. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing` | `ThreeColumnEntity.GetTableName() -> string` | `Method` | Method in `EricksonLopez.SqlBuilder.Testing` preserving AST/dialect contract invariants. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing` | `ThreeColumnEntity.GetColumnNames() -> string[]` | `Method` | Method in `EricksonLopez.SqlBuilder.Testing` preserving AST/dialect contract invariants. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing` | `ThreeColumnEntity.GetValues() -> object?[]` | `Method` | Method in `EricksonLopez.SqlBuilder.Testing` preserving AST/dialect contract invariants. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing` | `ThreeColumnEntity.GetAllColumnNames() -> string[]` | `Method` | Method in `EricksonLopez.SqlBuilder.Testing` preserving AST/dialect contract invariants. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing` | `ThreeColumnEntity.GetAllValues() -> object?[]` | `Method` | Method in `EricksonLopez.SqlBuilder.Testing` preserving AST/dialect contract invariants. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing` | `ThreeColumnEntity.GetPropertyMap() -> IReadOnlyDictionary<string, string>` | `Method` | Method in `EricksonLopez.SqlBuilder.Testing` preserving AST/dialect contract invariants. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing` | `ThreeColumnEntity.GetIndexedColumns() -> string[]` | `Method` | Method in `EricksonLopez.SqlBuilder.Testing` preserving AST/dialect contract invariants. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing` | `ThreeColumnEntity.ColumnCount : int` | `Property` | Property in `EricksonLopez.SqlBuilder.Testing` preserving AST/dialect contract invariants. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Basic | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing` | `ThreeColumnEntity.GetColumnName(int columnIndex) -> string` | `StaticMethod` | StaticMethod in `EricksonLopez.SqlBuilder.Testing` preserving AST/dialect contract invariants. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing` | `ThreeColumnEntity.GetColumns() -> ReadOnlySpan<ColumnMetadata>` | `StaticMethod` | StaticMethod in `EricksonLopez.SqlBuilder.Testing` preserving AST/dialect contract invariants. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing` | `ThreeColumnEntity.BindParameter(ThreeColumnEntity entity, int columnIndex, IParameterManager parameters) -> string` | `StaticMethod` | StaticMethod in `EricksonLopez.SqlBuilder.Testing` preserving AST/dialect contract invariants. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing` | `ThreeColumnEntity.IsNull(ThreeColumnEntity entity, int columnIndex) -> bool` | `StaticMethod` | StaticMethod in `EricksonLopez.SqlBuilder.Testing` preserving AST/dialect contract invariants. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing` | `ThreeColumnEntity.IsDefault(ThreeColumnEntity entity, int columnIndex) -> bool` | `StaticMethod` | StaticMethod in `EricksonLopez.SqlBuilder.Testing` preserving AST/dialect contract invariants. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing` | `ThreeColumnEntity.AreEqual(ThreeColumnEntity entity, ThreeColumnEntity snapshot, int columnIndex) -> bool` | `StaticMethod` | StaticMethod in `EricksonLopez.SqlBuilder.Testing` preserving AST/dialect contract invariants. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing` | `ThreeColumnEntity.ExtractColumnArrays(ReadOnlySpan<ThreeColumnEntity> entities, ReadOnlySpan<bool> activeColumns, IParameterManager parameters) -> void` | `StaticMethod` | StaticMethod in `EricksonLopez.SqlBuilder.Testing` preserving AST/dialect contract invariants. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing` | `ThreeColumnEntity.FromReader(IDataReader reader) -> ThreeColumnEntity` | `StaticMethod` | StaticMethod in `EricksonLopez.SqlBuilder.Testing` preserving AST/dialect contract invariants. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+| `EricksonLopez.SqlBuilder.Testing` | `EricksonLopez.SqlBuilder.Testing` | `ThreeColumnEntity.GetReaderParser() -> Func<IDataReader, ThreeColumnEntity>` | `StaticMethod` | StaticMethod in `EricksonLopez.SqlBuilder.Testing` preserving AST/dialect contract invariants. | `SqlBuilder`, `Dapper`, dialects, `xunit`, `Verify.Xunit`, `Testcontainers` | Unit/integration SQL snapshot assertions and test seeding | Intermediate | Yes (Levels/Level11_ComprehensiveApiCoverage.cs) |
+
+## Roslyn Source Generator Outputs & Analyzer Diagnostic Rules
+
+| Package | Trigger / Diagnostic ID | Generated Output / Rule | Enforcement | Showcase Verification |
+|---|---|---|---|---|
+| `EricksonLopez.SqlBuilder.SourceGenerators` | `[SqlEntity("table")]` on `partial` type | `TableName`, `Columns.*`, `SelectAllTemplate`, `PropertyMap`, `SqlAlias`, `Parser`, `GetReaderParser()`, `FromReader()`, `IStaticEntityMetadata<T>`, `IEntityMetadataProvider<T>`, `IBulkSerializer<T>` | Compile-time (`ESQL005` if not `partial`) | `Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs)` |
+| `EricksonLopez.SqlBuilder.SourceGenerators` | `[SqlEntity("table")]` (`FilterGenerator`) | `<Entity>Filters` extension methods (`Where*Eq`, `Where*NotEq`, `Where*Gt`, `Where*Lt`, `Where*Contains`, `Where*StartsWith`) + `<Entity>Filter` implementing `ISqlFilter<T>` | Compile-time incremental emission | `Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs)` |
+| `EricksonLopez.SqlBuilder.SourceGenerators` | `[SqlEntity("table")]` (`MultiMapDescriptorGenerator`) | `GetMultiMapReaderFactory()`, `GetTypedReaderFactory()` | Compile-time incremental emission | `Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs)` |
+| `EricksonLopez.SqlBuilder.Analyzers` | `ESQL001` / `ESQL003` | Blocks `DELETE` / `UPDATE` without `WHERE` or explicit `.WhereAll()` | `Error` | `Yes (Levels/Level06_FaultModelsAndErrorHandling.cs)` |
+| `EricksonLopez.SqlBuilder.Analyzers` | `ESQL002` / `ESQL011` / `ELSB004` | Blocks unsafe SQL string concatenation, `Sql.Raw(string)`, and unvalidated dynamic identifiers | `Warning` | `Yes (Levels/Level00_ConceptualFoundation.cs)` |
+| `EricksonLopez.SqlBuilder.Analyzers` | `ESQL004`–`ESQL010`, `SQL0003`–`SQL0009` | Performance, missing `[Indexed]`, `SELECT *`, redundant `WHERE`, missing entity column checks | `Warning` / `Info` | `Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs)` |
+| `EricksonLopez.SqlBuilder.Analyzers` | `ESQL012`, `ESQL020`–`ESQL026`, `ELSB006` | Retry inside transaction, dialect capability guard, missing partial `[SqlEntity]`, batch size limit, deprecated `Merge` | `Error` / `Warning` / `Info` | `Yes (Levels/Level04_PipelinesAndCompileTimeTooling.cs)` |

@@ -28,7 +28,8 @@ namespace EricksonLopez.SqlBuilder.Analyzers
         private const string Category = "Migration";
 
         private static readonly DiagnosticDescriptor Rule = new DiagnosticDescriptor(
-            DiagnosticId, Title, MessageFormat, Category, DiagnosticSeverity.Info, isEnabledByDefault: true, description: Description);
+            DiagnosticId, Title, MessageFormat, Category, DiagnosticSeverity.Info, isEnabledByDefault: true, description: Description,
+            helpLinkUri: "https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/analyzers.md#esql025--sqlkata-migration-hint");
 
         /// <inheritdoc/>
         public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics => ImmutableArray.Create(Rule);
@@ -44,7 +45,7 @@ namespace EricksonLopez.SqlBuilder.Analyzers
         private void AnalyzeNode(SyntaxNodeAnalysisContext context)
         {
             var objectCreation = (ObjectCreationExpressionSyntax)context.Node;
-            
+
             if (objectCreation.Type is IdentifierNameSyntax identifier)
             {
                 if (identifier.Identifier.Text == "Query")

@@ -21,24 +21,24 @@ public class SqliteCompilerTests
         // Arrange
         var query = Sql.From<TestEntity>().Select("Id", "Name").Offset(20).Limit(10);
         var compiler = new SqliteCompiler();
-        
+
         // Act
         var result = compiler.Compile(query);
-        
+
         // Assert
         result.Sql.Trim().Should().Be("SELECT \"Id\", \"Name\" FROM \"testentitys\" LIMIT 10 OFFSET 20");
     }
-    
+
     [Fact]
     public void Compile_WhenInsert_ShouldEscapeTableName()
     {
         // Arrange
         var query = Sql.Insert(ObjectMother.CreateTestEntity());
         var compiler = new SqliteCompiler();
-        
+
         // Act
         var result = compiler.Compile(query);
-        
+
         // Assert
         result.Sql.Trim().Should().Be("INSERT INTO \"testentitys\" (\"id\", \"name\", \"is_active\") VALUES (@p0, @p1, @p2)");
     }
@@ -49,22 +49,22 @@ public class SqliteCompilerTests
         // Arrange
         var query = Sql.Update<TestEntity>().WhereAll();
         var compiler = new SqliteCompiler();
-        
+
         // Act
         var result = compiler.Compile(query);
-        
+
         // Assert
         result.Sql.Trim().Should().Be("UPDATE \"testentitys\"");
     }
-    
+
     [Fact]
     public void Compile_InsertOnConflict_WithMultipleColumns_IncludesComma()
     {
         var query = Sql.Insert(ObjectMother.CreateTestEntity()).OnConflict("id", "name").DoNothing();
         var compiler = new SqliteCompiler();
-        
+
         var result = compiler.Compile(query);
-        
+
         result.Sql.Trim().Should().Be("INSERT INTO \"testentitys\" (\"id\", \"name\", \"is_active\") VALUES (@p0, @p1, @p2) ON CONFLICT (\"id\", \"name\") DO NOTHING");
     }
 
@@ -76,9 +76,9 @@ public class SqliteCompilerTests
                        .DoUpdate(x => new { Name = x.Name })
                        .Returning("id");
         var compiler = new SqliteCompiler();
-        
+
         var result = compiler.Compile(query);
-        
+
         result.Sql.Trim().Should().Be("INSERT INTO \"testentitys\" (\"id\", \"name\", \"is_active\") VALUES (@p0, @p1, @p2) ON CONFLICT (\"id\") DO UPDATE SET \"name\" = EXCLUDED.\"name\" RETURNING \"id\"");
     }
 
@@ -90,9 +90,9 @@ public class SqliteCompilerTests
                        .DoNothing()
                        .Returning("id");
         var compiler = new SqliteCompiler();
-        
+
         var result = compiler.Compile(query);
-        
+
         result.Sql.Trim().Should().Be("INSERT INTO \"testentitys\" (\"id\", \"name\", \"is_active\") VALUES (@p0, @p1, @p2) ON CONFLICT (\"id\") DO NOTHING RETURNING \"id\"");
     }
 
@@ -102,10 +102,10 @@ public class SqliteCompilerTests
         // Arrange
         var query = Sql.Delete<TestEntity>().WhereAll();
         var compiler = new SqliteCompiler();
-        
+
         // Act
         var result = compiler.Compile(query);
-        
+
         // Assert
         result.Sql.Trim().Should().Be("DELETE FROM \"testentitys\"");
     }
@@ -116,24 +116,24 @@ public class SqliteCompilerTests
         // Arrange
         var query = Sql.From<TestEntity>().Select("*").Where($"Id = {1}").Or(u => u.Name == "Admin");
         var compiler = new SqliteCompiler();
-        
+
         // Act
         var result = compiler.Compile(query);
-        
+
         // Assert
         result.Sql.Trim().Should().Be("SELECT * FROM \"testentitys\" WHERE Id = @p0 OR (name = @p1)");
     }
-    
+
     [Fact]
     public void Compile_WhenDistinct_ShouldIncludeDistinctKeyword()
     {
         // Arrange
         var query = Sql.From<TestEntity>().Select("Name").Distinct();
         var compiler = new SqliteCompiler();
-        
+
         // Act
         var result = compiler.Compile(query);
-        
+
         // Assert
         result.Sql.Trim().Should().Be("SELECT DISTINCT \"Name\" FROM \"testentitys\"");
     }
@@ -144,10 +144,10 @@ public class SqliteCompilerTests
         // Arrange
         var query = Sql.From<TestEntity>().Select("Name").Offset(10);
         var compiler = new SqliteCompiler();
-        
+
         // Act
         var result = compiler.Compile(query);
-        
+
         // Assert
         result.Sql.Trim().Should().Be("SELECT \"Name\" FROM \"testentitys\" LIMIT -1 OFFSET 10");
     }
@@ -158,10 +158,10 @@ public class SqliteCompilerTests
         // Arrange
         var query = Sql.From<TestEntity>().Select("Name").Limit(10);
         var compiler = new SqliteCompiler();
-        
+
         // Act
         var result = compiler.Compile(query);
-        
+
         // Assert
         result.Sql.Trim().Should().Be("SELECT \"Name\" FROM \"testentitys\" LIMIT 10");
     }
@@ -172,10 +172,10 @@ public class SqliteCompilerTests
         // Arrange
         var query = Sql.Delete<TestEntity>().Where(e => e.Id == 1).Returning("Id", "Name");
         var compiler = new SqliteCompiler();
-        
+
         // Act
         var result = compiler.Compile(query);
-        
+
         // Assert
         result.Sql.Trim().Should().Be("DELETE FROM \"testentitys\" WHERE (id = @p0) RETURNING \"Id\", \"Name\"");
     }
@@ -186,10 +186,10 @@ public class SqliteCompilerTests
         // Arrange
         var query = Sql.Delete<TestEntity>().Where(e => e.Id == 1).Returning();
         var compiler = new SqliteCompiler();
-        
+
         // Act
         var result = compiler.Compile(query);
-        
+
         // Assert
         result.Sql.Trim().Should().Be("DELETE FROM \"testentitys\" WHERE (id = @p0) RETURNING *");
     }
@@ -200,10 +200,10 @@ public class SqliteCompilerTests
         // Arrange
         var query = Sql.Insert(ObjectMother.CreateTestEntity()).OnConflict(e => e.Id).DoNothing();
         var compiler = new SqliteCompiler();
-        
+
         // Act
         var result = compiler.Compile(query);
-        
+
         // Assert
         result.Sql.Trim().Should().Be("INSERT INTO \"testentitys\" (\"id\", \"name\", \"is_active\") VALUES (@p0, @p1, @p2) ON CONFLICT (\"id\") DO NOTHING");
     }
@@ -214,10 +214,10 @@ public class SqliteCompilerTests
         // Arrange
         var query = Sql.Insert(ObjectMother.CreateTestEntity()).OnConflict(e => e.Id).DoUpdate(e => new { e.Name, e.IsActive });
         var compiler = new SqliteCompiler();
-        
+
         // Act
         var result = compiler.Compile(query);
-        
+
         // Assert
         result.Sql.Trim().Should().Be("INSERT INTO \"testentitys\" (\"id\", \"name\", \"is_active\") VALUES (@p0, @p1, @p2) ON CONFLICT (\"id\") DO UPDATE SET \"name\" = EXCLUDED.\"name\", \"is_active\" = EXCLUDED.\"is_active\"");
     }
@@ -228,10 +228,10 @@ public class SqliteCompilerTests
         // Arrange
         var query = Sql.Insert(ObjectMother.CreateTestEntity()).OnConflict(e => e.Id).DoUpdate(e => e.Name);
         var compiler = new SqliteCompiler();
-        
+
         // Act
         var result = compiler.Compile(query);
-        
+
         // Assert
         result.Sql.Trim().Should().Be("INSERT INTO \"testentitys\" (\"id\", \"name\", \"is_active\") VALUES (@p0, @p1, @p2) ON CONFLICT (\"id\") DO UPDATE SET \"name\" = EXCLUDED.\"name\"");
     }
@@ -241,16 +241,16 @@ public class SqliteCompilerTests
     {
         // Arrange
         var query = Substitute.For<IAstQuery>();
-        query.Nodes.Returns(new ISqlNode[] 
-        { 
-            new InsertNode("testentitys", Array.Empty<string>()), 
-            new OnConflictNode(new[] { "name" }) { UpdateAction = "name = excluded.name" } 
+        query.Nodes.Returns(new ISqlNode[]
+        {
+            new InsertNode("testentitys", Array.Empty<string>()),
+            new OnConflictNode(new[] { "name" }) { UpdateAction = "name = excluded.name" }
         }.ToImmutableList());
         var compiler = new SqliteCompiler();
-        
+
         // Act
         var result = compiler.Compile((ISqlQuery)query);
-        
+
         // Assert
         result.Sql.Trim().Should().Be("INSERT INTO \"testentitys\" ON CONFLICT (\"name\") DO UPDATE SET name = excluded.name");
     }
@@ -260,17 +260,17 @@ public class SqliteCompilerTests
     {
         // Arrange
         var query = Substitute.For<IAstQuery>();
-        query.Nodes.Returns(new ISqlNode[] 
-        { 
-            new InsertNode("testentitys", Array.Empty<string>()), 
-            new OnConflictNode(new[] { "name" }) { UpdateAction = "DO UPDATE SET name = excluded.name" } 
+        query.Nodes.Returns(new ISqlNode[]
+        {
+            new InsertNode("testentitys", Array.Empty<string>()),
+            new OnConflictNode(new[] { "name" }) { UpdateAction = "DO UPDATE SET name = excluded.name" }
         }.ToImmutableList());
-        
+
         var compiler = new SqliteCompiler();
-        
+
         // Act
         var result = compiler.Compile((ISqlQuery)query);
-        
+
         // Assert
         result.Sql.Trim().Should().Be("INSERT INTO \"testentitys\" ON CONFLICT (\"name\") DO UPDATE SET name = excluded.name");
     }
@@ -281,10 +281,10 @@ public class SqliteCompilerTests
         // Arrange
         var query = Sql.Insert(ObjectMother.CreateTestEntity()).OnConflict(Array.Empty<string>()).DoNothing();
         var compiler = new SqliteCompiler();
-        
+
         // Act
         var result = compiler.Compile(query);
-        
+
         // Assert
         result.Sql.Trim().Should().Be("INSERT INTO \"testentitys\" (\"id\", \"name\", \"is_active\") VALUES (@p0, @p1, @p2) ON CONFLICT DO NOTHING");
     }
@@ -294,17 +294,17 @@ public class SqliteCompilerTests
     {
         // Arrange
         var query = Substitute.For<IAstQuery>();
-        query.Nodes.Returns(new ISqlNode[] 
-        { 
-            new InsertNode("testentitys", Array.Empty<string>()), 
-            new OnConflictNode((string[])null) { UpdateAction = "DO NOTHING" } 
+        query.Nodes.Returns(new ISqlNode[]
+        {
+            new InsertNode("testentitys", Array.Empty<string>()),
+            new OnConflictNode((string[])null!) { UpdateAction = "DO NOTHING" }
         }.ToImmutableList());
-        
+
         var compiler = new SqliteCompiler();
-        
+
         // Act
         var result = compiler.Compile((ISqlQuery)query);
-        
+
         // Assert
         result.Sql.Trim().Should().Be("INSERT INTO \"testentitys\" ON CONFLICT DO NOTHING");
     }
@@ -315,17 +315,17 @@ public class SqliteCompilerTests
         // Arrange
         Expression<Func<TestEntity, object>> unsupportedLambda = e => 1;
         var query = Substitute.For<IAstQuery>();
-        query.Nodes.Returns(new ISqlNode[] 
-        { 
-            new InsertNode("testentitys", Array.Empty<string>()), 
-            new OnConflictNode(new[] { "id" }) { UpdateExpression = unsupportedLambda } 
+        query.Nodes.Returns(new ISqlNode[]
+        {
+            new InsertNode("testentitys", Array.Empty<string>()),
+            new OnConflictNode(new[] { "id" }) { UpdateExpression = unsupportedLambda }
         }.ToImmutableList());
-        
+
         var compiler = new SqliteCompiler();
-        
+
         // Act
         var result = compiler.Compile((ISqlQuery)query);
-        
+
         // Assert
         result.Sql.Trim().Should().Be("INSERT INTO \"testentitys\" ON CONFLICT (\"id\") DO UPDATE SET");
     }
@@ -343,7 +343,7 @@ public class SqliteCompilerTests
 
         var compiler = new SqliteCompiler();
         Action act = () => compiler.Compile((ISqlQuery)query);
-        
+
         act.Should().Throw<NotSupportedException>()
            .WithMessage("*SQLite does not support the FILTER (WHERE ...) clause on window functions*");
     }
@@ -364,7 +364,7 @@ public class SqliteCompilerTests
 
         var compiler = new SqliteCompiler();
         Action act = () => compiler.Compile((ISqlQuery)query);
-        
+
         act.Should().Throw<NotSupportedException>()
            .WithMessage("*SQLite does not support the FILTER (WHERE ...) clause on window functions*");
     }
@@ -382,7 +382,7 @@ public class SqliteCompilerTests
 
         var compiler = new SqliteCompiler();
         var result = compiler.Compile((ISqlQuery)query);
-        
+
         result.Sql.Trim().Should().Contain("SUM(\"Amount\") OVER (PARTITION BY \"Dept\" ORDER BY \"Salary\" DESC) AS \"sum_val\"");
     }
 
@@ -395,7 +395,7 @@ public class SqliteCompilerTests
 
         var compiler = new SqliteCompiler();
         var result = compiler.Compile((ISqlQuery)query);
-        
+
         result.Sql.Trim().Should().Be("SELECT \"dept\" FROM \"users\" GROUP BY \"dept\"");
     }
 

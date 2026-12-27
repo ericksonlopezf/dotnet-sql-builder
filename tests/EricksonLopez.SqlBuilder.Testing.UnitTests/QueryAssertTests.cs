@@ -13,7 +13,7 @@ public class QueryAssertTests
     [Fact]
     public void ParametersMatch_WhenMatching_Passes()
     {
-        var result = new SqlResult("SELECT 1", new Dictionary<string, object>
+        var result = new SqlResult("SELECT 1", new Dictionary<string, object?>
         {
             { "p0", 42 },
             { "p1", "hello" }
@@ -25,7 +25,7 @@ public class QueryAssertTests
     [Fact]
     public void ParametersMatch_WhenCountDiffers_ThrowsEqualException()
     {
-        var result = new SqlResult("SELECT 1", new Dictionary<string, object>
+        var result = new SqlResult("SELECT 1", new Dictionary<string, object?>
         {
             { "p0", 42 }
         });
@@ -37,7 +37,7 @@ public class QueryAssertTests
     [Fact]
     public void ParametersMatch_WhenKeyMissing_ThrowsWithDescriptiveMessage()
     {
-        var result = new SqlResult("SELECT 1", new Dictionary<string, object>
+        var result = new SqlResult("SELECT 1", new Dictionary<string, object?>
         {
             { "p0", 42 }
         });
@@ -51,7 +51,7 @@ public class QueryAssertTests
     [Fact]
     public void ParametersMatch_WhenValueDiffers_ThrowsEqualException()
     {
-        var result = new SqlResult("SELECT 1", new Dictionary<string, object>
+        var result = new SqlResult("SELECT 1", new Dictionary<string, object?>
         {
             { "p0", 42 }
         });
@@ -61,7 +61,7 @@ public class QueryAssertTests
     }
 
     [Fact]
-    public void SqlMatches_NormalizesWhitespaceAndCompares()
+    public void SqlMatches_ValidInput_NormalizesWhitespaceAndCompares()
     {
         var compiler = new PostgreSqlCompiler();
         var query = Sql.From<TestingUser>().Where(u => u.Id == 1);
@@ -150,9 +150,9 @@ public class QueryAssertTests
     }
 
     [Fact]
-    public async Task VerifySql_InvokesSnapshotAssert()
+    public async Task VerifySql_ValidInput_InvokesSnapshotAssert()
     {
-        var unverifiedResult = new SqlResult("UNVERIFIED_RESULT_" + Guid.NewGuid(), new Dictionary<string, object>());
+        var unverifiedResult = new SqlResult("UNVERIFIED_RESULT_" + Guid.NewGuid(), new Dictionary<string, object?>());
         var task1 = QueryAssert.VerifySql(unverifiedResult);
         Assert.NotNull(task1);
         var ex1 = await Record.ExceptionAsync(() => task1);

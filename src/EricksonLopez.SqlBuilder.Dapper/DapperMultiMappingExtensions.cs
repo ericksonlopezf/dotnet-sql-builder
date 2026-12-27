@@ -20,9 +20,6 @@ namespace EricksonLopez.SqlBuilder.Dapper;
 /// </remarks>
 public static class DapperMultiMappingExtensions
 {
-    // ──────────────────────────────────────────────────────────────────────────
-    // 2-entity mapping: TFirst + TSecond → TReturn
-    // ──────────────────────────────────────────────────────────────────────────
 
     /// <summary>
     /// Asynchronously executes a JOIN query and maps results to two entity types.
@@ -80,10 +77,6 @@ public static class DapperMultiMappingExtensions
         var dynamicParams = result.ToDynamicParameters();
         return connection.Query(result.Sql, map, dynamicParams, transaction, buffered, splitOn);
     }
-
-    // ──────────────────────────────────────────────────────────────────────────
-    // 3-entity mapping
-    // ──────────────────────────────────────────────────────────────────────────
 
     /// <summary>
     /// Asynchronously executes a JOIN query and maps results to three entity types.
@@ -143,10 +136,6 @@ public static class DapperMultiMappingExtensions
         var dynamicParams = result.ToDynamicParameters();
         return connection.Query(result.Sql, map, dynamicParams, transaction, buffered, splitOn);
     }
-
-    // ──────────────────────────────────────────────────────────────────────────
-    // 4-entity mapping
-    // ──────────────────────────────────────────────────────────────────────────
 
     /// <summary>
     /// Asynchronously executes a JOIN query and maps results to four entity types.
@@ -208,10 +197,6 @@ public static class DapperMultiMappingExtensions
         var dynamicParams = result.ToDynamicParameters();
         return connection.Query(result.Sql, map, dynamicParams, transaction, buffered, splitOn);
     }
-
-    // ──────────────────────────────────────────────────────────────────────────
-    // 5-entity mapping
-    // ──────────────────────────────────────────────────────────────────────────
 
     /// <summary>
     /// Asynchronously executes a JOIN query and maps results to five entity types.
@@ -275,10 +260,6 @@ public static class DapperMultiMappingExtensions
         var dynamicParams = result.ToDynamicParameters();
         return connection.Query(result.Sql, map, dynamicParams, transaction, buffered, splitOn);
     }
-
-    // ──────────────────────────────────────────────────────────────────────────
-    // 6-entity mapping
-    // ──────────────────────────────────────────────────────────────────────────
 
     /// <summary>
     /// Asynchronously executes a JOIN query and maps results to six entity types.
@@ -344,10 +325,6 @@ public static class DapperMultiMappingExtensions
         var dynamicParams = result.ToDynamicParameters();
         return connection.Query(result.Sql, map, dynamicParams, transaction, buffered, splitOn);
     }
-
-    // ──────────────────────────────────────────────────────────────────────────
-    // 7-entity mapping (Dapper's maximum typed overload)
-    // ──────────────────────────────────────────────────────────────────────────
 
     /// <summary>
     /// Asynchronously executes a JOIN query and maps results to seven entity types.

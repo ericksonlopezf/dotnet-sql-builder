@@ -1,5 +1,4 @@
 // Copyright © Erickson Lopez. MIT License.
-using EricksonLopez.SqlBuilder.Abstractions.Nodes;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
@@ -7,6 +6,7 @@ using System.Linq;
 using System.Linq.Expressions;
 using EricksonLopez.Result;
 using EricksonLopez.SqlBuilder.Abstractions;
+using EricksonLopez.SqlBuilder.Abstractions.Nodes;
 
 namespace EricksonLopez.SqlBuilder;
 
@@ -36,7 +36,7 @@ public sealed record InsertQuery<T> : IAstQuery where T : class, new()
     /// Gets the collection of nodes that compose the abstract syntax tree of this query.
     /// </summary>
     public System.Collections.Immutable.ImmutableArray<ISqlNode> Nodes { get; init; } = System.Collections.Immutable.ImmutableArray<ISqlNode>.Empty;
-    
+
     /// <inheritdoc/>
     IReadOnlyList<ISqlNode> IAstQuery.Nodes => Nodes;
 
@@ -61,12 +61,13 @@ public sealed record InsertQuery<T> : IAstQuery where T : class, new()
     /// </summary>
     /// <param name="tableName">The name of the target table.</param>
     /// <returns>A new <see cref="InsertQuery{T}"/> instance with the target table applied.</returns>
+    /// <exception cref="ArgumentException"><paramref name="tableName"/> is null, empty, or whitespace.</exception>
     public InsertQuery<T> Into(string tableName)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(tableName);
         return AddNode(new InsertNode(tableName, Array.Empty<string>()));
     }
-    
+
     /// <summary>
     /// Appends the values to insert based on the properties of the provided entity.
     /// </summary>
@@ -74,7 +75,7 @@ public sealed record InsertQuery<T> : IAstQuery where T : class, new()
     /// <param name="ignoreNulls">If <see langword="true"/>, properties with null values will be excluded from the insertion.</param>
     /// <returns>A new <see cref="InsertQuery{T}"/> instance with the values applied.</returns>
     /// <exception cref="InvalidOperationException"><typeparamref name="T"/> does not implement <see cref="EricksonLopez.SqlBuilder.Annotations.ISqlEntity"/> (entity must be decorated with [SqlEntity]) or metadata column count does not match value count.</exception>
-    public InsertQuery<T> Values(T entity, bool ignoreNulls = true) 
+    public InsertQuery<T> Values(T entity, bool ignoreNulls = true)
     {
         var sqlEntity = entity as EricksonLopez.SqlBuilder.Annotations.ISqlEntity;
         if (sqlEntity is null)
@@ -83,15 +84,15 @@ public sealed record InsertQuery<T> : IAstQuery where T : class, new()
         }
         var columns = sqlEntity.GetColumnNames();
         var values = sqlEntity.GetValues();
-        
+
         if (columns.Length != values.Length)
         {
             throw new InvalidOperationException($"Entity {typeof(T).Name} metadata mismatch: GetColumnNames() returned {columns.Length} items, but GetValues() returned {values.Length}. They must match.");
         }
-        
+
         var setCols = new List<string>();
         var setVals = new List<object?>();
-        
+
         for (int i = 0; i < values.Length; i++)
         {
             if (!ignoreNulls || values[i] != null)
@@ -100,7 +101,7 @@ public sealed record InsertQuery<T> : IAstQuery where T : class, new()
                 setVals.Add(values[i]);
             }
         }
-        
+
         var q = this;
         if (!Enumerable.Any(Nodes.OfType<InsertNode>()))
         {
@@ -108,7 +109,7 @@ public sealed record InsertQuery<T> : IAstQuery where T : class, new()
         }
         return q.AddNode(new ValuesNode(new List<IReadOnlyList<object?>> { setVals }));
     }
-    
+
     /// <summary>
     /// Appends the specified raw values to the insertion.
     /// </summary>
@@ -123,81 +124,133 @@ public sealed record InsertQuery<T> : IAstQuery where T : class, new()
         }
         return q.AddNode(new ValuesNode(new List<IReadOnlyList<object?>> { values }));
     }
-    
+
     /// <summary>
     /// Appends multiple sets of values for bulk insertion based on the provided collection of entities.
     /// </summary>
     /// <param name="entities">The collection of entities to insert.</param>
-    /// <param name="ignoreNulls">If <see langword="true"/>, properties with null values in the first entity will determine the columns excluded for all entities.</param>
+    /// <param name="ignoreNulls">If <see langword="true"/>, columns whose property values are <see langword="null"/> across all entities in the batch are excluded (retaining all columns if every column is <see langword="null"/> across all rows).</param>
     /// <returns>A new <see cref="InsertQuery{T}"/> instance configured for bulk insertion.</returns>
-    /// <exception cref="InvalidOperationException">An entity in the collection does not implement <see cref="EricksonLopez.SqlBuilder.Annotations.ISqlEntity"/> or metadata column count does not match value count</exception>
-    public InsertQuery<T> Bulk(IEnumerable<T> entities, bool ignoreNulls = false) 
+    /// <exception cref="ArgumentNullException"><paramref name="entities"/> is <see langword="null"/>.</exception>
+    /// <exception cref="InvalidOperationException">An entity in the collection does not implement <see cref="EricksonLopez.SqlBuilder.Annotations.ISqlEntity"/> or metadata column count does not match value count.</exception>
+    public InsertQuery<T> Bulk(IEnumerable<T> entities, bool ignoreNulls = false)
     {
+        ArgumentNullException.ThrowIfNull(entities);
         var q = this;
-        var valuesSets = new List<IReadOnlyList<object?>>();
-        bool insertNodeAdded = Enumerable.Any(q.Nodes.OfType<InsertNode>());
-        
-        bool[]? activeIndices = null;
-        
+        var extractedRows = new List<object?[]>();
+        string[]? columns = null;
+        string? tableName = null;
+
         foreach (var entity in entities)
         {
-            var sqlEntity = (EricksonLopez.SqlBuilder.Annotations.ISqlEntity)entity!;
-            var columns = sqlEntity.GetColumnNames();
-            var values = sqlEntity.GetValues();
-            
-            if (columns.Length != values.Length)
+            if (entity is not EricksonLopez.SqlBuilder.Annotations.ISqlEntity sqlEntity)
             {
-                throw new InvalidOperationException($"Entity {typeof(T).Name} metadata mismatch: GetColumnNames() returned {columns.Length} items, but GetValues() returned {values.Length}. They must match.");
+                throw new InvalidOperationException($"Entity type '{typeof(T).Name}' does not implement ISqlEntity.");
             }
-            
-            if (activeIndices == null)
+
+            var entityCols = sqlEntity.GetColumnNames();
+            var values = sqlEntity.GetValues();
+
+            if (entityCols.Length != values.Length)
             {
-                var setCols = new List<string>();
-                activeIndices = new bool[columns.Length];
-                for (int i = 0; i < values.Length; i++)
+                throw new InvalidOperationException($"Entity {typeof(T).Name} metadata mismatch: GetColumnNames() returned {entityCols.Length} items, but GetValues() returned {values.Length}. They must match.");
+            }
+
+            if (columns == null)
+            {
+                columns = entityCols;
+                tableName = sqlEntity.GetTableName();
+            }
+            else if (entityCols.Length != columns.Length)
+            {
+                throw new InvalidOperationException($"Entity {typeof(T).Name} metadata mismatch across batch rows.");
+            }
+
+            extractedRows.Add(values);
+        }
+
+        if (extractedRows.Count == 0 || columns == null)
+        {
+            return q;
+        }
+
+        var activeIndices = new bool[columns.Length];
+        int activeCount = 0;
+        for (int colIdx = 0; colIdx < columns.Length; colIdx++)
+        {
+            bool includeCol = !ignoreNulls;
+            if (!includeCol)
+            {
+                for (int rowIdx = 0; rowIdx < extractedRows.Count; rowIdx++)
                 {
-                    if (!ignoreNulls || values[i] != null)
+                    if (extractedRows[rowIdx][colIdx] != null)
                     {
-                        setCols.Add(columns[i]);
-                        activeIndices[i] = true;
+                        includeCol = true;
+                        break;
                     }
                 }
-                
-                if (!insertNodeAdded)
-                {
-                    q = q.AddNode(new InsertNode(sqlEntity.GetTableName(), setCols.ToArray()));
-                }
             }
-            
-            var setVals = new List<object?>();
-            for (int i = 0; i < columns.Length; i++)
+
+            if (includeCol)
             {
-                if (activeIndices[i])
+                activeIndices[colIdx] = true;
+                activeCount++;
+            }
+        }
+
+        // If every nullable property across all rows was null, retain all columns rather than emitting invalid `INSERT INTO t () VALUES ()`.
+        if (activeCount == 0 && columns.Length > 0)
+        {
+            Array.Fill(activeIndices, true);
+            activeCount = columns.Length;
+        }
+
+        var setCols = new List<string>(activeCount);
+        for (int i = 0; i < columns.Length; i++)
+        {
+            if (activeIndices[i])
+            {
+                setCols.Add(columns[i]);
+            }
+        }
+
+        if (!Enumerable.Any(q.Nodes.OfType<InsertNode>()))
+        {
+            q = q.AddNode(new InsertNode(tableName!, setCols.ToArray()));
+        }
+
+        var valuesSets = new List<IReadOnlyList<object?>>(extractedRows.Count);
+        for (int rowIdx = 0; rowIdx < extractedRows.Count; rowIdx++)
+        {
+            var rowValues = extractedRows[rowIdx];
+            var setVals = new List<object?>(activeCount);
+            for (int colIdx = 0; colIdx < columns.Length; colIdx++)
+            {
+                if (activeIndices[colIdx])
                 {
-                    setVals.Add(values[i]);
+                    setVals.Add(rowValues[colIdx]);
                 }
             }
+
             valuesSets.Add(setVals);
         }
-        
-        if (valuesSets.Count > 0)
-        {
-            q = q.AddNode(new ValuesNode(valuesSets));
-        }
-        return q;
+
+        return q.AddNode(new ValuesNode(valuesSets));
     }
-    
+
     /// <summary>
     /// Configures the insertion to use default values for all columns.
     /// </summary>
     /// <returns>A new <see cref="InsertQuery{T}"/> instance configured to use default values.</returns>
     public InsertQuery<T> DefaultValues() => AddNode(new DefaultValuesNode());
-    
+
     /// <summary>
     /// Specifies the columns to return from the inserted row.
     /// </summary>
     /// <param name="columns">The names of the columns to return.</param>
     /// <returns>A new <see cref="InsertQuery{T}"/> instance with the returning clause applied.</returns>
+    /// <exception cref="ArgumentNullException"><paramref name="columns"/> is <see langword="null"/>.</exception>
+    /// <exception cref="ArgumentException">An element of <paramref name="columns"/> is null, whitespace, or not a valid SQL identifier.</exception>
     public InsertQuery<T> Returning(params string[] columns)
     {
         ArgumentNullException.ThrowIfNull(columns);
@@ -207,7 +260,7 @@ public sealed record InsertQuery<T> : IAstQuery where T : class, new()
         }
         return AddNode(new ReturningNode(columns));
     }
-    
+
     /// <summary>
     /// Specifies the columns to return from the inserted row using a predicate expression.
     /// </summary>
@@ -232,12 +285,13 @@ public sealed record InsertQuery<T> : IAstQuery where T : class, new()
         }
         return AddNode(new ReturningNode(cols.ToArray()));
     }
-    
+
     /// <summary>
     /// Specifies the columns that define a conflict target for UPSERT operations.
     /// </summary>
     /// <param name="columns">The names of the columns defining the conflict target.</param>
     /// <returns>A new <see cref="InsertQuery{T}"/> instance with the conflict target applied.</returns>
+    /// <exception cref="ArgumentException">An element of <paramref name="columns"/> is null, whitespace, or not a valid SQL identifier.</exception>
     public InsertQuery<T> OnConflict(params string[]? columns)
     {
         if (columns != null)
@@ -249,7 +303,7 @@ public sealed record InsertQuery<T> : IAstQuery where T : class, new()
         }
         return AddNode(new OnConflictNode(columns!));
     }
-    
+
     /// <summary>
     /// Specifies the columns that define a conflict target for UPSERT operations using a predicate expression.
     /// </summary>
@@ -282,7 +336,7 @@ public sealed record InsertQuery<T> : IAstQuery where T : class, new()
         }
         return AddNode(new OnConflictNode(cols.ToArray()));
     }
-    
+
     /// <summary>
     /// Configures the conflict resolution to ignore the insertion if a conflict occurs.
     /// </summary>
@@ -296,7 +350,7 @@ public sealed record InsertQuery<T> : IAstQuery where T : class, new()
         }
         return this;
     }
-    
+
     /// <summary>
     /// Configures the conflict resolution to update specific columns if a conflict occurs.
     /// </summary>
@@ -311,7 +365,7 @@ public sealed record InsertQuery<T> : IAstQuery where T : class, new()
         }
         return this;
     }
-    
+
     /// <summary>
     /// Configures the conflict resolution to perform a raw SQL update if a conflict occurs.
     /// </summary>

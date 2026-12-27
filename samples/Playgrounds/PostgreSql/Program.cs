@@ -7,7 +7,6 @@
 // ║    docker compose up -d     (in this directory)                              ║
 // ║    dotnet run                                                                 ║
 // ╚══════════════════════════════════════════════════════════════════════════════╝
-// ─── ANSI Colors ─────────────────────────────────────────────────────────────
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -22,14 +21,14 @@ using EricksonLopez.SqlBuilder.Playgrounds.PostgreSql;
 using EricksonLopez.SqlBuilder.PostgreSql;
 using Npgsql;
 
-const string Reset  = "\x1b[0m";
-const string Bold   = "\x1b[1m";
-const string Cyan   = "\x1b[36m";
-const string Green  = "\x1b[32m";
+const string Reset = "\x1b[0m";
+const string Bold = "\x1b[1m";
+const string Cyan = "\x1b[36m";
+const string Green = "\x1b[32m";
 const string Yellow = "\x1b[33m";
-const string Magenta= "\x1b[35m";
-const string Gray   = "\x1b[90m";
-const string Red    = "\x1b[31m";
+const string Magenta = "\x1b[35m";
+const string Gray = "\x1b[90m";
+const string Red = "\x1b[31m";
 
 static void PrintHeader(string title)
 {
@@ -69,8 +68,6 @@ static void PrintResult<T>(IEnumerable<T> items, Func<T, string> format, int max
         Console.WriteLine($"  {Gray}(no results){Reset}");
     }
 }
-
-// ─── Main ─────────────────────────────────────────────────────────────────────
 
 Console.OutputEncoding = System.Text.Encoding.UTF8;
 
@@ -440,8 +437,6 @@ Console.WriteLine($"{Green}{Bold}  ✓ All 12 demos completed successfully!{Rese
 Console.WriteLine($"  {Gray}EricksonLopez.SqlBuilder — PostgreSQL 16 playground{Reset}");
 Console.WriteLine($"{Cyan}{Bold}{'═'.ToString().PadRight(70, '═')}{Reset}");
 Console.WriteLine();
-
-// ─── Entities (must be at end of top-level program file) ──────────────────────
 
 
 

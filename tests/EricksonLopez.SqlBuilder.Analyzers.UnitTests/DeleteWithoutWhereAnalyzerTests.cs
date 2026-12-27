@@ -13,9 +13,6 @@ namespace EricksonLopez.SqlBuilder.Analyzers.Tests
 {
     public class DeleteWithoutWhereAnalyzerTests
     {
-        // ─────────────────────────────────────────────────────────────────────
-        // ESQL001 — DELETE without WHERE
-        // ─────────────────────────────────────────────────────────────────────
 
         [Fact]
         public async Task Delete_ExecuteAsync_WithoutWhere_ReportsDiagnostic()
@@ -164,10 +161,6 @@ namespace EricksonLopez.SqlBuilder
             await VerifyCS.VerifyAnalyzerAsync(code); // WhereExists / WhereNotExists satisfy the requirement
         }
 
-        // ─────────────────────────────────────────────────────────────────────
-        // ESQL003 — UPDATE without WHERE
-        // ─────────────────────────────────────────────────────────────────────
-
         [Fact]
         public async Task Update_Build_WithoutWhere_ReportsDiagnostic()
         {
@@ -273,7 +266,7 @@ namespace EricksonLopez.SqlBuilder
             AwesomeAssertions.AssertionExtensions.Should(delRule.DefaultSeverity).Be(DiagnosticSeverity.Error);
             AwesomeAssertions.AssertionExtensions.Should(delRule.IsEnabledByDefault).BeTrue();
             AwesomeAssertions.AssertionExtensions.Should(delRule.Description.ToString()).Contain("Avoid accidentally deleting all rows");
-            AwesomeAssertions.AssertionExtensions.Should(delRule.HelpLinkUri).Be("https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/analyzers/ESQL001.md");
+            AwesomeAssertions.AssertionExtensions.Should(delRule.HelpLinkUri).Be("https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/analyzers.md#esql001--delete-without-where");
 
             var updRule = analyzer.SupportedDiagnostics[1];
             AwesomeAssertions.AssertionExtensions.Should(updRule.Id).Be("ESQL003");
@@ -283,7 +276,7 @@ namespace EricksonLopez.SqlBuilder
             AwesomeAssertions.AssertionExtensions.Should(updRule.DefaultSeverity).Be(DiagnosticSeverity.Error);
             AwesomeAssertions.AssertionExtensions.Should(updRule.IsEnabledByDefault).BeTrue();
             AwesomeAssertions.AssertionExtensions.Should(updRule.Description.ToString()).Contain("Avoid accidentally updating all rows");
-            AwesomeAssertions.AssertionExtensions.Should(updRule.HelpLinkUri).Be("https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/analyzers/ESQL003.md");
+            AwesomeAssertions.AssertionExtensions.Should(updRule.HelpLinkUri).Be("https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/analyzers.md#esql003--update-without-where");
         }
 
         [Fact]
@@ -608,7 +601,7 @@ namespace EricksonLopez.SqlBuilder
         }
 
         [Fact]
-        public async Task NonMemberAccessAssignment_DoesNotCrash()
+        public async Task Analyze_NonMemberAccessAssignment_DoesNotCrash()
         {
             var code = @"
 namespace EricksonLopez.SqlBuilder.Abstractions
@@ -657,8 +650,8 @@ namespace EricksonLopez.SqlBuilder
                 CompilerDiagnostics = CompilerDiagnostics.None,
             };
             test.TestState.Sources.Add("global using System;\nglobal using System.Collections.Generic;\nglobal using System.Linq;\nglobal using System.Linq.Expressions;\nglobal using System.Threading;\nglobal using System.Threading.Tasks;\n");
-            
-            
+
+
             test.ExpectedDiagnostics.AddRange(expected);
             return test.RunAsync();
         }

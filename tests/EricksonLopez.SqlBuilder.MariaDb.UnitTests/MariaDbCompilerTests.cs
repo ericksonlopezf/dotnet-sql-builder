@@ -7,21 +7,14 @@ using System.Linq.Expressions;
 using AwesomeAssertions;
 using EricksonLopez.SqlBuilder.Abstractions;
 using EricksonLopez.SqlBuilder.Abstractions.Nodes;
-using Xunit;
 using NSubstitute;
+using Xunit;
 
 namespace EricksonLopez.SqlBuilder.MariaDb.Tests;
 
-/// <summary>
-/// Verifies MariaDB-specific SQL compilation, focusing on the differences from
-/// the MySQL dialect (primarily <c>RETURNING</c> support) and ensuring all
-/// inherited MySQL behaviors continue to work correctly.
-/// </summary>
 public class MariaDbCompilerTests
 {
     private readonly MariaDbCompiler _compiler = new();
-
-    // ─── RETURNING (key MariaDB differentiator) ───────────────────────────────
 
     [Fact]
     public void Compile_ReturningNode_WithColumns_GeneratesReturningClause()
@@ -113,8 +106,6 @@ public class MariaDbCompilerTests
         act.Should().NotThrow();
     }
 
-    // ─── Inherited MySQL behavior: identifier escaping ────────────────────────
-
     [Fact]
     public void Compile_SelectQuery_EscapesIdentifiersWithBackticks()
     {
@@ -192,8 +183,6 @@ public class MariaDbCompilerTests
         result.Sql.Trim().Should().Be("DELETE FROM `users`");
     }
 
-    // ─── Inherited MySQL behavior: LIMIT/OFFSET ───────────────────────────────
-
     [Fact]
     public void Compile_LimitOnly_EmitsLimit()
     {
@@ -239,8 +228,6 @@ public class MariaDbCompilerTests
         result.Sql.Trim().Should().Be("SELECT * FROM `products` LIMIT 10 OFFSET 5");
     }
 
-    // ─── Inherited MySQL behavior: WHERE ──────────────────────────────────────
-
     [Fact]
     public void Compile_WithWhereClauses_BuildsCorrectSql()
     {
@@ -261,8 +248,6 @@ public class MariaDbCompilerTests
         result.Parameters["p0"].Should().Be(1);
     }
 
-    // ─── Inherited MySQL behavior: ON DUPLICATE KEY UPDATE ────────────────────
-
     [Fact]
     public void Compile_OnConflictNode_DoNothing_EmitsInsertIgnoreTrick()
     {
@@ -276,8 +261,6 @@ public class MariaDbCompilerTests
         result.Sql.TrimEnd().Should().Be("INSERT INTO `users` (`id`, `name`) VALUES (@p0, @p1) ON DUPLICATE KEY UPDATE `id` = `id`");
     }
 
-    // ─── Inherited MySQL behavior: DELETE with JOIN ───────────────────────────
-
     [Fact]
     public void Compile_DeleteWithJoin_EmitsMultiTableDelete()
     {
@@ -289,8 +272,6 @@ public class MariaDbCompilerTests
 
         result.Sql.Trim().Should().Be("DELETE `users` FROM `users` INNER JOIN `roles` ON roles.id = users.role_id");
     }
-
-    // ─── Inherited MySQL behavior: UPDATE with JOIN ───────────────────────────
 
     [Fact]
     public void Compile_UpdateWithJoin_EmitsJoinBeforeSet()
@@ -304,8 +285,6 @@ public class MariaDbCompilerTests
 
         result.Sql.Trim().Should().Be("UPDATE `users` INNER JOIN `roles` AS `r` ON r.id = users.role_id SET `name` = @p0");
     }
-
-    // ─── Inherited MySQL behavior: WINDOW FUNCTION FILTER not supported ────────
 
     [Fact]
     public void Compile_WindowFunction_WithFilter_ThrowsNotSupportedException()
@@ -325,9 +304,6 @@ public class MariaDbCompilerTests
     }
 }
 
-/// <summary>
-/// Helper IAstQuery implementation for building multi-node queries in tests.
-/// </summary>
 public class DummyMariaDbQuery : IAstQuery
 {
     public string? Tag => null;

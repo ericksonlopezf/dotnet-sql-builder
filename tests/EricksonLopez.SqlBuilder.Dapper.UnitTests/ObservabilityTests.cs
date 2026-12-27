@@ -47,7 +47,7 @@ public class ObservabilityTests : IDisposable
             _activities.Clear();
             using var connection = new SqliteConnection("Data Source=:memory:");
             connection.Open();
-            
+
             using (var cmd = connection.CreateCommand())
             {
                 cmd.CommandText = "CREATE TABLE test (id INTEGER, name TEXT)";
@@ -78,7 +78,7 @@ public class ObservabilityTests : IDisposable
         _activities.Clear();
         using var connection = new SqliteConnection("Data Source=:memory:");
         connection.Open();
-        
+
         using (var cmd = connection.CreateCommand())
         {
             cmd.CommandText = "CREATE TABLE test (id INTEGER, name TEXT)";
@@ -104,7 +104,7 @@ public class ObservabilityTests : IDisposable
             _activities.Clear();
             using var connection = new SqliteConnection("Data Source=:memory:");
             connection.Open();
-            
+
             using (var cmd = connection.CreateCommand())
             {
                 cmd.CommandText = "CREATE TABLE test (id INTEGER, name TEXT)";
@@ -135,7 +135,7 @@ public class ObservabilityTests : IDisposable
         _activities.Clear();
         using var connection = new SqliteConnection("Data Source=:memory:");
         connection.Open();
-        
+
         using (var cmd = connection.CreateCommand())
         {
             cmd.CommandText = "CREATE TABLE test (id INTEGER, name TEXT)";

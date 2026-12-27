@@ -78,8 +78,6 @@ internal sealed class EntityDataReader<T> : IDataReader where T : IStaticEntityM
         return T.IsNull(entity, _activeColumnIndices[i]);
     }
 
-    // ─── IDataReader contract (minimal implementation for SqlBulkCopy) ────────
-
     /// <inheritdoc />
     public int Depth => 0;
     /// <inheritdoc />
@@ -99,7 +97,7 @@ internal sealed class EntityDataReader<T> : IDataReader where T : IStaticEntityM
     /// <inheritdoc />
     public string GetDataTypeName(int i) => throw new NotSupportedException();
     /// <inheritdoc />
-    [System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage("Trimming", "IL2093", Justification = "IDataRecord.GetFieldType is stubbed and returns object.")]
+    [return: System.Diagnostics.CodeAnalysis.DynamicallyAccessedMembers(System.Diagnostics.CodeAnalysis.DynamicallyAccessedMemberTypes.PublicProperties | System.Diagnostics.CodeAnalysis.DynamicallyAccessedMemberTypes.PublicFields)]
     public Type GetFieldType(int i) => typeof(object);
     /// <inheritdoc />
     public bool GetBoolean(int i) => (bool)GetValue(i);

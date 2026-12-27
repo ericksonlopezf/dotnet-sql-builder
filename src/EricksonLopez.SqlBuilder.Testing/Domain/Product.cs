@@ -32,10 +32,10 @@ public partial class Product
     public decimal CostPrice { get; set; }
 
     /// <summary>Gets or sets the currently available inventory quantity in stock.</summary>
-    public int Stock { get; set; } = 0;
+    public int Stock { get; set; }
 
     /// <summary>Gets or sets the minimum inventory reorder threshold quantity.</summary>
-    public int MinStock { get; set; } = 0;
+    public int MinStock { get; set; }
 
     /// <summary>Gets or sets a value indicating whether the product is active for sales.</summary>
     public bool IsActive { get; set; } = true;

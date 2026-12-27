@@ -17,7 +17,7 @@ namespace EricksonLopez.SqlBuilder.UnitTests;
 public class CompilerAndVisitorCoverageTests
 {
     [Fact]
-    public void BaseCompiler_DefaultCapabilitiesAndRendererDelegation()
+    public void BaseCompiler_DefaultCapabilities_DelegatesToRenderer()
     {
         var compiler = new TestDefaultCompiler();
         compiler.SupportsCapability(ProviderCapability.WindowFunctions).Should().BeFalse();
@@ -34,7 +34,7 @@ public class CompilerAndVisitorCoverageTests
     }
 
     [Fact]
-    public void BaseCompiler_MultipleGroupByAndOrderBysWithForeignNodes()
+    public void BaseCompiler_MultipleGroupByAndOrderBysWithForeignNodes_CompilesCorrectly()
     {
         var compiler = new TestDefaultCompiler();
         Expression<Func<UserEntity, int>> idExpr = u => u.Id;
@@ -198,7 +198,7 @@ public class CompilerAndVisitorCoverageTests
     }
 
     [Fact]
-    public void SqlCompilerBase_DeleteAndUpdatingReturningWithoutTrailingSpace()
+    public void SqlCompilerBase_DeleteAndUpdateReturning_FormatsWithoutTrailingSpace()
     {
         var compiler = new TestDefaultCompiler();
 
@@ -275,7 +275,7 @@ public class CompilerAndVisitorCoverageTests
     }
 
     [Fact]
-    public void SqlExpressionVisitor_InternalReflectiveEdgeCases()
+    public void SqlExpressionVisitor_ReflectiveEdgeCases_EvaluatesCorrectly()
     {
         // HandleOuter fallback returning false when lambda is null or body is not a member
         var handleOuter = typeof(SqlExpressionVisitor).GetMethod("HandleOuter", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
@@ -325,7 +325,7 @@ public class CompilerAndVisitorCoverageTests
     }
 
     [Fact]
-    public void SqlCompilerVisitor_ExhaustiveMutantKillers()
+    public void SqlCompilerVisitor_BoundaryCases_KillsAllMutants()
     {
         var compiler = new TestDefaultCompiler();
 
@@ -339,11 +339,11 @@ public class CompilerAndVisitorCoverageTests
         resNotExists.Sql.Should().Contain("NOT EXISTS (SELECT * FROM [users] WHERE (id = @p0))");
 
         // 2. OrderByNode - NullsFirst and NullsLast
-        var qNullsFirst = Sql.From<UserEntity>().OrderBy(u => u.Age, NullsPosition.First);
+        var qNullsFirst = Sql.From<UserEntity>().OrderBy(u => u.Age!, NullsPosition.First);
         var resNullsFirst = compiler.Compile(qNullsFirst);
         resNullsFirst.Sql.Should().Contain("ORDER BY [age] NULLS FIRST");
 
-        var qNullsLast = Sql.From<UserEntity>().OrderBy(u => u.Age, NullsPosition.Last);
+        var qNullsLast = Sql.From<UserEntity>().OrderBy(u => u.Age!, NullsPosition.Last);
         var resNullsLast = compiler.Compile(qNullsLast);
         resNullsLast.Sql.Should().Contain("ORDER BY [age] NULLS LAST");
 
@@ -470,7 +470,7 @@ public class CompilerAndVisitorCoverageTests
         };
         var qCursor3 = Sql.From<UserEntity>().AddNode(new CompositeCursorNode(cursor3Keys, true));
         var resCursor3 = compiler.Compile(qCursor3);
-        resCursor3.Sql.Should().Contain("([tenant_id] > @p0 OR ([tenant_id] = @p0 AND [created_at] > @p1 OR ([created_at] = @p1 AND [id] < @p2)))");
+        resCursor3.Sql.Should().Contain("([tenant_id] > @p0 OR ([tenant_id] = @p0 AND ([created_at] > @p1 OR ([created_at] = @p1 AND [id] < @p2))))");
 
         // 17. OnConflictNode with both UpdateAction and UpdateExpression
         var conflictBoth = new OnConflictNode(
@@ -497,7 +497,7 @@ public class CompilerAndVisitorCoverageTests
         var qGroupNullSets = Sql.From<UserEntity>().AddNode(groupNullSets);
         compiler.Compile(qGroupNullSets).Sql.Should().Contain("GROUPING SETS ()");
 
-        var groupNullCols = new GroupByNode(null, GroupByType.Standard);
+        var groupNullCols = new GroupByNode(null!, GroupByType.Standard);
         var qGroupNullCols = Sql.From<UserEntity>().AddNode(groupNullCols);
         compiler.Compile(qGroupNullCols).Sql.Should().Be("SELECT * FROM [users] GROUP BY");
 
@@ -527,7 +527,7 @@ public class CompilerAndVisitorCoverageTests
 
 
     [Fact]
-    public void SqlCompilerBase_ExhaustiveMutantKillers()
+    public void SqlCompilerBase_BoundaryCases_KillsAllMutants()
     {
         var compiler = new TestDefaultCompiler();
 

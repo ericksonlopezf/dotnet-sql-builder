@@ -1,6 +1,6 @@
 # Architecture Decision Records — Index
 
-> This directory contains all **48 accepted + 2 proposed + 1 rejected** Architecture Decision Records (ADRs) for EricksonLopez.SqlBuilder.
+> This directory contains all Architecture Decision Records (ADRs) for EricksonLopez.SqlBuilder.
 > ADRs document **why** decisions were made, including decisions to **NOT** implement certain features.
 > Every significant architectural decision requires an ADR before implementation begins.
 
@@ -8,9 +8,7 @@
 
 | Icon | Meaning |
 |------|---------|
-| ✅ Accepted | Decision is in effect; implementation complete or ongoing |
-| 📋 Proposed | Decision drafted; pending final review or implementation |
-| ⏸️ Deferred | Valid decision but implementation postponed to a future version |
+| ✅ Accepted | Decision is in effect; implementation complete or active governance invariant |
 | ❌ Rejected | Evaluated and intentionally discarded |
 | 🔄 Superseded | Replaced by a newer ADR |
 
@@ -50,9 +48,9 @@
 |-----|-------|--------|---------|
 | [ADR-002](./adr-002-dapper-integration-optional.md) | Dapper integration is optional | ✅ Accepted | v1.0 |
 | [ADR-003](./adr-003-polly-not-core-dependency.md) | Polly is never a Core dependency | ✅ Accepted | v1.0 |
-| [ADR-004](./adr-004-unitofwork-outside-core.md) | UnitOfWork outside Core (separate package) | ⏳ Deferred | v1.2+ |
-| [ADR-005](./adr-005-multi-mapping-beyond-7-entities.md) | Multi-mapping >7 entities via fluent builder | ⏳ Deferred | v1.2+ |
-| [ADR-015](./adr-015-resilience-integration-architecture.md) | Resilience integration architecture | ⏳ Deferred | v1.2+ |
+| [ADR-004](./adr-004-unitofwork-outside-core.md) | UnitOfWork outside Core (separate package; see `EricksonLopez.Transaction`) | ✅ Accepted | v1.0 |
+| [ADR-005](./adr-005-multi-mapping-beyond-7-entities.md) | Multi-mapping (2–7 entities + `MultiMapDescriptorGenerator`) | ✅ Accepted | v1.0 |
+| [ADR-015](./adr-015-resilience-integration-architecture.md) | Resilience integration architecture (external Polly v8 / `EricksonLopez.Transaction.Resilience`) | ✅ Accepted | v1.0 |
 | [ADR-016](./adr-016-transaction-retry-semantics.md) | Transaction + retry semantic correctness | ✅ Accepted | v1.0 |
 | [ADR-052](./adr-052-testing-package-mutation-boundary.md) | Testing package mutation boundary and test harness architecture | ✅ Accepted | v1.0 / v2.0 |
 
@@ -68,8 +66,8 @@
 | [ADR-020](./adr-020-recursive-cte-support.md) | Recursive CTE support | ✅ Accepted | v1.0 |
 | [ADR-021](./adr-021-returning-output-clause-design.md) | RETURNING / OUTPUT clause design | ✅ Accepted | v1.0 |
 | [ADR-022](./adr-022-concurrency-token-update.md) | Concurrency token in UPDATE (optimistic locking) | ✅ Accepted | v1.0 |
-| [ADR-018](./adr-018-window-function-expression-support.md) | Window function typed expressions (FILTER deferred) | ✅ Accepted | v1.0 |
-| [ADR-019](./adr-019-cross-apply-lateral-join-deferred.md) | CROSS APPLY / LATERAL JOIN (typed outer-ref deferred) | ✅ Accepted | v1.0 |
+| [ADR-018](./adr-018-window-function-expression-support.md) | Window function typed expressions (extended by ADR-035) | ✅ Accepted | v1.0 |
+| [ADR-019](./adr-019-cross-apply-lateral-join-deferred.md) | CROSS APPLY / LATERAL JOIN (extended by ADR-036) | ✅ Accepted | v1.0 |
 | [ADR-031](./adr-031-set-operations-all-modifiers.md) | Set operations ALL modifiers (INTERSECT ALL, EXCEPT ALL) | ✅ Accepted | v1.3 |
 | [ADR-032](./adr-032-null-safe-equality-predicates.md) | Null-safe equality predicates (IS DISTINCT FROM) | ✅ Accepted | v1.3 |
 | [ADR-033](./adr-033-projection-sentinels-nullif-coalesce.md) | Projection sentinels (NULLIF and multi-arg COALESCE) | ✅ Accepted | v1.3 |
@@ -140,8 +138,8 @@
 
 ---
 
-## Proposed ADRs (Pending Implementation)
+## Governance & Lifecycle ADRs
 
 | ADR | Title | Status | Version |
 |-----|-------|--------|---------|
-| [ADR-048](./adr-048-api-deprecation-removal-policy.md) | API Deprecation vs Removal lifecycle policy | 📋 Proposed | — |
+| [ADR-048](./adr-048-api-deprecation-removal-policy.md) | API Deprecation vs Removal lifecycle policy | ✅ Accepted | v2.0 |

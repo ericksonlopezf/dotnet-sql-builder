@@ -14,8 +14,8 @@ public class DiffUpdateExtensionsTests
     public class DiffEntity : ISqlEntity
     {
         public int Id { get; set; }
-        public string Name { get; set; }
-        
+        public string Name { get; set; } = string.Empty;
+
         public string GetTableName() => "DiffEntity";
         public string[] GetColumnNames() => new[] { "Id", "Name" };
         public object?[] GetValues() => new object?[] { Id, Name };
@@ -39,7 +39,7 @@ public class DiffUpdateExtensionsTests
         var query = (UpdateQuery<DiffEntity>)Sql.Update<DiffEntity>();
 
         var result = query.ApplyDiff(orig, curr);
-        
+
         var buildResult = ((ISqlQuery)result).Build(new EricksonLopez.SqlBuilder.PostgreSql.PostgreSqlCompiler());
         buildResult.Sql.Should().Contain("SET \"Name\" = @p0");
         buildResult.Parameters["p0"].Should().Be("New");

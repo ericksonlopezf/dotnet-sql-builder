@@ -9,9 +9,6 @@ using EricksonLopez.SqlBuilder.SqlServer;
 
 namespace EricksonLopez.SqlBuilder.Benchmarks;
 
-/// <summary>
-/// Benchmarks for NativeAOT paths (zero-reflection compilation, source-generated metadata, parameter resolution).
-/// </summary>
 [MemoryDiagnoser]
 [BenchmarkCategory("AotExecution")]
 public class AotExecutionBenchmarks
@@ -26,18 +23,12 @@ public class AotExecutionBenchmarks
         IsActive = true
     };
 
-    /// <summary>
-    /// Baseline: Raw string SQL construction without builder.
-    /// </summary>
     [Benchmark(Baseline = true)]
     public string Baseline_RawString()
     {
         return "SELECT * FROM [Customer] WHERE [Id] = @p0 AND [IsActive] = @p1";
     }
 
-    /// <summary>
-    /// Measures AST creation and compilation in zero-reflection NativeAOT pipeline.
-    /// </summary>
     [Benchmark]
     public string SqlBuilder_AotSelect_Compile()
     {
@@ -46,9 +37,6 @@ public class AotExecutionBenchmarks
         return query.Build(Compiler).Sql;
     }
 
-    /// <summary>
-    /// Measures Source Generator [SqlEntity] zero-reflection metadata retrieval.
-    /// </summary>
     [Benchmark]
     public string[] SourceGen_GetColumnNames()
     {
@@ -59,9 +47,6 @@ public class AotExecutionBenchmarks
         return Array.Empty<string>();
     }
 
-    /// <summary>
-    /// Measures Source Generator [SqlEntity] zero-reflection values extraction.
-    /// </summary>
     [Benchmark]
     public object?[] SourceGen_GetValues()
     {
@@ -72,9 +57,6 @@ public class AotExecutionBenchmarks
         return Array.Empty<object?>();
     }
 
-    /// <summary>
-    /// Measures RawQuery compilation with FormattableString interpolation in NativeAOT mode.
-    /// </summary>
     [Benchmark]
     public SqlResult RawQuery_FormattableString_Compile()
     {
@@ -84,24 +66,40 @@ public class AotExecutionBenchmarks
         return query.Build(Compiler);
     }
 
-    /// <summary>
-    /// PERF-001: Measures AOT INSERT statement rendering with stackalloc column bitmask.
-    /// </summary>
     [Benchmark]
-    public SqlResult AotPath_RenderInsert_Stackalloc()
+    public SqlResult AotPath_RenderInsert()
     {
         var insert = Sql.Insert(SampleCustomer);
         return insert.Build(Compiler);
     }
 
-    /// <summary>
-    /// PERF-001: Measures AOT UPDATE statement rendering with stackalloc column bitmask.
-    /// </summary>
     [Benchmark]
-    public SqlResult AotPath_RenderUpdate_Stackalloc()
+    public SqlResult AotPath_RenderUpdate()
     {
         var update = Sql.Update(SampleCustomer).Where(c => c.Id == 42);
         return update.Build(Compiler);
+    }
+
+    private readonly System.Text.StringBuilder _preallocatedSb = new(64);
+
+    [Benchmark]
+    public int ZeroAlloc_ColumnSelection_Stackalloc()
+    {
+        Span<bool> mask = stackalloc bool[5];
+        EricksonLopez.SqlBuilder.ColumnSelection.ColumnSelectionEngine<Customer>.SelectColumns(
+            SampleCustomer,
+            EricksonLopez.SqlBuilder.Abstractions.Metadata.SqlOperation.Insert,
+            ReadOnlySpan<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<Customer>>.Empty,
+            mask);
+        return (mask[0] ? 1 : 0) + (mask[1] ? 1 : 0) + (mask[2] ? 1 : 0);
+    }
+
+    [Benchmark]
+    public int ZeroAlloc_EscapeIdentifier_Span()
+    {
+        _preallocatedSb.Clear();
+        Compiler.EscapeIdentifier(_preallocatedSb, "customer_email".AsSpan());
+        return _preallocatedSb.Length;
     }
 }
 

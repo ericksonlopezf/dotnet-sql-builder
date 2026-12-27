@@ -21,7 +21,7 @@ public class SqlVisitorBaseTests
 
         // Calling all virtual methods with null to ensure they just do nothing as per base implementation.
         // We can pass null because the base methods don't use the argument.
-        
+
         Action act = () =>
         {
             visitor.Visit((CteNode)null!);
@@ -63,7 +63,7 @@ public class SqlVisitorBaseTests
             visitor.Visit((CaseNode)null!);
             visitor.Visit((InsertSelectNode)null!);
             visitor.Visit((CompositeCursorNode)null!);
-            
+
         };
 
         act.Should().NotThrow();
@@ -73,7 +73,7 @@ public class SqlVisitorBaseTests
     public void VisitExtension_Should_Throw_NotSupportedException()
     {
         var visitor = new TestSqlVisitor();
-        
+
         Action act = () => visitor.VisitExtension(null!);
 
         act.Should().Throw<NotSupportedException>();

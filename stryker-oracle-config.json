@@ -1,18 +1,15 @@
 {
   "stryker-config": {
-    "project": "src/EricksonLopez.SqlBuilder.Oracle/EricksonLopez.SqlBuilder.Oracle.csproj",
+    "project": "EricksonLopez.SqlBuilder.Oracle.csproj",
     "test-projects": [
-      "tests/EricksonLopez.SqlBuilder.Oracle.UnitTests/EricksonLopez.SqlBuilder.Oracle.UnitTests.csproj"
+      "EricksonLopez.SqlBuilder.Oracle.UnitTests.csproj"
     ],
-    "coverage-analysis": "perTest",
-    "concurrency": 2,
     "mutate": [
-      "src/EricksonLopez.SqlBuilder.Oracle/**/*.cs",
-      "!src/EricksonLopez.SqlBuilder.Oracle/bin/**",
-      "!src/EricksonLopez.SqlBuilder.Oracle/obj/**",
-      "!src/EricksonLopez.SqlBuilder.Oracle/**/*.g.cs",
-      "!src/EricksonLopez.SqlBuilder.Oracle/**/*.AssemblyInfo.cs",
-      "!src/EricksonLopez.SqlBuilder.Oracle/**/*Diagnostics.cs"
+      "**/*.cs",
+      "!bin/**",
+      "!obj/**",
+      "!**/*.g.cs",
+      "!**/*.AssemblyInfo.cs"
     ],
     "thresholds": {
       "high": 100,
@@ -26,16 +23,9 @@
       "progress"
     ],
     "ignore-methods": [
-      "*ConfigureAwait",
-      "*Dispose",
-      "*LogWarning",
-      "*LogError",
-      "*LogInformation",
-      "*LogDebug",
-      "*SetTag",
-      "*SetError",
-      "*AddParameter",
-      "*StartActivity"
-    ]
+      "ConfigureAwait",
+      "Dispose"
+    ],
+    "concurrency": 2
   }
 }

@@ -13,12 +13,12 @@ namespace EricksonLopez.SqlBuilder.UnitTests;
 
 public class SqlCompilerBaseCoverageTests
 {
-    
+
     [Fact]
     public void Escape_And_EscapeIdentifier_AreTested()
     {
         var compiler = new TestCompiler();
-        
+
         Assert.Equal("*", compiler.Escape("*"));
         Assert.Equal("", compiler.Escape(""));
         Assert.Equal("\"foo\"", compiler.Escape("foo"));
@@ -30,35 +30,35 @@ public class SqlCompilerBaseCoverageTests
         var compiler = new TestCompiler();
         var entities = new List<TestEntity> { new TestEntity() };
         var rules = new List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<TestEntity>>();
-        
+
         var insertResult = compiler.RenderBulkInsert(entities, rules, 100);
         Assert.NotNull(insertResult);
-        
+
         var updateResult = compiler.RenderBulkUpdate(entities, rules, 100);
         Assert.NotNull(updateResult);
-        
+
         var mergeResult = compiler.RenderBulkMerge(entities, rules, 100);
         Assert.NotNull(mergeResult);
-        
+
         var upsertResult = compiler.RenderBulkUpsert(entities, rules, 100);
         Assert.NotNull(upsertResult);
-        
+
         var insertIgnoreResult = compiler.RenderBulkInsertIgnore(entities, rules, 100);
         Assert.NotNull(insertIgnoreResult);
     }
     [Fact]
-    public void CompileCompositeCursors_MultipleAndHasExistingWhere()
+    public void CompileCompositeCursors_MultipleWithExistingWhere_CompilesParenthesizedPredicates()
     {
         var compiler = new TestCompiler();
         var context = new CompilationContext(new ParameterManager());
         var visitor = compiler.CreateVisitor(context);
-        
+
         var cursors = new List<EricksonLopez.SqlBuilder.Abstractions.Nodes.CompositeCursorNode>
         {
             new EricksonLopez.SqlBuilder.Abstractions.Nodes.CompositeCursorNode(new[] { new CursorKey("A", 1) }),
             new EricksonLopez.SqlBuilder.Abstractions.Nodes.CompositeCursorNode(new[] { new CursorKey("B", 2) })
         };
-        
+
         compiler.CompileCompositeCursors(cursors, visitor, context, true);
         var sql = context.Sql.ToString();
         Assert.DoesNotContain("WHERE", sql);
@@ -70,7 +70,7 @@ public class SqlCompilerBaseCoverageTests
         var compiler = new TestCompiler();
         var context = new CompilationContext(new ParameterManager());
         var visitor = compiler.CreateVisitor(context);
-        
+
         var nodes = new List<ISqlNode>
         {
             new RawWhereNode("A", null, false), // WHERE
@@ -79,7 +79,7 @@ public class SqlCompilerBaseCoverageTests
             new EricksonLopez.SqlBuilder.Abstractions.Nodes.ExistsWhereNode(new DummyQuery(), true, false), // OR
             new RawWhereNode("C", null, false) // AND
         };
-        
+
         compiler.CompileWheres(nodes, visitor, context);
         var sql = context.Sql.ToString();
         Assert.Contains("WHERE ", sql);
@@ -99,12 +99,12 @@ public class SqlCompilerBaseCoverageTests
         var compiler = new TestCompiler();
         var context = new CompilationContext(new ParameterManager());
         var visitor = compiler.CreateVisitor(context);
-        
+
         var nodes = new List<ISqlNode>
         {
             new SelectNode(new[] { "A" }, false)
         };
-        
+
         compiler.CompileSelect(nodes, visitor, context);
         Assert.Equal("SELECT \"A\" ", context.Sql.ToString());
     }
@@ -114,7 +114,7 @@ public class SqlCompilerBaseCoverageTests
         public TestShortSelectVisitor(ISqlCompiler compiler, CompilationContext context) : base(compiler, context) { }
         public override void Visit(SelectNode node)
         {
-            Context.Sql.Append("A");
+            Context.Sql.Append('A');
         }
     }
 
@@ -129,12 +129,12 @@ public class SqlCompilerBaseCoverageTests
         var compiler = new TestShortSelectCompiler();
         var context = new CompilationContext(new ParameterManager());
         var visitor = compiler.CreateVisitor(context);
-        
+
         var nodes = new List<ISqlNode>
         {
             new SelectNode(new[] { "X" }, false)
         };
-        
+
         compiler.CompileSelect(nodes, visitor, context);
         Assert.Equal("A ", context.Sql.ToString());
     }
@@ -145,32 +145,32 @@ public class SqlCompilerBaseCoverageTests
         var compiler = new TestCompiler();
         var context = new CompilationContext(new ParameterManager());
         var visitor = compiler.CreateVisitor(context);
-        
+
         var nodes = new List<ISqlNode>
         {
             new DeleteNode("Users"),
             new EricksonLopez.SqlBuilder.Abstractions.Nodes.ReturningNode(new[] { "Id" })
         };
-        
+
         context.Sql.Append("SOMETHING");
-        
+
         compiler.CompileDelete(nodes, visitor, context);
         Assert.Contains("Users\" RETURNING", context.Sql.ToString());
     }
 
     [Fact]
-    public void CompileDelete_ExtensionNodes()
+    public void CompileDelete_WithExtensionNodes_CompilesCorrectly()
     {
         var compiler = new TestCompiler();
         var context = new CompilationContext(new ParameterManager());
         var visitor = compiler.CreateVisitor(context);
-        
+
         var nodes = new List<ISqlNode>
         {
             new DeleteNode("Users"),
             new DummyExtensionNode()
         };
-        
+
         Assert.Throws<NotSupportedException>(() => compiler.CompileDelete(nodes, visitor, context));
     }
     [Fact]
@@ -179,13 +179,13 @@ public class SqlCompilerBaseCoverageTests
         var compiler = new TestCompiler();
         var context = new CompilationContext(new ParameterManager());
         var visitor = compiler.CreateVisitor(context);
-        
+
         var nodes = new List<ISqlNode>
         {
             new CteNode("CteAlias", new DummyQuery(), true),
             new SelectNode(new[] { "A" }, false)
         };
-        
+
         compiler.CompileSelect(nodes, visitor, context);
         Assert.Contains("WITH RECURSIVE ", context.Sql.ToString());
     }
@@ -196,14 +196,14 @@ public class SqlCompilerBaseCoverageTests
         var compiler = new TestCompiler();
         var context = new CompilationContext(new ParameterManager());
         var visitor = compiler.CreateVisitor(context);
-        
+
         var nodes = new List<ISqlNode>
         {
             new CteNode("CteAlias", new DummyQuery(), false),
             new SelectNode(new[] { "A" }, false),
             new WindowPageNode(1, 10, "Id", false)
         };
-        
+
         compiler.CompileSelect(nodes, visitor, context);
         var sql = context.Sql.ToString();
         Assert.Contains("WITH ", sql);
@@ -221,21 +221,21 @@ public class SqlCompilerBaseCoverageTests
         var existingParams = new ParameterManager();
         existingParams.Add("test");
         var query = new DummyQuery();
-        
+
         var result = compiler.Compile(query, existingParams);
-        
+
         Assert.Empty(result.Parameters);
     }
-    
+
     [Fact]
     public void Compile_RawQuery_AppendsRawSql()
     {
         var compiler = new TestCompiler();
         var dict = new Dictionary<string, object?> { { "@p0", 123 } };
         var query = new EricksonLopez.SqlBuilder.RawQuery("SELECT 1", dict);
-        
+
         var result = compiler.Compile(query);
-        
+
         Assert.Equal("SELECT 1", result.Sql);
         Assert.Contains("p0", result.Parameters.Keys);
     }
@@ -245,14 +245,14 @@ public class SqlCompilerBaseCoverageTests
         var compiler = new TestCompiler();
         var context = new CompilationContext(new ParameterManager());
         var visitor = compiler.CreateVisitor(context);
-        
+
         var nodes = new List<ISqlNode>
         {
             new EricksonLopez.SqlBuilder.Abstractions.Nodes.ReturningNode(new[] { "Id" })
         };
-        
+
         context.Sql.Append("SOMETHING");
-        
+
         compiler.CompileInsert(nodes, visitor, context);
         Assert.Contains("SOMETHING ", context.Sql.ToString());
     }
@@ -262,12 +262,12 @@ public class SqlCompilerBaseCoverageTests
         var compiler = new TestCompiler();
         var context = new CompilationContext(new ParameterManager());
         var visitor = compiler.CreateVisitor(context);
-        
+
         var nodes = new List<ISqlNode>
         {
             new EricksonLopez.SqlBuilder.Abstractions.Nodes.InsertSelectNode("Users", new[] { "Id" }, new DummyQuery())
         };
-        
+
         compiler.CompileInsert(nodes, visitor, context);
         Assert.Contains("INSERT INTO \"Users\" (\"Id\")", context.Sql.ToString());
     }
@@ -283,32 +283,32 @@ public class SqlCompilerBaseCoverageTests
         var compiler = new TestCompiler();
         var context = new CompilationContext(new ParameterManager());
         var visitor = compiler.CreateVisitor(context);
-        
+
         var nodes = new List<ISqlNode>
         {
             new UpdateNode("Users"),
             new ConcurrencyTokenNode("Version", ExpectedValue: 1, NewValue: 2, AutoIncrement: false)
         };
-        
+
         compiler.CompileUpdate(nodes, visitor, context);
         Assert.Contains("SET \"Version\" = @p0", context.Sql.ToString());
         Assert.Contains("WHERE \"Version\" = @p1", context.Sql.ToString());
     }
     [Fact]
-    public void CompileSelect_WithWindowPageNode()
+    public void CompileSelect_WithWindowPageNode_CompilesCorrectly()
     {
         var compiler = new TestCompiler();
         var context = new CompilationContext(new ParameterManager());
         var visitor = compiler.CreateVisitor(context);
-        
+
         var nodes = new List<ISqlNode>
         {
             new SelectNode(new[] { "Id", "Name" }, false),
             new WindowPageNode(1, 10, "Id", false)
         };
-        
+
         compiler.CompileSelect(nodes, visitor, context);
-        
+
         var sql = context.Sql.ToString();
         Assert.Contains("SELECT ", sql);
         Assert.Contains("ROW_NUMBER() OVER(ORDER BY \"Id\" ASC) AS __row_num", sql);
@@ -318,7 +318,7 @@ public class SqlCompilerBaseCoverageTests
         public bool ReturnTrueForCompileBeforeSelect { get; set; }
 
         protected override ISqlRenderer AotRenderer => new MockSqlRenderer();
-        
+
         public override string EscapeIdentifier(string identifier) => $"\"{identifier}\"";
 
         internal override bool CompileBeforeSelect(SqlNodePartition partition, ISqlVisitor visitor, CompilationContext context)
@@ -329,10 +329,10 @@ public class SqlCompilerBaseCoverageTests
 
         public new void CompileSelect(IReadOnlyList<ISqlNode> nodes, ISqlVisitor visitor, CompilationContext context)
             => base.CompileSelect(nodes, visitor, context);
-        
+
         public new void CompileUpdate(IReadOnlyList<ISqlNode> nodes, ISqlVisitor visitor, CompilationContext context)
             => base.CompileUpdate(nodes, visitor, context);
-            
+
         public new void CompileCompositeCursors(IReadOnlyList<CompositeCursorNode> cursors, ISqlVisitor visitor, CompilationContext context, bool hasExistingWhere)
             => base.CompileCompositeCursors(cursors, visitor, context, hasExistingWhere);
     }
@@ -343,99 +343,99 @@ public class SqlCompilerBaseCoverageTests
         var compiler = new TestCompiler { ReturnTrueForCompileBeforeSelect = true };
         var context = new CompilationContext(new ParameterManager());
         var visitor = compiler.CreateVisitor(context);
-        
+
         compiler.CompileSelect(new List<ISqlNode> { new SelectNode(new[] { "A" }, false) }, visitor, context);
-        
+
         Assert.Equal("", context.Sql.ToString());
     }
-    
+
     [Fact]
     public void CompileUpdate_ConcurrencyTokens_AutoIncrement()
     {
         var compiler = new TestCompiler();
         var context = new CompilationContext(new ParameterManager());
         var visitor = compiler.CreateVisitor(context);
-        
+
         var nodes = new List<ISqlNode>
         {
             new UpdateNode("Users"),
             new ConcurrencyTokenNode("Version", ExpectedValue: 1, AutoIncrement: true)
         };
-        
+
         compiler.CompileUpdate(nodes, visitor, context);
         Assert.Contains("SET \"Version\" = \"Version\" + 1", context.Sql.ToString());
         Assert.Contains("WHERE \"Version\" = @p0", context.Sql.ToString());
     }
-    
+
     [Fact]
     public void CompileUpdate_ConcurrencyTokens_WithExistingWhere()
     {
         var compiler = new TestCompiler();
         var context = new CompilationContext(new ParameterManager());
         var visitor = compiler.CreateVisitor(context);
-        
+
         var nodes = new List<ISqlNode>
         {
             new UpdateNode("Users"),
             new RawWhereNode("Id = 1", IsOr: false),
             new ConcurrencyTokenNode("Version", ExpectedValue: 1, AutoIncrement: true)
         };
-        
+
         compiler.CompileUpdate(nodes, visitor, context);
         var sql = context.Sql.ToString();
         Assert.Contains("SET \"Version\" = \"Version\" + 1", sql);
         Assert.Contains("AND \"Version\" = @p0", sql);
     }
-    
+
     [Fact]
-    public void CompileCompositeCursors_NoExistingWhere()
+    public void CompileCompositeCursors_WithoutExistingWhere_CompilesWhereClause()
     {
         var compiler = new TestCompiler();
         var context = new CompilationContext(new ParameterManager());
         var visitor = compiler.CreateVisitor(context);
-        
+
         var cursors = new List<CompositeCursorNode>
         {
             new CompositeCursorNode(new[] { new CursorKey("A", 1, false) }, false)
         };
-        
+
         compiler.CompileCompositeCursors(cursors, visitor, context, false);
         var sql = context.Sql.ToString();
         Assert.Contains("WHERE ", sql);
         Assert.EndsWith(" ", sql);
     }
-    
+
     [Fact]
-    public void CompileCompositeCursors_ExistingWhere()
+    public void CompileCompositeCursors_WithExistingWhere_AppendsAndClause()
     {
         var compiler = new TestCompiler();
         var context = new CompilationContext(new ParameterManager());
         var visitor = compiler.CreateVisitor(context);
-        
+
         var cursors = new List<CompositeCursorNode>
         {
             new CompositeCursorNode(new[] { new CursorKey("A", 1, false) }, false)
         };
-        
+
         compiler.CompileCompositeCursors(cursors, visitor, context, true);
         var sql = context.Sql.ToString();
         Assert.Contains("AND ", sql);
         Assert.EndsWith(" ", sql);
     }
-    
+
     [Fact]
-    public void CompileCompositeCursors_MultipleCursors()
+    public void CompileCompositeCursors_MultipleCursors_CompilesAndPredicates()
     {
         var compiler = new TestCompiler();
         var context = new CompilationContext(new ParameterManager());
         var visitor = compiler.CreateVisitor(context);
-        
+
         var cursors = new List<CompositeCursorNode>
         {
             new CompositeCursorNode(new[] { new CursorKey("A", 1, false) }, false),
             new CompositeCursorNode(new[] { new CursorKey("B", 2, false) }, false)
         };
-        
+
         compiler.CompileCompositeCursors(cursors, visitor, context, false);
         var sql = context.Sql.ToString();
         Assert.Contains("WHERE ", sql);

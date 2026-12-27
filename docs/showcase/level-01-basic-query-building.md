@@ -1,56 +1,49 @@
-# Level 01: Basic Query Building & Dialect Compilation
+# Level 01: Quick Start & Minimal Setup
 
-## 1. Declarative Strongly-Typed Query Construction
-`EricksonLopez.SqlBuilder` provides a fluent, immutable query builder to construct SQL AST statements with compile-time safety and automatic parameterized bindings.
+## 1. Purpose
+Demonstrates the minimum viable setup to register a dialect compiler (`SqliteCompiler`) with `DapperExtensions`, perform a full CRUD round-trip (`Insert`, `From`, `Update`, `Delete`) against an in-memory SQLite database, and use the connection-bound `ConnectionSqlExtensions.Sql()` fluent context (`SqlBuilderConnectionContext` and `BoundSelectQuery<T>`).
+
+---
+
+## 2. Minimal Entity & Execution Example
 
 ```csharp
-using System;
+using System.Linq;
 using EricksonLopez.SqlBuilder;
-using EricksonLopez.SqlBuilder.PostgreSql;
+using EricksonLopez.SqlBuilder.Annotations;
+using EricksonLopez.SqlBuilder.Dapper;
+using EricksonLopez.SqlBuilder.Sqlite;
+using Microsoft.Data.Sqlite;
 
-public class User
+DapperExtensions.RegisterCompiler<SqliteConnection>(() => new SqliteCompiler());
+
+await using var connection = new SqliteConnection("Data Source=:memory:");
+await connection.OpenAsync();
+
+var newId = (await connection.QueryAsync<int>(
+    Sql.Insert(new QuickStartUser { Name = "John Doe", Email = "john@example.com" })
+        .Returning(u => u.Id))).Single();
+
+var bound = connection.Sql()
+    .Select<QuickStartUser>()
+    .Where(u => u.Id == newId)
+    .OrderBy(u => u.Name);
+var result = await bound.ToResultAsync();
+
+[SqlEntity("users")]
+public partial class QuickStartUser
 {
+    [DatabaseGenerated]
     public int Id { get; set; }
+    [Indexed]
+    public string Name { get; set; } = string.Empty;
     public string Email { get; set; } = string.Empty;
-    public bool IsActive { get; set; }
-    public DateTime CreatedAt { get; set; }
 }
-
-// Construct strongly-typed immutable query AST
-var query = Sql.From<User>()
-    .Select("id", "email", "created_at")  // params string[] overload
-    .Where(u => u.IsActive && u.CreatedAt >= DateTime.UtcNow.AddDays(-30))
-    .OrderByDescending(u => u.CreatedAt)
-    .Limit(25);  // Limit() is the correct API; Take() does not exist
-
-var compiler = new PostgreSqlCompiler();
-SqlResult result = query.Build(compiler);
-
-Console.WriteLine(result.Sql);
-// SELECT "Id", "Email", "CreatedAt" FROM "Users" WHERE "IsActive" = @p0 AND "CreatedAt" >= @p1 ORDER BY "CreatedAt" DESC LIMIT 25
 ```
 
 ---
 
-## 2. Cross-Dialect Portability
-The exact same immutable AST representation compiles natively into target SQL dialects without altering query construction logic:
+## Reference
 
-```csharp
-using EricksonLopez.SqlBuilder.SqlServer;
-using EricksonLopez.SqlBuilder.Oracle;
-
-// Compile to SQL Server (uses bracket escaping and TOP / OFFSET-FETCH)
-var sqlServerCompiler = new SqlServerCompiler();
-SqlResult sqlServerResult = query.Build(sqlServerCompiler);
-Console.WriteLine(sqlServerResult.Sql);
-
-// Compile to Oracle (uses Oracle identifier quoting and FETCH FIRST 25 ROWS ONLY)
-var oracleCompiler = new OracleCompiler();
-SqlResult oracleResult = query.Build(oracleCompiler);
-Console.WriteLine(oracleResult.Sql);
-```
-
----
-
-## 3. Parameter Safety & Sanitization
-Parameters are automatically extracted and encapsulated into an immutable parameter dictionary (`IReadOnlyDictionary<string, object?>`), eliminating SQL injection risks and enabling deterministic execution plan caching across database query engines.
+**Source:** [`Levels/Level01_QuickStart.cs`](../../samples/EricksonLopez.SqlBuilder.Showcase/Levels/Level01_QuickStart.cs)
+**Verified:** Executes full `Insert -> Select -> BoundSelectQuery -> Update -> Delete` cycle in-memory.

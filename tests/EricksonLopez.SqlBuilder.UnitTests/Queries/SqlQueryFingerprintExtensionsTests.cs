@@ -1,9 +1,10 @@
 // Copyright © Erickson Lopez. MIT License.
-using EricksonLopez.SqlBuilder.Abstractions.Nodes;
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using EricksonLopez.SqlBuilder;
 using EricksonLopez.SqlBuilder.Abstractions;
+using EricksonLopez.SqlBuilder.Abstractions.Nodes;
 using Xunit;
 
 namespace EricksonLopez.SqlBuilder.UnitTests;
@@ -58,7 +59,7 @@ public class SqlQueryFingerprintExtensionsTests
 
         Assert.NotEqual(f1, f2);
     }
-    
+
     [Fact]
     public void GetFingerprint_SameExpressionDifferentConstants_ProducesSameFingerprint()
     {
@@ -70,17 +71,17 @@ public class SqlQueryFingerprintExtensionsTests
 
         Assert.Equal(f1, f2);
     }
-    
+
     private sealed class NonAstQueryA : ISqlQuery
     {
         public string? Tag => null;
-        public SqlResult Build(ISqlCompiler compiler) => new SqlResult("SELECT 1", null);
+        public SqlResult Build(ISqlCompiler compiler) => new SqlResult("SELECT 1", new Dictionary<string, object?>());
     }
 
     private sealed class NonAstQueryB : ISqlQuery
     {
         public string? Tag => null;
-        public SqlResult Build(ISqlCompiler compiler) => new SqlResult("SELECT 2", null);
+        public SqlResult Build(ISqlCompiler compiler) => new SqlResult("SELECT 2", new Dictionary<string, object?>());
     }
 
     [Fact]
@@ -94,6 +95,8 @@ public class SqlQueryFingerprintExtensionsTests
 
         using var expectedHasherA = new QueryFingerprinter();
         expectedHasherA.Contribute(typeof(NonAstQueryA));
+        expectedHasherA.Contribute(qA.Tag);
+        ((ISqlQuery)qA).ContributeToFingerprint(expectedHasherA);
         var expectedA = expectedHasherA.GetFingerprint();
 
         Assert.Equal(expectedA, fpA);
@@ -108,7 +111,10 @@ public class SqlQueryFingerprintExtensionsTests
 
         using var expectedHasher = new QueryFingerprinter();
         expectedHasher.Contribute(q.GetType());
-        foreach (var node in ((EricksonLopez.SqlBuilder.Abstractions.IAstQuery)q).Nodes)
+        expectedHasher.Contribute(q.Tag);
+        var nodes = ((EricksonLopez.SqlBuilder.Abstractions.IAstQuery)q).Nodes;
+        expectedHasher.Contribute(nodes.Count);
+        foreach (var node in nodes)
         {
             node.ContributeToFingerprint(expectedHasher);
         }

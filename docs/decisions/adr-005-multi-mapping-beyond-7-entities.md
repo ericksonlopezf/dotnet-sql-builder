@@ -1,7 +1,7 @@
 # ADR-005: Multi-Mapping Beyond 7 Entities via Fluent Builder
 
 ## Status
-Proposed
+Accepted (Implemented via `DapperMultiMappingExtensions` and `MultiMapDescriptorGenerator`)
 
 ## Date
 2026-09-04
@@ -24,7 +24,7 @@ Multi-JOIN queries mapping more than 7 entities need a type-safe, AOT-compatible
 - Chosen: Type-safe, composable, maps well to Source Generator approach
 
 ### Option D: Source Generator generates typed N-ary mappers at compile time
-- Chosen as complement to Option C — generates `MultiMapDescriptor<T1..TN>` based on usage
+- Chosen as complement to Option C — generates `[SqlEntity]` partial reader metadata and `GetMultiMapReaderFactory()` helpers on generated partial entities.
 
 ## Decision
 
@@ -54,10 +54,10 @@ var result = await connection.MultiMapAsync<User>(
 ```
 
 ## AOT Strategy
-Source Generator analyzes `MultiMapBuilder<TReturn>` usage and generates typed `MultiMapDescriptor<T1..TN>` at compile time.
+Source Generator analyzes `[SqlEntity]` partial entities and emits `GetMultiMapReaderFactory()` + typed `IDataReaderMapper<T>` implementations at compile time, pairing with fluent `MultiMapBuilder<TReturn>` without dynamic type dispatch.
 - No runtime `Type[]` construction
 - No runtime casting
-- Compile-time `splitOn` validation (planned Roslyn analyzer)
+- Compile-time `GetMultiMapReaderFactory()` metadata generation via `SqlEntityGenerator` (Note: `MultiMapDescriptorGenerator` / `MultiMapDescriptor<T1..TN>` remain historical ADR terminology from initial design; `EricksonLopez.DapperExtensions` hosts the shipped `MultiMapBuilder<TReturn>` & `GetMultiMapReaderFactory()` APIs.)
 
 ## Consequences
 ### Positive

@@ -29,7 +29,7 @@ Add `SelectQuery<T>.Where(ISpecification<T> spec)` to Core.
 - Specification pattern is an application architecture pattern, not a SQL library concern
 - Specifications may contain business logic that doesn't translate to SQL (e.g., in-memory checks)
 
-### Option B: Optional adapter package (chosen, deferred)
+### Option B: Optional adapter package (external to Core)
 
 An `EricksonLopez.SqlBuilder.Specification` adapter package that provides:
 

@@ -15,7 +15,7 @@ public class SkeletonExpressionVisitorTests
     {
         var visitor = new SkeletonExpressionVisitor();
         Expression<Func<int>> expr = () => 5;
-        
+
         var result = visitor.GetSkeleton(expr.Body);
         result.Should().Be("?");
 
@@ -30,7 +30,7 @@ public class SkeletonExpressionVisitorTests
         var visitor = new SkeletonExpressionVisitor();
         var user = new TestUser { Age = 30 };
         Expression<Func<int>> expr = () => user.Age;
-        
+
         var result = visitor.GetSkeleton(expr.Body);
         result.Should().Be("Ageuser?");
     }
@@ -40,7 +40,7 @@ public class SkeletonExpressionVisitorTests
     {
         var visitor = new SkeletonExpressionVisitor();
         Expression<Func<TestUser, int>> expr = u => u.Age;
-        
+
         var result = visitor.GetSkeleton(expr.Body);
         result.Should().Be("Age");
     }
@@ -50,7 +50,7 @@ public class SkeletonExpressionVisitorTests
     {
         var visitor = new SkeletonExpressionVisitor();
         var expr = Expression.Equal(Expression.Constant(1), Expression.Constant(2));
-        
+
         var result = visitor.GetSkeleton(expr);
         result.Should().Be("(? Equal ?)");
     }
@@ -61,7 +61,7 @@ public class SkeletonExpressionVisitorTests
         var visitor = new SkeletonExpressionVisitor();
         var left = Expression.Add(Expression.Constant(1), Expression.Constant(2));
         var expr = Expression.Multiply(left, Expression.Constant(3));
-        
+
         var result = visitor.GetSkeleton(expr);
         result.Should().Be("((? Add ?) Multiply ?)");
     }
@@ -70,10 +70,10 @@ public class SkeletonExpressionVisitorTests
     public void GetSkeleton_MethodCall_NoArguments_ReturnsEmptyParens()
     {
         var visitor = new SkeletonExpressionVisitor();
-        Expression<Func<string>> expr = () => "hello".ToUpper();
-        
+        Expression<Func<string>> expr = () => "hello".ToUpperInvariant();
+
         var result = visitor.GetSkeleton(expr.Body);
-        result.Should().Be("ToUpper()");
+        result.Should().Be("ToUpperInvariant()");
     }
 
     [Fact]
@@ -81,7 +81,7 @@ public class SkeletonExpressionVisitorTests
     {
         var visitor = new SkeletonExpressionVisitor();
         Expression<Func<string>> expr = () => "hello".Trim('h');
-        
+
         var result = visitor.GetSkeleton(expr.Body);
         result.Should().Be("Trim(?)");
     }
@@ -93,7 +93,7 @@ public class SkeletonExpressionVisitorTests
         var strParam = Expression.Parameter(typeof(string), "str");
         var method = typeof(string).GetMethod("Replace", new[] { typeof(string), typeof(string) })!;
         var expr = Expression.Call(strParam, method, Expression.Constant("e"), Expression.Constant("a"));
-        
+
         var result = visitor.GetSkeleton(expr);
         result.Should().Be("Replace(?,?)");
     }
@@ -105,7 +105,7 @@ public class SkeletonExpressionVisitorTests
         var strParam = Expression.Parameter(typeof(string), "str");
         var method = typeof(string).GetMethod("IndexOf", new[] { typeof(string), typeof(int), typeof(int) })!;
         var expr = Expression.Call(strParam, method, Expression.Constant("sub"), Expression.Constant(0), Expression.Constant(5));
-        
+
         var result = visitor.GetSkeleton(expr);
         result.Should().Be("IndexOf(?,?,?)");
     }

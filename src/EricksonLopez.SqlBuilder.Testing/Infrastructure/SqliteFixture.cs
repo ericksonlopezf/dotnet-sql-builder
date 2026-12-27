@@ -19,7 +19,7 @@ namespace EricksonLopez.SqlBuilder.Testing.Infrastructure;
 /// <remarks>
 /// Initializes an in-memory SQLite database, configures schema, and seeds test data without requiring Docker.
 /// </remarks>
-public sealed class SqliteFixture : DatabaseFixture
+public sealed class SqliteFixture : DatabaseFixture, IDisposable
 {
     // Shared cache allows multiple connections to see the same data
     private const string DbName = "sqlbuilder_test";
@@ -64,10 +64,16 @@ public sealed class SqliteFixture : DatabaseFixture
     /// <inheritdoc/>
     protected override Task StopContainerAsync()
     {
+        Dispose();
+        return Task.CompletedTask;
+    }
+
+    /// <inheritdoc/>
+    public void Dispose()
+    {
         _rootConnection?.Close();
         _rootConnection?.Dispose();
         _rootConnection = null;
-        return Task.CompletedTask;
     }
 
     /// <inheritdoc/>
@@ -253,8 +259,17 @@ public sealed class SqliteFixture : DatabaseFixture
             await connection.ExecuteAsync(
                 @"INSERT OR IGNORE INTO ""customers"" (""id"",""name"",""email"",""phone"",""tax_id"",""is_active"",""created_at"",""updated_at"")
                   VALUES (@Id, @Name, @Email, @Phone, @TaxId, @IsActive, @CreatedAt, @UpdatedAt)",
-                new { c.Id, c.Name, c.Email, c.Phone, c.TaxId, IsActive = c.IsActive ? 1 : 0,
-                      CreatedAt = c.CreatedAt.ToString("O"), UpdatedAt = c.UpdatedAt?.ToString("O") },
+                new
+                {
+                    c.Id,
+                    c.Name,
+                    c.Email,
+                    c.Phone,
+                    c.TaxId,
+                    IsActive = c.IsActive ? 1 : 0,
+                    CreatedAt = c.CreatedAt.ToString("O"),
+                    UpdatedAt = c.UpdatedAt?.ToString("O")
+                },
                 tx);
         }
 
@@ -264,8 +279,20 @@ public sealed class SqliteFixture : DatabaseFixture
             await connection.ExecuteAsync(
                 @"INSERT OR IGNORE INTO ""products"" (""id"",""category_id"",""name"",""sku"",""description"",""price"",""cost_price"",""stock"",""min_stock"",""is_active"",""created_at"")
                   VALUES (@Id, @CategoryId, @Name, @Sku, @Description, @Price, @CostPrice, @Stock, @MinStock, @IsActive, @CreatedAt)",
-                new { p.Id, p.CategoryId, p.Name, p.Sku, p.Description, p.Price, p.CostPrice, p.Stock, p.MinStock,
-                      IsActive = p.IsActive ? 1 : 0, CreatedAt = p.CreatedAt.ToString("O") },
+                new
+                {
+                    p.Id,
+                    p.CategoryId,
+                    p.Name,
+                    p.Sku,
+                    p.Description,
+                    p.Price,
+                    p.CostPrice,
+                    p.Stock,
+                    p.MinStock,
+                    IsActive = p.IsActive ? 1 : 0,
+                    CreatedAt = p.CreatedAt.ToString("O")
+                },
                 tx);
         }
 
@@ -275,9 +302,20 @@ public sealed class SqliteFixture : DatabaseFixture
             await connection.ExecuteAsync(
                 @"INSERT OR IGNORE INTO ""orders"" (""id"",""customer_id"",""status"",""notes"",""total_amount"",""tax_amount"",""discount_amount"",""currency"",""created_at"",""is_deleted"",""deleted_at"")
                   VALUES (@Id, @CustomerId, @Status, @Notes, @TotalAmount, @TaxAmount, @DiscountAmount, @Currency, @CreatedAt, @IsDeleted, @DeletedAt)",
-                new { o.Id, o.CustomerId, o.Status, o.Notes, o.TotalAmount, o.TaxAmount, o.DiscountAmount,
-                      o.Currency, CreatedAt = o.CreatedAt.ToString("O"), IsDeleted = o.IsDeleted ? 1 : 0,
-                      DeletedAt = o.DeletedAt?.ToString("O") },
+                new
+                {
+                    o.Id,
+                    o.CustomerId,
+                    o.Status,
+                    o.Notes,
+                    o.TotalAmount,
+                    o.TaxAmount,
+                    o.DiscountAmount,
+                    o.Currency,
+                    CreatedAt = o.CreatedAt.ToString("O"),
+                    IsDeleted = o.IsDeleted ? 1 : 0,
+                    DeletedAt = o.DeletedAt?.ToString("O")
+                },
                 tx);
         }
 

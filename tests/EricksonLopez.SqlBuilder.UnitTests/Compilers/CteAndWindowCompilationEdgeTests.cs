@@ -13,9 +13,6 @@ using Xunit;
 
 namespace EricksonLopez.SqlBuilder.UnitTests.Compilers;
 
-/// <summary>
-/// Verifies CTEs, Window functions, WindowPage pagination, GroupBy/Having, Set operations and Limit/Offset compilation.
-/// </summary>
 public class CteAndWindowCompilationEdgeTests
 {
     private class DefaultCompiler : SqlCompilerBase

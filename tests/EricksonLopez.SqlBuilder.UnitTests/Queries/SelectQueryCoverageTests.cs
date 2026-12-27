@@ -23,18 +23,18 @@ public class SelectQueryCoverageTests
     public void Distinct_WithCustomSelectNode_ReturnsNewSelectNode()
     {
         var query = new SelectQuery<User>();
-        
+
         // This normally throws if we don't have extension methods to replace node,
         // but wait, we can just hack it by accessing the Nodes list.
         var nodes = new List<ISqlNode> { new DummyNode() };
-        
+
         // Use reflection to set the Nodes property since it's immutable
         var prop = typeof(SelectQuery<User>).GetProperty("Nodes");
         var newQuery = query with { Nodes = System.Collections.Immutable.ImmutableArray.CreateRange(nodes) };
-        
+
         // Act
         var distinctQuery = newQuery.Distinct();
-        
+
         // Assert
         distinctQuery.Nodes.Last().Should().BeOfType<SelectNode>();
         ((SelectNode)distinctQuery.Nodes.Last()).IsDistinct.Should().BeTrue();
@@ -43,11 +43,11 @@ public class SelectQueryCoverageTests
     public void Distinct_WithRawSelectNode_ReturnsNewSelectNode()
     {
         var query = new SelectQuery<User>();
-        
+
         var rawQuery = query.RawSelect($"a, b");
-        
+
         var distinctQuery = rawQuery.Distinct();
-        
+
         distinctQuery.Nodes.Last().Should().BeOfType<RawSelectNode>();
         ((RawSelectNode)distinctQuery.Nodes.Last()).IsDistinct.Should().BeTrue();
     }
@@ -58,9 +58,9 @@ public class SelectQueryCoverageTests
         var query = new SelectQuery<User>().Select("a");
         var nodes = query.Nodes.SetItem(0, new DummyNode());
         var badQuery = query with { Nodes = nodes };
-        
+
         var distinctQuery = badQuery.Distinct();
-        
+
         distinctQuery.Nodes.Last().Should().BeOfType<SelectNode>();
         ((SelectNode)distinctQuery.Nodes.Last()).IsDistinct.Should().BeTrue();
     }

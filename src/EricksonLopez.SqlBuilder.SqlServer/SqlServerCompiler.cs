@@ -24,7 +24,7 @@ public class SqlServerCompiler : SqlCompilerBase
     public override bool SupportsCapability(ProviderCapability capability)
     {
         if (capability == ProviderCapability.None) return true;
-        
+
         var supported = ProviderCapability.Apply | ProviderCapability.Cte | ProviderCapability.WindowFunctions | ProviderCapability.Merge;
         return (capability & supported) == capability;
     }
@@ -50,23 +50,24 @@ public class SqlServerCompiler : SqlCompilerBase
     protected override ISqlRenderer AotRenderer => _aotRenderer;
 
     internal override SqlVisitorBase CreateVisitor(CompilationContext context) => new SqlServerVisitor(this, context);
-    
+    internal override bool IncludeRecursiveKeywordInCte => false;
+
     internal override void CompileLimitOffset(LimitOffsetNode? limitNode, ISqlVisitor visitor, CompilationContext context)
     {
         if (limitNode != null)
         {
             var limit = limitNode.Limit;
             var offset = limitNode.Offset ?? 0;
-            
+
             context.Sql.Append(System.Globalization.CultureInfo.InvariantCulture, $"OFFSET {offset} ROWS ");
-            
+
             if (limit.HasValue)
             {
                 context.Sql.Append(System.Globalization.CultureInfo.InvariantCulture, $"FETCH NEXT {limit.Value} ROWS ONLY ");
             }
         }
     }
-    
+
     internal override void CompileInsert(IReadOnlyList<ISqlNode> nodes, ISqlVisitor visitor, CompilationContext context)
     {
         var partition = new SqlNodePartition(nodes);
@@ -87,12 +88,12 @@ public class SqlServerCompiler : SqlCompilerBase
         {
             if (context.Sql.Length > 0 && context.Sql[context.Sql.Length - 1] != ' ')
             {
-                context.Sql.Append(" ");
+                context.Sql.Append(' ');
             }
 
             partition.ReturningNode.Accept(visitor);
         }
-        
+
         if (partition.DefaultValuesNode != null)
         {
             partition.DefaultValuesNode.Accept(visitor);
@@ -104,7 +105,7 @@ public class SqlServerCompiler : SqlCompilerBase
 
         partition.OnConflictNode?.Accept(visitor);
     }
-    
+
     internal override void CompileUpdate(IReadOnlyList<ISqlNode> nodes, ISqlVisitor visitor, CompilationContext context)
     {
         var partition = new SqlNodePartition(nodes);
@@ -113,7 +114,7 @@ public class SqlServerCompiler : SqlCompilerBase
         {
             context.Sql.Append(System.Globalization.CultureInfo.InvariantCulture, $"UPDATE {Escape(updateNode.TableName)} ");
         }
-        
+
         var setNodes = partition.SetNodes;
         var tokenNodes = partition.ConcurrencyTokenNodes;
 
@@ -149,9 +150,9 @@ public class SqlServerCompiler : SqlCompilerBase
                 }
                 firstSet = false;
             }
-            context.Sql.Append(" ");
+            context.Sql.Append(' ');
         }
-        
+
         var returningNode = partition.ReturningNode;
         if (returningNode != null)
         {
@@ -173,9 +174,9 @@ public class SqlServerCompiler : SqlCompilerBase
                     context.Sql.Append(Escape(returningNode.Columns[i]));
                 }
             }
-            context.Sql.Append(" ");
+            context.Sql.Append(' ');
         }
-        
+
         if (partition.FromNode != null)
         {
             partition.FromNode.Accept(visitor);
@@ -186,7 +187,7 @@ public class SqlServerCompiler : SqlCompilerBase
             join.Accept(visitor);
         }
 
-        CompileWheres(partition.WhereNodes, visitor, context);
+        CompileWheres(partition.WhereNodes, visitor, context, tokenNodes.Count > 0);
 
         // Concurrency tokens: AND column = @expectedValue (appended after regular WHERE)
         bool hasWhere = partition.WhereNodes.Count > 0;
@@ -197,11 +198,11 @@ public class SqlServerCompiler : SqlCompilerBase
                        .Append(Escape(token.ColumnName))
                        .Append(" = ")
                        .Append(context.Parameters.Add(token.ExpectedValue))
-                       .Append(" ");
+                       .Append(' ');
             hasWhere = true;
         }
     }
-    
+
     internal override void CompileDelete(IReadOnlyList<ISqlNode> nodes, ISqlVisitor visitor, CompilationContext context)
     {
         var partition = new SqlNodePartition(nodes);
@@ -210,7 +211,7 @@ public class SqlServerCompiler : SqlCompilerBase
         {
             context.Sql.Append(System.Globalization.CultureInfo.InvariantCulture, $"DELETE FROM {Escape(deleteNode.TableName)} ");
         }
-        
+
         var returningNode = partition.ReturningNode;
         if (returningNode != null)
         {
@@ -232,9 +233,9 @@ public class SqlServerCompiler : SqlCompilerBase
                     context.Sql.Append(Escape(returningNode.Columns[i]));
                 }
             }
-            context.Sql.Append(" ");
+            context.Sql.Append(' ');
         }
-        
+
         if (partition.FromNode != null)
         {
             partition.FromNode.Accept(visitor);

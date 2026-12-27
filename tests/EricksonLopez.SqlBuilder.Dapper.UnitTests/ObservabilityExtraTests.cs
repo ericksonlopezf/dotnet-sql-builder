@@ -32,6 +32,7 @@ public class ObservabilityExtraTests : IDisposable
         var factory = Substitute.For<ILoggerFactory>();
         var logger = Substitute.For<ILogger>();
         factory.CreateLogger("EricksonLopez.SqlBuilder.Dapper").Returns(logger);
+        logger.IsEnabled(Arg.Any<LogLevel>()).Returns(true);
         SqlBuilderDiagnostics.LoggerFactory = factory;
 
         using var connection = new SqliteConnection("Data Source=:memory:");
@@ -43,7 +44,12 @@ public class ObservabilityExtraTests : IDisposable
         await Assert.ThrowsAnyAsync<Exception>(() => connection.QueryAsync<dynamic>(query));
 
         // It should log an error since _logger is not null
-        logger.ReceivedWithAnyArgs().Log(LogLevel.Error, default, default, default, default!);
+        logger.Received().Log(
+            LogLevel.Error,
+            Arg.Any<EventId>(),
+            Arg.Any<object>(),
+            Arg.Any<Exception>(),
+            Arg.Any<Func<object, Exception?, string>>());
     }
 
     [Fact]
@@ -52,6 +58,7 @@ public class ObservabilityExtraTests : IDisposable
         var factory = Substitute.For<ILoggerFactory>();
         var logger = Substitute.For<ILogger>();
         factory.CreateLogger("EricksonLopez.SqlBuilder.Dapper").Returns(logger);
+        logger.IsEnabled(Arg.Any<LogLevel>()).Returns(true);
         SqlBuilderDiagnostics.LoggerFactory = factory;
         SqlBuilderDiagnostics.SlowQueryThresholdMs = 0; // Force slow query
 
@@ -64,8 +71,13 @@ public class ObservabilityExtraTests : IDisposable
         await connection.QueryAsync<dynamic>(query);
 
         // It should log a warning since _logger is not null and it was a "slow query"
-        logger.ReceivedWithAnyArgs().Log(LogLevel.Warning, default, default, default, default!);
-        
+        logger.Received().Log(
+            LogLevel.Warning,
+            Arg.Any<EventId>(),
+            Arg.Any<object>(),
+            Arg.Any<Exception?>(),
+            Arg.Any<Func<object, Exception?, string>>());
+
         SqlBuilderDiagnostics.SlowQueryThresholdMs = 500; // Reset
     }
 }

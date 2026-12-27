@@ -26,12 +26,12 @@ const string R = "\x1b[0m", B = "\x1b[1m", Cy = "\x1b[36m", Gn = "\x1b[32m",
 static void H(string t)
 {
     Console.WriteLine();
-    Console.WriteLine($"{Cy}{B}{"═".PadRight(70,'═')}{R}");
+    Console.WriteLine($"{Cy}{B}{"═".PadRight(70, '═')}{R}");
     Console.WriteLine($"{Cy}{B}  {t}{R}");
-    Console.WriteLine($"{Cy}{B}{"═".PadRight(70,'═')}{R}");
+    Console.WriteLine($"{Cy}{B}{"═".PadRight(70, '═')}{R}");
 }
-static void S(string s) { Console.WriteLine(); Console.WriteLine($"{Ye}{B}▶ {s}{R}"); Console.WriteLine($"{Gr}{"─".PadRight(60,'─')}{R}"); }
-static void P(string sql, IReadOnlyDictionary<string,object?> p) { Console.WriteLine($"{Gr}  SQL: {Mg}{sql.Trim()}{R}"); if(p.Count>0) { Console.WriteLine($"{Gr}  Params: {string.Join(", ", p.Select(x=>$"{x.Key}={x.Value}"))}{R}"); } }
+static void S(string s) { Console.WriteLine(); Console.WriteLine($"{Ye}{B}▶ {s}{R}"); Console.WriteLine($"{Gr}{"─".PadRight(60, '─')}{R}"); }
+static void P(string sql, IReadOnlyDictionary<string, object?> p) { Console.WriteLine($"{Gr}  SQL: {Mg}{sql.Trim()}{R}"); if (p.Count > 0) { Console.WriteLine($"{Gr}  Params: {string.Join(", ", p.Select(x => $"{x.Key}={x.Value}"))}{R}"); } }
 static void Row(string s) => Console.WriteLine($"  {Gn}→ {s}{R}");
 static void Val(string k, object? v) => Console.WriteLine($"  {Gn}→ {k}: {B}{v}{R}");
 
@@ -60,7 +60,6 @@ for (int i = 0; i < 20; i++)
 sw.Stop();
 Console.WriteLine($" {Gn}✓ Connected in {sw.ElapsedMilliseconds}ms{R}");
 
-// ─── Create Schema ────────────────────────────────────────────────────────────
 Console.Write($"  {Ye}Creating schema...{R}");
 
 await conn.ExecuteAsync("""
@@ -111,7 +110,6 @@ await conn.ExecuteAsync("""
 
 Console.WriteLine($" {Gn}✓{R}");
 
-// ─── Seed ─────────────────────────────────────────────────────────────────────
 Console.Write($"  {Ye}Seeding data...{R}");
 
 await conn.ExecuteAsync("""
@@ -165,7 +163,7 @@ Console.WriteLine($" {Gn}✓ 10 customers, 10 products, 10 orders{R}");
 S("1. SELECT — Active customers");
 var q1 = Sql.From<Customer>().Where(c => c.IsActive).OrderBy(c => c.Name);
 var r1 = q1.Build(compiler); P(r1.Sql, r1.Parameters);
-var dp1 = new DynamicParameters(); foreach(var p in r1.Parameters)
+var dp1 = new DynamicParameters(); foreach (var p in r1.Parameters)
 {
     dp1.Add(p.Key, p.Value);
 }
@@ -176,7 +174,7 @@ var dp1 = new DynamicParameters(); foreach(var p in r1.Parameters)
 S("2. Pagination — LIMIT 4 OFFSET 2 (MySQL style)");
 var q2 = Sql.From<Product>().OrderBy(p => p.Price).Limit(4).Offset(2);
 var r2 = q2.Build(compiler); P(r2.Sql, r2.Parameters);
-var dp2 = new DynamicParameters(); foreach(var p in r2.Parameters)
+var dp2 = new DynamicParameters(); foreach (var p in r2.Parameters)
 {
     dp2.Add(p.Key, p.Value);
 }
@@ -188,7 +186,7 @@ S("3. GROUP BY — Revenue by status");
 var q3 = Sql.From<Order>().Select("status").RawSelect($"COUNT(*) AS cnt, SUM(total_amount) AS revenue")
     .Where(o => !o.IsDeleted).GroupBy("status").OrderBy(o => o.Status);
 var r3 = q3.Build(compiler); P(r3.Sql, r3.Parameters);
-var dp3 = new DynamicParameters(); foreach(var p in r3.Parameters)
+var dp3 = new DynamicParameters(); foreach (var p in r3.Parameters)
 {
     dp3.Add(p.Key, p.Value);
 }
@@ -204,7 +202,7 @@ var q4 = new InsertQuery<Customer>()
     .OnConflict("email")
     .DoUpdate(c => c.Name);
 var r4 = q4.Build(compiler); P(r4.Sql, r4.Parameters);
-var dp4 = new DynamicParameters(); foreach(var p in r4.Parameters)
+var dp4 = new DynamicParameters(); foreach (var p in r4.Parameters)
 {
     dp4.Add(p.Key, p.Value);
 }
@@ -220,7 +218,7 @@ Row($"{rows4} row(s) affected (ON DUPLICATE KEY UPDATE — 2 = update triggered)
 S("5. UPDATE — Change name");
 var q5 = Sql.Update<Customer>().Set(c => c.Name, "MySQL Demo Corp (v2)").Where($"email = {upsertEmail}");
 var r5 = q5.Build(compiler); P(r5.Sql, r5.Parameters);
-var dp5 = new DynamicParameters(); foreach(var p in r5.Parameters)
+var dp5 = new DynamicParameters(); foreach (var p in r5.Parameters)
 {
     dp5.Add(p.Key, p.Value);
 }
@@ -231,7 +229,7 @@ Val("Rows updated", await conn.ExecuteAsync(r5.Sql, dp5));
 S("6. DELETE — Remove demo customer");
 var q6 = Sql.Delete<Customer>().Where($"email = {upsertEmail}");
 var r6 = q6.Build(compiler); P(r6.Sql, r6.Parameters);
-var dp6 = new DynamicParameters(); foreach(var p in r6.Parameters)
+var dp6 = new DynamicParameters(); foreach (var p in r6.Parameters)
 {
     dp6.Add(p.Key, p.Value);
 }
@@ -241,12 +239,12 @@ Val("Rows deleted", await conn.ExecuteAsync(r6.Sql, dp6));
 // 7. INNER JOIN
 S("7. INNER JOIN — Top orders with customer");
 var q7 = Sql.From<Order>()
-    .InnerJoin("customers","c","c.id = orders.customer_id")
-    .Select("orders.id","orders.status","orders.total_amount","c.name")
+    .InnerJoin("customers", "c", "c.id = orders.customer_id")
+    .Select("orders.id", "orders.status", "orders.total_amount", "c.name")
     .Where(o => !o.IsDeleted)
     .OrderByDescending(o => o.TotalAmount).Limit(5);
 var r7 = q7.Build(compiler); P(r7.Sql, r7.Parameters);
-var dp7 = new DynamicParameters(); foreach(var p in r7.Parameters)
+var dp7 = new DynamicParameters(); foreach (var p in r7.Parameters)
 {
     dp7.Add(p.Key, p.Value);
 }
@@ -254,15 +252,12 @@ var dp7 = new DynamicParameters(); foreach(var p in r7.Parameters)
 (await conn.QueryAsync<dynamic>(r7.Sql, dp7)).ToList().ForEach(row =>
     Row($"#{row.id,-4} {row.status,-12} ${row.total_amount,10:N2}  {row.name}"));
 
-// ─── DONE ─────────────────────────────────────────────────────────────────────
 Console.WriteLine();
-Console.WriteLine($"{Cy}{B}{"═".PadRight(70,'═')}{R}");
+Console.WriteLine($"{Cy}{B}{"═".PadRight(70, '═')}{R}");
 Console.WriteLine($"{Gn}{B}  ✓ All 7 MySQL demos completed!{R}");
 Console.WriteLine($"  {Gr}EricksonLopez.SqlBuilder — MySQL 8.0 playground{R}");
-Console.WriteLine($"{Cy}{B}{"═".PadRight(70,'═')}{R}");
+Console.WriteLine($"{Cy}{B}{"═".PadRight(70, '═')}{R}");
 Console.WriteLine();
-
-// ─── Entities (must be at end of top-level program file) ──────────────────────
 
 
 

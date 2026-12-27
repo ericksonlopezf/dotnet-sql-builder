@@ -1,0 +1,32 @@
+#nullable enable
+EricksonLopez.SqlBuilder.Oracle.OracleBulkCopyStrategy
+EricksonLopez.SqlBuilder.Oracle.OracleCompiler
+EricksonLopez.SqlBuilder.Oracle.OracleCompiler.DialectVersion.get -> EricksonLopez.SqlBuilder.Oracle.OracleDialectVersion
+EricksonLopez.SqlBuilder.Oracle.OracleCompiler.OracleCompiler(EricksonLopez.SqlBuilder.Oracle.OracleDialectVersion version = EricksonLopez.SqlBuilder.Oracle.OracleDialectVersion.Oracle12cPlus) -> void
+EricksonLopez.SqlBuilder.Oracle.OracleDialectVersion
+EricksonLopez.SqlBuilder.Oracle.OracleDialectVersion.Oracle11g = 1 -> EricksonLopez.SqlBuilder.Oracle.OracleDialectVersion
+EricksonLopez.SqlBuilder.Oracle.OracleDialectVersion.Oracle12cPlus = 0 -> EricksonLopez.SqlBuilder.Oracle.OracleDialectVersion
+EricksonLopez.SqlBuilder.Oracle.OracleParameterManager
+EricksonLopez.SqlBuilder.Oracle.OracleParameterManager.Add(object? value) -> string!
+EricksonLopez.SqlBuilder.Oracle.OracleParameterManager.Add<TParam>(TParam value) -> string!
+EricksonLopez.SqlBuilder.Oracle.OracleParameterManager.AddNamed(string! name, object? value) -> string!
+EricksonLopez.SqlBuilder.Oracle.OracleParameterManager.GetParameters() -> System.Collections.Generic.IReadOnlyDictionary<string!, object?>!
+EricksonLopez.SqlBuilder.Oracle.OracleParameterManager.OracleParameterManager(string! prefix = ":") -> void
+EricksonLopez.SqlBuilder.Oracle.OracleRenderer
+EricksonLopez.SqlBuilder.Oracle.OracleRenderer.OracleRenderer(EricksonLopez.SqlBuilder.Abstractions.ISqlCompiler! compiler) -> void
+override EricksonLopez.SqlBuilder.Oracle.OracleCompiler.AotRenderer.get -> EricksonLopez.SqlBuilder.Builders.ISqlRenderer!
+override EricksonLopez.SqlBuilder.Oracle.OracleCompiler.CreateParameterManager() -> EricksonLopez.SqlBuilder.Abstractions.IParameterManager!
+override EricksonLopez.SqlBuilder.Oracle.OracleCompiler.EscapeIdentifier(string! identifier) -> string!
+override EricksonLopez.SqlBuilder.Oracle.OracleCompiler.EscapeIdentifier(System.Text.StringBuilder! sb, System.ReadOnlySpan<char> identifier) -> void
+override EricksonLopez.SqlBuilder.Oracle.OracleCompiler.SupportsCapability(EricksonLopez.SqlBuilder.Abstractions.ProviderCapability capability) -> bool
+override EricksonLopez.SqlBuilder.Oracle.OracleRenderer.RenderBulkInsert<T>(System.Collections.Generic.IEnumerable<T>! entities, System.Collections.Generic.List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>!>! rules, int batchSize) -> EricksonLopez.SqlBuilder.Builders.Bulk.Operations.BulkSqlResult!
+override EricksonLopez.SqlBuilder.Oracle.OracleRenderer.RenderBulkInsertIgnore<T>(System.Collections.Generic.IEnumerable<T>! entities, System.Collections.Generic.List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>!>! rules, int batchSize) -> EricksonLopez.SqlBuilder.Builders.Bulk.Operations.BulkSqlResult!
+override EricksonLopez.SqlBuilder.Oracle.OracleRenderer.RenderBulkMerge<T>(System.Collections.Generic.IEnumerable<T>! entities, System.Collections.Generic.List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>!>! rules, int batchSize) -> EricksonLopez.SqlBuilder.Builders.Bulk.Operations.BulkSqlResult!
+override EricksonLopez.SqlBuilder.Oracle.OracleRenderer.RenderBulkUpdate<T>(System.Collections.Generic.IEnumerable<T>! entities, System.Collections.Generic.List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>!>! rules, int batchSize) -> EricksonLopez.SqlBuilder.Builders.Bulk.Operations.BulkSqlResult!
+override EricksonLopez.SqlBuilder.Oracle.OracleRenderer.RenderBulkUpsert<T>(System.Collections.Generic.IEnumerable<T>! entities, System.Collections.Generic.List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>!>! rules, int batchSize) -> EricksonLopez.SqlBuilder.Builders.Bulk.Operations.BulkSqlResult!
+static EricksonLopez.SqlBuilder.Oracle.OracleBulkCopyStrategy.BulkInsert<T>(Oracle.ManagedDataAccess.Client.OracleConnection! connection, System.Collections.Generic.IEnumerable<T>! entities, EricksonLopez.SqlBuilder.Builders.Bulk.BulkOptions? options = null, Oracle.ManagedDataAccess.Client.OracleTransaction? transaction = null, System.Action<Oracle.ManagedDataAccess.Client.OracleBulkCopy!>? configure = null) -> EricksonLopez.SqlBuilder.Builders.Bulk.BulkInsertResult<T>!
+static EricksonLopez.SqlBuilder.Oracle.OracleBulkCopyStrategy.BulkInsert<T>(System.Data.IDbConnection! connection, System.Collections.Generic.IEnumerable<T>! entities, EricksonLopez.SqlBuilder.Builders.Bulk.BulkOptions? options = null, System.Data.IDbTransaction? transaction = null, System.Action<Oracle.ManagedDataAccess.Client.OracleBulkCopy!>? configure = null) -> EricksonLopez.SqlBuilder.Builders.Bulk.BulkInsertResult<T>!
+static EricksonLopez.SqlBuilder.Oracle.OracleBulkCopyStrategy.BulkInsertAsync<T>(Oracle.ManagedDataAccess.Client.OracleConnection! connection, System.Collections.Generic.IEnumerable<T>! entities, EricksonLopez.SqlBuilder.Builders.Bulk.BulkOptions? options = null, Oracle.ManagedDataAccess.Client.OracleTransaction? transaction = null, System.Action<Oracle.ManagedDataAccess.Client.OracleBulkCopy!>? configure = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<EricksonLopez.SqlBuilder.Builders.Bulk.BulkInsertResult<T>!>!
+static EricksonLopez.SqlBuilder.Oracle.OracleBulkCopyStrategy.BulkInsertAsync<T>(System.Data.IDbConnection! connection, System.Collections.Generic.IEnumerable<T>! entities, EricksonLopez.SqlBuilder.Builders.Bulk.BulkOptions? options = null, System.Data.IDbTransaction? transaction = null, System.Action<Oracle.ManagedDataAccess.Client.OracleBulkCopy!>? configure = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<EricksonLopez.SqlBuilder.Builders.Bulk.BulkInsertResult<T>!>!
+static EricksonLopez.SqlBuilder.Oracle.OracleBulkCopyStrategy.ExecuteBulkCopy<T>(this EricksonLopez.SqlBuilder.Builders.Bulk.Operations.IBulkOperation<T>! operation, Oracle.ManagedDataAccess.Client.OracleConnection! connection, string! destinationTableName, System.Action<Oracle.ManagedDataAccess.Client.OracleBulkCopy!>? configure = null) -> void
+virtual EricksonLopez.SqlBuilder.Oracle.OracleCompiler.CreateAotRenderer() -> EricksonLopez.SqlBuilder.Builders.ISqlRenderer!

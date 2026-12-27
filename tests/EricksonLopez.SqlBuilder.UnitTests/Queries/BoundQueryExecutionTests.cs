@@ -3,11 +3,11 @@ using System;
 using System.Data;
 using System.Linq;
 using System.Threading;
+using System.Threading.Tasks;
 using EricksonLopez.SqlBuilder;
 using EricksonLopez.SqlBuilder.Dapper;
 using EricksonLopez.SqlBuilder.PostgreSql;
 using NSubstitute;
-using System.Threading.Tasks;
 using Xunit;
 
 namespace EricksonLopez.SqlBuilder.UnitTests;
@@ -20,7 +20,7 @@ public class BoundQueryExecutionTests
     }
 
     [Fact]
-    public void ConnectionSqlSelect_ReturnsBoundQuery()
+    public void ConnectionSqlSelect_ValidInput_ReturnsBoundQuery()
     {
         var connection = Substitute.For<IDbConnection>();
         var boundQuery = connection.Sql().Select<TestUser>();

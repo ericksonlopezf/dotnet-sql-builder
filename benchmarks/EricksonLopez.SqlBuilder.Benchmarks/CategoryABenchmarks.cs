@@ -1,32 +1,19 @@
 // Copyright © Erickson Lopez. MIT License.
-using EricksonLopez.SqlBuilder.Abstractions.Nodes;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using BenchmarkDotNet.Attributes;
+using EricksonLopez.SqlBuilder.Abstractions.Nodes;
 using EricksonLopez.SqlBuilder.SqlServer;
 
 namespace EricksonLopez.SqlBuilder.Benchmarks;
 
-/// <summary>
-/// Category A benchmarks — AST construction and compilation performance.
-/// Measures zero-alloc AOT path vs reflection path and raw string baseline.
-/// </summary>
-/// <remarks>
-/// Run with: dotnet run -c Release --filter *CategoryA*
-/// Compare against baseline (raw string interpolation) to validate overhead.
-/// </remarks>
 [MemoryDiagnoser]
 [BenchmarkCategory("CategoryA")]
 public class CategoryABenchmarks
 {
     private static readonly SqlServerCompiler Compiler = new SqlServerCompiler();
 
-    // ── Baselines (raw string SQL — zero framework overhead) ──────────────────
-
-    /// <summary>
-    /// Baseline: Raw string SQL construction. Zero allocation. Reference point.
-    /// </summary>
     [Benchmark(Baseline = true)]
     [BenchmarkCategory("CategoryA", "Select", "Baseline")]
     public string Baseline_RawString_SimpleSelect()
@@ -40,8 +27,6 @@ public class CategoryABenchmarks
     {
         return "SELECT * FROM [orders] o INNER JOIN [customers] c ON c.Id = o.CustomerId WHERE [total_amount] > @p0 ORDER BY [order_date] DESC";
     }
-
-    // ── EricksonLopez.SqlBuilder (Visitor path) ───────────────────────────────
 
     [Benchmark]
     [BenchmarkCategory("CategoryA", "Select", "SqlBuilder")]
@@ -94,8 +79,6 @@ public class CategoryABenchmarks
         return query.Build(Compiler).Sql;
     }
 
-    // ── INSERT benchmarks ─────────────────────────────────────────────────────
-
     [Benchmark]
     [BenchmarkCategory("CategoryA", "Insert", "Baseline")]
     public string Baseline_RawString_Insert()
@@ -110,8 +93,6 @@ public class CategoryABenchmarks
         var entity = new Customer { Name = "Alice", Email = "alice@test.com", IsActive = true };
         return Sql.Insert(entity).Build(Compiler).Sql;
     }
-
-    // ── UPDATE benchmarks ─────────────────────────────────────────────────────
 
     [Benchmark]
     [BenchmarkCategory("CategoryA", "Update", "Baseline")]
@@ -130,8 +111,6 @@ public class CategoryABenchmarks
         return query.Build(Compiler).Sql;
     }
 
-    // ── DELETE benchmarks ─────────────────────────────────────────────────────
-
     [Benchmark]
     [BenchmarkCategory("CategoryA", "Delete", "Baseline")]
     public string Baseline_RawString_Delete()
@@ -147,8 +126,6 @@ public class CategoryABenchmarks
         return query.Build(Compiler).Sql;
     }
 
-    // ── Raw SQL benchmarks (parameter binding only) ───────────────────────────
-
     [Benchmark]
     [BenchmarkCategory("CategoryA", "Raw", "SqlBuilder")]
     public string SqlBuilder_RawQuery()
@@ -157,8 +134,6 @@ public class CategoryABenchmarks
         var query = Sql.Raw($"SELECT * FROM customers WHERE name = {name}");
         return query.Build(Compiler).Sql;
     }
-
-    // ── Cursor pagination benchmarks ──────────────────────────────────────────
 
     [Benchmark]
     [BenchmarkCategory("CategoryA", "Pagination", "SqlBuilder")]
@@ -186,8 +161,6 @@ public class CategoryABenchmarks
         return query.Build(Compiler).Sql;
     }
 
-    // ── CASE expression benchmarks ────────────────────────────────────────────
-
     [Benchmark]
     [BenchmarkCategory("CategoryA", "Case", "SqlBuilder")]
     public string SqlBuilder_CaseExpression()
@@ -201,15 +174,10 @@ public class CategoryABenchmarks
         return query.Build(Compiler).Sql;
     }
 
-    // ── AST Collection benchmarks (PERF-004: ImmutableArray vs List) ───────────
-
     private static readonly Abstractions.ISqlNode SampleNode1 = new Abstractions.Nodes.RawSelectNode("id, name", null, false);
     private static readonly Abstractions.ISqlNode SampleNode2 = new Abstractions.Nodes.RawWhereNode("is_active = 1");
     private static readonly Abstractions.ISqlNode SampleNode3 = new Abstractions.Nodes.LimitOffsetNode(10, 0);
 
-    /// <summary>
-    /// PERF-004: Measures ImmutableArray&lt;ISqlNode&gt; construction and enumeration (production AST engine).
-    /// </summary>
     [Benchmark]
     [BenchmarkCategory("CategoryA", "AST", "ImmutableArray")]
     public int Ast_ImmutableArray_AllocationAndEnumeration()
@@ -228,9 +196,6 @@ public class CategoryABenchmarks
         return count;
     }
 
-    /// <summary>
-    /// PERF-004: Measures standard List&lt;ISqlNode&gt; allocation and enumeration (comparison baseline).
-    /// </summary>
     [Benchmark]
     [BenchmarkCategory("CategoryA", "AST", "List")]
     public int Ast_List_AllocationAndEnumeration()

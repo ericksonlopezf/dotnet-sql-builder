@@ -187,18 +187,16 @@ EricksonLopez.SqlBuilder.Benchmarks            (internal; not shipped to NuGet)
 ## Minimum Composition (Typical App)
 
 ```xml
-<!-- Application targeting SQL Server: -->
-<PackageReference Include="EricksonLopez.SqlBuilder.SqlServer" Version="1.1.*" />
-<PackageReference Include="EricksonLopez.SqlBuilder.Dapper" Version="1.1.*" />
-<PackageReference Include="EricksonLopez.SqlBuilder.SourceGenerators" Version="1.1.*" 
-                  PrivateAssets="all" />
-<PackageReference Include="EricksonLopez.SqlBuilder.Analyzers" Version="1.1.*" 
-                  PrivateAssets="all" />
+<!-- Application targeting SQL Server (versions managed centrally in Directory.Packages.props): -->
+<PackageReference Include="EricksonLopez.SqlBuilder.SqlServer" />
+<PackageReference Include="EricksonLopez.SqlBuilder.Dapper" />
+<PackageReference Include="EricksonLopez.SqlBuilder.SourceGenerators" PrivateAssets="all" />
+<PackageReference Include="EricksonLopez.SqlBuilder.Analyzers" PrivateAssets="all" />
 
-<!-- Optional: -->
-<PackageReference Include="EricksonLopez.SqlBuilder.Dapper.UnitOfWork" Version="1.1.*" />
-<PackageReference Include="EricksonLopez.SqlBuilder.Dapper.Resilience" Version="1.1.*" />
-<PackageReference Include="EricksonLopez.SqlBuilder.OpenTelemetry" Version="1.1.*" />
+<!-- Optional ecosystem & telemetry integrations: -->
+<PackageReference Include="EricksonLopez.Transaction.Dapper" />
+<PackageReference Include="EricksonLopez.Transaction.Resilience" />
+<PackageReference Include="EricksonLopez.SqlBuilder.OpenTelemetry" />
 ```
 
 ---

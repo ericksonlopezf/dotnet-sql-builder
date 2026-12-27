@@ -18,7 +18,7 @@ public sealed class UserBuilder
     private bool _isActive = true;
     private bool _emailVerified = true;
     private DateTime _createdAt = new(2025, 1, 1, 12, 0, 0, DateTimeKind.Utc);
-    private int _failedLoginAttempts = 0;
+    private int _failedLoginAttempts;
 
     /// <summary>
     /// Creates a new instance of the <see cref="UserBuilder"/> class.

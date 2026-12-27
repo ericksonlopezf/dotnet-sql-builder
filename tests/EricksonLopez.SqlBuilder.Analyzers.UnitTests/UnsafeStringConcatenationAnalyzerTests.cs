@@ -87,14 +87,14 @@ namespace TestNamespace
             await VerifyCSFix.VerifyAnalyzerAsync(code);
         }
     }
-    
+
     public static class VerifyCSFix
     {
         public static DiagnosticResult Diagnostic(string diagnosticId)
         {
             return CSharpCodeFixVerifier<UnsafeStringConcatenationAnalyzer, UnsafeStringConcatenationCodeFix, DefaultVerifier>.Diagnostic(diagnosticId);
         }
-        
+
         public static Task VerifyAnalyzerAsync(string source, params DiagnosticResult[] expected)
         {
             var test = new CSharpAnalyzerTest<UnsafeStringConcatenationAnalyzer, DefaultVerifier>
@@ -104,8 +104,8 @@ namespace TestNamespace
                 CompilerDiagnostics = CompilerDiagnostics.None,
             };
             test.TestState.Sources.Add("global using System;\nglobal using System.Collections.Generic;\nglobal using System.Linq;\nglobal using System.Linq.Expressions;\nglobal using System.Threading;\nglobal using System.Threading.Tasks;\n");
-            
-            
+
+
             test.ExpectedDiagnostics.AddRange(expected);
             return test.RunAsync();
         }
@@ -121,10 +121,10 @@ namespace TestNamespace
             };
             test.TestState.Sources.Add("global using System;\nglobal using System.Collections.Generic;\nglobal using System.Linq;\nglobal using System.Linq.Expressions;\nglobal using System.Threading;\nglobal using System.Threading.Tasks;\n");
             test.FixedState.Sources.Add("global using System;\nglobal using System.Collections.Generic;\nglobal using System.Linq;\nglobal using System.Linq.Expressions;\nglobal using System.Threading;\nglobal using System.Threading.Tasks;\n");
-            
-            
-            
-            
+
+
+
+
             test.ExpectedDiagnostics.AddRange(expected);
             return test.RunAsync();
         }

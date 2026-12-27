@@ -20,7 +20,7 @@ public record OrderByNode(Expression KeySelector, bool IsDescending = false, Nul
         fingerprinter.Contribute(GetType().Name);
         fingerprinter.Contribute(IsDescending);
         fingerprinter.Contribute((int)Nulls);
-        
+
         var skeletonVisitor = new SkeletonExpressionVisitor();
         fingerprinter.Contribute(skeletonVisitor.GetSkeleton(KeySelector));
     }

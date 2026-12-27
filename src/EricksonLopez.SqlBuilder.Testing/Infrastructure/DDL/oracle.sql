@@ -24,10 +24,10 @@
 BEGIN
     FOR obj IN (SELECT object_name, object_type FROM user_objects
                 WHERE object_type IN ('TABLE','SEQUENCE')
-                AND object_name IN (
+                AND UPPER(object_name) IN (
                     'AUDIT_LOGS','USER_ROLES','PAYMENTS','INVOICES',
                     'ORDER_ITEMS','ORDERS','PRODUCTS','CATEGORIES',
-                    'ADDRESSES','CUSTOMERS','ROLES','USERS',
+                    'ADDRESSES','CUSTOMERS','ROLES','USERS','TEMP_ORDER_SUMMARY',
                     'SEQ_CUSTOMERS','SEQ_ADDRESSES','SEQ_CATEGORIES',
                     'SEQ_PRODUCTS','SEQ_ORDERS','SEQ_ORDER_ITEMS',
                     'SEQ_INVOICES','SEQ_PAYMENTS','SEQ_USERS',
@@ -95,7 +95,7 @@ CREATE INDEX "idx_categories_slug"      ON "categories"("slug");
 -- ─── Products ─────────────────────────────────────────────────────────────────
 CREATE TABLE "products" (
     "id"          NUMBER         GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    "category_id" NUMBER         NOT NULL CONSTRAINT fk_prod_category REFERENCES "categories"("id") ON DELETE RESTRICT,
+    "category_id" NUMBER         NOT NULL CONSTRAINT fk_prod_category REFERENCES "categories"("id"),
     "name"        VARCHAR2(400)  NOT NULL,
     "sku"         VARCHAR2(100)  NOT NULL CONSTRAINT uq_products_sku UNIQUE,
     "description" CLOB,
@@ -116,7 +116,7 @@ CREATE INDEX "idx_products_is_active"   ON "products"("is_active");
 -- ─── Orders ───────────────────────────────────────────────────────────────────
 CREATE TABLE "orders" (
     "id"              NUMBER       GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    "customer_id"     NUMBER       NOT NULL CONSTRAINT fk_orders_customer REFERENCES "customers"("id") ON DELETE RESTRICT,
+    "customer_id"     NUMBER       NOT NULL CONSTRAINT fk_orders_customer REFERENCES "customers"("id"),
     "status"          VARCHAR2(20) NOT NULL DEFAULT 'pending'
                       CONSTRAINT chk_order_status CHECK ("status" IN ('pending','confirmed','shipped','delivered','cancelled')),
     "notes"           CLOB,
@@ -135,13 +135,13 @@ CREATE TABLE "orders" (
 CREATE INDEX "idx_orders_customer_id" ON "orders"("customer_id");
 CREATE INDEX "idx_orders_status"      ON "orders"("status");
 CREATE INDEX "idx_orders_created_at"  ON "orders"("created_at" DESC);
-CREATE INDEX "idx_orders_not_deleted" ON "orders"("customer_id","created_at" DESC) WHERE "is_deleted" = 0;
+CREATE INDEX "idx_orders_not_deleted" ON "orders"(CASE WHEN "is_deleted" = 0 THEN "customer_id" END, CASE WHEN "is_deleted" = 0 THEN "created_at" END);
 
 -- ─── Order Items ──────────────────────────────────────────────────────────────
 CREATE TABLE "order_items" (
     "id"               NUMBER       GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     "order_id"         NUMBER       NOT NULL CONSTRAINT fk_oi_order REFERENCES "orders"("id") ON DELETE CASCADE,
-    "product_id"       NUMBER       NOT NULL CONSTRAINT fk_oi_product REFERENCES "products"("id") ON DELETE RESTRICT,
+    "product_id"       NUMBER       NOT NULL CONSTRAINT fk_oi_product REFERENCES "products"("id"),
     "quantity"         NUMBER       NOT NULL CONSTRAINT chk_oi_qty CHECK ("quantity" > 0),
     "unit_price"       NUMBER(18,4) NOT NULL CONSTRAINT chk_oi_price CHECK ("unit_price" >= 0),
     "discount_percent" NUMBER(5,2)  NOT NULL DEFAULT 0 CONSTRAINT chk_oi_disc CHECK ("discount_percent" BETWEEN 0 AND 100),
@@ -155,7 +155,7 @@ CREATE INDEX "idx_order_items_product_id" ON "order_items"("product_id");
 -- ─── Invoices ─────────────────────────────────────────────────────────────────
 CREATE TABLE "invoices" (
     "id"              NUMBER        GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    "order_id"        NUMBER        NOT NULL CONSTRAINT fk_inv_order REFERENCES "orders"("id") ON DELETE RESTRICT,
+    "order_id"        NUMBER        NOT NULL CONSTRAINT fk_inv_order REFERENCES "orders"("id"),
     "invoice_number"  VARCHAR2(100) NOT NULL CONSTRAINT uq_invoices_number UNIQUE,
     "status"          VARCHAR2(20)  NOT NULL DEFAULT 'draft'
                       CONSTRAINT chk_inv_status CHECK ("status" IN ('draft','issued','paid','overdue','cancelled')),
@@ -177,7 +177,7 @@ CREATE INDEX "idx_invoices_due_at"   ON "invoices"("due_at");
 -- ─── Payments ─────────────────────────────────────────────────────────────────
 CREATE TABLE "payments" (
     "id"               NUMBER        GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    "invoice_id"       NUMBER        NOT NULL CONSTRAINT fk_pay_invoice REFERENCES "invoices"("id") ON DELETE RESTRICT,
+    "invoice_id"       NUMBER        NOT NULL CONSTRAINT fk_pay_invoice REFERENCES "invoices"("id"),
     "amount"           NUMBER(18,4)  NOT NULL CONSTRAINT chk_pay_amount CHECK ("amount" > 0),
     "method"           VARCHAR2(30)  NOT NULL CONSTRAINT chk_pay_method CHECK ("method" IN ('credit_card','bank_transfer','paypal','stripe','cash','check')),
     "status"           VARCHAR2(20)  NOT NULL DEFAULT 'pending'

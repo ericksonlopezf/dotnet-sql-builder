@@ -2,7 +2,7 @@
   "stryker-config": {
     "project": "EricksonLopez.SqlBuilder.Testing.csproj",
     "test-projects": [
-      "tests/EricksonLopez.SqlBuilder.Testing.UnitTests/EricksonLopez.SqlBuilder.Testing.UnitTests.csproj"
+      "EricksonLopez.SqlBuilder.Testing.UnitTests.csproj"
     ],
     "mutate": [
       "**/*.cs",

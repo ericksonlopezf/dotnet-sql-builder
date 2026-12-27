@@ -36,7 +36,7 @@ public sealed record DeleteQuery<T> : IDeleteFromBuilder<T>, IDeleteWhereBuilder
     /// Gets the collection of nodes that compose the abstract syntax tree of this query.
     /// </summary>
     public System.Collections.Immutable.ImmutableArray<ISqlNode> Nodes { get; init; } = System.Collections.Immutable.ImmutableArray<ISqlNode>.Empty.Add(new DeleteNode(SqlEntityCache<T>.TableName));
-    
+
     /// <inheritdoc/>
     IReadOnlyList<ISqlNode> IAstQuery.Nodes => Nodes;
 
@@ -61,6 +61,7 @@ public sealed record DeleteQuery<T> : IDeleteFromBuilder<T>, IDeleteWhereBuilder
     /// </summary>
     /// <param name="tableName">An optional table name to override the default entity table.</param>
     /// <returns>A new <see cref="IDeleteFromBuilder{T}"/> instance with the target table applied.</returns>
+    /// <exception cref="ArgumentException"><paramref name="tableName"/> is non-null and empty or whitespace.</exception>
     public IDeleteFromBuilder<T> Delete(string? tableName = null)
     {
         if (tableName != null)
@@ -70,15 +71,23 @@ public sealed record DeleteQuery<T> : IDeleteFromBuilder<T>, IDeleteWhereBuilder
         }
         return AddNode(new DeleteNode(SqlEntityCache<T>.TableName));
     }
-    
+
+    /// <summary>
+    /// Specifies an additional source table for the DELETE operation (USING clause).
+    /// </summary>
+    /// <param name="tableName">The name of the additional table.</param>
+    /// <returns>A new <see cref="IDeleteFromBuilder{T}"/> instance with the USING clause applied.</returns>
+    /// <exception cref="ArgumentException"><paramref name="tableName"/> is empty or whitespace.</exception>
+    public IDeleteFromBuilder<T> Using(string tableName) => Using(tableName, null);
+
     /// <summary>
     /// Specifies an additional source table for the DELETE operation (USING clause).
     /// </summary>
     /// <param name="tableName">The name of the additional table.</param>
     /// <param name="alias">An optional alias for the additional table.</param>
     /// <returns>A new <see cref="IDeleteFromBuilder{T}"/> instance with the USING clause applied.</returns>
-    /// <exception cref="ArgumentException"><paramref name="tableName"/> is empty or whitespace, or <paramref name="alias"/> is whitespace</exception>
-    public IDeleteFromBuilder<T> Using(string tableName, string? alias = null)
+    /// <exception cref="ArgumentException"><paramref name="tableName"/> is empty or whitespace, or <paramref name="alias"/> is whitespace.</exception>
+    public IDeleteFromBuilder<T> Using(string tableName, string? alias)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(tableName);
         if (alias != null && string.IsNullOrWhiteSpace(alias))
@@ -90,9 +99,16 @@ public sealed record DeleteQuery<T> : IDeleteFromBuilder<T>, IDeleteWhereBuilder
     /// Specifies an additional strongly-typed source table for the DELETE operation (USING clause).
     /// </summary>
     /// <typeparam name="TOther">The type of the additional entity.</typeparam>
+    /// <returns>A new <see cref="IDeleteFromBuilder{T}"/> instance with the USING clause applied.</returns>
+    public IDeleteFromBuilder<T> Using<TOther>() where TOther : new() => Using<TOther>(null);
+
+    /// <summary>
+    /// Specifies an additional strongly-typed source table for the DELETE operation (USING clause).
+    /// </summary>
+    /// <typeparam name="TOther">The type of the additional entity.</typeparam>
     /// <param name="alias">An optional alias for the additional table.</param>
     /// <returns>A new <see cref="IDeleteFromBuilder{T}"/> instance with the USING clause applied.</returns>
-    public IDeleteFromBuilder<T> Using<TOther>(string? alias = null) where TOther : new() => AddNode(new FromNode(SqlEntityCache<TOther>.TableName, alias));
+    public IDeleteFromBuilder<T> Using<TOther>(string? alias) where TOther : new() => AddNode(new FromNode(SqlEntityCache<TOther>.TableName, alias));
 
     /// <summary>
     /// Appends an INNER JOIN clause to the query.
@@ -101,6 +117,7 @@ public sealed record DeleteQuery<T> : IDeleteFromBuilder<T>, IDeleteWhereBuilder
     /// <param name="alias">The alias for the joined table.</param>
     /// <param name="on">The join condition.</param>
     /// <returns>A new <see cref="IDeleteFromBuilder{T}"/> instance with the join clause applied.</returns>
+    /// <exception cref="ArgumentException"><paramref name="tableName"/>, <paramref name="alias"/>, or <paramref name="on"/> is null, empty, or whitespace.</exception>
     public IDeleteFromBuilder<T> Join(string tableName, string alias, string on)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(tableName);
@@ -116,7 +133,7 @@ public sealed record DeleteQuery<T> : IDeleteFromBuilder<T>, IDeleteWhereBuilder
     /// <param name="onExpression">The predicate expression defining the join condition.</param>
     /// <returns>A new <see cref="IDeleteFromBuilder{T}"/> instance with the join clause applied.</returns>
     public IDeleteFromBuilder<T> Join<TOther>(System.Linq.Expressions.Expression<System.Func<T, TOther, bool>> onExpression) where TOther : new() => AddNode(new JoinNode(JoinType.Inner, SqlEntityCache<TOther>.TableName, null, null, onExpression));
-    
+
     /// <summary>
     /// Appends a WHERE clause to filter the rows to delete using a predicate expression.
     /// </summary>
@@ -145,6 +162,7 @@ public sealed record DeleteQuery<T> : IDeleteFromBuilder<T>, IDeleteWhereBuilder
     /// </summary>
     /// <param name="subquery">The subquery to evaluate inside EXISTS.</param>
     /// <returns>A new <see cref="IDeleteWhereBuilder{T}"/> instance with the EXISTS filter applied.</returns>
+    /// <exception cref="ArgumentNullException"><paramref name="subquery"/> is <see langword="null"/>.</exception>
     public IDeleteWhereBuilder<T> WhereExists(ISqlQuery subquery)
     {
         ArgumentNullException.ThrowIfNull(subquery);
@@ -156,6 +174,7 @@ public sealed record DeleteQuery<T> : IDeleteFromBuilder<T>, IDeleteWhereBuilder
     /// </summary>
     /// <param name="subquery">The subquery to evaluate inside NOT EXISTS.</param>
     /// <returns>A new <see cref="IDeleteWhereBuilder{T}"/> instance with the NOT EXISTS filter applied.</returns>
+    /// <exception cref="ArgumentNullException"><paramref name="subquery"/> is <see langword="null"/>.</exception>
     public IDeleteWhereBuilder<T> WhereNotExists(ISqlQuery subquery)
     {
         ArgumentNullException.ThrowIfNull(subquery);
@@ -175,12 +194,14 @@ public sealed record DeleteQuery<T> : IDeleteFromBuilder<T>, IDeleteWhereBuilder
     /// <param name="predicate">The expression defining the alternative filtering condition.</param>
     /// <returns>A new <see cref="IDeleteWhereBuilder{T}"/> instance with the filter applied.</returns>
     public IDeleteWhereBuilder<T> Or(System.Linq.Expressions.Expression<System.Func<T, bool>> predicate) => AddNode(new ExpressionWhereNode(predicate, true));
-    
+
     /// <summary>
     /// Specifies the columns to return from the deleted rows.
     /// </summary>
     /// <param name="columns">The names of the columns to return.</param>
     /// <returns>A new <see cref="IDeleteWhereBuilder{T}"/> instance with the returning clause applied.</returns>
+    /// <exception cref="ArgumentNullException"><paramref name="columns"/> is <see langword="null"/>.</exception>
+    /// <exception cref="ArgumentException">An element of <paramref name="columns"/> is null, whitespace, or contains invalid identifier characters.</exception>
     public IDeleteWhereBuilder<T> Returning(params string[] columns)
     {
         ArgumentNullException.ThrowIfNull(columns);

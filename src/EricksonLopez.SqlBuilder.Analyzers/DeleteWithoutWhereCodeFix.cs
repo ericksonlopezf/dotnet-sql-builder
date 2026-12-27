@@ -55,7 +55,7 @@ public class DeleteWithoutWhereCodeFix : CodeFixProvider
         }
     }
 
-    private async Task<Document> AppendWhereClauseAsync(Document document, InvocationExpressionSyntax invocation, CancellationToken cancellationToken)
+    private static async Task<Document> AppendWhereClauseAsync(Document document, InvocationExpressionSyntax invocation, CancellationToken cancellationToken)
     {
         // Stryker disable once boolean : Justification: ConfigureAwait(false) not observable in test
         var root = (await document.GetSyntaxRootAsync(cancellationToken).ConfigureAwait(false))!;

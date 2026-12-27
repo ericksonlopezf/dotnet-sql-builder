@@ -24,7 +24,7 @@ public abstract class AotSqlRendererBase : ISqlRenderer
     /// Initializes a new instance of the <see cref="AotSqlRendererBase"/> class with the specified SQL compiler.
     /// </summary>
     /// <param name="compiler">The SQL compiler to delegate identifier escaping and parameter management to.</param>
-    /// <exception cref="ArgumentNullException"><paramref name="compiler"/> is <see langword="null"/></exception>
+    /// <exception cref="ArgumentNullException"><paramref name="compiler"/> is <see langword="null"/>.</exception>
     protected AotSqlRendererBase(ISqlCompiler compiler)
     {
         Compiler = compiler ?? throw new ArgumentNullException(nameof(compiler));
@@ -59,7 +59,7 @@ public abstract class AotSqlRendererBase : ISqlRenderer
                 firstCol = false;
             }
         }
-        context.Sql.Append(")");
+        context.Sql.Append(')');
         AppendInsertOutputClause(context);
         context.Sql.Append(" VALUES (");
 
@@ -78,7 +78,7 @@ public abstract class AotSqlRendererBase : ISqlRenderer
             }
         }
 
-        context.Sql.Append(")");
+        context.Sql.Append(')');
         AppendInsertReturningClause(context);
 
         var sqlStr = context.Sql.ToString();
@@ -114,7 +114,7 @@ public abstract class AotSqlRendererBase : ISqlRenderer
         }
 
         AppendUpdateOutputClause(context);
-        
+
         context.Sql.Append(" WHERE ");
 
         bool firstWhere = true;
@@ -133,7 +133,7 @@ public abstract class AotSqlRendererBase : ISqlRenderer
                 firstWhere = false;
             }
         }
-        
+
         AppendUpdateReturningClause(context);
 
         var sqlStr = context.Sql.ToString();
@@ -162,7 +162,7 @@ public abstract class AotSqlRendererBase : ISqlRenderer
     /// <inheritdoc />
     public abstract BulkSqlResult RenderBulkInsertIgnore<T>(
         IEnumerable<T> entities, List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>> rules, int batchSize) where T : IStaticEntityMetadata<T>;
-    
+
     internal virtual void AppendInsertReturningClause(CompilationContext context) { }
     internal virtual void AppendUpdateReturningClause(CompilationContext context) { }
     internal virtual void AppendInsertOutputClause(CompilationContext context) { }

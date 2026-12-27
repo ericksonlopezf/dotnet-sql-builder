@@ -1,30 +1,52 @@
 # EricksonLopez.SqlBuilder.SqlServer
 
-Microsoft SQL Server T-SQL dialect compiler for the `EricksonLopez.SqlBuilder` ecosystem.
+Microsoft SQL Server and Azure SQL T-SQL dialect compiler featuring bracket identifier escaping (`[column]`), `OFFSET ... FETCH NEXT` pagination, `OUTPUT` identity return, `SqlBulkCopyStrategy` streaming bulk ingestion, and `SqlBulkMergeStrategy` on `.NET 10 LTS` (`net10.0`), compiled with `<IsAotCompatible>true</IsAotCompatible>`.
 
-## Purpose
+> **Full Ecosystem Documentation:** [Repository README](https://github.com/ericksonlopezf/dotnet-sql-builder#readme) | [Official Docs](https://github.com/ericksonlopezf/dotnet-sql-builder/tree/main/docs) | [Web Portal](https://ericksonlopez.dev/sql-builder)
 
-Microsoft SQL Server relies on T-SQL syntax specifics, such as bracket escaping (`[column]`), `OFFSET ... FETCH NEXT` pagination, `TOP` clauses, table hints (`WITH (NOLOCK)`), and `CROSS APPLY / OUTER APPLY`. This package provides a dedicated compiler translating agnostic AST queries into optimized T-SQL for SQL Server 2016+.
+## Installation
 
-## Core Features
+```bash
+dotnet add package EricksonLopez.SqlBuilder.SqlServer
+```
 
-- **Native Compiler:** `SqlServerCompiler` translates immutable ASTs into dialect-accurate T-SQL.
-- **Standards-Compliant Pagination:** Compiles pagination using `ORDER BY ... OFFSET ... FETCH NEXT`.
-- **Bulk Integration:** Supports `SqlBulkCopyStrategy` for high-speed streaming bulk ingestion.
-- **NULLS Emulation:** Automatically emulates `NULLS FIRST` and `NULLS LAST` via deterministic `CASE WHEN` expressions.
-
-## Quick Example
+## Quick Start
 
 ```csharp
+using System;
 using EricksonLopez.SqlBuilder;
+using EricksonLopez.SqlBuilder.Abstractions;
+using EricksonLopez.SqlBuilder.Annotations;
 using EricksonLopez.SqlBuilder.SqlServer;
 
-var query = Sql.From<Invoice>()
-    .Select(i => new { i.InvoiceId, i.TotalAmount })
-    .Where(i => i.Status == "Pending")
-    .OrderBy(i => i.CreatedDate)
-    .Paginate(pageNumber: 2, pageSize: 20);
+var compiler = new SqlServerCompiler();
 
-// Emits T-SQL with OFFSET 20 ROWS FETCH NEXT 20 ROWS ONLY
-var result = query.Build(new SqlServerCompiler());
+var query = Sql.From<Invoice>()
+    .Select("Id", "TotalAmount", "CreatedAt")
+    .Where(i => i.Status == "Pending")
+    .OrderBy(i => i.CreatedAt)
+    .Limit(20)
+    .Offset(20);
+
+SqlResult compiled = compiler.Compile(query);
+Console.WriteLine(compiled.Sql);
+
+[SqlEntity("invoices")]
+public sealed partial class Invoice
+{
+    [DatabaseGenerated]
+    public long Id { get; set; }
+    public string Status { get; set; } = string.Empty;
+    public decimal TotalAmount { get; set; }
+    public DateTimeOffset CreatedAt { get; set; }
+}
 ```
+
+## Key Types & Capabilities
+
+| Type / Extension | Responsibility | Native AOT |
+|---|---|---|
+| `SqlServerCompiler` | T-SQL dialect compiler with `[...]` escaping, `OUTPUT`, `APPLY`, and `OFFSET/FETCH` | ✅ (`Raw` / `AotRenderer` trim-safe; LINQ AST uses `[RequiresDynamicCode]`) |
+| `SqlBulkCopyStrategy` | Streaming `SqlBulkCopy` bulk insert engine over `SqlConnection` | ✅ |
+| `SqlBulkMergeStrategy` | High-throughput T-SQL bulk merge strategy | ✅ |
+| `SqlServerRenderer` | Zero-reflection bulk `INSERT`, `UPDATE`, `MERGE`, `UPSERT`, and `INSERT IGNORE` renderer | ✅ |

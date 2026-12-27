@@ -18,9 +18,9 @@ public class PostgreSqlExtensionsTests
     {
         var query = new SelectQuery<TestEntity>();
         var values = new[] { new { Id = 1, Name = "A" } };
-        
+
         Action act = () => query.WhereComposite("col", "type", Array.Empty<object>());
-        
+
         act.Should().Throw<ArgumentException>()
            .WithMessage("Composite properties must not be empty. (Parameter 'properties')");
     }
@@ -30,17 +30,17 @@ public class PostgreSqlExtensionsTests
     {
         var query = new SelectQuery<TestEntity>();
         var rawSubquery = Sql.Raw("SELECT id FROM users");
-        
+
         Action act = () => query.JoinLateral(rawSubquery, "alias");
-        
+
         act.Should().Throw<ArgumentException>()
            .WithMessage("Subquery must be an AST query.");
     }
-    
+
     private readonly PostgreSqlCompiler _compiler = new();
 
     [Fact]
-    public void DistinctOn_ShouldGenerateCorrectSql()
+    public void DistinctOn_ValidInput_ShouldGenerateCorrectSql()
     {
         var query = Sql.From<TestEntity>().Select("Id", "Name").DistinctOn("Id", "Name");
         var result = _compiler.Compile(query);
@@ -48,7 +48,7 @@ public class PostgreSqlExtensionsTests
     }
 
     [Fact]
-    public void WhereILike_ShouldGenerateCorrectSql()
+    public void WhereILike_ValidInput_ShouldGenerateCorrectSql()
     {
         var query = Sql.From<TestEntity>().WhereILike("Name", "%test%");
         var result = _compiler.Compile(query);
@@ -57,7 +57,7 @@ public class PostgreSqlExtensionsTests
     }
 
     [Fact]
-    public void WhereJsonbContains_ShouldGenerateCorrectSql()
+    public void WhereJsonbContains_ValidInput_ShouldGenerateCorrectSql()
     {
         var query = Sql.From<TestEntity>().WhereJsonbContains("Data", "{\"key\":\"value\"}");
         var result = _compiler.Compile(query);
@@ -65,7 +65,7 @@ public class PostgreSqlExtensionsTests
     }
 
     [Fact]
-    public void WhereJsonbExists_ShouldGenerateCorrectSql()
+    public void WhereJsonbExists_ValidInput_ShouldGenerateCorrectSql()
     {
         var query = Sql.From<TestEntity>().WhereJsonbExists("Data", "key");
         var result = _compiler.Compile(query);
@@ -73,7 +73,7 @@ public class PostgreSqlExtensionsTests
     }
 
     [Fact]
-    public void WhereAny_ShouldGenerateCorrectSql()
+    public void WhereAny_ValidInput_ShouldGenerateCorrectSql()
     {
         var query = Sql.From<TestEntity>().WhereAny("Tags", new[] { "tag1" });
         var result = _compiler.Compile(query);
@@ -81,7 +81,7 @@ public class PostgreSqlExtensionsTests
     }
 
     [Fact]
-    public void WhereAll_ShouldGenerateCorrectSql()
+    public void WhereAll_ValidInput_ShouldGenerateCorrectSql()
     {
         var query = Sql.From<TestEntity>().WhereAll("Tags", new[] { "tag1" });
         var result = _compiler.Compile(query);
@@ -89,7 +89,7 @@ public class PostgreSqlExtensionsTests
     }
 
     [Fact]
-    public void WhereArrayContains_ShouldGenerateCorrectSql()
+    public void WhereArrayContains_ValidInput_ShouldGenerateCorrectSql()
     {
         var query = Sql.From<TestEntity>().WhereArrayContains("Tags", new[] { "tag1" });
         var result = _compiler.Compile(query);
@@ -97,7 +97,7 @@ public class PostgreSqlExtensionsTests
     }
 
     [Fact]
-    public void WhereArrayOverlaps_ShouldGenerateCorrectSql()
+    public void WhereArrayOverlaps_ValidInput_ShouldGenerateCorrectSql()
     {
         var query = Sql.From<TestEntity>().WhereArrayOverlaps("Tags", new[] { "tag1" });
         var result = _compiler.Compile(query);
@@ -105,7 +105,7 @@ public class PostgreSqlExtensionsTests
     }
 
     [Fact]
-    public void WhereJsonPath_ShouldGenerateCorrectSql()
+    public void WhereJsonPath_ValidInput_ShouldGenerateCorrectSql()
     {
         var query = Sql.From<TestEntity>().WhereJsonPath("Data", "$.key");
         var result = _compiler.Compile(query);
@@ -113,7 +113,7 @@ public class PostgreSqlExtensionsTests
     }
 
     [Fact]
-    public void JoinLateral_ShouldGenerateCorrectSql()
+    public void JoinLateral_ValidInput_ShouldGenerateCorrectSql()
     {
         var subquery = Sql.From<TestEntity>().Select("Id");
         var query = Sql.From<TestEntity>().JoinLateral(subquery, "sub");
@@ -122,7 +122,7 @@ public class PostgreSqlExtensionsTests
     }
 
     [Fact]
-    public void FromUnnest_ShouldGenerateCorrectSql()
+    public void FromUnnest_ValidInput_ShouldGenerateCorrectSql()
     {
         var query = Sql.From<TestEntity>().FromUnnest("unnested", new[] { 1, 2 });
         var result = _compiler.Compile(query);
@@ -130,7 +130,7 @@ public class PostgreSqlExtensionsTests
     }
 
     [Fact]
-    public void SelectFilter_ShouldGenerateCorrectSql()
+    public void SelectFilter_ValidInput_ShouldGenerateCorrectSql()
     {
         var query = Sql.From<TestEntity>().SelectFilter($"COUNT({1})", $"\"Status\" = {1}", "active_count");
         var result = _compiler.Compile(query);
@@ -140,19 +140,19 @@ public class PostgreSqlExtensionsTests
     }
 
     [Fact]
-    public void WhereComposite_ShouldGenerateCorrectSql()
+    public void WhereComposite_ValidInput_ShouldGenerateCorrectSql()
     {
         var query = Sql.From<TestEntity>().WhereComposite("Price", "money_type", 100, "USD");
         var result = _compiler.Compile(query);
         result.Sql.Trim().Should().Be("SELECT * FROM \"testentitys\" WHERE Price = ROW(@p0, @p1)::money_type");
     }
 
-    public enum StatusEnum { Active, Inactive }
+    public enum UserStatus { Active, Inactive }
 
     [Fact]
-    public void WherePgEnum_ShouldGenerateCorrectSql()
+    public void WherePgEnum_ValidInput_ShouldGenerateCorrectSql()
     {
-        var query = Sql.From<TestEntity>().WherePgEnum("Status", "status_enum", StatusEnum.Active);
+        var query = Sql.From<TestEntity>().WherePgEnum("Status", "status_enum", UserStatus.Active);
         var result = _compiler.Compile(query);
         result.Sql.Trim().Should().Be("SELECT * FROM \"testentitys\" WHERE Status = @p0::status_enum");
         result.Parameters["p0"].Should().Be("Active");

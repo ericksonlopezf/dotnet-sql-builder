@@ -16,10 +16,6 @@ using Xunit;
 
 namespace EricksonLopez.SqlBuilder.Aot.UnitTests;
 
-/// <summary>
-/// End-to-end tests for <see cref="AotQueryExecutor"/> and <see cref="AotConnectionExtensions"/>
-/// using SQLite in-memory. Verifies the full NativeAOT execution path (no Dapper, no reflection).
-/// </summary>
 public sealed class AotQueryExecutorTests : IDisposable
 {
     private readonly SqliteConnection _connection;
@@ -34,8 +30,6 @@ public sealed class AotQueryExecutorTests : IDisposable
     }
 
     public void Dispose() => _connection.Dispose();
-
-    // ─── Schema & seed ───────────────────────────────────────────────────────
 
     private void CreateSchema()
     {
@@ -69,8 +63,6 @@ public sealed class AotQueryExecutorTests : IDisposable
                 (2, 'Gadget X', 'GDG-001', 29.99, 15.0, 0,   0,  0, '2026-01-03')";
         cmd.ExecuteNonQuery();
     }
-
-    // ─── AotQueryExecutor — direct SqlResult overloads ───────────────────────
 
     [Fact]
     public async Task QueryAsync_WhenSqlResultIsValid_ShouldReturnAllMappedRows()
@@ -186,8 +178,6 @@ public sealed class AotQueryExecutorTests : IDisposable
 
         count.Should().Be(2); // Widget A and Widget B are active, Gadget X is not
     }
-
-    // ─── AotConnectionExtensions — fluent compile+execute overloads ──────────
 
     [Fact]
     public async Task AotQueryAsync_WhenQueryExtensionInvoked_ShouldReturnMappedResults()
@@ -361,7 +351,7 @@ public sealed class AotQueryExecutorTests : IDisposable
     [Fact]
     public async Task QueryAsync_WhenConnectionOrMapperIsNull_ThrowsArgumentNullException()
     {
-        var result = new SqlResult("SELECT 1", null);
+        var result = new SqlResult("SELECT 1", new Dictionary<string, object?>());
         var mapper = Product.GetReaderParser();
 
         await Assert.ThrowsAsync<ArgumentNullException>(() =>
@@ -374,7 +364,7 @@ public sealed class AotQueryExecutorTests : IDisposable
     [Fact]
     public async Task QueryFirstOrDefaultAsync_WhenConnectionOrMapperIsNull_ThrowsArgumentNullException()
     {
-        var result = new SqlResult("SELECT 1", null);
+        var result = new SqlResult("SELECT 1", new Dictionary<string, object?>());
         var mapper = Product.GetReaderParser();
 
         await Assert.ThrowsAsync<ArgumentNullException>(() =>
@@ -387,7 +377,7 @@ public sealed class AotQueryExecutorTests : IDisposable
     [Fact]
     public async Task QuerySingleAsync_WhenConnectionOrMapperIsNull_ThrowsArgumentNullException()
     {
-        var result = new SqlResult("SELECT 1", null);
+        var result = new SqlResult("SELECT 1", new Dictionary<string, object?>());
         var mapper = Product.GetReaderParser();
 
         await Assert.ThrowsAsync<ArgumentNullException>(() =>
@@ -400,7 +390,7 @@ public sealed class AotQueryExecutorTests : IDisposable
     [Fact]
     public async Task ExecuteAsync_WhenConnectionIsNull_ThrowsArgumentNullException()
     {
-        var result = new SqlResult("SELECT 1", null);
+        var result = new SqlResult("SELECT 1", new Dictionary<string, object?>());
 
         await Assert.ThrowsAsync<ArgumentNullException>(() =>
             AotQueryExecutor.ExecuteAsync(null!, result));
@@ -409,7 +399,7 @@ public sealed class AotQueryExecutorTests : IDisposable
     [Fact]
     public async Task QueryScalarAsync_WhenConnectionIsNull_ThrowsArgumentNullException()
     {
-        var result = new SqlResult("SELECT 1", null);
+        var result = new SqlResult("SELECT 1", new Dictionary<string, object?>());
 
         await Assert.ThrowsAsync<ArgumentNullException>(() =>
             AotQueryExecutor.QueryScalarAsync<int>(null!, result));
@@ -449,14 +439,12 @@ public sealed class AotQueryExecutorTests : IDisposable
         using var cts = new CancellationTokenSource();
         cts.Cancel();
 
-        var result = new SqlResult("SELECT 1", null);
+        var result = new SqlResult("SELECT 1", new Dictionary<string, object?>());
         var mapper = (IDataReader r) => r.GetInt64(0);
 
         await Assert.ThrowsAnyAsync<OperationCanceledException>(() =>
             AotQueryExecutor.QueryAsync(_connection, result, mapper, cancellationToken: cts.Token));
     }
-
-    // ─── AotConnectionExtensions — additional overloads ─────────────────────
 
     [Fact]
     public async Task AotQuerySingleAsync_WithExplicitMapper_ShouldReturnEntity()
@@ -508,18 +496,16 @@ public sealed class AotQueryExecutorTests : IDisposable
         rows.Should().Be(1);
     }
 
-    // ─── Non-DbCommand Fallback tests ───────────────────────────────────────
-
     [Fact]
-    public async Task DbCommand_EnforcesAsyncExecution()
+    public async Task ExecuteAsync_DbCommand_EnforcesAsyncExecution()
     {
         var trackingConn = new TrackingDbConnection(_connection);
-        var updateResult = new SqlResult("UPDATE products SET price = price + 1 WHERE id = 1", null);
+        var updateResult = new SqlResult("UPDATE products SET price = price + 1 WHERE id = 1", new Dictionary<string, object?>());
 
         var rows = await AotQueryExecutor.ExecuteAsync(trackingConn, updateResult);
         rows.Should().Be(1);
 
-        var selectResult = new SqlResult("SELECT 1", null);
+        var selectResult = new SqlResult("SELECT 1", new Dictionary<string, object?>());
         var mapper = (IDataReader r) => r.GetInt64(0);
         var items = await AotQueryExecutor.QueryAsync(trackingConn, selectResult, mapper);
         items.Should().ContainSingle().Which.Should().Be(1);
@@ -529,18 +515,16 @@ public sealed class AotQueryExecutorTests : IDisposable
     public async Task NonDbCommand_Fallback_ExecuteReaderAndExecuteNonQuery()
     {
         var customConn = new NonDbCustomConnection(_connection);
-        var updateResult = new SqlResult("UPDATE products SET price = price + 1 WHERE id = 1", null);
+        var updateResult = new SqlResult("UPDATE products SET price = price + 1 WHERE id = 1", new Dictionary<string, object?>());
 
         var rows = await AotQueryExecutor.ExecuteAsync(customConn, updateResult);
         rows.Should().Be(1);
 
-        var selectResult = new SqlResult("SELECT 1", null);
+        var selectResult = new SqlResult("SELECT 1", new Dictionary<string, object?>());
         var mapper = (IDataReader r) => r.GetInt64(0);
         var items = await AotQueryExecutor.QueryAsync(customConn, selectResult, mapper);
         items.Should().ContainSingle().Which.Should().Be(1);
     }
-
-    // ─── Helper ──────────────────────────────────────────────────────────────
 
     private async Task<long> CountProducts()
     {

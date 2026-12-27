@@ -22,7 +22,7 @@ public partial class Role
     public string Permissions { get; set; } = "[]"; // JSON array of permission strings
 
     /// <summary>Gets or sets a value indicating whether this is a built-in immutable system role.</summary>
-    public bool IsSystem { get; set; } = false;
+    public bool IsSystem { get; set; }
 
     /// <summary>Gets or sets the UTC timestamp when the role was created.</summary>
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;

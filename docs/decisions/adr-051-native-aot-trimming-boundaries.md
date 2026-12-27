@@ -7,7 +7,7 @@ Accepted — September 2026
 2026-09-14
 
 ## Context
-`EricksonLopez.SqlBuilder` targets high-performance .NET 8, 9, and 10 microservices where Native AOT compilation is a primary architectural goal.
+`EricksonLopez.SqlBuilder` targets high-performance .NET 10 LTS microservices where Native AOT compilation is a primary architectural goal.
 
 However, two opposing requirements exist in modern .NET data access:
 1. **Developer Ergonomics:** Fluent LINQ expression trees (`u => u.Age > 18 && u.IsActive`) provide natural and type-safe query construction, but extracting captured closure constants and property values at runtime requires evaluating `MemberExpression` and `ConstantExpression` via reflection.

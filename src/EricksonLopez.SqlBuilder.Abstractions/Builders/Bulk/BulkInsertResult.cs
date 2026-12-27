@@ -26,7 +26,7 @@ public sealed class BulkInsertResult<T>
     public IReadOnlyList<T> InsertedEntities { get; }
 
     /// <summary>
-    /// Initializes a new instance of <see cref="BulkInsertResult{T}"/>.
+    /// Initializes a new instance of the <see cref="BulkInsertResult{T}"/> class.
     /// </summary>
     /// <param name="rowsAffected">The number of rows inserted.</param>
     /// <param name="insertedEntities">The entities with their generated identities. Pass an empty list if identities were not requested.</param>

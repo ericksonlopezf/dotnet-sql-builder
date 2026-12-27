@@ -17,6 +17,7 @@ namespace EricksonLopez.SqlBuilder.PostgreSql
     {
         /// <inheritdoc />
         public ImmutableList<ISqlNode> Nodes { get; init; } = ImmutableList<ISqlNode>.Empty;
+        /// <inheritdoc />
         IReadOnlyList<ISqlNode> IAstQuery.Nodes => Nodes;
         /// <inheritdoc />
         public string? Tag => null;

@@ -77,9 +77,9 @@ public class SnapshotAssertTests
     }
 
     [Fact]
-    public async Task Verify_ExecutesVerification()
+    public async Task Verify_UnverifiedSnapshot_ThrowsVerifyException()
     {
-        var unverifiedResult = new SqlResult("UNVERIFIED_" + Guid.NewGuid(), new Dictionary<string, object>());
+        var unverifiedResult = new SqlResult("UNVERIFIED_" + Guid.NewGuid(), new Dictionary<string, object?>());
         await Assert.ThrowsAnyAsync<Exception>(() => SnapshotAssert.Verify(unverifiedResult));
 
         var compiler = new PostgreSqlCompiler();

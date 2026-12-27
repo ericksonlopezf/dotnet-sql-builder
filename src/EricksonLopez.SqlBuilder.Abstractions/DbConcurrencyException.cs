@@ -28,8 +28,17 @@ public sealed class DbConcurrencyException : Exception
     /// Initializes a new instance of the <see cref="DbConcurrencyException"/> class with entity type information.
     /// </summary>
     /// <param name="entityTypeName">The name of the entity type that caused the conflict.</param>
+    public DbConcurrencyException(string entityTypeName)
+        : this(entityTypeName, 0)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="DbConcurrencyException"/> class with entity type information.
+    /// </summary>
+    /// <param name="entityTypeName">The name of the entity type that caused the conflict.</param>
     /// <param name="rowsAffected">The number of rows affected by the operation.</param>
-    public DbConcurrencyException(string entityTypeName, int rowsAffected = 0)
+    public DbConcurrencyException(string entityTypeName, int rowsAffected)
         : base("Optimistic concurrency conflict detected for entity '" + entityTypeName + "'. " +
                "The record was modified or deleted by another process. " +
                "RowsAffected=" + rowsAffected + ". Reload the entity and retry the operation.")

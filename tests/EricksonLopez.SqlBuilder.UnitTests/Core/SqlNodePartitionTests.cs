@@ -58,25 +58,25 @@ public class SqlNodePartitionTests
         // Assert - verify each collection has exactly 2 elements
         partition.UpdateNodes.Should().HaveCount(2);
         partition.SetNodes.Should().HaveCount(2);
-        
+
         // Select nodes are collected from many types
         partition.SelectNodes.Should().HaveCount(10); // 2 SelectNode + 2 ExprSelect + 2 RawSelect + 2 WindowFunc + 2 CaseNode
-        
+
         // Join nodes
         partition.JoinNodes.Should().HaveCount(6); // 2 JoinNode + 2 RawJoinNode + 2 SubqueryJoinNode
-        
+
         partition.GroupByNodes.Should().HaveCount(2);
         partition.WindowNodes.Should().HaveCount(2);
         partition.WhereNodes.Should().HaveCount(6); // ExpressionWhereNode + RawWhereNode + ExistsWhereNode
         partition.CteNodes.Should().HaveCount(2);
         partition.SetOpNodes.Should().HaveCount(2);
-        
+
         // Order nodes
         partition.OrderNodes.Should().HaveCount(6); // 2 ThenBy + 2 OrderBy + 2 RawOrderBy
-        
+
         // Having nodes
         partition.HavingNodes.Should().HaveCount(4); // 2 ExprHaving + 2 RawHaving
-        
+
         partition.UnnestNodes.Should().HaveCount(2);
         partition.ConcurrencyTokenNodes.Should().HaveCount(2);
         partition.CompositeCursorNodes.Should().HaveCount(2);

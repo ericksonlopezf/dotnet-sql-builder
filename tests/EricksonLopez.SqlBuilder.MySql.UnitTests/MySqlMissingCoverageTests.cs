@@ -446,5 +446,122 @@ public class MySqlMissingCoverageTests
         var res = _compiler.Compile((ISqlQuery)q);
         res.Sql.Trim().Should().Be("SELECT * FROM `users` ORDER BY  DESC");
     }
+
+    private sealed class KeyOnlyMergeEntity : EricksonLopez.SqlBuilder.Abstractions.Metadata.IStaticEntityMetadata<KeyOnlyMergeEntity>
+    {
+        public int Id { get; set; }
+        public int ComputedCol { get; set; }
+        public int GenCol { get; set; }
+        public int IdentityNonKey { get; set; }
+        public static string TableName => "key`only";
+        public static int ColumnCount => 4;
+        public static ReadOnlySpan<EricksonLopez.SqlBuilder.Abstractions.Metadata.ColumnMetadata> GetColumns() => new[]
+        {
+            new EricksonLopez.SqlBuilder.Abstractions.Metadata.ColumnMetadata(0, "Id", EricksonLopez.SqlBuilder.Abstractions.Metadata.ColumnFlags.PrimaryKey | EricksonLopez.SqlBuilder.Abstractions.Metadata.ColumnFlags.Identity),
+            new EricksonLopez.SqlBuilder.Abstractions.Metadata.ColumnMetadata(1, "ComputedCol", EricksonLopez.SqlBuilder.Abstractions.Metadata.ColumnFlags.Computed),
+            new EricksonLopez.SqlBuilder.Abstractions.Metadata.ColumnMetadata(2, "GenCol", EricksonLopez.SqlBuilder.Abstractions.Metadata.ColumnFlags.GeneratedAlways),
+            new EricksonLopez.SqlBuilder.Abstractions.Metadata.ColumnMetadata(3, "IdentityNonKey", EricksonLopez.SqlBuilder.Abstractions.Metadata.ColumnFlags.Identity)
+        };
+        public static bool IsNull(KeyOnlyMergeEntity entity, int columnIndex) => false;
+        public static bool IsDefault(KeyOnlyMergeEntity entity, int columnIndex) => false;
+        public static bool AreEqual(KeyOnlyMergeEntity entity, KeyOnlyMergeEntity snapshot, int columnIndex) => false;
+        public static string GetColumnName(int columnIndex) => columnIndex switch { 0 => "Id", 1 => "ComputedCol", 2 => "GenCol", _ => "IdentityNonKey" };
+        public static string BindParameter(KeyOnlyMergeEntity entity, int columnIndex, EricksonLopez.SqlBuilder.Abstractions.IParameterManager parameters)
+            => parameters.Add(columnIndex == 0 ? entity.Id : 0);
+        public static void ExtractColumnArrays(ReadOnlySpan<KeyOnlyMergeEntity> entities, ReadOnlySpan<bool> activeColumns, EricksonLopez.SqlBuilder.Abstractions.IParameterManager parameters) { }
+        public static Func<System.Data.IDataReader, KeyOnlyMergeEntity> GetReaderParser() => _ => new KeyOnlyMergeEntity();
+        public static KeyOnlyMergeEntity FromReader(System.Data.IDataReader reader) => new KeyOnlyMergeEntity();
+    }
+
+    private sealed class MultiPkMergeEntity : EricksonLopez.SqlBuilder.Abstractions.Metadata.IStaticEntityMetadata<MultiPkMergeEntity>
+    {
+        public int Key1 { get; set; }
+        public int Key2 { get; set; }
+        public static string TableName => "multi_pk";
+        public static int ColumnCount => 2;
+        public static ReadOnlySpan<EricksonLopez.SqlBuilder.Abstractions.Metadata.ColumnMetadata> GetColumns() => new[]
+        {
+            new EricksonLopez.SqlBuilder.Abstractions.Metadata.ColumnMetadata(0, "Key`1", EricksonLopez.SqlBuilder.Abstractions.Metadata.ColumnFlags.PrimaryKey),
+            new EricksonLopez.SqlBuilder.Abstractions.Metadata.ColumnMetadata(1, "Key2", EricksonLopez.SqlBuilder.Abstractions.Metadata.ColumnFlags.PrimaryKey)
+        };
+        public static bool IsNull(MultiPkMergeEntity entity, int columnIndex) => false;
+        public static bool IsDefault(MultiPkMergeEntity entity, int columnIndex) => false;
+        public static bool AreEqual(MultiPkMergeEntity entity, MultiPkMergeEntity snapshot, int columnIndex) => false;
+        public static string GetColumnName(int columnIndex) => columnIndex == 0 ? "Key`1" : "Key2";
+        public static string BindParameter(MultiPkMergeEntity entity, int columnIndex, EricksonLopez.SqlBuilder.Abstractions.IParameterManager parameters)
+            => parameters.Add(columnIndex == 0 ? entity.Key1 : entity.Key2);
+        public static void ExtractColumnArrays(ReadOnlySpan<MultiPkMergeEntity> entities, ReadOnlySpan<bool> activeColumns, EricksonLopez.SqlBuilder.Abstractions.IParameterManager parameters) { }
+        public static Func<System.Data.IDataReader, MultiPkMergeEntity> GetReaderParser() => _ => new MultiPkMergeEntity();
+        public static MultiPkMergeEntity FromReader(System.Data.IDataReader reader) => new MultiPkMergeEntity();
+    }
+
+    [Fact]
+    public void MySqlCompiler_SupportsCapabilityAndCteUpdateDelete_KillAllCompilerMutants()
+    {
+        _compiler.SupportsCapability(EricksonLopez.SqlBuilder.Abstractions.ProviderCapability.None).Should().BeTrue();
+        _compiler.SupportsCapability(EricksonLopez.SqlBuilder.Abstractions.ProviderCapability.Cte).Should().BeTrue();
+        _compiler.SupportsCapability(EricksonLopez.SqlBuilder.Abstractions.ProviderCapability.WindowFunctions).Should().BeTrue();
+        _compiler.SupportsCapability(EricksonLopez.SqlBuilder.Abstractions.ProviderCapability.Lateral).Should().BeTrue();
+        _compiler.SupportsCapability(EricksonLopez.SqlBuilder.Abstractions.ProviderCapability.Apply).Should().BeFalse();
+        _compiler.SupportsCapability(EricksonLopez.SqlBuilder.Abstractions.ProviderCapability.Returning).Should().BeFalse();
+
+        // CTE in SELECT, UPDATE, DELETE
+        var anchor = Sql.From<MySqlTestEntity>("orders").Select("id");
+        var selWithCte = Sql.From<MySqlTestEntity>("c").CTE("c", anchor).Select("id").Build(_compiler);
+        selWithCte.Sql.Should().StartWith("WITH `c` AS (");
+
+        var updCte = Substitute.For<IAstQuery>();
+        updCte.Nodes.Returns(new ISqlNode[]
+        {
+            new CteNode("c", anchor, false),
+            new UpdateNode("users"),
+            new SetNode("name", "Bob"),
+            new RawWhereNode("a = 1", null, true),
+            new RawWhereNode("b = 2", null, true)
+        }.ToImmutableList());
+        var updRes = _compiler.Compile((ISqlQuery)updCte);
+        updRes.Sql.Should().StartWith("WITH `c` AS (");
+        updRes.Sql.Should().NotContain("WHERE ((a = 1) OR (b = 2)) AND");
+
+        var delCte = Substitute.For<IAstQuery>();
+        delCte.Nodes.Returns(new ISqlNode[]
+        {
+            new CteNode("c", anchor, false),
+            new DeleteNode("users"),
+            new RawWhereNode("id = 1", null, false)
+        }.ToImmutableList());
+        _compiler.Compile((ISqlQuery)delCte).Sql.Should().StartWith("WITH `c` AS (");
+
+        // OrWhere + concurrency token requires outer parens around OR
+        var updConc = Substitute.For<IAstQuery>();
+        updConc.Nodes.Returns(new ISqlNode[]
+        {
+            new UpdateNode("users"),
+            new SetNode("name", "Bob"),
+            new RawWhereNode("a = 1", null, true),
+            new RawWhereNode("b = 2", null, true),
+            new ConcurrencyTokenNode("ver", 1, null, true)
+        }.ToImmutableList());
+        _compiler.Compile((ISqlQuery)updConc).Sql.Should().Contain("WHERE (a = 1 OR b = 2) AND `ver` = @p1");
+    }
+
+    [Fact]
+    public void MySqlBulkMergeStrategy_KeyOnlyAndComputedColumns_GeneratesValidUpsertSql()
+    {
+        var batch1 = new System.Collections.Generic.List<KeyOnlyMergeEntity> { new() { Id = 7 } };
+        var (sql1, parms1) = MySqlBulkMergeStrategy.BuildUpsertStatement(batch1, KeyOnlyMergeEntity.GetColumns());
+        sql1.Should().Contain("INSERT INTO `key``only`");
+        sql1.Should().Contain("`Id`) VALUES");
+        sql1.Should().NotContain("ComputedCol");
+        sql1.Should().NotContain("GenCol");
+        sql1.Should().NotContain("IdentityNonKey");
+        sql1.Should().Contain("`Id` = `Id`");
+        parms1.Should().HaveCount(1);
+
+        var batch2 = new System.Collections.Generic.List<MultiPkMergeEntity> { new() { Key1 = 1, Key2 = 2 } };
+        var (sql2, _) = MySqlBulkMergeStrategy.BuildUpsertStatement(batch2, MultiPkMergeEntity.GetColumns());
+        sql2.Should().Contain("`Key``1` = `Key``1`");
+        sql2.Should().NotContain("`Key2` = `Key2`");
+    }
 }
 

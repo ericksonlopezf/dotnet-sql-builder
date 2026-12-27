@@ -34,6 +34,6 @@ public partial class Address
     public string AddressType { get; set; } = "shipping"; // shipping, billing
 
     /// <summary>Gets or sets a value indicating whether this is the default address for the customer.</summary>
-    public bool IsDefault { get; set; } = false;
+    public bool IsDefault { get; set; }
 }
 

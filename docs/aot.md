@@ -26,7 +26,7 @@ To balance developer ergonomics with strict Native AOT trimming requirements, th
 | `EricksonLopez.SqlBuilder` | ✅ | Zero reflection in core. `IsAotCompatible=true` |
 | `EricksonLopez.SqlBuilder.Abstractions` | ✅ | Interfaces + struct-based types only |
 | `EricksonLopez.SqlBuilder.SqlServer` | ✅ | Compiler is trim-safe |
-| `EricksonLopez.SqlBuilder.PostgreSql` | ✅ | Compiler is trim-safe |
+| `EricksonLopez.SqlBuilder.PostgreSql` | ⚠️ Partial | Core PostgreSQL SQL compiler and `NpgsqlCopyStrategy` are trim/AOT-safe; `PostgreSqlDapperExtensions.BulkInsertUnnestAsync<T>` is annotated `[RequiresDynamicCode]` / `[RequiresUnreferencedCode]` (`IL3050` / `IL2026`). Use `NpgsqlCopyStrategy` with `[SqlEntity]` source generation for strict Native AOT bulk ingestion. |
 | `EricksonLopez.SqlBuilder.MySql` | ✅ | Compiler is trim-safe |
 | `EricksonLopez.SqlBuilder.MariaDb` | ✅ | Compiler is trim-safe |
 | `EricksonLopez.SqlBuilder.Sqlite` | ✅ | Compiler is trim-safe |
@@ -36,7 +36,7 @@ To balance developer ergonomics with strict Native AOT trimming requirements, th
 | `EricksonLopez.SqlBuilder.Dapper.Aot` | ✅ | Dapper.AOT interceptors; zero runtime reflection |
 | `EricksonLopez.SqlBuilder.SourceGenerators` | ✅ | Build-time only; not deployed |
 | `EricksonLopez.SqlBuilder.Analyzers` | ✅ | Build-time only; not deployed |
-| `EricksonLopez.SqlBuilder.Pagination` | ✅ | Pure AST extensions; no reflection |
+| `EricksonLopez.SqlBuilder.Pagination` | ⚠️ Partial | Keyset and offset AST helpers are trim/AOT-safe; dynamic filter/key conversion overloads use `Expression.Lambda`, `Convert.ChangeType`, and `Enum.Parse(Type, ...)`. Prefer strongly typed keyset predicates for strict Native AOT builds. |
 | `EricksonLopez.SqlBuilder.OpenTelemetry` | ✅ | ActivitySource + Meter are trim-safe |
 
 ## Limits and Constraints
@@ -57,7 +57,7 @@ The Source Generators analyze your `[SqlEntity]` models and generate explicit `G
 
 NativeAOT compatibility strictly limits ORM mappings. Dapper itself relies on `System.Reflection.Emit`. Therefore, to maintain AOT safety, you should use interceptors like `Dapper.AOT` or rely on explicitly typed data readers (e.g., `SqlDataReader.GetOrdinal()`) instead of Dapper's dynamic APIs. The `SqlBuilder` integrates safely with `Dapper.AOT`.
 
-For 8+ entity multi-mapping: use the source-generated `MultiMapDescriptor<T>` instead of the reflection-based `DapperMultiMappingExtensions` overloads.
+For Native AOT multi-mapping over 8+ entities, use `EricksonLopez.DapperExtensions` (`MultiMapBuilder<TReturn>`) or map flat `[SqlEntity]` DTOs with generated `IDataReaderMapper<T>` (`AotQueryExecutor` / `EricksonLopez.SqlBuilder.Dapper.Aot`) instead of reflection-based `DapperMultiMappingExtensions` overloads.
 
 ### 4. Expression Trees Limits
 

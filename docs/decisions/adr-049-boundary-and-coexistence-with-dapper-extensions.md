@@ -11,7 +11,7 @@ Across the EricksonLopez ecosystem, persistence concerns are divided into query 
 - `EricksonLopez.SqlBuilder` is primarily an immutable AST SQL compiler, dialect renderer, and query construction engine. However, execution adapters in `EricksonLopez.SqlBuilder.Dapper` and dialect-specific bulk extensions in `EricksonLopez.SqlBuilder.PostgreSql` (such as `BulkParameters`, `TransactionExtensions`, and `PostgreSqlDapperExtensions`) began replicating infrastructure concerns.
 - `EricksonLopez.DapperExtensions` exists under the philosophy of *"Raw SQL, Managed Infrastructure"*, providing enterprise `IUnitOfWork`, `ISavepoint`, dialect-native bulk throughput (`UNNEST`, `SqlBulkCopy`, `INSERT ALL`), Native AOT `MultiMapBuilder`, reactive `IAsyncEnumerable<T>` streaming, Polly v8 resilience pipelines, and OpenTelemetry instrumentation.
 
-An architectural audit of enterprise consumers (`OpusHydra` with 34 BCs and `JeiyelFE26` DGII Fiscal Core) confirmed that production systems standardize directly on `EricksonLopez.DapperExtensions` for runtime persistence infrastructure.
+An architectural audit of multi-tenant enterprise SaaS consumers confirmed that production systems standardize directly on `EricksonLopez.DapperExtensions` for runtime persistence infrastructure.
 
 In accordance with:
 - **Principle 3**: *Composition over monoliths.*
@@ -41,14 +41,14 @@ We formally establish the architectural boundary between `EricksonLopez.SqlBuild
 3. **`EricksonLopez.SqlBuilder.Dapper` is a Thin Bridge Adapter**:
    - Its sole purpose is allowing consumers of `SqlBuilder` to execute a compiled `ISqlQuery` or `SqlResult` on an existing `IDbConnection` or `IDbTransaction`.
    - It MUST NOT duplicate Unit of Work, savepoint logic, or dialect bulk runtimes.
-   - The historical migration note (`migration-dapper-extensions-pg.md`) claiming that `dapper-extensions-pg` was deprecated into `SqlBuilder` is formally superseded.
+   - Historical migration notes claiming that legacy v1 PostgreSQL persistence packages were deprecated into `SqlBuilder` are formally superseded.
 
 ## Consequences
 
 ### Positive
 - Eradicates duplicate implementations of `BulkParameters` and transaction management.
 - Re-aligns `SqlBuilder` with its core identity as a compiler and AST generator rather than an ORM.
-- Clarifies dependencies for consuming repositories across `OpusHydra`, `JeiyelFE26`, and lagging consumers.
+- Clarifies dependencies across multi-tenant enterprise SaaS platforms and downstream consuming repositories.
 
 ### Negative
 - Applications utilizing both fluent query building and managed transaction infrastructure will reference both packages, which is the intended modular composition model.

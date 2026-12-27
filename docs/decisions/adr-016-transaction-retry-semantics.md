@@ -1,7 +1,7 @@
 # ADR-016: Transaction + Retry Semantic Correctness
 
 ## Status
-Proposed
+Accepted
 
 ## Date
 2026-09-04

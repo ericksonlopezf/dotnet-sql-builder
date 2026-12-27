@@ -7,15 +7,11 @@ using EricksonLopez.SqlBuilder.SqlServer;
 
 namespace EricksonLopez.SqlBuilder.Benchmarks
 {
-    /// <summary>
-    /// Benchmarks for SELECT queries.
-    /// </summary>
     [MemoryDiagnoser]
     public class SelectBenchmarks
     {
         private static readonly SqlServerCompiler Compiler = new SqlServerCompiler();
-        
-        /// <summary>Benchmarks simple SELECT query generation.</summary>
+
         [Benchmark]
         public string SqlBuilder_SimpleSelect()
         {
@@ -23,7 +19,6 @@ namespace EricksonLopez.SqlBuilder.Benchmarks
             return query.Build(Compiler).Sql;
         }
 
-        /// <summary>Benchmarks complex SELECT query generation.</summary>
         [Benchmark]
         public string SqlBuilder_ComplexSelect()
         {
@@ -31,18 +26,17 @@ namespace EricksonLopez.SqlBuilder.Benchmarks
                 .InnerJoin("Customer", "c", "c.Id = Order.CustomerId")
                 .Where(o => o.TotalAmount > 1000m)
                 .OrderByDescending(o => o.OrderDate);
-            
+
             return query.Build(Compiler).Sql;
         }
-        
-        /// <summary>Benchmarks SELECT queries with GROUP BY.</summary>
+
         [Benchmark]
         public string SqlBuilder_GroupBy()
         {
             var query = Sql.From<Order>()
                 .GroupBy("CustomerId")
                 .Having(o => o.TotalAmount > 5000m);
-                
+
             return query.Build(Compiler).Sql;
         }
     }

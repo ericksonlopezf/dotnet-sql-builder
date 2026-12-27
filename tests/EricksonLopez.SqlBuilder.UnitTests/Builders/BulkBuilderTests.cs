@@ -58,7 +58,7 @@ public class BulkBuilderTests
     }
 
     [Fact]
-    public void Upsert_Succeeds()
+    public void Upsert_ValidEntities_BuildsBulkUpsertOperation()
     {
         var entities = new[] { new TestEntity { Id = 1, Name = "Test" } };
 
@@ -72,7 +72,7 @@ public class BulkBuilderTests
     }
 
     [Fact]
-    public void InsertIgnore_Succeeds()
+    public void InsertIgnore_ValidEntities_BuildsBulkInsertIgnoreOperation()
     {
         var entities = new[] { new TestEntity { Id = 1, Name = "Test" } };
 

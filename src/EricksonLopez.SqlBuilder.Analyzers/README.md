@@ -1,25 +1,55 @@
 # EricksonLopez.SqlBuilder.Analyzers
 
-Roslyn Analyzers and Code Fixes for the `EricksonLopez.SqlBuilder` ecosystem.
+Compile-time Roslyn Diagnostic Analyzers and Code Fix providers (`ESQL001`–`ESQL026`, `ELSB004`, `ELSB006`, `SQL0003`–`SQL0009`) targeting `netstandard2.0` to enforce SQL safety, parameterization, and Native AOT correctness at build time.
 
-## Purpose
-
-Constructing dynamic SQL queries can be error-prone even with a fluent API: developers might accidentally omit a `WHERE` clause on a `DELETE`, perform unindexed wildcard LIKE queries (`%pattern`), or invoke deprecated operations.
-
-`EricksonLopez.SqlBuilder.Analyzers` inspects C# code in real time inside Visual Studio, JetBrains Rider, or VS Code, proactively surfacing compilation warnings and code fixes for safety, performance, and API correctness.
-
-## Diagnostic Rules
-
-- **ESQL001 (SelectStarAnalyzer):** Warns against unqualified `SELECT *` in favor of explicit typed projections.
-- **ESQL002 (DeleteWithoutWhereAnalyzer):** Emits compile-time diagnostics on `Sql.Delete<T>()` invocations lacking a `.Where()` clause.
-- **ESQL003 (UnsafeStringConcatenationAnalyzer):** Flags potentially unsafe string concatenation in raw SQL helpers.
-- **ESQL012 (TransactionRetryAnalyzer):** Detects execution inside ambient transactions without proper retry policies.
-- **ESQL026 (MergeQueryAnalyzer):** Warns against deprecated `Sql.Merge<T>()` and suggests dialect-specific `OnConflict` APIs or `Sql.Raw()`.
+> **Full Ecosystem Documentation:** [Repository README](https://github.com/ericksonlopezf/dotnet-sql-builder#readme) | [Official Docs](https://github.com/ericksonlopezf/dotnet-sql-builder/tree/main/docs) | [Web Portal](https://ericksonlopez.dev/sql-builder)
 
 ## Installation
 
-This package operates as a Roslyn analyzer analyzer dependency and requires no runtime initialization:
+```bash
+dotnet add package EricksonLopez.SqlBuilder.Analyzers
+```
+
+Or reference directly as a build-time analyzer in your `.csproj`:
 
 ```xml
-<PackageReference Include="EricksonLopez.SqlBuilder.Analyzers" Version="..." PrivateAssets="all" />
+<ItemGroup>
+  <PackageReference Include="EricksonLopez.SqlBuilder.Analyzers" PrivateAssets="all" />
+</ItemGroup>
 ```
+
+## Quick Start
+
+```csharp
+using EricksonLopez.SqlBuilder;
+
+public sealed class Order
+{
+    public int Id { get; set; }
+    public string Status { get; set; } = string.Empty;
+}
+
+public static class SafeQueries
+{
+    // ✅ Passes analyzers: DELETE includes an explicit .Where() filter
+    public static DeleteQuery<Order> DeleteCancelledOrder(int orderId) =>
+        Sql.Delete<Order>().Where(o => o.Id == orderId);
+
+    // ❌ Triggers ESQL001 (Error): DELETE query without a .Where() or .WhereAll() clause
+    // var unsafeDelete = Sql.Delete<Order>();
+
+    // ❌ Triggers ESQL002 (Error): Unsafe raw string concatenation inside Sql.Raw(string)
+    // var unsafeRaw = Sql.Raw("SELECT Id FROM orders WHERE status = '" + status + "'");
+}
+```
+
+## Key Types & Capabilities
+
+| Type / Extension | Responsibility | Native AOT |
+|---|---|---|
+| `DeleteWithoutWhereAnalyzer` (`ESQL001`, `ESQL003`) | Blocks `DELETE` and `UPDATE` builders missing `.Where()` or `.WhereAll()` (`Error`) | ✅ (Build Tool) |
+| `UnsafeStringConcatenationAnalyzer` (`ESQL002`) | Rejects raw string concatenation SQL injection vectors with CodeFix (`Error`) | ✅ (Build Tool) |
+| `RawStringOverloadAnalyzer` (`ESQL011`) | Flags `Sql.Raw(string)` in favor of parameterized `FormattableString` (`Warning`) | ✅ (Build Tool) |
+| `RetryInsideTransactionAnalyzer` (`ESQL012`) | Detects Polly retry policies nested inside active transactions (`Warning`) | ✅ (Build Tool) |
+| `MergeQueryAnalyzer` (`ESQL026`) | Prohibits deprecated `MergeQuery<T>` in favor of dialect upsert (`Error`) | ✅ (Build Tool) |
+| `DynamicIdentifierAnalyzer` (`ELSB004`) / `SelectStarAnalyzer` (`SQL0003`) | Guards dynamic identifiers and `SELECT *` projections (`Warning`) | ✅ (Build Tool) |

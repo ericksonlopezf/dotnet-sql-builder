@@ -8,7 +8,7 @@ namespace EricksonLopez.SqlBuilder.ColumnSelection.Rules;
 /// Represents a column selection rule that automatically excludes database-generated columns (such as identity or computed columns) from the SQL operation.
 /// </summary>
 /// <typeparam name="TEntity">The type of the entity being processed.</typeparam>
-public readonly struct ExcludeGeneratedRule<TEntity> : IColumnSelectionRule<TEntity> 
+public readonly struct ExcludeGeneratedRule<TEntity> : IColumnSelectionRule<TEntity>
     where TEntity : IStaticEntityMetadata<TEntity>
 {
     /// <inheritdoc />
@@ -20,8 +20,8 @@ public readonly struct ExcludeGeneratedRule<TEntity> : IColumnSelectionRule<TEnt
         var columns = TEntity.GetColumns();
         for (int i = 0; i < context.IncludedColumns.Length; i++)
         {
-            if (context.IncludedColumns[i] && 
-                (columns[i].HasFlag(ColumnFlags.GeneratedAlways) || columns[i].HasFlag(ColumnFlags.Computed)))
+            if (context.IncludedColumns[i] &&
+                (columns[i].HasFlag(ColumnFlags.Identity) || columns[i].HasFlag(ColumnFlags.GeneratedAlways) || columns[i].HasFlag(ColumnFlags.Computed)))
             {
                 context.IncludedColumns[i] = false;
             }

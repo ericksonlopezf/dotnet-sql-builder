@@ -1,9 +1,9 @@
 // Copyright © Erickson Lopez. MIT License.
-using EricksonLopez.SqlBuilder.Abstractions.Nodes;
 using System;
 using System.Linq;
 using System.Linq.Expressions;
 using System.Text;
+using EricksonLopez.SqlBuilder.Abstractions.Nodes;
 
 namespace EricksonLopez.SqlBuilder.Abstractions;
 
@@ -26,7 +26,7 @@ internal sealed class SkeletonExpressionVisitor : ExpressionVisitor
     /// <inheritdoc />
     protected override Expression VisitConstant(ConstantExpression node)
     {
-        _builder.Append("?");
+        _builder.Append('?');
         return node;
     }
 
@@ -49,8 +49,29 @@ internal sealed class SkeletonExpressionVisitor : ExpressionVisitor
     }
 
     /// <inheritdoc />
+    protected override Expression VisitUnary(UnaryExpression node)
+    {
+        if (node.NodeType is ExpressionType.Convert or ExpressionType.ConvertChecked)
+        {
+            Visit(node.Operand);
+            return node;
+        }
+
+        _builder.Append(node.NodeType).Append('(');
+        Visit(node.Operand);
+        _builder.Append(')');
+        return node;
+    }
+
+    /// <inheritdoc />
     protected override Expression VisitMethodCall(MethodCallExpression node)
     {
+        if (node.Object is not null and not ConstantExpression and not ParameterExpression)
+        {
+            Visit(node.Object);
+            _builder.Append('.');
+        }
+
         _builder.Append(node.Method.Name).Append('(');
         for (int i = 0; i < node.Arguments.Count; i++)
         {

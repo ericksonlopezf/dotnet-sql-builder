@@ -262,7 +262,7 @@
 | PACKAGE | External Pagination project reference | Broken | STRATEGIC | P0 | Core | Core | ALL | — | Build | Medium | Critical | **FIX — TD-009, STAB-007** |
 | PACKAGE | `InternalsVisibleTo` duplicate cleanup | Partial | SUPPORTING | P3 | Core | Core | ALL | — | None | Trivial | Low | **FIX — TD-010** |
 | PACKAGE | `Description` field English/encoding fix | Partial | SUPPORTING | P3 | Core | Core | ALL | — | None | Trivial | Low | **FIX — TD-011** |
-| PACKAGE | OpenTelemetry net9/net10 targets | Missing | SUPPORTING | P2 | OpenTelemetry | OpenTelemetry | ALL | ✅ | None | Trivial | Medium | **FIX — TD-012, INT-001** |
+| PACKAGE | OpenTelemetry net10.0 target | Implemented | SUPPORTING | P2 | OpenTelemetry | OpenTelemetry | ALL | ✅ | None | Trivial | Medium | **DONE — pure net10.0 LTS** |
 
 ---
 

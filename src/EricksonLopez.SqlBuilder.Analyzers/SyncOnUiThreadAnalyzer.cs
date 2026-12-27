@@ -28,7 +28,9 @@ namespace EricksonLopez.SqlBuilder.Analyzers
         private static readonly LocalizableString Description = "Synchronous database queries can block the UI thread and degrade application responsiveness.";
         private const string Category = "Performance";
 
-        private static readonly DiagnosticDescriptor Rule = new DiagnosticDescriptor(DiagnosticId, Title, MessageFormat, Category, DiagnosticSeverity.Warning, isEnabledByDefault: true, description: Description);
+        private static readonly DiagnosticDescriptor Rule = new DiagnosticDescriptor(
+            DiagnosticId, Title, MessageFormat, Category, DiagnosticSeverity.Warning, isEnabledByDefault: true, description: Description,
+            helpLinkUri: "https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/analyzers.md#esql023--synchronous-sql-call-on-ui-thread");
 
         /// <inheritdoc/>
         public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics => ImmutableArray.Create(Rule);
@@ -46,8 +48,8 @@ namespace EricksonLopez.SqlBuilder.Analyzers
             var invocation = (InvocationExpressionSyntax)context.Node;
             var methodSymbol = context.SemanticModel.GetSymbolInfo(invocation, context.CancellationToken).Symbol as IMethodSymbol;
             if (methodSymbol == null) return;
-            
-            if (methodSymbol.ContainingType.Name == "ConnectionSqlExtensions" && 
+
+            if (methodSymbol.ContainingType.Name == "ConnectionSqlExtensions" &&
                 (methodSymbol.Name == "ToResult" || methodSymbol.Name == "ToPagedList" || methodSymbol.Name == "ToStream"))
             {
                 context.ReportDiagnostic(Diagnostic.Create(Rule, invocation.GetLocation()));

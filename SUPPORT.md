@@ -20,7 +20,7 @@ Before asking a question, please review the comprehensive documentation in the [
 | [Packages & TFM Compatibility](docs/packages.md) | Full package catalog and framework support |
 | [Native AOT Guide](docs/aot.md) | Reflection-free execution and source generators |
 | [Roslyn Analyzers](docs/analyzers.md) | ESQL safety rules and code fixes |
-| [FAQ & Troubleshooting](docs/faq-troubleshooting.md) | Common questions and error resolutions |
+| [FAQ](docs/faq.md) & [Troubleshooting](docs/troubleshooting.md) | Common questions and error resolutions |
 | [ADR Index](docs/decisions/index.md) | All architectural decision records |
 | [Security Policy](SECURITY.md) | Vulnerability reporting and supply chain security |
 

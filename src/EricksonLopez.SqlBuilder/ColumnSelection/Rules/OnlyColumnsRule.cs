@@ -8,7 +8,7 @@ namespace EricksonLopez.SqlBuilder.ColumnSelection.Rules;
 /// Represents a column selection rule that acts as a whitelist, excluding any columns not explicitly specified.
 /// </summary>
 /// <typeparam name="TEntity">The type of the entity being processed.</typeparam>
-public readonly struct OnlyColumnsRule<TEntity> : IColumnSelectionRule<TEntity> 
+public readonly struct OnlyColumnsRule<TEntity> : IColumnSelectionRule<TEntity>
     where TEntity : IStaticEntityMetadata<TEntity>
 {
     /// <inheritdoc />

@@ -7,10 +7,6 @@ using EricksonLopez.SqlBuilder.Annotations;
 
 namespace EricksonLopez.SqlBuilder.MariaDb.Tests;
 
-/// <summary>
-/// Minimal test entity for MariaDB dialect unit tests.
-/// Avoids dependency on the main Testing library (which has complex build requirements).
-/// </summary>
 public class DummyEntity : ISqlEntity, IStaticEntityMetadata<DummyEntity>
 {
     public int Id { get; set; }
@@ -69,9 +65,6 @@ public class DummyEntity : ISqlEntity, IStaticEntityMetadata<DummyEntity>
     public static Func<System.Data.IDataReader, DummyEntity> GetReaderParser() => (r) => new DummyEntity();
 }
 
-/// <summary>
-/// Minimal test entity for LINQ expression tests. Does not require source generator.
-/// </summary>
 public class TestEntity
 {
     public int Id { get; set; }

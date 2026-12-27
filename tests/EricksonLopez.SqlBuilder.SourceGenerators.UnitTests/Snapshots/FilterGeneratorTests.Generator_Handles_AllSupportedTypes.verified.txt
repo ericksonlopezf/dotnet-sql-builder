@@ -6,105 +6,252 @@ using EricksonLopez.SqlBuilder;
 
 namespace TestNamespace
 {
+    /// <summary>Provides strongly-typed query filter extension methods for <see cref="AllTypesEntity"/>.</summary>
     [global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]
     public static partial class AllTypesEntityFilters
     {
+        /// <summary>Filters rows where IntVal equals the specified value.</summary>
+        /// <param name="query">The query to apply the equality predicate to.</param>
+        /// <param name="value">The value to compare against IntVal.</param>
+        /// <returns>A new <see cref="SelectQuery{AllTypesEntity}"/> with the equality predicate applied.</returns>
         public static SelectQuery<AllTypesEntity> WhereIntValEq(this SelectQuery<AllTypesEntity> query, int value)
             => query.Where((System.FormattableString)$"int_val = {value}");
+        /// <summary>Filters rows where IntVal does not equal the specified value.</summary>
+        /// <param name="query">The query to apply the inequality predicate to.</param>
+        /// <param name="value">The value to compare against IntVal.</param>
+        /// <returns>A new <see cref="SelectQuery{AllTypesEntity}"/> with the inequality predicate applied.</returns>
         public static SelectQuery<AllTypesEntity> WhereIntValNotEq(this SelectQuery<AllTypesEntity> query, int value)
             => query.Where((System.FormattableString)$"int_val != {value}");
+        /// <summary>Filters rows where IntVal is greater than the specified value.</summary>
+        /// <param name="query">The query to apply the greater-than predicate to.</param>
+        /// <param name="value">The lower-bound value (exclusive).</param>
+        /// <returns>A new <see cref="SelectQuery{AllTypesEntity}"/> with the greater-than predicate applied.</returns>
         public static SelectQuery<AllTypesEntity> WhereIntValGt(this SelectQuery<AllTypesEntity> query, int value)
             => query.Where((System.FormattableString)$"int_val > {value}");
+        /// <summary>Filters rows where IntVal is less than the specified value.</summary>
+        /// <param name="query">The query to apply the less-than predicate to.</param>
+        /// <param name="value">The upper-bound value (exclusive).</param>
+        /// <returns>A new <see cref="SelectQuery{AllTypesEntity}"/> with the less-than predicate applied.</returns>
         public static SelectQuery<AllTypesEntity> WhereIntValLt(this SelectQuery<AllTypesEntity> query, int value)
             => query.Where((System.FormattableString)$"int_val < {value}");
+        /// <summary>Filters rows where LongVal equals the specified value.</summary>
+        /// <param name="query">The query to apply the equality predicate to.</param>
+        /// <param name="value">The value to compare against LongVal.</param>
+        /// <returns>A new <see cref="SelectQuery{AllTypesEntity}"/> with the equality predicate applied.</returns>
         public static SelectQuery<AllTypesEntity> WhereLongValEq(this SelectQuery<AllTypesEntity> query, long value)
             => query.Where((System.FormattableString)$"long_val = {value}");
+        /// <summary>Filters rows where LongVal does not equal the specified value.</summary>
+        /// <param name="query">The query to apply the inequality predicate to.</param>
+        /// <param name="value">The value to compare against LongVal.</param>
+        /// <returns>A new <see cref="SelectQuery{AllTypesEntity}"/> with the inequality predicate applied.</returns>
         public static SelectQuery<AllTypesEntity> WhereLongValNotEq(this SelectQuery<AllTypesEntity> query, long value)
             => query.Where((System.FormattableString)$"long_val != {value}");
+        /// <summary>Filters rows where LongVal is greater than the specified value.</summary>
+        /// <param name="query">The query to apply the greater-than predicate to.</param>
+        /// <param name="value">The lower-bound value (exclusive).</param>
+        /// <returns>A new <see cref="SelectQuery{AllTypesEntity}"/> with the greater-than predicate applied.</returns>
         public static SelectQuery<AllTypesEntity> WhereLongValGt(this SelectQuery<AllTypesEntity> query, long value)
             => query.Where((System.FormattableString)$"long_val > {value}");
+        /// <summary>Filters rows where LongVal is less than the specified value.</summary>
+        /// <param name="query">The query to apply the less-than predicate to.</param>
+        /// <param name="value">The upper-bound value (exclusive).</param>
+        /// <returns>A new <see cref="SelectQuery{AllTypesEntity}"/> with the less-than predicate applied.</returns>
         public static SelectQuery<AllTypesEntity> WhereLongValLt(this SelectQuery<AllTypesEntity> query, long value)
             => query.Where((System.FormattableString)$"long_val < {value}");
+        /// <summary>Filters rows where DecimalVal equals the specified value.</summary>
+        /// <param name="query">The query to apply the equality predicate to.</param>
+        /// <param name="value">The value to compare against DecimalVal.</param>
+        /// <returns>A new <see cref="SelectQuery{AllTypesEntity}"/> with the equality predicate applied.</returns>
         public static SelectQuery<AllTypesEntity> WhereDecimalValEq(this SelectQuery<AllTypesEntity> query, decimal value)
             => query.Where((System.FormattableString)$"decimal_val = {value}");
+        /// <summary>Filters rows where DecimalVal does not equal the specified value.</summary>
+        /// <param name="query">The query to apply the inequality predicate to.</param>
+        /// <param name="value">The value to compare against DecimalVal.</param>
+        /// <returns>A new <see cref="SelectQuery{AllTypesEntity}"/> with the inequality predicate applied.</returns>
         public static SelectQuery<AllTypesEntity> WhereDecimalValNotEq(this SelectQuery<AllTypesEntity> query, decimal value)
             => query.Where((System.FormattableString)$"decimal_val != {value}");
+        /// <summary>Filters rows where DecimalVal is greater than the specified value.</summary>
+        /// <param name="query">The query to apply the greater-than predicate to.</param>
+        /// <param name="value">The lower-bound value (exclusive).</param>
+        /// <returns>A new <see cref="SelectQuery{AllTypesEntity}"/> with the greater-than predicate applied.</returns>
         public static SelectQuery<AllTypesEntity> WhereDecimalValGt(this SelectQuery<AllTypesEntity> query, decimal value)
             => query.Where((System.FormattableString)$"decimal_val > {value}");
+        /// <summary>Filters rows where DecimalVal is less than the specified value.</summary>
+        /// <param name="query">The query to apply the less-than predicate to.</param>
+        /// <param name="value">The upper-bound value (exclusive).</param>
+        /// <returns>A new <see cref="SelectQuery{AllTypesEntity}"/> with the less-than predicate applied.</returns>
         public static SelectQuery<AllTypesEntity> WhereDecimalValLt(this SelectQuery<AllTypesEntity> query, decimal value)
             => query.Where((System.FormattableString)$"decimal_val < {value}");
+        /// <summary>Filters rows where DoubleVal equals the specified value.</summary>
+        /// <param name="query">The query to apply the equality predicate to.</param>
+        /// <param name="value">The value to compare against DoubleVal.</param>
+        /// <returns>A new <see cref="SelectQuery{AllTypesEntity}"/> with the equality predicate applied.</returns>
         public static SelectQuery<AllTypesEntity> WhereDoubleValEq(this SelectQuery<AllTypesEntity> query, double value)
             => query.Where((System.FormattableString)$"double_val = {value}");
+        /// <summary>Filters rows where DoubleVal does not equal the specified value.</summary>
+        /// <param name="query">The query to apply the inequality predicate to.</param>
+        /// <param name="value">The value to compare against DoubleVal.</param>
+        /// <returns>A new <see cref="SelectQuery{AllTypesEntity}"/> with the inequality predicate applied.</returns>
         public static SelectQuery<AllTypesEntity> WhereDoubleValNotEq(this SelectQuery<AllTypesEntity> query, double value)
             => query.Where((System.FormattableString)$"double_val != {value}");
+        /// <summary>Filters rows where DoubleVal is greater than the specified value.</summary>
+        /// <param name="query">The query to apply the greater-than predicate to.</param>
+        /// <param name="value">The lower-bound value (exclusive).</param>
+        /// <returns>A new <see cref="SelectQuery{AllTypesEntity}"/> with the greater-than predicate applied.</returns>
         public static SelectQuery<AllTypesEntity> WhereDoubleValGt(this SelectQuery<AllTypesEntity> query, double value)
             => query.Where((System.FormattableString)$"double_val > {value}");
+        /// <summary>Filters rows where DoubleVal is less than the specified value.</summary>
+        /// <param name="query">The query to apply the less-than predicate to.</param>
+        /// <param name="value">The upper-bound value (exclusive).</param>
+        /// <returns>A new <see cref="SelectQuery{AllTypesEntity}"/> with the less-than predicate applied.</returns>
         public static SelectQuery<AllTypesEntity> WhereDoubleValLt(this SelectQuery<AllTypesEntity> query, double value)
             => query.Where((System.FormattableString)$"double_val < {value}");
+        /// <summary>Filters rows where DateTimeVal equals the specified value.</summary>
+        /// <param name="query">The query to apply the equality predicate to.</param>
+        /// <param name="value">The value to compare against DateTimeVal.</param>
+        /// <returns>A new <see cref="SelectQuery{AllTypesEntity}"/> with the equality predicate applied.</returns>
         public static SelectQuery<AllTypesEntity> WhereDateTimeValEq(this SelectQuery<AllTypesEntity> query, System.DateTime value)
             => query.Where((System.FormattableString)$"date_time_val = {value}");
+        /// <summary>Filters rows where DateTimeVal does not equal the specified value.</summary>
+        /// <param name="query">The query to apply the inequality predicate to.</param>
+        /// <param name="value">The value to compare against DateTimeVal.</param>
+        /// <returns>A new <see cref="SelectQuery{AllTypesEntity}"/> with the inequality predicate applied.</returns>
         public static SelectQuery<AllTypesEntity> WhereDateTimeValNotEq(this SelectQuery<AllTypesEntity> query, System.DateTime value)
             => query.Where((System.FormattableString)$"date_time_val != {value}");
+        /// <summary>Filters rows where DateTimeVal is greater than the specified value.</summary>
+        /// <param name="query">The query to apply the greater-than predicate to.</param>
+        /// <param name="value">The lower-bound value (exclusive).</param>
+        /// <returns>A new <see cref="SelectQuery{AllTypesEntity}"/> with the greater-than predicate applied.</returns>
         public static SelectQuery<AllTypesEntity> WhereDateTimeValGt(this SelectQuery<AllTypesEntity> query, System.DateTime value)
             => query.Where((System.FormattableString)$"date_time_val > {value}");
+        /// <summary>Filters rows where DateTimeVal is less than the specified value.</summary>
+        /// <param name="query">The query to apply the less-than predicate to.</param>
+        /// <param name="value">The upper-bound value (exclusive).</param>
+        /// <returns>A new <see cref="SelectQuery{AllTypesEntity}"/> with the less-than predicate applied.</returns>
         public static SelectQuery<AllTypesEntity> WhereDateTimeValLt(this SelectQuery<AllTypesEntity> query, System.DateTime value)
             => query.Where((System.FormattableString)$"date_time_val < {value}");
+        /// <summary>Filters rows where DateOnlyVal equals the specified value.</summary>
+        /// <param name="query">The query to apply the equality predicate to.</param>
+        /// <param name="value">The value to compare against DateOnlyVal.</param>
+        /// <returns>A new <see cref="SelectQuery{AllTypesEntity}"/> with the equality predicate applied.</returns>
         public static SelectQuery<AllTypesEntity> WhereDateOnlyValEq(this SelectQuery<AllTypesEntity> query, System.DateOnly value)
             => query.Where((System.FormattableString)$"date_only_val = {value}");
+        /// <summary>Filters rows where DateOnlyVal does not equal the specified value.</summary>
+        /// <param name="query">The query to apply the inequality predicate to.</param>
+        /// <param name="value">The value to compare against DateOnlyVal.</param>
+        /// <returns>A new <see cref="SelectQuery{AllTypesEntity}"/> with the inequality predicate applied.</returns>
         public static SelectQuery<AllTypesEntity> WhereDateOnlyValNotEq(this SelectQuery<AllTypesEntity> query, System.DateOnly value)
             => query.Where((System.FormattableString)$"date_only_val != {value}");
+        /// <summary>Filters rows where DateOnlyVal is greater than the specified value.</summary>
+        /// <param name="query">The query to apply the greater-than predicate to.</param>
+        /// <param name="value">The lower-bound value (exclusive).</param>
+        /// <returns>A new <see cref="SelectQuery{AllTypesEntity}"/> with the greater-than predicate applied.</returns>
         public static SelectQuery<AllTypesEntity> WhereDateOnlyValGt(this SelectQuery<AllTypesEntity> query, System.DateOnly value)
             => query.Where((System.FormattableString)$"date_only_val > {value}");
+        /// <summary>Filters rows where DateOnlyVal is less than the specified value.</summary>
+        /// <param name="query">The query to apply the less-than predicate to.</param>
+        /// <param name="value">The upper-bound value (exclusive).</param>
+        /// <returns>A new <see cref="SelectQuery{AllTypesEntity}"/> with the less-than predicate applied.</returns>
         public static SelectQuery<AllTypesEntity> WhereDateOnlyValLt(this SelectQuery<AllTypesEntity> query, System.DateOnly value)
             => query.Where((System.FormattableString)$"date_only_val < {value}");
+        /// <summary>Filters rows where StringVal equals the specified value.</summary>
+        /// <param name="query">The query to apply the equality predicate to.</param>
+        /// <param name="value">The value to compare against StringVal.</param>
+        /// <returns>A new <see cref="SelectQuery{AllTypesEntity}"/> with the equality predicate applied.</returns>
         public static SelectQuery<AllTypesEntity> WhereStringValEq(this SelectQuery<AllTypesEntity> query, string value)
             => query.Where((System.FormattableString)$"string_val = {value}");
+        /// <summary>Filters rows where StringVal does not equal the specified value.</summary>
+        /// <param name="query">The query to apply the inequality predicate to.</param>
+        /// <param name="value">The value to compare against StringVal.</param>
+        /// <returns>A new <see cref="SelectQuery{AllTypesEntity}"/> with the inequality predicate applied.</returns>
         public static SelectQuery<AllTypesEntity> WhereStringValNotEq(this SelectQuery<AllTypesEntity> query, string value)
             => query.Where((System.FormattableString)$"string_val != {value}");
+        /// <summary>Filters rows where StringVal contains the specified substring.</summary>
+        /// <param name="query">The query to apply the substring predicate to.</param>
+        /// <param name="value">The substring to match within StringVal.</param>
+        /// <returns>A new <see cref="SelectQuery{AllTypesEntity}"/> with the escaped LIKE predicate applied.</returns>
         public static SelectQuery<AllTypesEntity> WhereStringValContains(this SelectQuery<AllTypesEntity> query, string value)
         {
             var escaped = value.Replace("\\", "\\\\").Replace("%", "\\%").Replace("_", "\\_");
             var pattern = "%" + escaped + "%";
             return query.Where((System.FormattableString)$"string_val LIKE {pattern} ESCAPE '\\' ");
         }
+        /// <summary>Filters rows where StringVal starts with the specified prefix.</summary>
+        /// <param name="query">The query to apply the prefix predicate to.</param>
+        /// <param name="value">The prefix to match on StringVal.</param>
+        /// <returns>A new <see cref="SelectQuery{AllTypesEntity}"/> with the escaped prefix LIKE predicate applied.</returns>
         public static SelectQuery<AllTypesEntity> WhereStringValStartsWith(this SelectQuery<AllTypesEntity> query, string value)
         {
             var escaped = value.Replace("\\", "\\\\").Replace("%", "\\%").Replace("_", "\\_");
             var pattern = escaped + "%";
             return query.Where((System.FormattableString)$"string_val LIKE {pattern} ESCAPE '\\' ");
         }
+        /// <summary>Filters rows where BoolVal equals the specified value.</summary>
+        /// <param name="query">The query to apply the equality predicate to.</param>
+        /// <param name="value">The value to compare against BoolVal.</param>
+        /// <returns>A new <see cref="SelectQuery{AllTypesEntity}"/> with the equality predicate applied.</returns>
         public static SelectQuery<AllTypesEntity> WhereBoolValEq(this SelectQuery<AllTypesEntity> query, bool value)
             => query.Where((System.FormattableString)$"bool_val = {value}");
+        /// <summary>Filters rows where BoolVal does not equal the specified value.</summary>
+        /// <param name="query">The query to apply the inequality predicate to.</param>
+        /// <param name="value">The value to compare against BoolVal.</param>
+        /// <returns>A new <see cref="SelectQuery{AllTypesEntity}"/> with the inequality predicate applied.</returns>
         public static SelectQuery<AllTypesEntity> WhereBoolValNotEq(this SelectQuery<AllTypesEntity> query, bool value)
             => query.Where((System.FormattableString)$"bool_val != {value}");
     }
 
+    /// <summary>Represents a strongly-typed filter DTO for <see cref="AllTypesEntity"/>.</summary>
     [global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]
     public class AllTypesEntityFilter : EricksonLopez.SqlBuilder.Filters.ISqlFilter<AllTypesEntity>
     {
+        /// <summary>Gets or sets the equality filter for IntVal.</summary>
         public int? IntValEq { get; set; }
+        /// <summary>Gets or sets the greater-than filter for IntVal.</summary>
         public int? IntValGt { get; set; }
+        /// <summary>Gets or sets the less-than filter for IntVal.</summary>
         public int? IntValLt { get; set; }
+        /// <summary>Gets or sets the equality filter for LongVal.</summary>
         public long? LongValEq { get; set; }
+        /// <summary>Gets or sets the greater-than filter for LongVal.</summary>
         public long? LongValGt { get; set; }
+        /// <summary>Gets or sets the less-than filter for LongVal.</summary>
         public long? LongValLt { get; set; }
+        /// <summary>Gets or sets the equality filter for DecimalVal.</summary>
         public decimal? DecimalValEq { get; set; }
+        /// <summary>Gets or sets the greater-than filter for DecimalVal.</summary>
         public decimal? DecimalValGt { get; set; }
+        /// <summary>Gets or sets the less-than filter for DecimalVal.</summary>
         public decimal? DecimalValLt { get; set; }
+        /// <summary>Gets or sets the equality filter for DoubleVal.</summary>
         public double? DoubleValEq { get; set; }
+        /// <summary>Gets or sets the greater-than filter for DoubleVal.</summary>
         public double? DoubleValGt { get; set; }
+        /// <summary>Gets or sets the less-than filter for DoubleVal.</summary>
         public double? DoubleValLt { get; set; }
+        /// <summary>Gets or sets the equality filter for DateTimeVal.</summary>
         public System.DateTime? DateTimeValEq { get; set; }
+        /// <summary>Gets or sets the greater-than filter for DateTimeVal.</summary>
         public System.DateTime? DateTimeValGt { get; set; }
+        /// <summary>Gets or sets the less-than filter for DateTimeVal.</summary>
         public System.DateTime? DateTimeValLt { get; set; }
+        /// <summary>Gets or sets the equality filter for DateOnlyVal.</summary>
         public System.DateOnly? DateOnlyValEq { get; set; }
+        /// <summary>Gets or sets the greater-than filter for DateOnlyVal.</summary>
         public System.DateOnly? DateOnlyValGt { get; set; }
+        /// <summary>Gets or sets the less-than filter for DateOnlyVal.</summary>
         public System.DateOnly? DateOnlyValLt { get; set; }
+        /// <summary>Gets or sets the equality filter for StringVal.</summary>
         public string? StringValEq { get; set; }
+        /// <summary>Gets or sets the substring filter for StringVal.</summary>
         public string? StringValContains { get; set; }
+        /// <summary>Gets or sets the prefix filter for StringVal.</summary>
         public string? StringValStartsWith { get; set; }
+        /// <summary>Gets or sets the equality filter for BoolVal.</summary>
         public bool? BoolValEq { get; set; }
 
+        /// <summary>Applies all configured filters to the query.</summary>
+        /// <param name="query">The target query to apply configured filters to.</param>
+        /// <returns>A new <see cref="SelectQuery{AllTypesEntity}"/> with all non-null filter criteria applied.</returns>
         public SelectQuery<AllTypesEntity> Apply(SelectQuery<AllTypesEntity> query)
         {
             if (IntValEq != null) query = query.WhereIntValEq(IntValEq.Value);

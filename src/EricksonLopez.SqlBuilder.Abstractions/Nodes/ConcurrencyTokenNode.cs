@@ -11,7 +11,7 @@ namespace EricksonLopez.SqlBuilder.Abstractions.Nodes;
 /// and, for integer/long tokens, also generates <c>SET column = column + 1</c> automatically.
 /// </para>
 /// <para>
-/// <strong>Pattern:</strong>
+/// Example generated SQL pattern:
 /// <code>
 /// UPDATE users SET name = @name, version = version + 1
 /// WHERE id = @id AND version = @expectedVersion

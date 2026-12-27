@@ -39,12 +39,12 @@ public class OracleCompilerTestsExtended
             Context = new CompilationContext(CreateParameterManager());
             Visitor = CreateVisitor(Context);
         }
-        
+
         public void CallCompileUpdate(List<ISqlNode> nodes) => this.CompileUpdate(nodes, Visitor, Context);
         public void CallCompileDelete(List<ISqlNode> nodes) => this.CompileDelete(nodes, Visitor, Context);
         public void CallCompileInsert(List<ISqlNode> nodes) => this.CompileInsert(nodes, Visitor, Context);
         public void CallCompileLimitOffset(LimitOffsetNode? node) => this.CompileLimitOffset(node, Visitor, Context);
-        
+
         public string GetSql() => Context.Sql.ToString();
         public IParameterManager GetParameters() => Context.Parameters;
 
@@ -108,7 +108,7 @@ public class OracleCompilerTestsExtended
         var query = Sql.From<User>().Select("Id", "FirstName").Limit(10);
         return query.VerifyQueryAsync(new OracleCompiler());
     }
-    
+
     [Fact]
     public Task Compile_WhenSelectWithOffset_ShouldGenerateOffsetFetch()
     {
@@ -131,7 +131,7 @@ public class OracleCompilerTestsExtended
         compiler.CallCompileLimitOffset(new LimitOffsetNode(null, null));
         compiler.GetSql().Should().Be("");
     }
-    
+
     [Fact]
     public Task Compile_WhenInsert_ShouldEscapeTableName()
     {
@@ -159,7 +159,7 @@ public class OracleCompilerTestsExtended
         var query = Sql.From<User>().Select("*").Where($"Id = {1}").Or(u => u.FirstName == "Admin");
         return query.VerifyQueryAsync(new OracleCompiler());
     }
-    
+
     [Fact]
     public Task Compile_WhenDistinct_ShouldIncludeDistinctKeyword()
     {
@@ -253,9 +253,9 @@ public class OracleCompilerTestsExtended
     [Fact]
     public void Compile_Insert_MultiRow_InsertAll()
     {
-        var values = new ValuesNode(new[] { 
-            new object[] { 1, "test1" }, 
-            new object[] { 2, "test2" } 
+        var values = new ValuesNode(new[] {
+            new object[] { 1, "test1" },
+            new object[] { 2, "test2" }
         });
 
         using var compiler = new TestableOracleCompiler();
@@ -282,9 +282,9 @@ public class OracleCompilerTestsExtended
     [Fact]
     public void Compile_Insert_MultiRow_InsertAll_NoColumns()
     {
-        var values = new ValuesNode(new[] { 
-            new object[] { 1 }, 
-            new object[] { 2 } 
+        var values = new ValuesNode(new[] {
+            new object[] { 1 },
+            new object[] { 2 }
         });
 
         using var compiler = new TestableOracleCompiler();
@@ -299,9 +299,9 @@ public class OracleCompilerTestsExtended
     [Fact]
     public void Compile_Insert_MultiRow_NoInsertNode()
     {
-        var values = new ValuesNode(new[] { 
-            new object[] { 1 }, 
-            new object[] { 2 } 
+        var values = new ValuesNode(new[] {
+            new object[] { 1 },
+            new object[] { 2 }
         });
 
         using var compiler = new TestableOracleCompiler();
@@ -316,9 +316,9 @@ public class OracleCompilerTestsExtended
     [Fact]
     public void Compile_Insert_MultiRow_With_Returning_Throws()
     {
-        var values = new ValuesNode(new[] { 
-            new object[] { 1 }, 
-            new object[] { 2 } 
+        var values = new ValuesNode(new[] {
+            new object[] { 1 },
+            new object[] { 2 }
         });
 
         using var compiler = new TestableOracleCompiler();

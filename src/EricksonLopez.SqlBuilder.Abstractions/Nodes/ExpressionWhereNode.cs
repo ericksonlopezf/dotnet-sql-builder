@@ -18,7 +18,7 @@ public sealed record ExpressionWhereNode(Expression Expression, bool IsOr = fals
     {
         fingerprinter.Contribute(GetType().Name);
         fingerprinter.Contribute(IsOr);
-        
+
         var skeletonVisitor = new SkeletonExpressionVisitor();
         fingerprinter.Contribute(skeletonVisitor.GetSkeleton(Expression));
     }

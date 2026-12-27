@@ -83,15 +83,19 @@ var result = query.Build(new SqlServerCompiler());
 ```csharp
 // ✅ Fully NativeAOT safe
 
-// Entity:
-[SqlEntity]
-public partial class Order { ... }
-
 // Query + Execution:
 await connection.QueryAotAsync<Order>(
     Sql.From<Order>().Where(o => o.Active),
-    Order.FromReader,   // ← Source Generator emits this
+    Order.FromReader,   // <- Source Generator emits this
     compiler);
+
+// Entity (type declarations must follow top-level statements):
+[SqlEntity]
+public partial class Order
+{
+    public int Id { get; set; }
+    public bool Active { get; set; }
+}
 ```
 
 ### Scenario 3: Standard Dapper (Not NativeAOT)

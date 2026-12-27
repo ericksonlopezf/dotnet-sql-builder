@@ -18,7 +18,7 @@ public class RawQueryTests
         var query = new RawQuery((FormattableString)$"SELECT * FROM Users WHERE Id = {id} AND Name = {name}");
 
         query.RawSql.Should().Be("SELECT * FROM Users WHERE Id = @p0 AND Name = @p1");
-        
+
         var parameters = query.Parameters as IReadOnlyDictionary<string, object?>;
         parameters.Should().NotBeNull();
         parameters!["@p0"].Should().Be(123);
@@ -64,7 +64,7 @@ public class RawQueryTests
     {
         var entity = new TestEntity { Id = 1, Name = "Test" };
         var query = new RawQuery("SELECT 1", entity);
-        
+
         var parameters = query.Parameters as IReadOnlyDictionary<string, object?>;
         parameters.Should().NotBeNull();
         parameters!["Id"].Should().Be(1);
@@ -92,9 +92,9 @@ public class RawQueryTests
         Action act = () => _ = new RawQuery("SELECT 1", anonymous);
         act.Should().Throw<NotSupportedException>().WithMessage("*not NativeAOT compliant*");
     }
-    
+
     [Fact]
-    public void Build_ReturnsSqlResult()
+    public void Build_ValidInput_ReturnsSqlResult()
     {
         var query = new RawQuery("SELECT 1", new Dictionary<string, object?> { { "@p0", 1 } });
         var result = query.Build(new EricksonLopez.SqlBuilder.PostgreSql.PostgreSqlCompiler());

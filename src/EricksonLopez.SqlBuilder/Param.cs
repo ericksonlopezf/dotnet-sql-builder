@@ -15,14 +15,14 @@ public static class Param
     /// <param name="value">The value to serialize or pass as JSON.</param>
     /// <returns>A new <see cref="SqlParameter"/> configured for JSON.</returns>
     public static SqlParameter Json(object value) => new SqlParameter(value, dbTypeName: "json");
-    
+
     /// <summary>
     /// Creates a SQL parameter explicitly marked as the 'jsonb' database type (PostgreSQL specific).
     /// </summary>
     /// <param name="value">The value to serialize or pass as JSONB.</param>
     /// <returns>A new <see cref="SqlParameter"/> configured for JSONB.</returns>
     public static SqlParameter Jsonb(object value) => new SqlParameter(value, dbTypeName: "jsonb");
-    
+
     /// <summary>
     /// Creates a SQL parameter containing an array of values.
     /// </summary>
@@ -30,7 +30,7 @@ public static class Param
     /// <param name="values">The array of values.</param>
     /// <returns>A new <see cref="SqlParameter"/> containing the array.</returns>
     public static SqlParameter Array<T>(T[] values) => new SqlParameter(values);
-    
+
     /// <summary>
     /// Creates a SQL parameter optimized for IN clause expansion.
     /// </summary>
@@ -38,7 +38,7 @@ public static class Param
     /// <param name="values">The collection of values to match against.</param>
     /// <returns>A new <see cref="SqlParameter"/> configured for an IN clause.</returns>
     public static SqlParameter In<T>(IEnumerable<T> values) => new SqlParameter(values);
-    
+
     /// <summary>
     /// Creates a SQL parameter explicitly marked with a custom composite type name.
     /// </summary>
@@ -46,7 +46,7 @@ public static class Param
     /// <param name="compositeTypeName">The name of the composite type in the database.</param>
     /// <returns>A new <see cref="SqlParameter"/> configured with the composite type name.</returns>
     public static SqlParameter Composite(object value, string compositeTypeName) => new SqlParameter(value, dbTypeName: compositeTypeName);
-    
+
     /// <summary>
     /// Creates a SQL parameter that converts the specified enumeration value to its string representation.
     /// </summary>

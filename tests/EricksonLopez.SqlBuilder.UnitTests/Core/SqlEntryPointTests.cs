@@ -32,7 +32,7 @@ public class SqlEntryPointTests
     }
 
     [Fact]
-    public void From_CreatesSelectQueryWithFromNode()
+    public void From_ValidInput_CreatesSelectQueryWithFromNode()
     {
         var query = Sql.From<TestEntity>();
         query.Should().NotBeNull();
@@ -41,7 +41,7 @@ public class SqlEntryPointTests
     }
 
     [Fact]
-    public void Insert_CreatesInsertQueryWithValuesNode()
+    public void Insert_ValidInput_CreatesInsertQueryWithValuesNode()
     {
         var entity = new TestEntity { Id = 1, Name = "Alice" };
         var query = Sql.Insert(entity);
@@ -52,7 +52,7 @@ public class SqlEntryPointTests
     }
 
     [Fact]
-    public void BulkInsert_CreatesInsertQueryWithBulkValues()
+    public void BulkInsert_ValidInput_CreatesInsertQueryWithBulkValues()
     {
         var list = new[] { new TestEntity { Id = 1, Name = "Alice" }, new TestEntity { Id = 2, Name = "Bob" } };
         var query = Sql.BulkInsert(list);
@@ -78,7 +78,7 @@ public class SqlEntryPointTests
     }
 
     [Fact]
-    public void Delete_ReturnsDeleteBuilder()
+    public void Delete_ValidInput_ReturnsDeleteBuilder()
     {
         var builder = Sql.Delete<TestEntity>();
         builder.Should().NotBeNull();
@@ -133,7 +133,7 @@ public class SqlEntryPointTests
     private struct CustomTypeForHandlerTest { }
 
     [Fact]
-    public void RegisterTypeHandler_StoresHandlerInDictionary()
+    public void RegisterTypeHandler_ValidInput_StoresHandlerInDictionary()
     {
         var mockHandler = Substitute.For<ITypeHandler>();
         Sql.RegisterTypeHandler<CustomTypeForHandlerTest>(mockHandler);

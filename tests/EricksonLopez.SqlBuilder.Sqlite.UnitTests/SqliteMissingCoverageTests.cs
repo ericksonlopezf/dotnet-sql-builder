@@ -207,7 +207,7 @@ public class SqliteMissingCoverageTests
     }
 
     [Fact]
-    public void SqliteRenderer_AppendReturningClauses()
+    public void AppendReturningClauses_MultipleColumns_AppendsReturningSql()
     {
         var renderer = new SqliteRenderer(_compiler);
         var ctx1 = new CompilationContext(new ParameterManager("@"));

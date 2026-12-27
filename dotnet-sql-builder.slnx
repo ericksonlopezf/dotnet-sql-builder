@@ -87,7 +87,7 @@
     <Project Path="samples/Playgrounds/SqlServer/SqlServerPlayground.csproj" />
   </Folder>
   <Folder Name="/EricksonLopez.SqlBuilder.Samples/src/">
-    <Project Path="samples/EricksonLopez.SqlBuilder.Samples/EricksonLopez.SqlBuilder.Samples.csproj" />
+    <Project Path="samples/EricksonLopez.SqlBuilder.Showcase/EricksonLopez.SqlBuilder.Showcase.csproj" />
   </Folder>
   <Folder Name="/EricksonLopez.SqlBuilder.SourceGenerators/" />
   <Folder Name="/EricksonLopez.SqlBuilder.SourceGenerators/src/">

@@ -15,7 +15,7 @@ namespace EricksonLopez.SqlBuilder.Analyzers;
 [DiagnosticAnalyzer(LanguageNames.CSharp)]
 public class MissingColumnAnalyzer : DiagnosticAnalyzer
 {
-    /// <summary>Gets the diagnostic identifier emitted when a SELECT references a column that does not exist on the entity.</summary>
+    /// <summary>Gets the diagnostic identifier emitted when a Select, OrderBy, OrderByDescending, or GroupBy call references a column that does not exist on the entity.</summary>
     public const string DiagnosticId = "SQL0009";
 
     private static readonly LocalizableString Title = "Non-existent column in entity";
@@ -24,7 +24,8 @@ public class MissingColumnAnalyzer : DiagnosticAnalyzer
     private const string Category = "Usage";
 
     private static readonly DiagnosticDescriptor Rule = new DiagnosticDescriptor(
-        DiagnosticId, Title, MessageFormat, Category, DiagnosticSeverity.Warning, isEnabledByDefault: true, description: Description);
+        DiagnosticId, Title, MessageFormat, Category, DiagnosticSeverity.Warning, isEnabledByDefault: true, description: Description,
+        helpLinkUri: "https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/analyzers.md#sql0009--missing-column-reference");
 
     /// <inheritdoc />
     public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics { get { return ImmutableArray.Create(Rule); } }
@@ -48,7 +49,6 @@ public class MissingColumnAnalyzer : DiagnosticAnalyzer
                 var symbolInfo = context.SemanticModel.GetSymbolInfo(invocation, context.CancellationToken);
                 if (symbolInfo.Symbol is IMethodSymbol methodSymbol)
                 {
-                    // Find the type parameter T of SelectQuery<T>
                     var containingType = methodSymbol.ContainingType;
                     if (containingType == null || !containingType.Name.Contains("Query"))
                     {
@@ -89,7 +89,7 @@ public class MissingColumnAnalyzer : DiagnosticAnalyzer
 
     private static string ToSnakeCase(string str)
     {
-        return string.Concat(str.Select((x, i) => i > 0 && char.IsUpper(x) ? "_" + x.ToString() : x.ToString())).ToLower();
+        return string.Concat(str.Select((x, i) => i > 0 && char.IsUpper(x) ? "_" + x.ToString() : x.ToString())).ToLowerInvariant();
     }
 }
 

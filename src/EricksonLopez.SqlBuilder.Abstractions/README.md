@@ -1,20 +1,46 @@
 # EricksonLopez.SqlBuilder.Abstractions
 
-Fundamental contracts and interfaces of the `EricksonLopez.SqlBuilder` ecosystem.
+Core contracts, immutable AST node definitions (`ISqlNode`), entity annotation attributes (`[SqlEntity]`), and compiler interfaces for the `EricksonLopez.SqlBuilder` ecosystem on `.NET 10 LTS` (`net10.0`), compiled with `<IsAotCompatible>true</IsAotCompatible>`.
 
-## Purpose
+> **Full Ecosystem Documentation:** [Repository README](https://github.com/ericksonlopezf/dotnet-sql-builder#readme) | [Official Docs](https://github.com/ericksonlopezf/dotnet-sql-builder/tree/main/docs) | [Web Portal](https://ericksonlopez.dev/sql-builder)
 
-To ensure `SqlBuilder` remains strictly modular and framework-agnostic, the core architecture enforces zero circular dependencies and loose coupling between query builders, dialect-specific compilers (PostgreSQL, SQL Server, MySQL, SQLite, Oracle), and execution adapters (such as Dapper or Native AOT).
+## Installation
 
-`Abstractions` contains the foundational building blocks (`ISqlQuery`, `ISqlCompiler`, `ISqlNode`, `Result<T>`) enabling third-party engines and custom adapters to integrate and extend the SQL building pipeline without depending on concrete database driver implementations.
+```bash
+dotnet add package EricksonLopez.SqlBuilder.Abstractions
+```
 
-## Core Components
+## Quick Start
 
-- **`ISqlNode`**: Root interface for all immutable AST query elements.
-- **`ISqlCompiler`**: Contract for translating an AST into dialect-specific parameterized SQL statements.
-- **`SqlResult`**: Immutable model containing the generated SQL string and parameter collection.
-- **`Result<T>` & `Error`**: Functional types for structured error handling and flow control.
+```csharp
+using System;
+using System.Collections.Generic;
+using EricksonLopez.SqlBuilder.Abstractions;
+using EricksonLopez.SqlBuilder.Annotations;
 
-## Extending with Custom Dialects
+// Inspect compiled SQL contract shape using core abstractions
+var result = new SqlResult(
+    "SELECT \"Id\", \"Total\" FROM \"invoices\" WHERE \"Total\" > @p0",
+    new Dictionary<string, object?> { ["@p0"] = 100m });
 
-To implement support for additional database engines (e.g., Firebird, DB2, DuckDB), reference `EricksonLopez.SqlBuilder.Abstractions` and implement `ISqlCompiler`.
+Console.WriteLine($"{result.Sql} (Params: {result.Parameters.Count})");
+
+[SqlEntity("invoices")]
+public sealed partial class Invoice
+{
+    [DatabaseGenerated]
+    public long Id { get; set; }
+    public decimal Total { get; set; }
+}
+```
+
+## Key Types & Capabilities
+
+| Type / Extension | Responsibility | Native AOT |
+|---|---|---|
+| `ISqlCompiler` | Translates `ISqlQuery` ASTs into dialect-specific `SqlResult` outputs | ✅ |
+| `ISqlQuery` / `IAstQuery` | Core query contracts exposing immutable `ISqlNode` sequences | ✅ |
+| `ISqlNode` / `SqlVisitorBase` | Extensible AST node contract and visitor base for custom dialects | ✅ |
+| `SqlResult` | Immutable compiled SQL string and read-only parameter dictionary | ✅ |
+| `SqlEntityAttribute` / `DatabaseGeneratedAttribute` | Compile-time entity table and identity metadata annotations | ✅ |
+| `IStaticEntityMetadata<TEntity>` | Zero-reflection static metadata interface implemented by Source Generators | ✅ |

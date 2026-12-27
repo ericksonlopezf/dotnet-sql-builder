@@ -55,10 +55,10 @@ public abstract class SqlCompilerBase : ISqlCompiler, ISqlRenderer
     public virtual SqlResult Compile(ISqlQuery query, IParameterManager? existingParameters)
     {
         using var activity = SqlBuilderDiagnostics.ActivitySource.StartActivity("SqlCompiler.Compile");
-        
+
         var isRoot = existingParameters == null;
         var parameters = existingParameters ?? CreateParameterManager();
-        
+
         using var context = new CompilationContext(parameters);
 
         try
@@ -110,7 +110,7 @@ public abstract class SqlCompilerBase : ISqlCompiler, ISqlRenderer
                 context.Sql.Append(rawQuery.RawSql);
                 if (rawQuery.Parameters != null)
                 {
-                    foreach(var kv in (IEnumerable<KeyValuePair<string, object?>>)rawQuery.Parameters)
+                    foreach (var kv in (IEnumerable<KeyValuePair<string, object?>>)rawQuery.Parameters)
                     {
                         parameters.AddNamed(kv.Key.TrimStart('@'), kv.Value);
                     }
@@ -129,10 +129,10 @@ public abstract class SqlCompilerBase : ISqlCompiler, ISqlRenderer
             }
             var sqlStr = context.Sql.ToString(0, len);
             var result = new SqlResult(sqlStr, isRoot ? parameters.GetParameters() : new Dictionary<string, object?>());
-            
+
             activity?.SetTag("db.statement", sqlStr);
             activity?.SetTag("sqlbuilder.parameter_count", result.Parameters.Count);
-            
+
             return result;
         }
         catch (Exception ex)
@@ -142,7 +142,7 @@ public abstract class SqlCompilerBase : ISqlCompiler, ISqlRenderer
             throw;
         }
     }
-    
+
     /// <summary>
     /// Escapes a SQL identifier, safely handling qualified names containing dots (e.g., 'schema.table').
     /// </summary>
@@ -210,7 +210,7 @@ public abstract class SqlCompilerBase : ISqlCompiler, ISqlRenderer
     /// Gets the AOT-compatible SQL renderer for generating bulk queries and non-AST based queries.
     /// </summary>
     protected abstract ISqlRenderer AotRenderer { get; }
-    
+
     internal virtual void CompileSelect(IReadOnlyList<ISqlNode> nodes, ISqlVisitor visitor, CompilationContext context)
     {
         var partition = new SqlNodePartition(nodes);
@@ -247,24 +247,9 @@ public abstract class SqlCompilerBase : ISqlCompiler, ISqlRenderer
         }
         else if (cteNodes.Count > 0)
         {
-            context.Sql.Append("WITH ");
-            if (cteNodes.Any(c => c.IsRecursive))
-            {
-                context.Sql.Append("RECURSIVE ");
-            }
-
-            for (int i = 0; i < cteNodes.Count; i++)
-            {
-                if (i > 0)
-                {
-                    context.Sql.Append(", ");
-                }
-
-                cteNodes[i].Accept(visitor);
-            }
-            context.Sql.Append(" ");
+            CompileCtes(cteNodes, visitor, context);
         }
-        
+
         var selectNodes = partition.SelectNodes;
         if (selectNodes.Count > 0)
         {
@@ -285,9 +270,9 @@ public abstract class SqlCompilerBase : ISqlCompiler, ISqlRenderer
 
                 var compiledProjections = new List<string>(effectiveNodes.Count);
 
-                bool isDistinct = effectiveNodes.Any(n => 
-                    (n is SelectNode sn && sn.IsDistinct) || 
-                    (n is ExpressionSelectNode esn && esn.IsDistinct) || 
+                bool isDistinct = effectiveNodes.Any(n =>
+                    (n is SelectNode sn && sn.IsDistinct) ||
+                    (n is ExpressionSelectNode esn && esn.IsDistinct) ||
                     (n is RawSelectNode rsn && rsn.IsDistinct));
 
                 for (int i = 0; i < effectiveNodes.Count; i++)
@@ -348,7 +333,7 @@ public abstract class SqlCompilerBase : ISqlCompiler, ISqlRenderer
                 }
                 else
                 {
-                    context.Sql.Append(" ");
+                    context.Sql.Append(' ');
                 }
             }
             // Stryker disable once Block : SubContext resource disposal is unobservable functionally
@@ -371,17 +356,17 @@ public abstract class SqlCompilerBase : ISqlCompiler, ISqlRenderer
                 context.Sql.Append("* ");
             }
         }
-        
+
         CompileFrom(partition, visitor, context);
-        
+
         foreach (var join in partition.JoinNodes)
         {
             join.Accept(visitor);
         }
 
-        CompileWheres(partition.WhereNodes, visitor, context);
+        CompileWheres(partition.WhereNodes, visitor, context, partition.CompositeCursorNodes.Count > 0);
         CompileCompositeCursors(partition.CompositeCursorNodes, visitor, context, partition.WhereNodes.Count > 0);
-        
+
         var groupByNodes = partition.GroupByNodes;
         if (groupByNodes.Count > 0)
         {
@@ -394,9 +379,9 @@ public abstract class SqlCompilerBase : ISqlCompiler, ISqlRenderer
                 }
                 groupByNodes[i].Accept(visitor);
             }
-            context.Sql.Append(" ");
+            context.Sql.Append(' ');
         }
-        
+
         var havingNodes = partition.HavingNodes;
         for (int i = 0; i < havingNodes.Count; i++)
         {
@@ -426,7 +411,7 @@ public abstract class SqlCompilerBase : ISqlCompiler, ISqlRenderer
             }
             havingNodes[i].Accept(visitor);
         }
-        
+
         var windowNodes = partition.WindowNodes;
         if (windowNodes.Count > 0)
         {
@@ -441,7 +426,7 @@ public abstract class SqlCompilerBase : ISqlCompiler, ISqlRenderer
                 windowNodes[i].Accept(visitor);
             }
         }
-        
+
         var setOpNodes = partition.SetOpNodes;
         foreach (var setOp in setOpNodes)
         {
@@ -450,15 +435,15 @@ public abstract class SqlCompilerBase : ISqlCompiler, ISqlRenderer
 
         CompileOrderBys(partition.OrderNodes, visitor, context);
         CompileLimitOffset(partition.LimitNode, visitor, context);
-        
+
         if (windowPageNode != null)
         {
-            context.Sql.Append(")"); // Close the __wp CTE
+            context.Sql.Append(')'); // Close the __wp CTE
             int start = ((windowPageNode.PageNumber - 1) * windowPageNode.PageSize) + 1;
             int end = windowPageNode.PageNumber * windowPageNode.PageSize;
             context.Sql.Append(System.Globalization.CultureInfo.InvariantCulture, $" SELECT * FROM __wp WHERE __row_num BETWEEN {start} AND {end}");
         }
-        
+
         if (partition.QueryAliasNode != null)
         {
             partition.QueryAliasNode.Accept(visitor);
@@ -469,7 +454,7 @@ public abstract class SqlCompilerBase : ISqlCompiler, ISqlRenderer
             node.Accept(visitor);
         }
     }
-    
+
     internal virtual bool CompileBeforeSelect(SqlNodePartition partition, ISqlVisitor visitor, CompilationContext context) => false;
     internal virtual void CompileDistinct(SqlNodePartition partition, ISqlVisitor visitor, CompilationContext context) { }
     internal virtual void CompileFrom(SqlNodePartition partition, ISqlVisitor visitor, CompilationContext context)
@@ -479,11 +464,11 @@ public abstract class SqlCompilerBase : ISqlCompiler, ISqlRenderer
             partition.FromNode.Accept(visitor);
         }
     }
-    
+
     /// <inheritdoc />
     public virtual SqlResult RenderInsert<T>(T entity, Span<bool> insertMask) where T : EricksonLopez.SqlBuilder.Abstractions.Metadata.IStaticEntityMetadata<T>
         => AotRenderer.RenderInsert(entity, insertMask);
-    
+
     internal virtual void CompileInsert(IReadOnlyList<ISqlNode> nodes, ISqlVisitor visitor, CompilationContext context)
     {
         var partition = new SqlNodePartition(nodes);
@@ -514,11 +499,11 @@ public abstract class SqlCompilerBase : ISqlCompiler, ISqlRenderer
             partition.OnConflictNode.Accept(visitor);
         }
 
-        if (partition.ReturningNode != null) 
+        if (partition.ReturningNode != null)
         {
             if (context.Sql.Length > 0 && context.Sql[context.Sql.Length - 1] != ' ')
             {
-                context.Sql.Append(" ");
+                context.Sql.Append(' ');
             }
 
             partition.ReturningNode.Accept(visitor);
@@ -530,7 +515,7 @@ public abstract class SqlCompilerBase : ISqlCompiler, ISqlRenderer
         }
     }
 
-    
+
     /// <inheritdoc />
     public virtual SqlResult RenderUpdate<T>(T entity, Span<bool> setMask, Span<bool> whereMask) where T : EricksonLopez.SqlBuilder.Abstractions.Metadata.IStaticEntityMetadata<T>
         => AotRenderer.RenderUpdate(entity, setMask, whereMask);
@@ -556,7 +541,7 @@ public abstract class SqlCompilerBase : ISqlCompiler, ISqlRenderer
 
                 cteNodes[i].Accept(visitor);
             }
-            context.Sql.Append(" ");
+            context.Sql.Append(' ');
         }
 
         if (partition.UpdateNodes.Count > 0)
@@ -599,9 +584,9 @@ public abstract class SqlCompilerBase : ISqlCompiler, ISqlRenderer
                 }
                 firstSet = false;
             }
-            context.Sql.Append(" ");
+            context.Sql.Append(' ');
         }
-        
+
         if (partition.FromNode != null)
         {
             partition.FromNode.Accept(visitor);
@@ -612,7 +597,7 @@ public abstract class SqlCompilerBase : ISqlCompiler, ISqlRenderer
             join.Accept(visitor);
         }
 
-        CompileWheres(partition.WhereNodes, visitor, context);
+        CompileWheres(partition.WhereNodes, visitor, context, tokenNodes.Count > 0);
 
         // Concurrency tokens: AND column = @expectedValue (appended after regular WHERE)
         // Stryker disable once Equality : Guard clause
@@ -635,15 +620,15 @@ public abstract class SqlCompilerBase : ISqlCompiler, ISqlRenderer
                 context.Sql.Append(EscapeIdentifier(token.ColumnName))
                            .Append(" = ")
                            .Append(paramName)
-                           .Append(" ");
+                           .Append(' ');
             }
         }
 
-        if (partition.ReturningNode != null) 
+        if (partition.ReturningNode != null)
         {
             if (context.Sql.Length > 0 && context.Sql[context.Sql.Length - 1] != ' ')
             {
-                context.Sql.Append(" ");
+                context.Sql.Append(' ');
             }
 
             partition.ReturningNode.Accept(visitor);
@@ -654,21 +639,60 @@ public abstract class SqlCompilerBase : ISqlCompiler, ISqlRenderer
             node.Accept(visitor);
         }
     }
-    
+
+    internal virtual void CompileCtes(IReadOnlyList<CteNode> cteNodes, ISqlVisitor visitor, CompilationContext context)
+    {
+        if (cteNodes == null || cteNodes.Count == 0)
+        {
+            return;
+        }
+
+        context.Sql.Append("WITH ");
+        if (IncludeRecursiveKeywordInCte && cteNodes.Any(c => c.IsRecursive))
+        {
+            context.Sql.Append("RECURSIVE ");
+        }
+
+        for (int i = 0; i < cteNodes.Count; i++)
+        {
+            if (i > 0)
+            {
+                context.Sql.Append(", ");
+            }
+
+            cteNodes[i].Accept(visitor);
+        }
+
+        context.Sql.Append(' ');
+    }
+
+    internal virtual bool IncludeRecursiveKeywordInCte => true;
+
     internal virtual void CompileDelete(IReadOnlyList<ISqlNode> nodes, ISqlVisitor visitor, CompilationContext context)
     {
         var partition = new SqlNodePartition(nodes);
+        if (partition.CteNodes.Count > 0)
+        {
+            CompileCtes(partition.CteNodes, visitor, context);
+        }
+
+        if (partition.FromNode != null || partition.JoinNodes.Count > 0)
+        {
+            throw new NotSupportedException(
+                $"{GetType().Name} does not support multi-table DELETE with USING or JOIN clauses. Use a WHERE IN or WHERE EXISTS subquery instead.");
+        }
+
         if (partition.DeleteNode != null)
         {
             partition.DeleteNode.Accept(visitor);
         }
 
         CompileWheres(partition.WhereNodes, visitor, context);
-        if (partition.ReturningNode != null) 
+        if (partition.ReturningNode != null)
         {
             if (context.Sql.Length > 0 && context.Sql[context.Sql.Length - 1] != ' ')
             {
-                context.Sql.Append(" ");
+                context.Sql.Append(' ');
             }
 
             partition.ReturningNode.Accept(visitor);
@@ -679,14 +703,20 @@ public abstract class SqlCompilerBase : ISqlCompiler, ISqlRenderer
             node.Accept(visitor);
         }
     }
-    
+
     internal virtual void CompileWheres(List<ISqlNode> nodes, ISqlVisitor visitor, CompilationContext context)
     {
-        CompileWheres((IReadOnlyList<ISqlNode>)nodes, visitor, context);
+        CompileWheres((IReadOnlyList<ISqlNode>)nodes, visitor, context, false);
     }
 
     internal virtual void CompileWheres(IReadOnlyList<ISqlNode> nodes, ISqlVisitor visitor, CompilationContext context)
     {
+        CompileWheres(nodes, visitor, context, false);
+    }
+
+    internal static void CompileWheres(IReadOnlyList<ISqlNode> nodes, ISqlVisitor visitor, CompilationContext context, bool wrapCompoundOr)
+    {
+        bool shouldWrap = wrapCompoundOr && ContainsOrWhereNode(nodes);
         bool isFirst = true;
         for (int i = 0; i < nodes.Count; i++)
         {
@@ -698,7 +728,7 @@ public abstract class SqlCompilerBase : ISqlCompiler, ISqlRenderer
 
             if (isFirst)
             {
-                context.Sql.Append("WHERE ");
+                context.Sql.Append(shouldWrap ? "WHERE (" : "WHERE ");
                 isFirst = false;
             }
             else
@@ -723,6 +753,34 @@ public abstract class SqlCompilerBase : ISqlCompiler, ISqlRenderer
 
             node.Accept(visitor);
         }
+
+        if (!isFirst && shouldWrap)
+        {
+            if (context.Sql.Length > 0 && context.Sql[context.Sql.Length - 1] == ' ')
+            {
+                context.Sql[context.Sql.Length - 1] = ')';
+                context.Sql.Append(' ');
+            }
+            else
+            {
+                context.Sql.Append(") ");
+            }
+        }
+    }
+
+    internal static bool ContainsOrWhereNode(IReadOnlyList<ISqlNode> nodes)
+    {
+        for (int i = 0; i < nodes.Count; i++)
+        {
+            var node = nodes[i];
+            if ((node is RawWhereNode rw && (rw.IsOr || SqlCompilerVisitor.ContainsTopLevelOrKeyword(rw.Condition))) ||
+                (node is ExpressionWhereNode ew && ew.IsOr) ||
+                (node is EricksonLopez.SqlBuilder.Abstractions.Nodes.ExistsWhereNode exw && exw.IsOr))
+            {
+                return true;
+            }
+        }
+        return false;
     }
 
     internal virtual void CompileCompositeCursors(IReadOnlyList<EricksonLopez.SqlBuilder.Abstractions.Nodes.CompositeCursorNode> cursors, ISqlVisitor visitor, CompilationContext context, bool hasExistingWhere)
@@ -739,10 +797,10 @@ public abstract class SqlCompilerBase : ISqlCompiler, ISqlRenderer
                 context.Sql.Append("AND ");
             }
             cursors[i].Accept(visitor);
-            context.Sql.Append(" ");
+            context.Sql.Append(' ');
         }
     }
-    
+
     internal virtual void CompileOrderBys(List<ISqlNode> nodes, ISqlVisitor visitor, CompilationContext context)
     {
         CompileOrderBys((IReadOnlyList<ISqlNode>)nodes, visitor, context);
@@ -773,7 +831,7 @@ public abstract class SqlCompilerBase : ISqlCompiler, ISqlRenderer
 
         if (!isFirst)
         {
-            context.Sql.Append(" ");
+            context.Sql.Append(' ');
         }
     }
 

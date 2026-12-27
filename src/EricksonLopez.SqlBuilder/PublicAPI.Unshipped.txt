@@ -1,0 +1,478 @@
+﻿#nullable enable
+abstract EricksonLopez.SqlBuilder.AotSqlRendererBase.RenderBulkInsert<T>(System.Collections.Generic.IEnumerable<T>! entities, System.Collections.Generic.List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>!>! rules, int batchSize) -> EricksonLopez.SqlBuilder.Builders.Bulk.Operations.BulkSqlResult!
+abstract EricksonLopez.SqlBuilder.AotSqlRendererBase.RenderBulkInsertIgnore<T>(System.Collections.Generic.IEnumerable<T>! entities, System.Collections.Generic.List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>!>! rules, int batchSize) -> EricksonLopez.SqlBuilder.Builders.Bulk.Operations.BulkSqlResult!
+abstract EricksonLopez.SqlBuilder.AotSqlRendererBase.RenderBulkMerge<T>(System.Collections.Generic.IEnumerable<T>! entities, System.Collections.Generic.List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>!>! rules, int batchSize) -> EricksonLopez.SqlBuilder.Builders.Bulk.Operations.BulkSqlResult!
+abstract EricksonLopez.SqlBuilder.AotSqlRendererBase.RenderBulkUpdate<T>(System.Collections.Generic.IEnumerable<T>! entities, System.Collections.Generic.List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>!>! rules, int batchSize) -> EricksonLopez.SqlBuilder.Builders.Bulk.Operations.BulkSqlResult!
+abstract EricksonLopez.SqlBuilder.AotSqlRendererBase.RenderBulkUpsert<T>(System.Collections.Generic.IEnumerable<T>! entities, System.Collections.Generic.List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>!>! rules, int batchSize) -> EricksonLopez.SqlBuilder.Builders.Bulk.Operations.BulkSqlResult!
+abstract EricksonLopez.SqlBuilder.SqlCompilerBase.AotRenderer.get -> EricksonLopez.SqlBuilder.Builders.ISqlRenderer!
+const EricksonLopez.SqlBuilder.SqlBuilderDiagnostics.SourceName = "EricksonLopez.SqlBuilder" -> string!
+EricksonLopez.SqlBuilder.AotSqlRendererBase
+EricksonLopez.SqlBuilder.AotSqlRendererBase.AotSqlRendererBase(EricksonLopez.SqlBuilder.Abstractions.ISqlCompiler! compiler) -> void
+EricksonLopez.SqlBuilder.AotSqlRendererBase.Compiler.get -> EricksonLopez.SqlBuilder.Abstractions.ISqlCompiler!
+EricksonLopez.SqlBuilder.AotSqlRendererBase.Escape(string! identifier) -> string!
+EricksonLopez.SqlBuilder.Builders.Bulk.BulkBuilder<T>
+EricksonLopez.SqlBuilder.Builders.Bulk.BulkBuilder<T>.ExcludeGenerated() -> EricksonLopez.SqlBuilder.Builders.Bulk.BulkBuilder<T>!
+EricksonLopez.SqlBuilder.Builders.Bulk.BulkBuilder<T>.IgnoreNulls() -> EricksonLopez.SqlBuilder.Builders.Bulk.BulkBuilder<T>!
+EricksonLopez.SqlBuilder.Builders.Bulk.BulkBuilder<T>.Insert() -> EricksonLopez.SqlBuilder.Builders.Bulk.Operations.IBulkOperation<T>!
+EricksonLopez.SqlBuilder.Builders.Bulk.BulkBuilder<T>.InsertIgnore() -> EricksonLopez.SqlBuilder.Builders.Bulk.Operations.IBulkOperation<T>!
+EricksonLopez.SqlBuilder.Builders.Bulk.BulkBuilder<T>.Merge() -> EricksonLopez.SqlBuilder.Builders.Bulk.Operations.IBulkOperation<T>!
+EricksonLopez.SqlBuilder.Builders.Bulk.BulkBuilder<T>.Only(params int[]! columns) -> EricksonLopez.SqlBuilder.Builders.Bulk.BulkBuilder<T>!
+EricksonLopez.SqlBuilder.Builders.Bulk.BulkBuilder<T>.Update() -> EricksonLopez.SqlBuilder.Builders.Bulk.Operations.IBulkOperation<T>!
+EricksonLopez.SqlBuilder.Builders.Bulk.BulkBuilder<T>.Upsert() -> EricksonLopez.SqlBuilder.Builders.Bulk.Operations.IBulkOperation<T>!
+EricksonLopez.SqlBuilder.Builders.Bulk.BulkBuilder<T>.WithBatchSize(int batchSize) -> EricksonLopez.SqlBuilder.Builders.Bulk.BulkBuilder<T>!
+EricksonLopez.SqlBuilder.Builders.CaseExpressionBuilder
+EricksonLopez.SqlBuilder.Builders.CaseExpressionBuilder.As(string! alias) -> EricksonLopez.SqlBuilder.Builders.CaseExpressionBuilder!
+EricksonLopez.SqlBuilder.Builders.CaseExpressionBuilder.Build() -> EricksonLopez.SqlBuilder.Abstractions.Nodes.CaseNode!
+EricksonLopez.SqlBuilder.Builders.CaseExpressionBuilder.CaseExpressionBuilder() -> void
+EricksonLopez.SqlBuilder.Builders.CaseExpressionBuilder.Else(string! elseSql, params object?[]! parameters) -> EricksonLopez.SqlBuilder.Builders.CaseExpressionBuilder!
+EricksonLopez.SqlBuilder.Builders.CaseExpressionBuilder.Then(string! thenSql, params object?[]! parameters) -> EricksonLopez.SqlBuilder.Builders.CaseExpressionBuilder!
+EricksonLopez.SqlBuilder.Builders.CaseExpressionBuilder.When(string! whenSql, params object?[]! parameters) -> EricksonLopez.SqlBuilder.Builders.CaseExpressionBuilder!
+EricksonLopez.SqlBuilder.Builders.Insert.InsertBuilder<T>
+EricksonLopez.SqlBuilder.Builders.Insert.InsertBuilder<T>.AddRule(EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>! rule) -> void
+EricksonLopez.SqlBuilder.Builders.Insert.InsertBuilder<T>.Build(EricksonLopez.SqlBuilder.Builders.ISqlRenderer! dialect) -> EricksonLopez.SqlBuilder.Abstractions.SqlResult!
+EricksonLopez.SqlBuilder.Builders.Insert.InsertBuilder<T>.Entity.get -> T
+EricksonLopez.SqlBuilder.Builders.Insert.InsertBuilder<T>.Except(params int[]! columns) -> EricksonLopez.SqlBuilder.Builders.Insert.InsertBuilder<T>!
+EricksonLopez.SqlBuilder.Builders.Insert.InsertBuilder<T>.IgnoreNulls() -> EricksonLopez.SqlBuilder.Builders.Insert.InsertBuilder<T>!
+EricksonLopez.SqlBuilder.Builders.Insert.InsertBuilder<T>.InsertBuilder(T entity) -> void
+EricksonLopez.SqlBuilder.Builders.Insert.InsertBuilder<T>.Only(params int[]! columns) -> EricksonLopez.SqlBuilder.Builders.Insert.InsertBuilder<T>!
+EricksonLopez.SqlBuilder.Builders.Update.UpdateBuilder<T>
+EricksonLopez.SqlBuilder.Builders.Update.UpdateBuilder<T>.AddRule(EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>! rule) -> void
+EricksonLopez.SqlBuilder.Builders.Update.UpdateBuilder<T>.Build(EricksonLopez.SqlBuilder.Builders.ISqlRenderer! dialect) -> EricksonLopez.SqlBuilder.Abstractions.SqlResult!
+EricksonLopez.SqlBuilder.Builders.Update.UpdateBuilder<T>.Entity.get -> T
+EricksonLopez.SqlBuilder.Builders.Update.UpdateBuilder<T>.Except(params int[]! columns) -> EricksonLopez.SqlBuilder.Builders.Update.UpdateBuilder<T>!
+EricksonLopez.SqlBuilder.Builders.Update.UpdateBuilder<T>.IgnoreNulls() -> EricksonLopez.SqlBuilder.Builders.Update.UpdateBuilder<T>!
+EricksonLopez.SqlBuilder.Builders.Update.UpdateBuilder<T>.Only(params int[]! columns) -> EricksonLopez.SqlBuilder.Builders.Update.UpdateBuilder<T>!
+EricksonLopez.SqlBuilder.Builders.Update.UpdateBuilder<T>.UpdateBuilder(T entity) -> void
+EricksonLopez.SqlBuilder.ColumnSelection.ColumnSelectionEngine<TEntity>
+EricksonLopez.SqlBuilder.ColumnSelection.ColumnSelectionEngine<TEntity>.ColumnSelectionEngine() -> void
+EricksonLopez.SqlBuilder.ColumnSelection.Rules.ExceptColumnsRule<TEntity>
+EricksonLopez.SqlBuilder.ColumnSelection.Rules.ExceptColumnsRule<TEntity>.Apply(ref EricksonLopez.SqlBuilder.ColumnSelection.ColumnSelectionContext<TEntity> context) -> void
+EricksonLopez.SqlBuilder.ColumnSelection.Rules.ExceptColumnsRule<TEntity>.ExceptColumnsRule() -> void
+EricksonLopez.SqlBuilder.ColumnSelection.Rules.ExceptColumnsRule<TEntity>.ExceptColumnsRule(int[]! deniedIndexes) -> void
+EricksonLopez.SqlBuilder.ColumnSelection.Rules.ExceptColumnsRule<TEntity>.Phase.get -> EricksonLopez.SqlBuilder.ColumnSelection.RulePhase
+EricksonLopez.SqlBuilder.ColumnSelection.Rules.ExcludeGeneratedRule<TEntity>
+EricksonLopez.SqlBuilder.ColumnSelection.Rules.ExcludeGeneratedRule<TEntity>.Apply(ref EricksonLopez.SqlBuilder.ColumnSelection.ColumnSelectionContext<TEntity> context) -> void
+EricksonLopez.SqlBuilder.ColumnSelection.Rules.ExcludeGeneratedRule<TEntity>.ExcludeGeneratedRule() -> void
+EricksonLopez.SqlBuilder.ColumnSelection.Rules.ExcludeGeneratedRule<TEntity>.Phase.get -> EricksonLopez.SqlBuilder.ColumnSelection.RulePhase
+EricksonLopez.SqlBuilder.ColumnSelection.Rules.ExcludePrimaryKeysRule<TEntity>
+EricksonLopez.SqlBuilder.ColumnSelection.Rules.ExcludePrimaryKeysRule<TEntity>.Apply(ref EricksonLopez.SqlBuilder.ColumnSelection.ColumnSelectionContext<TEntity> context) -> void
+EricksonLopez.SqlBuilder.ColumnSelection.Rules.ExcludePrimaryKeysRule<TEntity>.ExcludePrimaryKeysRule() -> void
+EricksonLopez.SqlBuilder.ColumnSelection.Rules.ExcludePrimaryKeysRule<TEntity>.Phase.get -> EricksonLopez.SqlBuilder.ColumnSelection.RulePhase
+EricksonLopez.SqlBuilder.ColumnSelection.Rules.IgnoreNullsRule<TEntity>
+EricksonLopez.SqlBuilder.ColumnSelection.Rules.IgnoreNullsRule<TEntity>.Apply(ref EricksonLopez.SqlBuilder.ColumnSelection.ColumnSelectionContext<TEntity> context) -> void
+EricksonLopez.SqlBuilder.ColumnSelection.Rules.IgnoreNullsRule<TEntity>.IgnoreNullsRule() -> void
+EricksonLopez.SqlBuilder.ColumnSelection.Rules.IgnoreNullsRule<TEntity>.Phase.get -> EricksonLopez.SqlBuilder.ColumnSelection.RulePhase
+EricksonLopez.SqlBuilder.ColumnSelection.Rules.OnlyColumnsRule<TEntity>
+EricksonLopez.SqlBuilder.ColumnSelection.Rules.OnlyColumnsRule<TEntity>.Apply(ref EricksonLopez.SqlBuilder.ColumnSelection.ColumnSelectionContext<TEntity> context) -> void
+EricksonLopez.SqlBuilder.ColumnSelection.Rules.OnlyColumnsRule<TEntity>.OnlyColumnsRule() -> void
+EricksonLopez.SqlBuilder.ColumnSelection.Rules.OnlyColumnsRule<TEntity>.OnlyColumnsRule(int[]! allowedIndexes) -> void
+EricksonLopez.SqlBuilder.ColumnSelection.Rules.OnlyColumnsRule<TEntity>.Phase.get -> EricksonLopez.SqlBuilder.ColumnSelection.RulePhase
+EricksonLopez.SqlBuilder.CursorPaginationExtensions
+EricksonLopez.SqlBuilder.DeleteQuery<T>
+EricksonLopez.SqlBuilder.DeleteQuery<T>.AddNode(EricksonLopez.SqlBuilder.Abstractions.ISqlNode! node) -> EricksonLopez.SqlBuilder.DeleteQuery<T!>!
+EricksonLopez.SqlBuilder.DeleteQuery<T>.And(System.Linq.Expressions.Expression<System.Func<T!, bool>!>! predicate) -> EricksonLopez.SqlBuilder.Abstractions.IDeleteWhereBuilder<T!>!
+EricksonLopez.SqlBuilder.DeleteQuery<T>.Build(EricksonLopez.SqlBuilder.Abstractions.ISqlCompiler! compiler) -> EricksonLopez.SqlBuilder.Abstractions.SqlResult!
+EricksonLopez.SqlBuilder.DeleteQuery<T>.Delete(string? tableName = null) -> EricksonLopez.SqlBuilder.Abstractions.IDeleteFromBuilder<T!>!
+EricksonLopez.SqlBuilder.DeleteQuery<T>.DeleteQuery() -> void
+EricksonLopez.SqlBuilder.DeleteQuery<T>.Join(string! tableName, string! alias, string! on) -> EricksonLopez.SqlBuilder.Abstractions.IDeleteFromBuilder<T!>!
+EricksonLopez.SqlBuilder.DeleteQuery<T>.Join<TOther>(System.Linq.Expressions.Expression<System.Func<T!, TOther, bool>!>! onExpression) -> EricksonLopez.SqlBuilder.Abstractions.IDeleteFromBuilder<T!>!
+EricksonLopez.SqlBuilder.DeleteQuery<T>.Nodes.get -> System.Collections.Immutable.ImmutableArray<EricksonLopez.SqlBuilder.Abstractions.ISqlNode!>
+EricksonLopez.SqlBuilder.DeleteQuery<T>.Nodes.init -> void
+EricksonLopez.SqlBuilder.DeleteQuery<T>.Or(System.Linq.Expressions.Expression<System.Func<T!, bool>!>! predicate) -> EricksonLopez.SqlBuilder.Abstractions.IDeleteWhereBuilder<T!>!
+EricksonLopez.SqlBuilder.DeleteQuery<T>.Returning(params string![]! columns) -> EricksonLopez.SqlBuilder.Abstractions.IDeleteWhereBuilder<T!>!
+EricksonLopez.SqlBuilder.DeleteQuery<T>.Returning<TResult>(System.Linq.Expressions.Expression<System.Func<T!, TResult>!>! selector) -> EricksonLopez.SqlBuilder.Abstractions.IDeleteWhereBuilder<T!>!
+EricksonLopez.SqlBuilder.DeleteQuery<T>.Tag.get -> string?
+EricksonLopez.SqlBuilder.DeleteQuery<T>.Tag.init -> void
+EricksonLopez.SqlBuilder.DeleteQuery<T>.Using(string! tableName) -> EricksonLopez.SqlBuilder.Abstractions.IDeleteFromBuilder<T!>!
+EricksonLopez.SqlBuilder.DeleteQuery<T>.Using(string! tableName, string? alias) -> EricksonLopez.SqlBuilder.Abstractions.IDeleteFromBuilder<T!>!
+EricksonLopez.SqlBuilder.DeleteQuery<T>.Using<TOther>() -> EricksonLopez.SqlBuilder.Abstractions.IDeleteFromBuilder<T!>!
+EricksonLopez.SqlBuilder.DeleteQuery<T>.Using<TOther>(string? alias) -> EricksonLopez.SqlBuilder.Abstractions.IDeleteFromBuilder<T!>!
+EricksonLopez.SqlBuilder.DeleteQuery<T>.Where(System.FormattableString! condition) -> EricksonLopez.SqlBuilder.Abstractions.IDeleteWhereBuilder<T!>!
+EricksonLopez.SqlBuilder.DeleteQuery<T>.Where(System.Linq.Expressions.Expression<System.Func<T!, bool>!>! predicate) -> EricksonLopez.SqlBuilder.Abstractions.IDeleteWhereBuilder<T!>!
+EricksonLopez.SqlBuilder.DeleteQuery<T>.WhereAll() -> EricksonLopez.SqlBuilder.Abstractions.IDeleteWhereBuilder<T!>!
+EricksonLopez.SqlBuilder.DeleteQuery<T>.WhereExists(EricksonLopez.SqlBuilder.Abstractions.ISqlQuery! subquery) -> EricksonLopez.SqlBuilder.Abstractions.IDeleteWhereBuilder<T!>!
+EricksonLopez.SqlBuilder.DeleteQuery<T>.WhereNotExists(EricksonLopez.SqlBuilder.Abstractions.ISqlQuery! subquery) -> EricksonLopez.SqlBuilder.Abstractions.IDeleteWhereBuilder<T!>!
+EricksonLopez.SqlBuilder.DeleteQuery<T>.WithTag(string! tag) -> EricksonLopez.SqlBuilder.DeleteQuery<T!>!
+EricksonLopez.SqlBuilder.DiffUpdateExtensions
+EricksonLopez.SqlBuilder.DynamicSortingExtensions
+EricksonLopez.SqlBuilder.Filters.FilterExtensions
+EricksonLopez.SqlBuilder.Filters.ISqlFilter<TEntity>
+EricksonLopez.SqlBuilder.Filters.ISqlFilter<TEntity>.Apply(EricksonLopez.SqlBuilder.SelectQuery<TEntity!>! query) -> EricksonLopez.SqlBuilder.SelectQuery<TEntity!>!
+EricksonLopez.SqlBuilder.InsertQuery<T>
+EricksonLopez.SqlBuilder.InsertQuery<T>.AddNode(EricksonLopez.SqlBuilder.Abstractions.ISqlNode! node) -> EricksonLopez.SqlBuilder.InsertQuery<T!>!
+EricksonLopez.SqlBuilder.InsertQuery<T>.Build(EricksonLopez.SqlBuilder.Abstractions.ISqlCompiler! compiler) -> EricksonLopez.SqlBuilder.Abstractions.SqlResult!
+EricksonLopez.SqlBuilder.InsertQuery<T>.Bulk(System.Collections.Generic.IEnumerable<T!>! entities, bool ignoreNulls = false) -> EricksonLopez.SqlBuilder.InsertQuery<T!>!
+EricksonLopez.SqlBuilder.InsertQuery<T>.DefaultValues() -> EricksonLopez.SqlBuilder.InsertQuery<T!>!
+EricksonLopez.SqlBuilder.InsertQuery<T>.DoNothing() -> EricksonLopez.SqlBuilder.InsertQuery<T!>!
+EricksonLopez.SqlBuilder.InsertQuery<T>.DoUpdate(System.FormattableString! sql) -> EricksonLopez.SqlBuilder.InsertQuery<T!>!
+EricksonLopez.SqlBuilder.InsertQuery<T>.DoUpdate(System.Linq.Expressions.Expression<System.Func<T!, object!>!>! updateSelector) -> EricksonLopez.SqlBuilder.InsertQuery<T!>!
+EricksonLopez.SqlBuilder.InsertQuery<T>.FromSelect(EricksonLopez.SqlBuilder.Abstractions.ISqlQuery! selectQuery, params string![]! columns) -> EricksonLopez.SqlBuilder.InsertQuery<T!>!
+EricksonLopez.SqlBuilder.InsertQuery<T>.InsertQuery() -> void
+EricksonLopez.SqlBuilder.InsertQuery<T>.Into(string! tableName) -> EricksonLopez.SqlBuilder.InsertQuery<T!>!
+EricksonLopez.SqlBuilder.InsertQuery<T>.Nodes.get -> System.Collections.Immutable.ImmutableArray<EricksonLopez.SqlBuilder.Abstractions.ISqlNode!>
+EricksonLopez.SqlBuilder.InsertQuery<T>.Nodes.init -> void
+EricksonLopez.SqlBuilder.InsertQuery<T>.OnConflict(params string![]? columns) -> EricksonLopez.SqlBuilder.InsertQuery<T!>!
+EricksonLopez.SqlBuilder.InsertQuery<T>.OnConflict(System.Linq.Expressions.Expression<System.Func<T!, object!>!>! keySelector) -> EricksonLopez.SqlBuilder.InsertQuery<T!>!
+EricksonLopez.SqlBuilder.InsertQuery<T>.Returning(params string![]! columns) -> EricksonLopez.SqlBuilder.InsertQuery<T!>!
+EricksonLopez.SqlBuilder.InsertQuery<T>.Returning<TResult>(System.Linq.Expressions.Expression<System.Func<T!, TResult>!>! selector) -> EricksonLopez.SqlBuilder.InsertQuery<T!>!
+EricksonLopez.SqlBuilder.InsertQuery<T>.Tag.get -> string?
+EricksonLopez.SqlBuilder.InsertQuery<T>.Tag.init -> void
+EricksonLopez.SqlBuilder.InsertQuery<T>.Values(params object?[]! values) -> EricksonLopez.SqlBuilder.InsertQuery<T!>!
+EricksonLopez.SqlBuilder.InsertQuery<T>.Values(T! entity, bool ignoreNulls = true) -> EricksonLopez.SqlBuilder.InsertQuery<T!>!
+EricksonLopez.SqlBuilder.InsertQuery<T>.WithTag(string! tag) -> EricksonLopez.SqlBuilder.InsertQuery<T!>!
+EricksonLopez.SqlBuilder.Metadata.ColumnFlags
+EricksonLopez.SqlBuilder.Metadata.ColumnFlags.Computed = 16 -> EricksonLopez.SqlBuilder.Metadata.ColumnFlags
+EricksonLopez.SqlBuilder.Metadata.ColumnFlags.Generated = 2 -> EricksonLopez.SqlBuilder.Metadata.ColumnFlags
+EricksonLopez.SqlBuilder.Metadata.ColumnFlags.GeneratedAlways = 8 -> EricksonLopez.SqlBuilder.Metadata.ColumnFlags
+EricksonLopez.SqlBuilder.Metadata.ColumnFlags.None = 0 -> EricksonLopez.SqlBuilder.Metadata.ColumnFlags
+EricksonLopez.SqlBuilder.Metadata.ColumnFlags.Nullable = 4 -> EricksonLopez.SqlBuilder.Metadata.ColumnFlags
+EricksonLopez.SqlBuilder.Metadata.ColumnFlags.PrimaryKey = 1 -> EricksonLopez.SqlBuilder.Metadata.ColumnFlags
+EricksonLopez.SqlBuilder.Metadata.ColumnMetadata
+EricksonLopez.SqlBuilder.Metadata.ColumnMetadata.ColumnMetadata(string! columnName, string! propertyName, EricksonLopez.SqlBuilder.Metadata.ColumnFlags flags) -> void
+EricksonLopez.SqlBuilder.Metadata.ColumnMetadata.ColumnName.get -> string!
+EricksonLopez.SqlBuilder.Metadata.ColumnMetadata.Flags.get -> EricksonLopez.SqlBuilder.Metadata.ColumnFlags
+EricksonLopez.SqlBuilder.Metadata.ColumnMetadata.PropertyName.get -> string!
+EricksonLopez.SqlBuilder.Metadata.ColumnToken
+EricksonLopez.SqlBuilder.Metadata.ColumnToken.ColumnToken() -> void
+EricksonLopez.SqlBuilder.Metadata.ColumnToken.ColumnToken(int Index, string! Name) -> void
+EricksonLopez.SqlBuilder.Metadata.ColumnToken.Deconstruct(out int Index, out string! Name) -> void
+EricksonLopez.SqlBuilder.Metadata.ColumnToken.Equals(EricksonLopez.SqlBuilder.Metadata.ColumnToken other) -> bool
+EricksonLopez.SqlBuilder.Metadata.ColumnToken.Index.get -> int
+EricksonLopez.SqlBuilder.Metadata.ColumnToken.Index.init -> void
+EricksonLopez.SqlBuilder.Metadata.ColumnToken.Name.get -> string!
+EricksonLopez.SqlBuilder.Metadata.ColumnToken.Name.init -> void
+EricksonLopez.SqlBuilder.Metadata.EntityMetadataResolver
+EricksonLopez.SqlBuilder.Metadata.IEntityMetadata<T>
+EricksonLopez.SqlBuilder.Metadata.IEntityMetadata<T>.Columns.get -> System.ReadOnlySpan<EricksonLopez.SqlBuilder.Metadata.ColumnMetadata!>
+EricksonLopez.SqlBuilder.Metadata.IEntityMetadata<T>.ExtractColumnArrays(System.ReadOnlySpan<T> entities, System.ReadOnlySpan<bool> activeColumns, EricksonLopez.SqlBuilder.Abstractions.IParameterManager! parameters) -> void
+EricksonLopez.SqlBuilder.Metadata.IEntityMetadata<T>.GetBoxedValue(T entity, int columnIndex) -> object?
+EricksonLopez.SqlBuilder.Metadata.IEntityMetadata<T>.IsDefault(T entity, int columnIndex) -> bool
+EricksonLopez.SqlBuilder.Metadata.IEntityMetadata<T>.IsNull(T entity, int columnIndex) -> bool
+EricksonLopez.SqlBuilder.Metadata.IEntityMetadata<T>.TableName.get -> string!
+EricksonLopez.SqlBuilder.Metadata.IEntityMetadataProvider<T>
+EricksonLopez.SqlBuilder.Metadata.IEntityMetadataProvider<T>.Metadata.get -> EricksonLopez.SqlBuilder.Metadata.IEntityMetadata<T>!
+EricksonLopez.SqlBuilder.Param
+EricksonLopez.SqlBuilder.QueryContract
+EricksonLopez.SqlBuilder.QueryContract.<Clone>$() -> EricksonLopez.SqlBuilder.QueryContract!
+EricksonLopez.SqlBuilder.QueryContract.Columns.get -> System.Collections.Generic.IReadOnlyList<string!>!
+EricksonLopez.SqlBuilder.QueryContract.Columns.init -> void
+EricksonLopez.SqlBuilder.QueryContract.Deconstruct(out string! Fingerprint, out System.Collections.Generic.IReadOnlyList<string!>! Tables, out System.Collections.Generic.IReadOnlyList<string!>! Columns) -> void
+EricksonLopez.SqlBuilder.QueryContract.Equals(EricksonLopez.SqlBuilder.QueryContract? other) -> bool
+EricksonLopez.SqlBuilder.QueryContract.Fingerprint.get -> string!
+EricksonLopez.SqlBuilder.QueryContract.Fingerprint.init -> void
+EricksonLopez.SqlBuilder.QueryContract.QueryContract(string! Fingerprint, System.Collections.Generic.IReadOnlyList<string!>! Tables, System.Collections.Generic.IReadOnlyList<string!>! Columns) -> void
+EricksonLopez.SqlBuilder.QueryContract.Tables.get -> System.Collections.Generic.IReadOnlyList<string!>!
+EricksonLopez.SqlBuilder.QueryContract.Tables.init -> void
+EricksonLopez.SqlBuilder.QueryContractExtensions
+EricksonLopez.SqlBuilder.RawQuery
+EricksonLopez.SqlBuilder.RawQuery.<Clone>$() -> EricksonLopez.SqlBuilder.RawQuery!
+EricksonLopez.SqlBuilder.RawQuery.Build(EricksonLopez.SqlBuilder.Abstractions.ISqlCompiler! compiler) -> EricksonLopez.SqlBuilder.Abstractions.SqlResult!
+EricksonLopez.SqlBuilder.RawQuery.Equals(EricksonLopez.SqlBuilder.RawQuery? other) -> bool
+EricksonLopez.SqlBuilder.RawQuery.Parameters.get -> object?
+EricksonLopez.SqlBuilder.RawQuery.RawQuery(EricksonLopez.SqlBuilder.SqlInterpolatedStringHandler sql) -> void
+EricksonLopez.SqlBuilder.RawQuery.RawQuery(string! sql, object? parameters = null) -> void
+EricksonLopez.SqlBuilder.RawQuery.RawQuery(System.FormattableString! sql) -> void
+EricksonLopez.SqlBuilder.RawQuery.RawSql.get -> string!
+EricksonLopez.SqlBuilder.RawQuery.Tag.get -> string?
+EricksonLopez.SqlBuilder.RawQuery.Tag.init -> void
+EricksonLopez.SqlBuilder.RawQuery.WithTag(string! tag) -> EricksonLopez.SqlBuilder.RawQuery!
+EricksonLopez.SqlBuilder.SelectQuery<T>
+EricksonLopez.SqlBuilder.SelectQuery<T>.AddNode(EricksonLopez.SqlBuilder.Abstractions.ISqlNode! node) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.Alias(string! alias) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.And(System.Linq.Expressions.Expression<System.Func<T!, bool>!>! predicate) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.AsAvg(string! column, string? alias = null) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.AsCount(string! alias = "count") -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.AsMax(string! column, string? alias = null) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.AsMin(string! column, string? alias = null) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.AsSum(string! column, string? alias = null) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.Build(EricksonLopez.SqlBuilder.Abstractions.ISqlCompiler! compiler) -> EricksonLopez.SqlBuilder.Abstractions.SqlResult!
+EricksonLopez.SqlBuilder.SelectQuery<T>.CrossApply(EricksonLopez.SqlBuilder.Abstractions.IAstQuery! subquery, string! alias) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.CrossApply<TSub>(System.Func<EricksonLopez.SqlBuilder.SelectQuery<TSub!>!, EricksonLopez.SqlBuilder.Abstractions.IAstQuery!>! subqueryFactory, string! alias) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.CrossJoin(string! tableName, string! alias) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.CTE(string! name, EricksonLopez.SqlBuilder.Abstractions.ISqlQuery! query) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.CTE(string! name, EricksonLopez.SqlBuilder.Abstractions.ISqlQuery! query, EricksonLopez.SqlBuilder.Abstractions.Nodes.MaterializationHint hint) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.Distinct() -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.Except(EricksonLopez.SqlBuilder.Abstractions.ISqlQuery! query) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.ExceptAll(EricksonLopez.SqlBuilder.Abstractions.ISqlQuery! query) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.From(EricksonLopez.SqlBuilder.Abstractions.ISqlQuery! query, string! alias) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.From(string! tableName) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.From(string! tableName, string? alias) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.FullJoin(string! tableName, string! alias, string! on) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.GroupBy(params string![]! columns) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.GroupByCube(params string![]! columns) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.GroupByRollup(params string![]! columns) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.GroupingSets(params System.Collections.Generic.IReadOnlyList<string!>![]! sets) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.Having(System.FormattableString! condition) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.Having(System.Linq.Expressions.Expression<System.Func<T!, bool>!>! predicate) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.InnerJoin(string! tableName, string! alias, string! on) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.Intersect(EricksonLopez.SqlBuilder.Abstractions.ISqlQuery! query) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.IntersectAll(EricksonLopez.SqlBuilder.Abstractions.ISqlQuery! query) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.Join(string! tableName, string! alias, string! on) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.Join<TOther>(System.Linq.Expressions.Expression<System.Func<T!, TOther, bool>!>! on) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.JoinSubquery(EricksonLopez.SqlBuilder.Abstractions.IAstQuery! subquery, string! alias) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.JoinSubquery(EricksonLopez.SqlBuilder.Abstractions.IAstQuery! subquery, string! alias, string? on) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.JoinSubquery<TSub>(EricksonLopez.SqlBuilder.Abstractions.IAstQuery! subquery, string! alias, System.Linq.Expressions.Expression<System.Func<T!, TSub, bool>!>! on) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.LateralJoin(EricksonLopez.SqlBuilder.Abstractions.IAstQuery! subquery, string! alias) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.LateralJoin(EricksonLopez.SqlBuilder.Abstractions.IAstQuery! subquery, string! alias, string? on) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.LateralJoin<TSub>(EricksonLopez.SqlBuilder.Abstractions.IAstQuery! subquery, string! alias, System.Linq.Expressions.Expression<System.Func<T!, TSub, bool>!>! on) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.LateralJoin<TSub>(System.Func<EricksonLopez.SqlBuilder.SelectQuery<TSub!>!, EricksonLopez.SqlBuilder.Abstractions.IAstQuery!>! subqueryFactory, string! alias) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.LateralJoin<TSub>(System.Func<EricksonLopez.SqlBuilder.SelectQuery<TSub!>!, EricksonLopez.SqlBuilder.Abstractions.IAstQuery!>! subqueryFactory, string! alias, string? on) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.LateralJoin<TSub>(System.Func<EricksonLopez.SqlBuilder.SelectQuery<TSub!>!, EricksonLopez.SqlBuilder.Abstractions.IAstQuery!>! subqueryFactory, string! alias, System.Linq.Expressions.Expression<System.Func<T!, TSub!, bool>!>! on) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.LateralLeftJoin(EricksonLopez.SqlBuilder.Abstractions.IAstQuery! subquery, string! alias) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.LateralLeftJoin(EricksonLopez.SqlBuilder.Abstractions.IAstQuery! subquery, string! alias, string? on) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.LateralLeftJoin<TSub>(EricksonLopez.SqlBuilder.Abstractions.IAstQuery! subquery, string! alias, System.Linq.Expressions.Expression<System.Func<T!, TSub, bool>!>! on) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.LateralLeftJoin<TSub>(System.Func<EricksonLopez.SqlBuilder.SelectQuery<TSub!>!, EricksonLopez.SqlBuilder.Abstractions.IAstQuery!>! subqueryFactory, string! alias) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.LateralLeftJoin<TSub>(System.Func<EricksonLopez.SqlBuilder.SelectQuery<TSub!>!, EricksonLopez.SqlBuilder.Abstractions.IAstQuery!>! subqueryFactory, string! alias, string? on) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.LateralLeftJoin<TSub>(System.Func<EricksonLopez.SqlBuilder.SelectQuery<TSub!>!, EricksonLopez.SqlBuilder.Abstractions.IAstQuery!>! subqueryFactory, string! alias, System.Linq.Expressions.Expression<System.Func<T!, TSub!, bool>!>! on) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.LeftJoin(string! tableName, string! alias, string! on) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.LeftJoinSubquery(EricksonLopez.SqlBuilder.Abstractions.IAstQuery! subquery, string! alias) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.LeftJoinSubquery(EricksonLopez.SqlBuilder.Abstractions.IAstQuery! subquery, string! alias, string? on) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.LeftJoinSubquery<TSub>(EricksonLopez.SqlBuilder.Abstractions.IAstQuery! subquery, string! alias, System.Linq.Expressions.Expression<System.Func<T!, TSub, bool>!>! on) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.Limit(int limit) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.Nodes.get -> System.Collections.Immutable.ImmutableArray<EricksonLopez.SqlBuilder.Abstractions.ISqlNode!>
+EricksonLopez.SqlBuilder.SelectQuery<T>.Nodes.init -> void
+EricksonLopez.SqlBuilder.SelectQuery<T>.Offset(int offset) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.Or(System.Linq.Expressions.Expression<System.Func<T!, bool>!>! predicate) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.OrderBy(System.FormattableString! sql) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.OrderBy(System.Linq.Expressions.Expression<System.Func<T!, object!>!>! keySelector) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.OrderBy(System.Linq.Expressions.Expression<System.Func<T!, object!>!>! keySelector, EricksonLopez.SqlBuilder.Abstractions.Nodes.NullsPosition nulls) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.OrderByDescending(System.FormattableString! sql) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.OrderByDescending(System.Linq.Expressions.Expression<System.Func<T!, object!>!>! keySelector) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.OrderByDescending(System.Linq.Expressions.Expression<System.Func<T!, object!>!>! keySelector, EricksonLopez.SqlBuilder.Abstractions.Nodes.NullsPosition nulls) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.OrExists(EricksonLopez.SqlBuilder.Abstractions.ISqlQuery! subquery) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.OrHaving(System.FormattableString! condition) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.OrHaving(System.Linq.Expressions.Expression<System.Func<T!, bool>!>! predicate) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.OrNotExists(EricksonLopez.SqlBuilder.Abstractions.ISqlQuery! subquery) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.OuterApply(EricksonLopez.SqlBuilder.Abstractions.IAstQuery! subquery, string! alias) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.OuterApply<TSub>(System.Func<EricksonLopez.SqlBuilder.SelectQuery<TSub!>!, EricksonLopez.SqlBuilder.Abstractions.IAstQuery!>! subqueryFactory, string! alias) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.RawJoin(System.FormattableString! joinSql) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.RawSelect(System.FormattableString! sql) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.RecursiveCTE(string! name, EricksonLopez.SqlBuilder.Abstractions.ISqlQuery! query) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.RecursiveCTE(string! name, EricksonLopez.SqlBuilder.Abstractions.ISqlQuery! query, EricksonLopez.SqlBuilder.Abstractions.Nodes.MaterializationHint hint) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.RightJoin(string! tableName, string! alias, string! on) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.SeekAfter(params EricksonLopez.SqlBuilder.Abstractions.Nodes.CursorKey![]! keys) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.SeekBefore(params EricksonLopez.SqlBuilder.Abstractions.Nodes.CursorKey![]! keys) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.Select(EricksonLopez.SqlBuilder.Abstractions.ISqlQuery! subquery, string! alias) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.Select(params EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowFunctionNode![]! windows) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.Select(params string![]! columns) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.Select<TResult>(System.Linq.Expressions.Expression<System.Func<T!, TResult>!>! selector) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.SelectCase(EricksonLopez.SqlBuilder.Abstractions.Nodes.CaseNode! caseNode) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.SelectCase(System.Func<EricksonLopez.SqlBuilder.Builders.CaseExpressionBuilder!, EricksonLopez.SqlBuilder.Builders.CaseExpressionBuilder!>! configure) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.SelectQuery() -> void
+EricksonLopez.SqlBuilder.SelectQuery<T>.Tag.get -> string?
+EricksonLopez.SqlBuilder.SelectQuery<T>.Tag.init -> void
+EricksonLopez.SqlBuilder.SelectQuery<T>.ThenBy(System.Linq.Expressions.Expression<System.Func<T!, object!>!>! keySelector) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.ThenBy(System.Linq.Expressions.Expression<System.Func<T!, object!>!>! keySelector, EricksonLopez.SqlBuilder.Abstractions.Nodes.NullsPosition nulls) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.ThenByDescending(System.Linq.Expressions.Expression<System.Func<T!, object!>!>! keySelector) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.ThenByDescending(System.Linq.Expressions.Expression<System.Func<T!, object!>!>! keySelector, EricksonLopez.SqlBuilder.Abstractions.Nodes.NullsPosition nulls) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.Union(EricksonLopez.SqlBuilder.Abstractions.ISqlQuery! query) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.UnionAll(EricksonLopez.SqlBuilder.Abstractions.ISqlQuery! query) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.Where(System.FormattableString! condition) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.Where(System.Linq.Expressions.Expression<System.Func<T!, bool>!>! predicate) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.WhereColumns(string! column1, string! operator, string! column2) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.WhereDate(string! column, string! operator, object! value) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.WhereDay(string! column, string! operator, int day) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.WhereExists(EricksonLopez.SqlBuilder.Abstractions.ISqlQuery! subquery) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.WhereMonth(string! column, string! operator, int month) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.WhereNotExists(EricksonLopez.SqlBuilder.Abstractions.ISqlQuery! subquery) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.WhereYear(string! column, string! operator, int year) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.Window(string! name, string![]? partitionBy = null, string![]? orderBy = null) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.WindowPage(int pageNumber, int pageSize, string! orderByColumn, bool descending = false) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.SelectQuery<T>.WithTag(string! tag) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+EricksonLopez.SqlBuilder.Sql
+EricksonLopez.SqlBuilder.SqlBuilderDiagnostics
+EricksonLopez.SqlBuilder.SqlCompilerBase
+EricksonLopez.SqlBuilder.SqlCompilerBase.SqlCompilerBase() -> void
+EricksonLopez.SqlBuilder.SqlExpressionVisitor
+EricksonLopez.SqlBuilder.SqlExpressionVisitor.Parse(System.Linq.Expressions.Expression! expression) -> void
+EricksonLopez.SqlBuilder.SqlExpressionVisitor.SqlExpressionVisitor(System.Text.StringBuilder! sql, EricksonLopez.SqlBuilder.Abstractions.IParameterManager! parameters, System.Func<string!, string!>? escapeFunc = null) -> void
+EricksonLopez.SqlBuilder.SqlInterpolatedStringHandler
+EricksonLopez.SqlBuilder.SqlInterpolatedStringHandler.AppendFormatted<T>(T value) -> void
+EricksonLopez.SqlBuilder.SqlInterpolatedStringHandler.AppendFormatted<T>(T value, int alignment) -> void
+EricksonLopez.SqlBuilder.SqlInterpolatedStringHandler.AppendFormatted<T>(T value, int alignment, string? format) -> void
+EricksonLopez.SqlBuilder.SqlInterpolatedStringHandler.AppendFormatted<T>(T value, string? format) -> void
+EricksonLopez.SqlBuilder.SqlInterpolatedStringHandler.AppendLiteral(string! value) -> void
+EricksonLopez.SqlBuilder.SqlInterpolatedStringHandler.SqlInterpolatedStringHandler() -> void
+EricksonLopez.SqlBuilder.SqlInterpolatedStringHandler.SqlInterpolatedStringHandler(int literalLength, int formattedCount) -> void
+EricksonLopez.SqlBuilder.SqlParameter
+EricksonLopez.SqlBuilder.SqlParameter.DatabaseTypeName.get -> string?
+EricksonLopez.SqlBuilder.SqlParameter.DbType.get -> System.Data.DbType?
+EricksonLopez.SqlBuilder.SqlParameter.SqlParameter() -> void
+EricksonLopez.SqlBuilder.SqlParameter.SqlParameter(object? value, System.Data.DbType? dbType = null, string? dbTypeName = null) -> void
+EricksonLopez.SqlBuilder.SqlParameter.Value.get -> object?
+EricksonLopez.SqlBuilder.SqlQueryFingerprintExtensions
+EricksonLopez.SqlBuilder.UpdateQuery<T>
+EricksonLopez.SqlBuilder.UpdateQuery<T>.AddNode(EricksonLopez.SqlBuilder.Abstractions.ISqlNode! node) -> EricksonLopez.SqlBuilder.UpdateQuery<T!>!
+EricksonLopez.SqlBuilder.UpdateQuery<T>.And(System.Linq.Expressions.Expression<System.Func<T!, bool>!>! predicate) -> EricksonLopez.SqlBuilder.Abstractions.IUpdateWhereBuilder<T!>!
+EricksonLopez.SqlBuilder.UpdateQuery<T>.Build(EricksonLopez.SqlBuilder.Abstractions.ISqlCompiler! compiler) -> EricksonLopez.SqlBuilder.Abstractions.SqlResult!
+EricksonLopez.SqlBuilder.UpdateQuery<T>.From(string! tableName, string? alias = null) -> EricksonLopez.SqlBuilder.Abstractions.IUpdateSetBuilder<T!>!
+EricksonLopez.SqlBuilder.UpdateQuery<T>.Join(string! tableName, string! alias, string! on) -> EricksonLopez.SqlBuilder.Abstractions.IUpdateSetBuilder<T!>!
+EricksonLopez.SqlBuilder.UpdateQuery<T>.Join<TOther>(System.Linq.Expressions.Expression<System.Func<T!, TOther, bool>!>! onExpression) -> EricksonLopez.SqlBuilder.Abstractions.IUpdateSetBuilder<T!>!
+EricksonLopez.SqlBuilder.UpdateQuery<T>.Nodes.get -> System.Collections.Immutable.ImmutableArray<EricksonLopez.SqlBuilder.Abstractions.ISqlNode!>
+EricksonLopez.SqlBuilder.UpdateQuery<T>.Nodes.init -> void
+EricksonLopez.SqlBuilder.UpdateQuery<T>.Or(System.Linq.Expressions.Expression<System.Func<T!, bool>!>! predicate) -> EricksonLopez.SqlBuilder.Abstractions.IUpdateWhereBuilder<T!>!
+EricksonLopez.SqlBuilder.UpdateQuery<T>.Returning(params string![]! columns) -> EricksonLopez.SqlBuilder.Abstractions.IUpdateWhereBuilder<T!>!
+EricksonLopez.SqlBuilder.UpdateQuery<T>.Returning<TResult>(System.Linq.Expressions.Expression<System.Func<T!, TResult>!>! selector) -> EricksonLopez.SqlBuilder.Abstractions.IUpdateWhereBuilder<T!>!
+EricksonLopez.SqlBuilder.UpdateQuery<T>.Set(System.FormattableString! sql) -> EricksonLopez.SqlBuilder.Abstractions.IUpdateSetBuilder<T!>!
+EricksonLopez.SqlBuilder.UpdateQuery<T>.Set(T! entity) -> EricksonLopez.SqlBuilder.Abstractions.IUpdateSetBuilder<T!>!
+EricksonLopez.SqlBuilder.UpdateQuery<T>.Set(T! entity, bool ignoreNulls) -> EricksonLopez.SqlBuilder.Abstractions.IUpdateSetBuilder<T!>!
+EricksonLopez.SqlBuilder.UpdateQuery<T>.Set<TProperty>(System.Linq.Expressions.Expression<System.Func<T!, TProperty>!>! property, TProperty value) -> EricksonLopez.SqlBuilder.Abstractions.IUpdateSetBuilder<T!>!
+EricksonLopez.SqlBuilder.UpdateQuery<T>.Tag.get -> string?
+EricksonLopez.SqlBuilder.UpdateQuery<T>.Tag.init -> void
+EricksonLopez.SqlBuilder.UpdateQuery<T>.Update(string? tableName = null) -> EricksonLopez.SqlBuilder.UpdateQuery<T!>!
+EricksonLopez.SqlBuilder.UpdateQuery<T>.UpdateQuery() -> void
+EricksonLopez.SqlBuilder.UpdateQuery<T>.Where(System.FormattableString! condition) -> EricksonLopez.SqlBuilder.Abstractions.IUpdateWhereBuilder<T!>!
+EricksonLopez.SqlBuilder.UpdateQuery<T>.Where(System.Linq.Expressions.Expression<System.Func<T!, bool>!>! predicate) -> EricksonLopez.SqlBuilder.Abstractions.IUpdateWhereBuilder<T!>!
+EricksonLopez.SqlBuilder.UpdateQuery<T>.WhereAll() -> EricksonLopez.SqlBuilder.Abstractions.IUpdateWhereBuilder<T!>!
+EricksonLopez.SqlBuilder.UpdateQuery<T>.WhereExists(EricksonLopez.SqlBuilder.Abstractions.ISqlQuery! subquery) -> EricksonLopez.SqlBuilder.Abstractions.IUpdateWhereBuilder<T!>!
+EricksonLopez.SqlBuilder.UpdateQuery<T>.WhereNotExists(EricksonLopez.SqlBuilder.Abstractions.ISqlQuery! subquery) -> EricksonLopez.SqlBuilder.Abstractions.IUpdateWhereBuilder<T!>!
+EricksonLopez.SqlBuilder.UpdateQuery<T>.WithConcurrencyToken<TToken>(System.Linq.Expressions.Expression<System.Func<T!, TToken>!>! tokenSelector, TToken expectedValue) -> EricksonLopez.SqlBuilder.Abstractions.IUpdateWhereBuilder<T!>!
+EricksonLopez.SqlBuilder.UpdateQuery<T>.WithConcurrencyToken<TToken>(System.Linq.Expressions.Expression<System.Func<T!, TToken>!>! tokenSelector, TToken expectedValue, TToken newValue) -> EricksonLopez.SqlBuilder.Abstractions.IUpdateWhereBuilder<T!>!
+EricksonLopez.SqlBuilder.UpdateQuery<T>.WithTag(string! tag) -> EricksonLopez.SqlBuilder.UpdateQuery<T!>!
+EricksonLopez.SqlBuilder.Window
+EricksonLopez.SqlBuilder.WindowBuilder<TEntity>
+EricksonLopez.SqlBuilder.WindowBuilder<TEntity>.As(string! alias) -> EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowFunctionNode!
+EricksonLopez.SqlBuilder.WindowBuilder<TEntity>.Filter(string! rawCondition, params object?[]! parameters) -> EricksonLopez.SqlBuilder.WindowBuilder<TEntity!>!
+EricksonLopez.SqlBuilder.WindowBuilder<TEntity>.Filter(System.FormattableString! rawCondition) -> EricksonLopez.SqlBuilder.WindowBuilder<TEntity!>!
+EricksonLopez.SqlBuilder.WindowBuilder<TEntity>.Filter(System.Linq.Expressions.Expression<System.Func<TEntity!, bool>!>! filterPredicate) -> EricksonLopez.SqlBuilder.WindowBuilder<TEntity!>!
+EricksonLopez.SqlBuilder.WindowBuilder<TEntity>.OrderBy(string! columnName) -> EricksonLopez.SqlBuilder.WindowBuilder<TEntity!>!
+EricksonLopez.SqlBuilder.WindowBuilder<TEntity>.OrderBy<TKey>(System.Linq.Expressions.Expression<System.Func<TEntity!, TKey>!>! columnSelector) -> EricksonLopez.SqlBuilder.WindowBuilder<TEntity!>!
+EricksonLopez.SqlBuilder.WindowBuilder<TEntity>.OrderByDescending(string! columnName) -> EricksonLopez.SqlBuilder.WindowBuilder<TEntity!>!
+EricksonLopez.SqlBuilder.WindowBuilder<TEntity>.OrderByDescending<TKey>(System.Linq.Expressions.Expression<System.Func<TEntity!, TKey>!>! columnSelector) -> EricksonLopez.SqlBuilder.WindowBuilder<TEntity!>!
+EricksonLopez.SqlBuilder.WindowBuilder<TEntity>.PartitionBy(string! columnName) -> EricksonLopez.SqlBuilder.WindowBuilder<TEntity!>!
+EricksonLopez.SqlBuilder.WindowBuilder<TEntity>.PartitionBy<TKey>(System.Linq.Expressions.Expression<System.Func<TEntity!, TKey>!>! columnSelector) -> EricksonLopez.SqlBuilder.WindowBuilder<TEntity!>!
+override EricksonLopez.SqlBuilder.DeleteQuery<T>.Equals(object? obj) -> bool
+override EricksonLopez.SqlBuilder.DeleteQuery<T>.GetHashCode() -> int
+override EricksonLopez.SqlBuilder.DeleteQuery<T>.ToString() -> string!
+override EricksonLopez.SqlBuilder.InsertQuery<T>.Equals(object? obj) -> bool
+override EricksonLopez.SqlBuilder.InsertQuery<T>.GetHashCode() -> int
+override EricksonLopez.SqlBuilder.InsertQuery<T>.ToString() -> string!
+override EricksonLopez.SqlBuilder.Metadata.ColumnToken.GetHashCode() -> int
+override EricksonLopez.SqlBuilder.QueryContract.Equals(object? obj) -> bool
+override EricksonLopez.SqlBuilder.QueryContract.GetHashCode() -> int
+override EricksonLopez.SqlBuilder.QueryContract.ToString() -> string!
+override EricksonLopez.SqlBuilder.RawQuery.Equals(object? obj) -> bool
+override EricksonLopez.SqlBuilder.RawQuery.GetHashCode() -> int
+override EricksonLopez.SqlBuilder.RawQuery.ToString() -> string!
+override EricksonLopez.SqlBuilder.SelectQuery<T>.Equals(object? obj) -> bool
+override EricksonLopez.SqlBuilder.SelectQuery<T>.GetHashCode() -> int
+override EricksonLopez.SqlBuilder.SelectQuery<T>.ToString() -> string!
+override EricksonLopez.SqlBuilder.SqlExpressionVisitor.Visit(System.Linq.Expressions.Expression? node) -> System.Linq.Expressions.Expression?
+override EricksonLopez.SqlBuilder.SqlExpressionVisitor.VisitBinary(System.Linq.Expressions.BinaryExpression! node) -> System.Linq.Expressions.Expression!
+override EricksonLopez.SqlBuilder.SqlExpressionVisitor.VisitConstant(System.Linq.Expressions.ConstantExpression! node) -> System.Linq.Expressions.Expression!
+override EricksonLopez.SqlBuilder.SqlExpressionVisitor.VisitLambda<T>(System.Linq.Expressions.Expression<T>! node) -> System.Linq.Expressions.Expression!
+override EricksonLopez.SqlBuilder.SqlExpressionVisitor.VisitMember(System.Linq.Expressions.MemberExpression! node) -> System.Linq.Expressions.Expression!
+override EricksonLopez.SqlBuilder.SqlExpressionVisitor.VisitMethodCall(System.Linq.Expressions.MethodCallExpression! node) -> System.Linq.Expressions.Expression!
+override EricksonLopez.SqlBuilder.SqlExpressionVisitor.VisitUnary(System.Linq.Expressions.UnaryExpression! node) -> System.Linq.Expressions.Expression!
+override EricksonLopez.SqlBuilder.UpdateQuery<T>.Equals(object? obj) -> bool
+override EricksonLopez.SqlBuilder.UpdateQuery<T>.GetHashCode() -> int
+override EricksonLopez.SqlBuilder.UpdateQuery<T>.ToString() -> string!
+static EricksonLopez.SqlBuilder.Builders.CaseExpressionBuilder.implicit operator EricksonLopez.SqlBuilder.Abstractions.Nodes.CaseNode!(EricksonLopez.SqlBuilder.Builders.CaseExpressionBuilder! builder) -> EricksonLopez.SqlBuilder.Abstractions.Nodes.CaseNode!
+static EricksonLopez.SqlBuilder.ColumnSelection.ColumnSelectionEngine<TEntity>.SelectColumns(TEntity entity, EricksonLopez.SqlBuilder.Abstractions.Metadata.SqlOperation operation, System.ReadOnlySpan<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<TEntity>!> rules, System.Span<bool> resultMask) -> void
+static EricksonLopez.SqlBuilder.CursorPaginationExtensions.Seek<T>(this EricksonLopez.SqlBuilder.SelectQuery<T!>! query, System.Linq.Expressions.Expression<System.Func<T!, object!>!>! column, object! lastValue, bool ascending = true, int limit = 10) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+static EricksonLopez.SqlBuilder.DiffUpdateExtensions.ApplyDiff<T>(this EricksonLopez.SqlBuilder.Abstractions.IUpdateSetBuilder<T!>! builder, T! originalEntity, T! currentEntity) -> EricksonLopez.SqlBuilder.Abstractions.IUpdateWhereBuilder<T!>!
+static EricksonLopez.SqlBuilder.DynamicSortingExtensions.OrderByDynamic<T>(this EricksonLopez.SqlBuilder.SelectQuery<T!>! query, string! sortBy, bool descending = false) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+static EricksonLopez.SqlBuilder.Filters.FilterExtensions.ApplyFilter<TEntity>(this EricksonLopez.SqlBuilder.SelectQuery<TEntity!>! query, EricksonLopez.SqlBuilder.Filters.ISqlFilter<TEntity!>? filter) -> EricksonLopez.SqlBuilder.SelectQuery<TEntity!>!
+static EricksonLopez.SqlBuilder.Filters.FilterExtensions.ApplyFilters<TEntity>(this EricksonLopez.SqlBuilder.SelectQuery<TEntity!>! query, params EricksonLopez.SqlBuilder.Filters.ISqlFilter<TEntity!>![]! filters) -> EricksonLopez.SqlBuilder.SelectQuery<TEntity!>!
+static EricksonLopez.SqlBuilder.Metadata.ColumnToken.operator !=(EricksonLopez.SqlBuilder.Metadata.ColumnToken left, EricksonLopez.SqlBuilder.Metadata.ColumnToken right) -> bool
+static EricksonLopez.SqlBuilder.Metadata.ColumnToken.operator ==(EricksonLopez.SqlBuilder.Metadata.ColumnToken left, EricksonLopez.SqlBuilder.Metadata.ColumnToken right) -> bool
+static EricksonLopez.SqlBuilder.Metadata.EntityMetadataResolver.Get<T>() -> EricksonLopez.SqlBuilder.Metadata.IEntityMetadata<T>!
+static EricksonLopez.SqlBuilder.Param.Array<T>(T[]! values) -> EricksonLopez.SqlBuilder.SqlParameter
+static EricksonLopez.SqlBuilder.Param.Composite(object! value, string! compositeTypeName) -> EricksonLopez.SqlBuilder.SqlParameter
+static EricksonLopez.SqlBuilder.Param.EnumAsString<TEnum>(TEnum value) -> EricksonLopez.SqlBuilder.SqlParameter
+static EricksonLopez.SqlBuilder.Param.In<T>(System.Collections.Generic.IEnumerable<T>! values) -> EricksonLopez.SqlBuilder.SqlParameter
+static EricksonLopez.SqlBuilder.Param.Json(object! value) -> EricksonLopez.SqlBuilder.SqlParameter
+static EricksonLopez.SqlBuilder.Param.Jsonb(object! value) -> EricksonLopez.SqlBuilder.SqlParameter
+static EricksonLopez.SqlBuilder.QueryContract.operator !=(EricksonLopez.SqlBuilder.QueryContract? left, EricksonLopez.SqlBuilder.QueryContract? right) -> bool
+static EricksonLopez.SqlBuilder.QueryContract.operator ==(EricksonLopez.SqlBuilder.QueryContract? left, EricksonLopez.SqlBuilder.QueryContract? right) -> bool
+static EricksonLopez.SqlBuilder.QueryContractExtensions.GetContract(this EricksonLopez.SqlBuilder.Abstractions.IAstQuery! query) -> EricksonLopez.SqlBuilder.QueryContract!
+static EricksonLopez.SqlBuilder.RawQuery.operator !=(EricksonLopez.SqlBuilder.RawQuery? left, EricksonLopez.SqlBuilder.RawQuery? right) -> bool
+static EricksonLopez.SqlBuilder.RawQuery.operator ==(EricksonLopez.SqlBuilder.RawQuery? left, EricksonLopez.SqlBuilder.RawQuery? right) -> bool
+static EricksonLopez.SqlBuilder.Sql.All<TItem>(this TItem value, System.Collections.Generic.IEnumerable<TItem>! collection) -> bool
+static EricksonLopez.SqlBuilder.Sql.Any<TItem>(this TItem value, System.Collections.Generic.IEnumerable<TItem>! collection) -> bool
+static EricksonLopez.SqlBuilder.Sql.Between<TItem>(this TItem value, TItem from, TItem to) -> bool
+static EricksonLopez.SqlBuilder.Sql.Bulk<T>(System.Collections.Generic.IEnumerable<T>! entities) -> EricksonLopez.SqlBuilder.Builders.Bulk.BulkBuilder<T>!
+static EricksonLopez.SqlBuilder.Sql.BulkInsert<T>(System.Collections.Generic.IEnumerable<T!>! entities) -> EricksonLopez.SqlBuilder.InsertQuery<T!>!
+static EricksonLopez.SqlBuilder.Sql.Coalesce<TItem>(this TItem? value, TItem fallback) -> TItem
+static EricksonLopez.SqlBuilder.Sql.Coalesce<TItem>(TItem? val1, TItem? val2, TItem fallback) -> TItem
+static EricksonLopez.SqlBuilder.Sql.Delete<T>() -> EricksonLopez.SqlBuilder.Abstractions.IDeleteFromBuilder<T!>!
+static EricksonLopez.SqlBuilder.Sql.From<T>() -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+static EricksonLopez.SqlBuilder.Sql.From<T>(string! tableName) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+static EricksonLopez.SqlBuilder.Sql.ILike(this string! value, string! pattern) -> bool
+static EricksonLopez.SqlBuilder.Sql.Insert<T>(T! entity) -> EricksonLopez.SqlBuilder.InsertQuery<T!>!
+static EricksonLopez.SqlBuilder.Sql.InsertFrom<T>(EricksonLopez.SqlBuilder.Abstractions.ISqlQuery! selectQuery, params string![]! columns) -> EricksonLopez.SqlBuilder.InsertQuery<T!>!
+static EricksonLopez.SqlBuilder.Sql.IsDistinctFrom<TItem>(TItem left, TItem right) -> bool
+static EricksonLopez.SqlBuilder.Sql.IsNotDistinctFrom<TItem>(TItem left, TItem right) -> bool
+static EricksonLopez.SqlBuilder.Sql.NullIf<TItem>(TItem? value, TItem? target) -> TItem?
+static EricksonLopez.SqlBuilder.Sql.Outer<TEntity, TProp>(System.Linq.Expressions.Expression<System.Func<TEntity, TProp>!>! column) -> TProp
+static EricksonLopez.SqlBuilder.Sql.Raw(EricksonLopez.SqlBuilder.SqlInterpolatedStringHandler sql) -> EricksonLopez.SqlBuilder.RawQuery!
+static EricksonLopez.SqlBuilder.Sql.Raw(string! sql, object? parameters = null) -> EricksonLopez.SqlBuilder.RawQuery!
+static EricksonLopez.SqlBuilder.Sql.Raw(System.FormattableString! sql) -> EricksonLopez.SqlBuilder.RawQuery!
+static EricksonLopez.SqlBuilder.Sql.RegisterTypeHandler<T>(EricksonLopez.SqlBuilder.Abstractions.ITypeHandler! handler) -> void
+static EricksonLopez.SqlBuilder.Sql.Update<T>() -> EricksonLopez.SqlBuilder.Abstractions.IUpdateSetBuilder<T!>!
+static EricksonLopez.SqlBuilder.Sql.Update<T>(T! entity) -> EricksonLopez.SqlBuilder.Abstractions.IUpdateSetBuilder<T!>!
+static EricksonLopez.SqlBuilder.SqlBuilderDiagnostics.ErrorQueryCounter.get -> System.Diagnostics.Metrics.Counter<long>!
+static EricksonLopez.SqlBuilder.SqlBuilderDiagnostics.LoggerFactory.get -> Microsoft.Extensions.Logging.ILoggerFactory?
+static EricksonLopez.SqlBuilder.SqlBuilderDiagnostics.LoggerFactory.set -> void
+static EricksonLopez.SqlBuilder.SqlBuilderDiagnostics.LogParameters.get -> bool
+static EricksonLopez.SqlBuilder.SqlBuilderDiagnostics.LogParameters.set -> void
+static EricksonLopez.SqlBuilder.SqlBuilderDiagnostics.Meter.get -> System.Diagnostics.Metrics.Meter!
+static EricksonLopez.SqlBuilder.SqlBuilderDiagnostics.QueryDurationHistogram.get -> System.Diagnostics.Metrics.Histogram<double>!
+static EricksonLopez.SqlBuilder.SqlBuilderDiagnostics.QueryExecutionCounter.get -> System.Diagnostics.Metrics.Counter<long>!
+static EricksonLopez.SqlBuilder.SqlBuilderDiagnostics.SlowQueryCounter.get -> System.Diagnostics.Metrics.Counter<long>!
+static EricksonLopez.SqlBuilder.SqlBuilderDiagnostics.SlowQueryThresholdMs.get -> int
+static EricksonLopez.SqlBuilder.SqlBuilderDiagnostics.SlowQueryThresholdMs.set -> void
+static EricksonLopez.SqlBuilder.SqlQueryFingerprintExtensions.GetFingerprint(this EricksonLopez.SqlBuilder.Abstractions.ISqlQuery! query) -> string!
+static EricksonLopez.SqlBuilder.Window.Avg<T, TCol>(System.Linq.Expressions.Expression<System.Func<T!, TCol>!>! column) -> EricksonLopez.SqlBuilder.WindowBuilder<T!>!
+static EricksonLopez.SqlBuilder.Window.Count<T>() -> EricksonLopez.SqlBuilder.WindowBuilder<T!>!
+static EricksonLopez.SqlBuilder.Window.CumeDist<T>() -> EricksonLopez.SqlBuilder.WindowBuilder<T!>!
+static EricksonLopez.SqlBuilder.Window.DenseRank<T>() -> EricksonLopez.SqlBuilder.WindowBuilder<T!>!
+static EricksonLopez.SqlBuilder.Window.FirstValue<T, TCol>(System.Linq.Expressions.Expression<System.Func<T!, TCol>!>! column) -> EricksonLopez.SqlBuilder.WindowBuilder<T!>!
+static EricksonLopez.SqlBuilder.Window.Lag<T, TCol>(System.Linq.Expressions.Expression<System.Func<T!, TCol>!>! column, int offset = 1, object? defaultValue = null) -> EricksonLopez.SqlBuilder.WindowBuilder<T!>!
+static EricksonLopez.SqlBuilder.Window.LastValue<T, TCol>(System.Linq.Expressions.Expression<System.Func<T!, TCol>!>! column) -> EricksonLopez.SqlBuilder.WindowBuilder<T!>!
+static EricksonLopez.SqlBuilder.Window.Lead<T, TCol>(System.Linq.Expressions.Expression<System.Func<T!, TCol>!>! column, int offset = 1, object? defaultValue = null) -> EricksonLopez.SqlBuilder.WindowBuilder<T!>!
+static EricksonLopez.SqlBuilder.Window.Max<T, TCol>(System.Linq.Expressions.Expression<System.Func<T!, TCol>!>! column) -> EricksonLopez.SqlBuilder.WindowBuilder<T!>!
+static EricksonLopez.SqlBuilder.Window.Min<T, TCol>(System.Linq.Expressions.Expression<System.Func<T!, TCol>!>! column) -> EricksonLopez.SqlBuilder.WindowBuilder<T!>!
+static EricksonLopez.SqlBuilder.Window.NthValue<T, TCol>(System.Linq.Expressions.Expression<System.Func<T!, TCol>!>! column, int n) -> EricksonLopez.SqlBuilder.WindowBuilder<T!>!
+static EricksonLopez.SqlBuilder.Window.Ntile<T>(int buckets) -> EricksonLopez.SqlBuilder.WindowBuilder<T!>!
+static EricksonLopez.SqlBuilder.Window.PercentRank<T>() -> EricksonLopez.SqlBuilder.WindowBuilder<T!>!
+static EricksonLopez.SqlBuilder.Window.Rank<T>() -> EricksonLopez.SqlBuilder.WindowBuilder<T!>!
+static EricksonLopez.SqlBuilder.Window.RowNumber<T>() -> EricksonLopez.SqlBuilder.WindowBuilder<T!>!
+static EricksonLopez.SqlBuilder.Window.StdDev<T, TCol>(System.Linq.Expressions.Expression<System.Func<T!, TCol>!>! column) -> EricksonLopez.SqlBuilder.WindowBuilder<T!>!
+static EricksonLopez.SqlBuilder.Window.Sum<T, TCol>(System.Linq.Expressions.Expression<System.Func<T!, TCol>!>! column) -> EricksonLopez.SqlBuilder.WindowBuilder<T!>!
+static EricksonLopez.SqlBuilder.Window.Variance<T, TCol>(System.Linq.Expressions.Expression<System.Func<T!, TCol>!>! column) -> EricksonLopez.SqlBuilder.WindowBuilder<T!>!
+static readonly EricksonLopez.SqlBuilder.SqlBuilderDiagnostics.ActivitySource -> System.Diagnostics.ActivitySource!
+virtual EricksonLopez.SqlBuilder.AotSqlRendererBase.RenderInsert<T>(T entity, System.Span<bool> insertMask) -> EricksonLopez.SqlBuilder.Abstractions.SqlResult!
+virtual EricksonLopez.SqlBuilder.AotSqlRendererBase.RenderUpdate<T>(T entity, System.Span<bool> setMask, System.Span<bool> whereMask) -> EricksonLopez.SqlBuilder.Abstractions.SqlResult!
+virtual EricksonLopez.SqlBuilder.SqlCompilerBase.Compile(EricksonLopez.SqlBuilder.Abstractions.ISqlQuery! query) -> EricksonLopez.SqlBuilder.Abstractions.SqlResult!
+virtual EricksonLopez.SqlBuilder.SqlCompilerBase.Compile(EricksonLopez.SqlBuilder.Abstractions.ISqlQuery! query, EricksonLopez.SqlBuilder.Abstractions.IParameterManager? existingParameters) -> EricksonLopez.SqlBuilder.Abstractions.SqlResult!
+virtual EricksonLopez.SqlBuilder.SqlCompilerBase.CreateParameterManager() -> EricksonLopez.SqlBuilder.Abstractions.IParameterManager!
+virtual EricksonLopez.SqlBuilder.SqlCompilerBase.Escape(string! identifier) -> string!
+virtual EricksonLopez.SqlBuilder.SqlCompilerBase.EscapeIdentifier(string! identifier) -> string!
+virtual EricksonLopez.SqlBuilder.SqlCompilerBase.EscapeIdentifier(System.Text.StringBuilder! sb, System.ReadOnlySpan<char> identifier) -> void
+virtual EricksonLopez.SqlBuilder.SqlCompilerBase.RenderBulkInsert<T>(System.Collections.Generic.IEnumerable<T>! entities, System.Collections.Generic.List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>!>! rules, int batchSize) -> EricksonLopez.SqlBuilder.Builders.Bulk.Operations.BulkSqlResult!
+virtual EricksonLopez.SqlBuilder.SqlCompilerBase.RenderBulkInsertIgnore<T>(System.Collections.Generic.IEnumerable<T>! entities, System.Collections.Generic.List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>!>! rules, int batchSize) -> EricksonLopez.SqlBuilder.Builders.Bulk.Operations.BulkSqlResult!
+virtual EricksonLopez.SqlBuilder.SqlCompilerBase.RenderBulkMerge<T>(System.Collections.Generic.IEnumerable<T>! entities, System.Collections.Generic.List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>!>! rules, int batchSize) -> EricksonLopez.SqlBuilder.Builders.Bulk.Operations.BulkSqlResult!
+virtual EricksonLopez.SqlBuilder.SqlCompilerBase.RenderBulkUpdate<T>(System.Collections.Generic.IEnumerable<T>! entities, System.Collections.Generic.List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>!>! rules, int batchSize) -> EricksonLopez.SqlBuilder.Builders.Bulk.Operations.BulkSqlResult!
+virtual EricksonLopez.SqlBuilder.SqlCompilerBase.RenderBulkUpsert<T>(System.Collections.Generic.IEnumerable<T>! entities, System.Collections.Generic.List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>!>! rules, int batchSize) -> EricksonLopez.SqlBuilder.Builders.Bulk.Operations.BulkSqlResult!
+virtual EricksonLopez.SqlBuilder.SqlCompilerBase.RenderInsert<T>(T entity, System.Span<bool> insertMask) -> EricksonLopez.SqlBuilder.Abstractions.SqlResult!
+virtual EricksonLopez.SqlBuilder.SqlCompilerBase.RenderUpdate<T>(T entity, System.Span<bool> setMask, System.Span<bool> whereMask) -> EricksonLopez.SqlBuilder.Abstractions.SqlResult!
+virtual EricksonLopez.SqlBuilder.SqlCompilerBase.SupportsCapability(EricksonLopez.SqlBuilder.Abstractions.ProviderCapability capability) -> bool
+~EricksonLopez.SqlBuilder.DeleteQuery<T>.<Clone>$() -> EricksonLopez.SqlBuilder.DeleteQuery<T>!
+~EricksonLopez.SqlBuilder.DeleteQuery<T>.Equals(EricksonLopez.SqlBuilder.DeleteQuery<T>? other) -> bool
+~EricksonLopez.SqlBuilder.InsertQuery<T>.<Clone>$() -> EricksonLopez.SqlBuilder.InsertQuery<T>!
+~EricksonLopez.SqlBuilder.InsertQuery<T>.Equals(EricksonLopez.SqlBuilder.InsertQuery<T>? other) -> bool
+~EricksonLopez.SqlBuilder.SelectQuery<T>.<Clone>$() -> EricksonLopez.SqlBuilder.SelectQuery<T>!
+~EricksonLopez.SqlBuilder.SelectQuery<T>.Equals(EricksonLopez.SqlBuilder.SelectQuery<T>? other) -> bool
+~EricksonLopez.SqlBuilder.UpdateQuery<T>.<Clone>$() -> EricksonLopez.SqlBuilder.UpdateQuery<T>!
+~EricksonLopez.SqlBuilder.UpdateQuery<T>.Equals(EricksonLopez.SqlBuilder.UpdateQuery<T>? other) -> bool
+~override EricksonLopez.SqlBuilder.Metadata.ColumnToken.Equals(object obj) -> bool
+~override EricksonLopez.SqlBuilder.Metadata.ColumnToken.ToString() -> string
+~static EricksonLopez.SqlBuilder.DeleteQuery<T>.operator !=(EricksonLopez.SqlBuilder.DeleteQuery<T>? left, EricksonLopez.SqlBuilder.DeleteQuery<T>? right) -> bool
+~static EricksonLopez.SqlBuilder.DeleteQuery<T>.operator ==(EricksonLopez.SqlBuilder.DeleteQuery<T>? left, EricksonLopez.SqlBuilder.DeleteQuery<T>? right) -> bool
+~static EricksonLopez.SqlBuilder.InsertQuery<T>.operator !=(EricksonLopez.SqlBuilder.InsertQuery<T>? left, EricksonLopez.SqlBuilder.InsertQuery<T>? right) -> bool
+~static EricksonLopez.SqlBuilder.InsertQuery<T>.operator ==(EricksonLopez.SqlBuilder.InsertQuery<T>? left, EricksonLopez.SqlBuilder.InsertQuery<T>? right) -> bool
+~static EricksonLopez.SqlBuilder.SelectQuery<T>.operator !=(EricksonLopez.SqlBuilder.SelectQuery<T>? left, EricksonLopez.SqlBuilder.SelectQuery<T>? right) -> bool
+~static EricksonLopez.SqlBuilder.SelectQuery<T>.operator ==(EricksonLopez.SqlBuilder.SelectQuery<T>? left, EricksonLopez.SqlBuilder.SelectQuery<T>? right) -> bool
+~static EricksonLopez.SqlBuilder.UpdateQuery<T>.operator !=(EricksonLopez.SqlBuilder.UpdateQuery<T>? left, EricksonLopez.SqlBuilder.UpdateQuery<T>? right) -> bool
+~static EricksonLopez.SqlBuilder.UpdateQuery<T>.operator ==(EricksonLopez.SqlBuilder.UpdateQuery<T>? left, EricksonLopez.SqlBuilder.UpdateQuery<T>? right) -> bool

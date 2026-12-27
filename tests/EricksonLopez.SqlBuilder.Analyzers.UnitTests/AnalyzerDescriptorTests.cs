@@ -8,7 +8,7 @@ namespace EricksonLopez.SqlBuilder.Analyzers.Tests
     public class AnalyzerDescriptorTests
     {
         [Fact]
-        public void BatchSizeExceedsMaxAnalyzer_Descriptors()
+        public void BatchSizeExceedsMaxAnalyzer_Metadata_DefinesDescriptors()
         {
             var analyzer = new BatchSizeExceedsMaxAnalyzer();
             Assert.Single(analyzer.SupportedDiagnostics);
@@ -20,11 +20,11 @@ namespace EricksonLopez.SqlBuilder.Analyzers.Tests
             Assert.Equal(DiagnosticSeverity.Warning, rule.DefaultSeverity);
             Assert.True(rule.IsEnabledByDefault);
             Assert.Equal("SQL providers have a maximum number of parameters per statement. If the batch size multiplied by the number of columns exceeds this limit, the query will fail at runtime. For SQL Server the limit is 2100 parameters. Use a native bulk strategy that bypasses the parameter limit for large datasets.", rule.Description.ToString());
-            Assert.Equal("https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/analyzers/ELSB006.md", rule.HelpLinkUri);
+            Assert.Equal("https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/analyzers.md#elsb006--batch-size-exceeds-parameter-ceiling", rule.HelpLinkUri);
         }
 
         [Fact]
-        public void CartesianJoinAnalyzer_Descriptors()
+        public void CartesianJoinAnalyzer_Metadata_DefinesDescriptors()
         {
             var analyzer = new CartesianJoinAnalyzer();
             Assert.Single(analyzer.SupportedDiagnostics);
@@ -39,7 +39,7 @@ namespace EricksonLopez.SqlBuilder.Analyzers.Tests
         }
 
         [Fact]
-        public void DapperCompilerAnalyzer_Descriptors()
+        public void DapperCompilerAnalyzer_Metadata_DefinesDescriptors()
         {
             var analyzer = new DapperCompilerAnalyzer();
             Assert.Single(analyzer.SupportedDiagnostics);
@@ -54,7 +54,7 @@ namespace EricksonLopez.SqlBuilder.Analyzers.Tests
         }
 
         [Fact]
-        public void DeleteWithoutWhereAnalyzer_Descriptors()
+        public void DeleteWithoutWhereAnalyzer_Metadata_DefinesDescriptors()
         {
             var analyzer = new DeleteWithoutWhereAnalyzer();
             Assert.Equal(2, analyzer.SupportedDiagnostics.Length);
@@ -66,7 +66,7 @@ namespace EricksonLopez.SqlBuilder.Analyzers.Tests
             Assert.Equal(DiagnosticSeverity.Error, r1.DefaultSeverity);
             Assert.True(r1.IsEnabledByDefault);
             Assert.Equal("Avoid accidentally deleting all rows. Add a WHERE clause, or call .WhereAll() to explicitly express intent.", r1.Description.ToString());
-            Assert.Equal("https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/analyzers/ESQL001.md", r1.HelpLinkUri);
+            Assert.Equal("https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/analyzers.md#esql001--delete-without-where", r1.HelpLinkUri);
 
             var r2 = analyzer.SupportedDiagnostics.First(r => r.Id == "ESQL003");
             Assert.Equal("UPDATE without WHERE clause", r2.Title.ToString());
@@ -75,11 +75,11 @@ namespace EricksonLopez.SqlBuilder.Analyzers.Tests
             Assert.Equal(DiagnosticSeverity.Error, r2.DefaultSeverity);
             Assert.True(r2.IsEnabledByDefault);
             Assert.Equal("Avoid accidentally updating all rows. Add a WHERE clause, or call .WhereAll() to explicitly express intent.", r2.Description.ToString());
-            Assert.Equal("https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/analyzers/ESQL003.md", r2.HelpLinkUri);
+            Assert.Equal("https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/analyzers.md#esql003--update-without-where", r2.HelpLinkUri);
         }
 
         [Fact]
-        public void DialectSpecificOverloadAnalyzer_Descriptors()
+        public void DialectSpecificOverloadAnalyzer_Metadata_DefinesDescriptors()
         {
             var analyzer = new DialectSpecificOverloadAnalyzer();
             Assert.Single(analyzer.SupportedDiagnostics);
@@ -93,7 +93,7 @@ namespace EricksonLopez.SqlBuilder.Analyzers.Tests
             Assert.Equal("Checks if methods decorated with [RequiresCapability] are used safely.", rule.Description.ToString());
         }
         [Fact]
-        public void DynamicIdentifierAnalyzer_Descriptors()
+        public void DynamicIdentifierAnalyzer_Metadata_DefinesDescriptors()
         {
             var analyzer = new DynamicIdentifierAnalyzer();
             Assert.Single(analyzer.SupportedDiagnostics);
@@ -105,11 +105,11 @@ namespace EricksonLopez.SqlBuilder.Analyzers.Tests
             Assert.Equal(DiagnosticSeverity.Warning, rule.DefaultSeverity);
             Assert.True(rule.IsEnabledByDefault);
             Assert.Equal("Passing dynamically-built table names, column names, or schema names into SQL APIs without an explicit allowlist creates SQL injection risk. Use strongly-typed entity models (Sql.From<T>()) or validate against a compile-time or runtime allowlist.", rule.Description.ToString());
-            Assert.Equal("https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/analyzers/ELSB004.md", rule.HelpLinkUri);
+            Assert.Equal("https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/analyzers.md#elsb004--dynamic-sql-identifier-without-allowlist", rule.HelpLinkUri);
         }
 
         [Fact]
-        public void JoinConditionAnalyzer_Descriptors()
+        public void JoinConditionAnalyzer_Metadata_DefinesDescriptors()
         {
             var analyzer = new JoinConditionAnalyzer();
             Assert.Single(analyzer.SupportedDiagnostics);
@@ -124,7 +124,7 @@ namespace EricksonLopez.SqlBuilder.Analyzers.Tests
         }
 
         [Fact]
-        public void LargeOffsetAnalyzer_Descriptors()
+        public void LargeOffsetAnalyzer_Metadata_DefinesDescriptors()
         {
             var analyzer = new LargeOffsetAnalyzer();
             Assert.Single(analyzer.SupportedDiagnostics);
@@ -139,7 +139,7 @@ namespace EricksonLopez.SqlBuilder.Analyzers.Tests
         }
 
         [Fact]
-        public void LikeWildcardAnalyzer_Descriptors()
+        public void LikeWildcardAnalyzer_Metadata_DefinesDescriptors()
         {
             var analyzer = new LikeWildcardAnalyzer();
             Assert.Equal(2, analyzer.SupportedDiagnostics.Length);
@@ -162,7 +162,7 @@ namespace EricksonLopez.SqlBuilder.Analyzers.Tests
         }
 
         [Fact]
-        public void MergeQueryAnalyzer_Descriptors()
+        public void MergeQueryAnalyzer_Metadata_DefinesDescriptors()
         {
             var analyzer = new MergeQueryAnalyzer();
             Assert.Single(analyzer.SupportedDiagnostics);
@@ -174,11 +174,11 @@ namespace EricksonLopez.SqlBuilder.Analyzers.Tests
             Assert.Equal(DiagnosticSeverity.Error, rule.DefaultSeverity);
             Assert.True(rule.IsEnabledByDefault);
             Assert.Equal("Generic cross-dialect MERGE statements suffer from major semantic differences and subtle concurrency bugs across providers. Use dialect-specific OnConflict APIs for PostgreSQL, MySQL, and SQLite, or Sql.Raw() for SQL Server and Oracle.", rule.Description.ToString());
-            Assert.Equal("https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/analyzers/ESQL026.md", rule.HelpLinkUri);
+            Assert.Equal("https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/analyzers.md#esql026--deprecated-generic-sqlmerget", rule.HelpLinkUri);
         }
 
         [Fact]
-        public void MissingColumnAnalyzer_Descriptors()
+        public void MissingColumnAnalyzer_Metadata_DefinesDescriptors()
         {
             var analyzer = new MissingColumnAnalyzer();
             Assert.Single(analyzer.SupportedDiagnostics);
@@ -193,7 +193,7 @@ namespace EricksonLopez.SqlBuilder.Analyzers.Tests
         }
 
         [Fact]
-        public void MissingIndexAnalyzer_Descriptors()
+        public void MissingIndexAnalyzer_Metadata_DefinesDescriptors()
         {
             var analyzer = new MissingIndexAnalyzer();
             Assert.Single(analyzer.SupportedDiagnostics);
@@ -208,7 +208,7 @@ namespace EricksonLopez.SqlBuilder.Analyzers.Tests
         }
 
         [Fact]
-        public void MissingSourceGeneratorAnalyzer_Descriptors()
+        public void MissingSourceGeneratorAnalyzer_Metadata_DefinesDescriptors()
         {
             var analyzer = new MissingSourceGeneratorAnalyzer();
             Assert.Single(analyzer.SupportedDiagnostics);
@@ -220,11 +220,11 @@ namespace EricksonLopez.SqlBuilder.Analyzers.Tests
             Assert.Equal(DiagnosticSeverity.Warning, rule.DefaultSeverity);
             Assert.True(rule.IsEnabledByDefault);
             Assert.Equal("Without EricksonLopez.SqlBuilder.SourceGenerators, entity metadata is resolved at runtime via reflection. This is incompatible with NativeAOT and may cause incorrect behaviour in trimmed builds. Add the package and mark the class as 'partial'.", rule.Description.ToString());
-            Assert.Equal("https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/analyzers.md#ESQL021", rule.HelpLinkUri);
+            Assert.Equal("https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/analyzers.md#esql021--sqlentity-without-source-generator", rule.HelpLinkUri);
         }
 
         [Fact]
-        public void QueryPerformanceAnalyzer_Descriptors()
+        public void QueryPerformanceAnalyzer_Metadata_DefinesDescriptors()
         {
             var analyzer = new QueryPerformanceAnalyzer();
             Assert.Single(analyzer.SupportedDiagnostics);
@@ -239,7 +239,7 @@ namespace EricksonLopez.SqlBuilder.Analyzers.Tests
         }
 
         [Fact]
-        public void RawStringOverloadAnalyzer_Descriptors()
+        public void RawStringOverloadAnalyzer_Metadata_DefinesDescriptors()
         {
             var analyzer = new RawStringOverloadAnalyzer();
             Assert.Single(analyzer.SupportedDiagnostics);
@@ -251,11 +251,11 @@ namespace EricksonLopez.SqlBuilder.Analyzers.Tests
             Assert.Equal(DiagnosticSeverity.Warning, rule.DefaultSeverity);
             Assert.True(rule.IsEnabledByDefault);
             Assert.Equal("The Sql.Raw(string, object?) overload is marked deprecated and unsafe. Replace with Sql.Raw($\"...\") (FormattableString) so that all interpolated values become named parameters automatically.", rule.Description.ToString());
-            Assert.Equal("https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/analyzers/esql011.md", rule.HelpLinkUri);
+            Assert.Equal("https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/analyzers.md#esql011--sqlraw-unsafe-string-overload", rule.HelpLinkUri);
         }
 
         [Fact]
-        public void RedundantWhereAnalyzer_Descriptors()
+        public void RedundantWhereAnalyzer_Metadata_DefinesDescriptors()
         {
             var analyzer = new RedundantWhereAnalyzer();
             Assert.Single(analyzer.SupportedDiagnostics);
@@ -270,7 +270,7 @@ namespace EricksonLopez.SqlBuilder.Analyzers.Tests
         }
 
         [Fact]
-        public void RetryInsideTransactionAnalyzer_Descriptors()
+        public void RetryInsideTransactionAnalyzer_Metadata_DefinesDescriptors()
         {
             var analyzer = new RetryInsideTransactionAnalyzer();
             Assert.Single(analyzer.SupportedDiagnostics);
@@ -282,11 +282,11 @@ namespace EricksonLopez.SqlBuilder.Analyzers.Tests
             Assert.Equal(DiagnosticSeverity.Warning, rule.DefaultSeverity);
             Assert.True(rule.IsEnabledByDefault);
             Assert.Equal("A Polly retry pipeline must never wrap only the commit of a transaction. On retry, the transaction would be re-attempted from mid-state, causing duplicate inserts or corrupted data. Place the entire transactional unit (begin, execute, commit) inside the pipeline.ExecuteAsync lambda. See ADR-016.", rule.Description.ToString());
-            Assert.Equal("https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/analyzers/esql012.md", rule.HelpLinkUri);
+            Assert.Equal("https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/analyzers.md#esql012--retry-pipeline-inside-transaction", rule.HelpLinkUri);
         }
 
         [Fact]
-        public void SelectStarAnalyzer_Descriptors()
+        public void SelectStarAnalyzer_Metadata_DefinesDescriptors()
         {
             var analyzer = new SelectStarAnalyzer();
             Assert.Single(analyzer.SupportedDiagnostics);
@@ -301,7 +301,7 @@ namespace EricksonLopez.SqlBuilder.Analyzers.Tests
         }
 
         [Fact]
-        public void SqlKataMigrationAnalyzer_Descriptors()
+        public void SqlKataMigrationAnalyzer_Metadata_DefinesDescriptors()
         {
             var analyzer = new SqlKataMigrationAnalyzer();
             Assert.Single(analyzer.SupportedDiagnostics);
@@ -316,7 +316,7 @@ namespace EricksonLopez.SqlBuilder.Analyzers.Tests
         }
 
         [Fact]
-        public void SyncOnUiThreadAnalyzer_Descriptors()
+        public void SyncOnUiThreadAnalyzer_Metadata_DefinesDescriptors()
         {
             var analyzer = new SyncOnUiThreadAnalyzer();
             Assert.Single(analyzer.SupportedDiagnostics);
@@ -331,7 +331,7 @@ namespace EricksonLopez.SqlBuilder.Analyzers.Tests
         }
 
         [Fact]
-        public void TypeMapRegistrationAnalyzer_Descriptors()
+        public void TypeMapRegistrationAnalyzer_Metadata_DefinesDescriptors()
         {
             var analyzer = new TypeMapRegistrationAnalyzer();
             Assert.Single(analyzer.SupportedDiagnostics);
@@ -346,7 +346,7 @@ namespace EricksonLopez.SqlBuilder.Analyzers.Tests
         }
 
         [Fact]
-        public void UnsafeStringConcatenationAnalyzer_Descriptors()
+        public void UnsafeStringConcatenationAnalyzer_Metadata_DefinesDescriptors()
         {
             var analyzer = new UnsafeStringConcatenationAnalyzer();
             Assert.Single(analyzer.SupportedDiagnostics);

@@ -1,5 +1,4 @@
 // Copyright © Erickson Lopez. MIT License.
-using EricksonLopez.SqlBuilder.Abstractions.Nodes;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
@@ -7,6 +6,7 @@ using System.Linq;
 using System.Linq.Expressions;
 using System.Text;
 using EricksonLopez.SqlBuilder.Abstractions;
+using EricksonLopez.SqlBuilder.Abstractions.Nodes;
 
 namespace EricksonLopez.SqlBuilder;
 
@@ -32,7 +32,7 @@ public class SqlExpressionVisitor : ExpressionVisitor
     /// <param name="sql">The string builder where the resulting SQL will be appended.</param>
     /// <param name="parameters">The parameter manager for tracking evaluated expression variables.</param>
     /// <param name="escapeFunc">An optional function used to escape SQL identifiers.</param>
-    /// <exception cref="ArgumentNullException"><paramref name="sql"/> or <paramref name="parameters"/> is <see langword="null"/></exception>
+    /// <exception cref="ArgumentNullException"><paramref name="sql"/> or <paramref name="parameters"/> is <see langword="null"/>.</exception>
     public SqlExpressionVisitor(StringBuilder sql, IParameterManager parameters, Func<string, string>? escapeFunc = null)
     {
         _sql = sql ?? throw new ArgumentNullException(nameof(sql));
@@ -54,7 +54,7 @@ public class SqlExpressionVisitor : ExpressionVisitor
     /// </summary>
     /// <param name="node">The expression to visit.</param>
     /// <returns>The modified expression, if it or any subexpression was modified; otherwise, returns the original expression.</returns>
-    /// <exception cref="NotSupportedException">The expression type is not supported</exception>
+    /// <exception cref="NotSupportedException">The expression type is not supported.</exception>
     public override Expression? Visit(Expression? node)
     {
         if (node == null)
@@ -98,17 +98,17 @@ public class SqlExpressionVisitor : ExpressionVisitor
         {
             _sql.Append("NOT (");
             Visit(node.Operand);
-            _sql.Append(")");
+            _sql.Append(')');
             return node;
         }
         if (node.NodeType == ExpressionType.Negate || node.NodeType == ExpressionType.NegateChecked)
         {
             _sql.Append("-(");
             Visit(node.Operand);
-            _sql.Append(")");
+            _sql.Append(')');
             return node;
         }
-        
+
         throw new NotSupportedException($"Expression of type {node.NodeType} is not supported.");
     }
 
@@ -120,31 +120,56 @@ public class SqlExpressionVisitor : ExpressionVisitor
             bool leftIsNull = IsNullConstantOrExpression(node.Left);
             bool rightIsNull = IsNullConstantOrExpression(node.Right);
 
+            if (leftIsNull && rightIsNull)
+            {
+                _sql.Append(node.NodeType == ExpressionType.Equal ? "(1 = 1)" : "(1 = 0)");
+                return node;
+            }
+
             if (leftIsNull || rightIsNull)
             {
                 var nonNullOperand = leftIsNull ? node.Right : node.Left;
-                _sql.Append("(");
+                _sql.Append('(');
                 Visit(nonNullOperand);
                 _sql.Append(node.NodeType == ExpressionType.Equal ? " IS NULL" : " IS NOT NULL");
-                _sql.Append(")");
+                _sql.Append(')');
                 return node;
             }
         }
 
-        _sql.Append("(");
+        _sql.Append('(');
         Visit(node.Left);
-        
+
         _sql.Append(GetSqlOperator(node.NodeType));
-        
+
         Visit(node.Right);
-        _sql.Append(")");
-        
+        _sql.Append(')');
+
         return node;
     }
 
     /// <inheritdoc />
     protected override Expression VisitMember(MemberExpression node)
     {
+        if (node.Expression != null &&
+            Nullable.GetUnderlyingType(node.Expression.Type) != null &&
+            ContainsParameter(node.Expression))
+        {
+            if (node.Member.Name == "HasValue")
+            {
+                _sql.Append('(');
+                Visit(node.Expression);
+                _sql.Append(" IS NOT NULL)");
+                return node;
+            }
+
+            if (node.Member.Name == "Value")
+            {
+                Visit(node.Expression);
+                return node;
+            }
+        }
+
         if (node.Expression != null && node.Expression.NodeType == ExpressionType.Parameter)
         {
             var snakeCase = SqlNamingHelper.ToSnakeCase(node.Member.Name);
@@ -268,7 +293,7 @@ public class SqlExpressionVisitor : ExpressionVisitor
         Visit(node.Arguments[0]);
         _sql.Append(" = ANY(");
         var val = Evaluate(node.Arguments[1]);
-        _sql.Append(_parameters.Add(val)).Append(")");
+        _sql.Append(_parameters.Add(val)).Append(')');
         return true;
     }
 
@@ -279,7 +304,7 @@ public class SqlExpressionVisitor : ExpressionVisitor
         Visit(node.Arguments[0]);
         _sql.Append(" = ALL(");
         var val = Evaluate(node.Arguments[1]);
-        _sql.Append(_parameters.Add(val)).Append(")");
+        _sql.Append(_parameters.Add(val)).Append(')');
         return true;
     }
 
@@ -319,7 +344,12 @@ public class SqlExpressionVisitor : ExpressionVisitor
         {
             if (i > 0) _sql.Append(", ");
             var arg = node.Arguments[i];
-            if (arg is MemberExpression or ParameterExpression)
+            if (arg is UnaryExpression { NodeType: ExpressionType.Convert or ExpressionType.ConvertChecked } u)
+            {
+                arg = u.Operand;
+            }
+
+            if (ContainsParameter(arg))
             {
                 Visit(arg);
             }
@@ -332,7 +362,7 @@ public class SqlExpressionVisitor : ExpressionVisitor
                     _sql.Append(_parameters.Add(val));
             }
         }
-        _sql.Append(")");
+        _sql.Append(')');
         return true;
     }
 
@@ -361,7 +391,7 @@ public class SqlExpressionVisitor : ExpressionVisitor
                     _sql.Append(_parameters.Add(val));
             }
         }
-        _sql.Append(")");
+        _sql.Append(')');
         return true;
     }
 
@@ -418,14 +448,14 @@ public class SqlExpressionVisitor : ExpressionVisitor
     private bool HandleOuter(MethodCallExpression node)
     {
         if (node.Method.DeclaringType != typeof(Sql)) return false;
-        var lambda = node.Arguments[0] is UnaryExpression un 
-            ? un.Operand as LambdaExpression 
+        var lambda = node.Arguments[0] is UnaryExpression un
+            ? un.Operand as LambdaExpression
             : node.Arguments[0] as LambdaExpression;
 
         if (lambda != null)
         {
-            var member = lambda.Body is UnaryExpression ub 
-                ? ub.Operand as MemberExpression 
+            var member = lambda.Body is UnaryExpression ub
+                ? ub.Operand as MemberExpression
                 : lambda.Body as MemberExpression;
 
             if (member != null)
@@ -451,7 +481,7 @@ public class SqlExpressionVisitor : ExpressionVisitor
             _sql.Append(_parameters.Add($"%{EscapeLikePattern(val)}%")).Append(@" ESCAPE '\'");
             return true;
         }
-        
+
         if (node.Object == null && node.Arguments.Count == 2)
         {
             var arg0 = node.Arguments[0];
@@ -460,21 +490,21 @@ public class SqlExpressionVisitor : ExpressionVisitor
             {
                 arg0 = implicitCast.Arguments[0];
             }
-            
+
             var val = Evaluate(arg0) as System.Collections.IEnumerable;
             var ps = new List<string>();
             if (val != null)
             {
-                foreach(var item in val)
+                foreach (var item in val)
                 {
                     ps.Add(_parameters.Add(item));
                 }
             }
-            
+
             if (ps.Count > 0)
             {
                 Visit(node.Arguments[1]);
-                _sql.Append(" IN (").Append(string.Join(", ", ps)).Append(")");
+                _sql.Append(" IN (").Append(string.Join(", ", ps)).Append(')');
             }
             else
             {
@@ -482,23 +512,23 @@ public class SqlExpressionVisitor : ExpressionVisitor
             }
             return true;
         }
-        
+
         if (node.Object != null && node.Arguments.Count == 1)
         {
             var val = Evaluate(node.Object) as System.Collections.IEnumerable;
             var ps = new List<string>();
             if (val != null)
             {
-                foreach(var item in val)
+                foreach (var item in val)
                 {
                     ps.Add(_parameters.Add(item));
                 }
             }
-            
+
             if (ps.Count > 0)
             {
                 Visit(node.Arguments[0]);
-                _sql.Append(" IN (").Append(string.Join(", ", ps)).Append(")");
+                _sql.Append(" IN (").Append(string.Join(", ", ps)).Append(')');
             }
             else
             {
@@ -539,9 +569,9 @@ public class SqlExpressionVisitor : ExpressionVisitor
     private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<System.Reflection.MemberInfo, System.Func<object, object?>> _memberCache = new();
     private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<System.Reflection.MethodInfo, System.Func<object, object?[], object?>> _methodCache = new();
 
-    [UnconditionalSuppressMessage("AOT", "IL3050", Justification = "Array.CreateInstance creates typed array matching the expression element type.")]
-    [UnconditionalSuppressMessage("Trimming", "IL2026", Justification = "Member and method access covered by class-level RequiresUnreferencedCode.")]
-    private object? Evaluate(Expression? expr)
+    [RequiresDynamicCode("SQL expression compilation uses dynamic code generation. Use Sql.Raw() for NativeAOT strict paths.")]
+    [RequiresUnreferencedCode("SQL expression compilation accesses member metadata that may be trimmed by the linker. Use Sql.Raw() for NativeAOT strict paths.")]
+    private static object? Evaluate(Expression? expr)
     {
         if (expr == null)
         {
@@ -568,7 +598,7 @@ public class SqlExpressionVisitor : ExpressionVisitor
                 {
                     args[i] = Evaluate(mce.Arguments[i]);
                 }
-                
+
                 var invoker = _methodCache.GetValue(mce.Method, CreateMethodInvoker);
                 return invoker(instance!, args);
 
@@ -589,27 +619,102 @@ public class SqlExpressionVisitor : ExpressionVisitor
             $"Avoid using closures over complex types or delegates in Where() predicates.");
     }
 
-    private bool IsNullConstantOrExpression(Expression expr)
+    [RequiresDynamicCode("SQL expression compilation uses dynamic code generation. Use Sql.Raw() for NativeAOT strict paths.")]
+    [RequiresUnreferencedCode("SQL expression compilation accesses member metadata that may be trimmed by the linker. Use Sql.Raw() for NativeAOT strict paths.")]
+    private static bool IsNullConstantOrExpression(Expression expr)
     {
         var unwrap = expr;
-        var u = unwrap as UnaryExpression;
-        if (u != null && (u.NodeType == ExpressionType.Convert || u.NodeType == ExpressionType.ConvertChecked))
+        while (unwrap is UnaryExpression { NodeType: ExpressionType.Convert or ExpressionType.ConvertChecked } u)
         {
             unwrap = u.Operand;
         }
+
         if (unwrap is ConstantExpression ce)
         {
             return ce.Value == null;
         }
-        var me = unwrap as MemberExpression;
-        if (me != null && me.Expression != null && me.Expression.NodeType != ExpressionType.Parameter)
+
+        if (!ContainsParameter(unwrap))
         {
-            return Evaluate(me) == null;
+            if (unwrap is MemberExpression)
+            {
+                return Evaluate(unwrap) == null;
+            }
+
+            if (unwrap is MethodCallExpression mce && !IsTranslatedSqlMethodCall(mce))
+            {
+                return Evaluate(mce) == null;
+            }
         }
+
         return false;
     }
 
-    private string GetSqlOperator(ExpressionType nodeType) => nodeType switch
+    private static bool IsTranslatedSqlMethodCall(MethodCallExpression node)
+    {
+        var declType = node.Method.DeclaringType;
+        if (declType == typeof(Sql) || declType?.Name == "PgSql")
+        {
+            return true;
+        }
+
+        if (node.Method.Name is "Contains" or "StartsWith" or "EndsWith")
+        {
+            if (declType == typeof(string) || declType == typeof(System.Linq.Enumerable))
+            {
+                return true;
+            }
+
+            if (node.Object != null && typeof(System.Collections.IEnumerable).IsAssignableFrom(node.Object.Type))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private static bool ContainsParameter(Expression? expr)
+    {
+        while (expr != null)
+        {
+            switch (expr)
+            {
+                case ParameterExpression:
+                case LambdaExpression:
+                    return true;
+                case UnaryExpression ue:
+                    expr = ue.Operand;
+                    break;
+                case MemberExpression me:
+                    expr = me.Expression;
+                    break;
+                case BinaryExpression be:
+                    return ContainsParameter(be.Left) || ContainsParameter(be.Right);
+                case MethodCallExpression mce:
+                    if (ContainsParameter(mce.Object))
+                    {
+                        return true;
+                    }
+
+                    for (int i = 0; i < mce.Arguments.Count; i++)
+                    {
+                        if (ContainsParameter(mce.Arguments[i]))
+                        {
+                            return true;
+                        }
+                    }
+
+                    return false;
+                default:
+                    return false;
+            }
+        }
+
+        return false;
+    }
+
+    private static string GetSqlOperator(ExpressionType nodeType) => nodeType switch
     {
         ExpressionType.Equal => " = ",
         ExpressionType.NotEqual => " != ",
@@ -632,7 +737,7 @@ public class SqlExpressionVisitor : ExpressionVisitor
         _ => throw new NotSupportedException($"Operator {nodeType} is not supported.")
     };
 
-    [UnconditionalSuppressMessage("Trimming", "IL2077", Justification = "Covered by class-level RequiresUnreferencedCode annotation.")]
+    [RequiresUnreferencedCode("SQL expression compilation accesses member metadata that may be trimmed by the linker. Use Sql.Raw() for NativeAOT strict paths.")]
     private static System.Func<object, object?> CreateMemberGetter(System.Reflection.MemberInfo member)
     {
         return member switch
@@ -643,7 +748,7 @@ public class SqlExpressionVisitor : ExpressionVisitor
         };
     }
 
-    [UnconditionalSuppressMessage("Trimming", "IL2072", Justification = "Covered by class-level RequiresUnreferencedCode annotation.")]
+    [RequiresUnreferencedCode("SQL expression compilation accesses member metadata that may be trimmed by the linker. Use Sql.Raw() for NativeAOT strict paths.")]
     private static System.Func<object, object?[], object?> CreateMethodInvoker(System.Reflection.MethodInfo method)
     {
         return (instance, args) => method.Invoke(instance, args);

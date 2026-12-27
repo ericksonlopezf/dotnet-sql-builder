@@ -4,6 +4,6 @@ using Xunit;
 namespace EricksonLopez.SqlBuilder.Sqlite.IntegrationTests;
 
 [CollectionDefinition("SqliteCollection")]
-public class SqliteCollection : ICollectionFixture<SqliteFixture>
+public class SqliteFixtureGroup : ICollectionFixture<SqliteFixture>
 {
 }

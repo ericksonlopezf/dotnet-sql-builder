@@ -1,0 +1,5 @@
+#nullable enable
+const EricksonLopez.SqlBuilder.OpenTelemetry.SqlBuilderInstrumentation.ActivitySourceName = "EricksonLopez.SqlBuilder" -> string!
+EricksonLopez.SqlBuilder.OpenTelemetry.SqlBuilderInstrumentation
+static EricksonLopez.SqlBuilder.OpenTelemetry.SqlBuilderInstrumentation.ResolveDbSystem(EricksonLopez.SqlBuilder.Abstractions.ISqlCompiler? compiler) -> string!
+static EricksonLopez.SqlBuilder.OpenTelemetry.SqlBuilderInstrumentation.StartQueryActivity(EricksonLopez.SqlBuilder.Abstractions.ISqlQuery! query, string! databaseName = "Unknown", EricksonLopez.SqlBuilder.Abstractions.ISqlCompiler? compiler = null) -> System.Diagnostics.Activity?

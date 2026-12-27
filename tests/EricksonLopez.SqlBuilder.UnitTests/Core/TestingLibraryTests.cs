@@ -20,7 +20,7 @@ public class TestingLibraryTests
     [Fact]
     public void QueryAssert_ParametersMatch_ValidatesCorrectly()
     {
-        var result = new SqlResult("SELECT 1", new Dictionary<string, object> { { "p0", 42 }, { "p1", "test" } });
+        var result = new SqlResult("SELECT 1", new Dictionary<string, object?> { { "p0", 42 }, { "p1", "test" } });
         QueryAssert.ParametersMatch(result, ("p0", 42), ("p1", "test"));
 
         // Mismatch in count
@@ -63,7 +63,7 @@ public class TestingLibraryTests
     }
 
     [Fact]
-    public void QueryComparer_DetectsAllDifferences()
+    public void QueryComparer_ValidInput_DetectsAllDifferences()
     {
         var compiler = new PostgreSqlCompiler();
 
@@ -123,15 +123,15 @@ public class TestingLibraryTests
         query.ShouldGenerate(compiler, "SELECT * FROM \"testingusers\" WHERE (id = @p0)");
 
         // SQL mismatch
-        Assert.Throws<Exception>(() =>
+        Assert.Throws<Xunit.Sdk.XunitException>(() =>
             query.ShouldGenerate(compiler, "SELECT * FROM other_table"));
 
         // Parameter count mismatch
-        Assert.Throws<Exception>(() =>
+        Assert.Throws<Xunit.Sdk.XunitException>(() =>
             query.ShouldGenerate(compiler, "SELECT * FROM \"testingusers\" WHERE (id = @p0)", 5, 10));
 
         // Parameter value mismatch
-        Assert.Throws<Exception>(() =>
+        Assert.Throws<Xunit.Sdk.XunitException>(() =>
             query.ShouldGenerate(compiler, "SELECT * FROM \"testingusers\" WHERE (id = @p0)", 99));
     }
 
@@ -156,7 +156,7 @@ public class TestingLibraryTests
     }
 
     [Fact]
-    public void DiagnosticActivityScope_CapturesActivities()
+    public void DiagnosticActivityScope_ValidInput_CapturesActivities()
     {
         using (var scope = DiagnosticActivityScope.Start("TestCustomSource"))
         {
@@ -236,7 +236,7 @@ public class TestingLibraryTests
     }
 
     [Fact]
-    public void MockSqlCompiler_ExercisesAllMembers()
+    public void MockSqlCompiler_ValidInput_ExercisesAllMembers()
     {
         var mock = new MockSqlCompiler();
         Assert.True(mock.SupportsCapability(ProviderCapability.Merge));
@@ -325,7 +325,7 @@ public class TestingLibraryTests
     }
 
     [Fact]
-    public void TestDataSeeder_GeneratesReproducibleDatasets()
+    public void TestDataSeeder_ValidInput_GeneratesReproducibleDatasets()
     {
         var dataset = EricksonLopez.SqlBuilder.Testing.Seeders.TestDataSeeder.Generate(42);
         Assert.NotEmpty(dataset.Customers);
@@ -386,7 +386,7 @@ public class TestingLibraryTests
 
         QueryAssert.SqlMatches(wsQuery, compiler, "SELECT 1");
         SnapshotAssert.MatchesSnapshot(wsQuery, compiler, "SELECT 1");
-        
+
         var q1 = new RawQuery(" SELECT 1 ");
         var q2 = new RawQuery("  SELECT   1\t");
         var res = QueryComparer.Compare(q1, q2, compiler);

@@ -45,7 +45,7 @@ public static class MySqlBatchStrategy
     /// <returns>
     /// A task representing the asynchronous operation. The task result contains a <see cref="BulkInsertResult{T}"/> with the total number of rows inserted.
     /// </returns>
-    /// <exception cref="ArgumentNullException"><paramref name="connection"/> or <paramref name="entities"/> is <see langword="null"/></exception>
+    /// <exception cref="ArgumentNullException"><paramref name="connection"/> or <paramref name="entities"/> is <see langword="null"/>.</exception>
     [ExcludeFromCodeCoverage(Justification = "Requires live MySQL; covered by integration tests.")]
     public static async Task<BulkInsertResult<T>> BulkInsertAsync<T>(
         MySqlConnection connection,
@@ -103,7 +103,7 @@ public static class MySqlBatchStrategy
     /// <returns>
     /// A task representing the asynchronous operation. The task result contains a <see cref="BulkInsertResult{T}"/> with the total number of rows inserted.
     /// </returns>
-    /// <exception cref="InvalidOperationException"><paramref name="connection"/> is not a <see cref="MySqlConnection"/></exception>
+    /// <exception cref="InvalidOperationException"><paramref name="connection"/> is not a <see cref="MySqlConnection"/>.</exception>
     [ExcludeFromCodeCoverage(Justification = "Requires live MySQL; covered by integration tests.")]
     public static Task<BulkInsertResult<T>> BulkInsertAsync<T>(
         IDbConnection connection,
@@ -121,8 +121,6 @@ public static class MySqlBatchStrategy
 
         return BulkInsertAsync<T>(mySqlConn, entities, options, transaction as MySqlTransaction, cancellationToken);
     }
-
-    // ─── Internal helpers ─────────────────────────────────────────────────────
 
     internal static int[] GetActiveColumnIndices(ReadOnlySpan<ColumnMetadata> columns, BulkOptions options)
     {
@@ -163,7 +161,7 @@ public static class MySqlBatchStrategy
                 {
                     var pm = new EricksonLopez.SqlBuilder.ParameterManager();
                     var pName = T.BindParameter(entity, colIdx, pm);
-                    val = pm.GetParameters()[pName.TrimStart('@')]!;
+                    val = pm.GetValue(pName.AsSpan().TrimStart('@'))!;
                 }
                 rowValues[j] = val;
             }

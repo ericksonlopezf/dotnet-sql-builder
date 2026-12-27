@@ -1,6 +1,6 @@
 # EricksonLopez.SqlBuilder
 
-Immutable, Native AOT-first SQL query builder and high-performance execution ecosystem for .NET 8, 9 & 10. Features type-safe AST compilation, zero-reflection source generators, Roslyn analyzers, and dialect compilers for PostgreSQL, SQL Server, MySQL, MariaDB, SQLite, and Oracle.
+Immutable, Native AOT-first SQL query builder and high-performance execution ecosystem for .NET 10 LTS. Features type-safe AST compilation, zero-reflection source generators, Roslyn analyzers, and dialect compilers for PostgreSQL, SQL Server, MySQL, MariaDB, SQLite, and Oracle.
 
 [![CI](https://img.shields.io/github/actions/workflow/status/ericksonlopezf/dotnet-sql-builder/ci.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=CI)](https://github.com/ericksonlopezf/dotnet-sql-builder/actions)
 [![Coverage](https://img.shields.io/codecov/c/github/ericksonlopezf/dotnet-sql-builder?style=for-the-badge&logo=codecov&logoColor=white)](https://codecov.io/gh/ericksonlopezf/dotnet-sql-builder)
@@ -9,12 +9,12 @@ Immutable, Native AOT-first SQL query builder and high-performance execution eco
 [![NuGet](https://img.shields.io/nuget/v/EricksonLopez.SqlBuilder?style=for-the-badge&logo=nuget&logoColor=white&color=512BD4)](https://www.nuget.org/packages/EricksonLopez.SqlBuilder)
 [![NuGet Downloads](https://img.shields.io/nuget/dt/EricksonLopez.SqlBuilder?style=for-the-badge&logo=nuget&logoColor=white&color=004880)](https://www.nuget.org/packages/EricksonLopez.SqlBuilder)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/LICENSE)
-[![.NET](https://img.shields.io/badge/.NET_8_%7C_9_%7C_10-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)](https://dotnet.microsoft.com)
+[![.NET](https://img.shields.io/badge/.NET_10_LTS-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)](https://dotnet.microsoft.com)
 [![NativeAOT](https://img.shields.io/badge/NativeAOT-Compatible-brightgreen?style=for-the-badge)](https://learn.microsoft.com/en-us/dotnet/core/deploying/native-aot)
 
 ---
 
-**EricksonLopez.SqlBuilder** is an enterprise-grade, immutable, AOT-first SQL builder and execution ecosystem for **.NET 8**, **.NET 9**, and **.NET 10**. It eliminates the runtime memory overhead, hidden state, and impedance mismatch of heavy ORMs while providing compile-time type safety over fragile, error-prone raw SQL strings. By modeling SQL queries as an immutable Abstract Syntax Tree (AST) compiled through dialect-specific visitors, it enables deterministic query composition, strict Native AOT execution with zero-reflection mappers via C# Source Generators, compile-time SQL safety enforcement via Roslyn Analyzers, and native high-speed bulk data ingestion across 6 database engines: **SQL Server**, **PostgreSQL**, **MySQL**, **MariaDB**, **SQLite**, and **Oracle**.
+**EricksonLopez.SqlBuilder** is an immutable, Native AOT-first SQL builder and execution library suite for **.NET 10 LTS**. It eliminates the runtime memory overhead, hidden state, and impedance mismatch of heavy ORMs while providing compile-time type safety over fragile, error-prone raw SQL strings. By modeling SQL queries as an immutable Abstract Syntax Tree (AST) compiled through dialect-specific visitors, it enables deterministic query composition, strict Native AOT execution with zero-reflection mappers via C# Source Generators, compile-time SQL safety enforcement via Roslyn Analyzers, and native high-speed bulk data ingestion across 6 database engines: **SQL Server**, **PostgreSQL**, **MySQL**, **MariaDB**, **SQLite**, and **Oracle**.
 
 ---
 
@@ -24,7 +24,7 @@ Immutable, Native AOT-first SQL query builder and high-performance execution eco
 - [Key Features](#-key-features)
 - [Ecosystem](#-ecosystem)
   - [Published Packages](#published-packages-nugetorg)
-  - [Internal & Test Packages](#internal--test-packages)
+  - [Internal & Benchmark Projects](#internal--benchmark-projects)
   - [Recommended Architectural Stacks](#recommended-architectural-stacks)
 - [Documentation](#-documentation)
   - [Thematic Technical Guides (Guides 02 to 14)](#-thematic-technical-guides-guides-02-to-14)
@@ -69,6 +69,7 @@ Immutable, Native AOT-first SQL query builder and high-performance execution eco
   - [Core Architectural Invariants](#core-architectural-invariants)
   - [Concurrency, Thread Safety & Memory Model](#-concurrency-thread-safety--memory-model)
   - [Security Model & Threat Invariants](#-security-model--threat-invariants)
+  - [Architectural Boundaries & Non-Goals](#architectural-boundaries--non-goals)
 - [Best Practices & Anti-Patterns](#-best-practices--anti-patterns)
 - [Troubleshooting & Common Pitfalls](#-troubleshooting--common-pitfalls)
 - [Part of the EricksonLopez Ecosystem](#-part-of-the-ericksonlopez-ecosystem)
@@ -108,7 +109,7 @@ Modern .NET data access architectures frequently suffer from five structural cha
 - 📑 **Keyset & Seek Pagination**: Constant-time $O(1)$ performance over multi-million row datasets via composite cursor keys (`SeekAfter` / `SeekBefore`), alongside classic offset and window pagination.
 - 📦 **Native High-Speed Bulk Ingestion**: Optimized bulk drivers utilizing TDS streams, PostgreSQL binary `COPY`, and MySQL batch execution.
 - 📡 **Enterprise Observability**: Full OpenTelemetry distributed tracing integration with semantic database activity attributes and performance counters.
-- 🔌 **Flexible Execution Models**: Seamless companion support for both standard Dapper workflows and pure reflection-free ADO.NET execution.
+- 🔌 **Flexible Execution Models**: Companion packages for both standard Dapper workflows and reflection-free ADO.NET execution.
 
 ---
 
@@ -118,28 +119,28 @@ Modern .NET data access architectures frequently suffer from five structural cha
 
 | Package | Version | Description | Target Frameworks | AOT Safe |
 |---|:---:|---|:---:|:---:|
-| [`EricksonLopez.SqlBuilder`](https://www.nuget.org/packages/EricksonLopez.SqlBuilder) | [![NuGet](https://img.shields.io/nuget/v/EricksonLopez.SqlBuilder?style=flat-square)](https://www.nuget.org/packages/EricksonLopez.SqlBuilder) | Core immutable query AST, builders, expression visitors, and compilation contracts | `net8.0`, `net9.0`, `net10.0` | ✅ |
-| [`EricksonLopez.SqlBuilder.Abstractions`](https://www.nuget.org/packages/EricksonLopez.SqlBuilder.Abstractions) | [![NuGet](https://img.shields.io/nuget/v/EricksonLopez.SqlBuilder.Abstractions?style=flat-square)](https://www.nuget.org/packages/EricksonLopez.SqlBuilder.Abstractions) | Core interfaces (`ISqlCompiler`, `ISqlNode`), entity annotations, and shared contracts | `net8.0`, `net9.0`, `net10.0` | ✅ |
-| [`EricksonLopez.SqlBuilder.SqlServer`](https://www.nuget.org/packages/EricksonLopez.SqlBuilder.SqlServer) | [![NuGet](https://img.shields.io/nuget/v/EricksonLopez.SqlBuilder.SqlServer?style=flat-square)](https://www.nuget.org/packages/EricksonLopez.SqlBuilder.SqlServer) | SQL Server / Azure SQL compiler, `OUTPUT` clause, `SqlBulkCopyStrategy`, and bulk merge | `net8.0`, `net9.0`, `net10.0` | ✅ |
-| [`EricksonLopez.SqlBuilder.PostgreSql`](https://www.nuget.org/packages/EricksonLopez.SqlBuilder.PostgreSql) | [![NuGet](https://img.shields.io/nuget/v/EricksonLopez.SqlBuilder.PostgreSql?style=flat-square)](https://www.nuget.org/packages/EricksonLopez.SqlBuilder.PostgreSql) | PostgreSQL compiler, `RETURNING`, `ON CONFLICT`, `NpgsqlCopyStrategy`, and CTE hints | `net8.0`, `net9.0`, `net10.0` | ✅ |
-| [`EricksonLopez.SqlBuilder.MySql`](https://www.nuget.org/packages/EricksonLopez.SqlBuilder.MySql) | [![NuGet](https://img.shields.io/nuget/v/EricksonLopez.SqlBuilder.MySql?style=flat-square)](https://www.nuget.org/packages/EricksonLopez.SqlBuilder.MySql) | MySQL compiler, `ON DUPLICATE KEY UPDATE`, and `MySqlBatchStrategy` | `net8.0`, `net9.0`, `net10.0` | ✅ |
-| [`EricksonLopez.SqlBuilder.MariaDb`](https://www.nuget.org/packages/EricksonLopez.SqlBuilder.MariaDb) | [![NuGet](https://img.shields.io/nuget/v/EricksonLopez.SqlBuilder.MariaDb?style=flat-square)](https://www.nuget.org/packages/EricksonLopez.SqlBuilder.MariaDb) | Dedicated MariaDB compiler inheriting optimized MySQL AST visitor | `net8.0`, `net9.0`, `net10.0` | ✅ |
-| [`EricksonLopez.SqlBuilder.Sqlite`](https://www.nuget.org/packages/EricksonLopez.SqlBuilder.Sqlite) | [![NuGet](https://img.shields.io/nuget/v/EricksonLopez.SqlBuilder.Sqlite?style=flat-square)](https://www.nuget.org/packages/EricksonLopez.SqlBuilder.Sqlite) | Lightweight SQLite compiler with zero external driver dependencies and UPSERT support | `net8.0`, `net9.0`, `net10.0` | ✅ |
-| [`EricksonLopez.SqlBuilder.Oracle`](https://www.nuget.org/packages/EricksonLopez.SqlBuilder.Oracle) | [![NuGet](https://img.shields.io/nuget/v/EricksonLopez.SqlBuilder.Oracle?style=flat-square)](https://www.nuget.org/packages/EricksonLopez.SqlBuilder.Oracle) | Oracle compiler, `MERGE INTO`, `FETCH FIRST` and `ROWNUM` pagination, and `OracleBulkCopyStrategy` | `net8.0`, `net9.0`, `net10.0` | ⚠️ Non-AOT driver |
-| [`EricksonLopez.SqlBuilder.Aot`](https://www.nuget.org/packages/EricksonLopez.SqlBuilder.Aot) | [![NuGet](https://img.shields.io/nuget/v/EricksonLopez.SqlBuilder.Aot?style=flat-square)](https://www.nuget.org/packages/EricksonLopez.SqlBuilder.Aot) | Pure reflection-free ADO.NET query execution engine (`AotQueryExecutor`) | `net8.0`, `net9.0`, `net10.0` | ✅ |
-| [`EricksonLopez.SqlBuilder.Dapper`](https://www.nuget.org/packages/EricksonLopez.SqlBuilder.Dapper) | [![NuGet](https://img.shields.io/nuget/v/EricksonLopez.SqlBuilder.Dapper?style=flat-square)](https://www.nuget.org/packages/EricksonLopez.SqlBuilder.Dapper) | High-level Dapper extension methods, multi-mapping (2–7 entities), and bulk APIs | `net8.0`, `net9.0`, `net10.0` | ⚠️ Dapper uses Emit |
-| [`EricksonLopez.SqlBuilder.Dapper.Aot`](https://www.nuget.org/packages/EricksonLopez.SqlBuilder.Dapper.Aot) | [![NuGet](https://img.shields.io/nuget/v/EricksonLopez.SqlBuilder.Dapper.Aot?style=flat-square)](https://www.nuget.org/packages/EricksonLopez.SqlBuilder.Dapper.Aot) | Dapper.AOT & NativeAOT reflection-free execution over `DbConnection` | `net8.0`, `net9.0`, `net10.0` | ✅ |
-| [`EricksonLopez.SqlBuilder.Pagination`](https://www.nuget.org/packages/EricksonLopez.SqlBuilder.Pagination) | [![NuGet](https://img.shields.io/nuget/v/EricksonLopez.SqlBuilder.Pagination?style=flat-square)](https://www.nuget.org/packages/EricksonLopez.SqlBuilder.Pagination) | Offset, Keyset, and Cursor pagination AST extensions integrated with `EricksonLopez.Pagination` | `net8.0`, `net9.0`, `net10.0` | ✅ |
-| [`EricksonLopez.SqlBuilder.OpenTelemetry`](https://www.nuget.org/packages/EricksonLopez.SqlBuilder.OpenTelemetry) | [![NuGet](https://img.shields.io/nuget/v/EricksonLopez.SqlBuilder.OpenTelemetry?style=flat-square)](https://www.nuget.org/packages/EricksonLopez.SqlBuilder.OpenTelemetry) | OpenTelemetry distributed tracing `ActivitySource` instrumentation with database semantic tags | `net8.0`, `net9.0`, `net10.0` | ✅ |
+| [`EricksonLopez.SqlBuilder`](https://www.nuget.org/packages/EricksonLopez.SqlBuilder) | [![NuGet](https://img.shields.io/nuget/v/EricksonLopez.SqlBuilder?style=flat-square)](https://www.nuget.org/packages/EricksonLopez.SqlBuilder) | Core immutable query AST, builders, expression visitors, and compilation contracts | `net10.0` | ✅ |
+| [`EricksonLopez.SqlBuilder.Abstractions`](https://www.nuget.org/packages/EricksonLopez.SqlBuilder.Abstractions) | [![NuGet](https://img.shields.io/nuget/v/EricksonLopez.SqlBuilder.Abstractions?style=flat-square)](https://www.nuget.org/packages/EricksonLopez.SqlBuilder.Abstractions) | Core interfaces (`ISqlCompiler`, `ISqlNode`), entity annotations, and shared contracts | `net10.0` | ✅ |
+| [`EricksonLopez.SqlBuilder.SqlServer`](https://www.nuget.org/packages/EricksonLopez.SqlBuilder.SqlServer) | [![NuGet](https://img.shields.io/nuget/v/EricksonLopez.SqlBuilder.SqlServer?style=flat-square)](https://www.nuget.org/packages/EricksonLopez.SqlBuilder.SqlServer) | SQL Server / Azure SQL compiler, `OUTPUT` clause, `SqlBulkCopyStrategy`, and bulk merge | `net10.0` | ✅ |
+| [`EricksonLopez.SqlBuilder.PostgreSql`](https://www.nuget.org/packages/EricksonLopez.SqlBuilder.PostgreSql) | [![NuGet](https://img.shields.io/nuget/v/EricksonLopez.SqlBuilder.PostgreSql?style=flat-square)](https://www.nuget.org/packages/EricksonLopez.SqlBuilder.PostgreSql) | PostgreSQL compiler, `RETURNING`, `ON CONFLICT`, `NpgsqlCopyStrategy`, and CTE hints | `net10.0` | ⚠️ Partial (`BulkInsertUnnestAsync<T>` requires dynamic code) |
+| [`EricksonLopez.SqlBuilder.MySql`](https://www.nuget.org/packages/EricksonLopez.SqlBuilder.MySql) | [![NuGet](https://img.shields.io/nuget/v/EricksonLopez.SqlBuilder.MySql?style=flat-square)](https://www.nuget.org/packages/EricksonLopez.SqlBuilder.MySql) | MySQL compiler, `ON DUPLICATE KEY UPDATE`, and `MySqlBatchStrategy` | `net10.0` | ✅ |
+| [`EricksonLopez.SqlBuilder.MariaDb`](https://www.nuget.org/packages/EricksonLopez.SqlBuilder.MariaDb) | [![NuGet](https://img.shields.io/nuget/v/EricksonLopez.SqlBuilder.MariaDb?style=flat-square)](https://www.nuget.org/packages/EricksonLopez.SqlBuilder.MariaDb) | Dedicated MariaDB compiler inheriting optimized MySQL AST visitor | `net10.0` | ✅ |
+| [`EricksonLopez.SqlBuilder.Sqlite`](https://www.nuget.org/packages/EricksonLopez.SqlBuilder.Sqlite) | [![NuGet](https://img.shields.io/nuget/v/EricksonLopez.SqlBuilder.Sqlite?style=flat-square)](https://www.nuget.org/packages/EricksonLopez.SqlBuilder.Sqlite) | Lightweight SQLite compiler with zero external driver dependencies and UPSERT support | `net10.0` | ✅ |
+| [`EricksonLopez.SqlBuilder.Oracle`](https://www.nuget.org/packages/EricksonLopez.SqlBuilder.Oracle) | [![NuGet](https://img.shields.io/nuget/v/EricksonLopez.SqlBuilder.Oracle?style=flat-square)](https://www.nuget.org/packages/EricksonLopez.SqlBuilder.Oracle) | Oracle compiler, `MERGE INTO`, `FETCH FIRST` and `ROWNUM` pagination, and `OracleBulkCopyStrategy` | `net10.0` | ⚠️ Non-AOT driver |
+| [`EricksonLopez.SqlBuilder.Aot`](https://www.nuget.org/packages/EricksonLopez.SqlBuilder.Aot) | [![NuGet](https://img.shields.io/nuget/v/EricksonLopez.SqlBuilder.Aot?style=flat-square)](https://www.nuget.org/packages/EricksonLopez.SqlBuilder.Aot) | Pure reflection-free ADO.NET query execution engine (`AotQueryExecutor`) | `net10.0` | ✅ |
+| [`EricksonLopez.SqlBuilder.Dapper`](https://www.nuget.org/packages/EricksonLopez.SqlBuilder.Dapper) | [![NuGet](https://img.shields.io/nuget/v/EricksonLopez.SqlBuilder.Dapper?style=flat-square)](https://www.nuget.org/packages/EricksonLopez.SqlBuilder.Dapper) | High-level Dapper extension methods, multi-mapping (2–7 entities), and bulk APIs | `net10.0` | ⚠️ Dapper uses Emit |
+| [`EricksonLopez.SqlBuilder.Dapper.Aot`](https://www.nuget.org/packages/EricksonLopez.SqlBuilder.Dapper.Aot) | [![NuGet](https://img.shields.io/nuget/v/EricksonLopez.SqlBuilder.Dapper.Aot?style=flat-square)](https://www.nuget.org/packages/EricksonLopez.SqlBuilder.Dapper.Aot) | Dapper.AOT & NativeAOT reflection-free execution over `DbConnection` | `net10.0` | ✅ |
+| [`EricksonLopez.SqlBuilder.Pagination`](https://www.nuget.org/packages/EricksonLopez.SqlBuilder.Pagination) | [![NuGet](https://img.shields.io/nuget/v/EricksonLopez.SqlBuilder.Pagination?style=flat-square)](https://www.nuget.org/packages/EricksonLopez.SqlBuilder.Pagination) | Offset, Keyset, and Cursor pagination AST extensions integrated with `EricksonLopez.Pagination` | `net10.0` | ⚠️ Partial (Dynamic filter/key overloads use `Expression.Lambda` / `Convert.ChangeType`) |
+| [`EricksonLopez.SqlBuilder.OpenTelemetry`](https://www.nuget.org/packages/EricksonLopez.SqlBuilder.OpenTelemetry) | [![NuGet](https://img.shields.io/nuget/v/EricksonLopez.SqlBuilder.OpenTelemetry?style=flat-square)](https://www.nuget.org/packages/EricksonLopez.SqlBuilder.OpenTelemetry) | OpenTelemetry distributed tracing `ActivitySource` instrumentation with database semantic tags | `net10.0` | ✅ |
 | [`EricksonLopez.SqlBuilder.SourceGenerators`](https://www.nuget.org/packages/EricksonLopez.SqlBuilder.SourceGenerators) | [![NuGet](https://img.shields.io/nuget/v/EricksonLopez.SqlBuilder.SourceGenerators?style=flat-square)](https://www.nuget.org/packages/EricksonLopez.SqlBuilder.SourceGenerators) | Compile-time entity metadata, `IDataReaderMapper<T>`, and diff-update code generation | `netstandard2.0` | ✅ (Build Tool) |
 | [`EricksonLopez.SqlBuilder.Analyzers`](https://www.nuget.org/packages/EricksonLopez.SqlBuilder.Analyzers) | [![NuGet](https://img.shields.io/nuget/v/EricksonLopez.SqlBuilder.Analyzers?style=flat-square)](https://www.nuget.org/packages/EricksonLopez.SqlBuilder.Analyzers) | Roslyn SQL safety and correctness analyzers (`ESQL001`–`ESQL026`, `ELSB004`, `ELSB006`, `SQL0003`–`SQL0009`) | `netstandard2.0` | ✅ (Build Tool) |
+| [`EricksonLopez.SqlBuilder.Testing`](https://www.nuget.org/packages/EricksonLopez.SqlBuilder.Testing) | [![NuGet](https://img.shields.io/nuget/v/EricksonLopez.SqlBuilder.Testing?style=flat-square)](https://www.nuget.org/packages/EricksonLopez.SqlBuilder.Testing) | Shared test framework: `MockSqlCompiler`, `QueryAssert`, Testcontainers fixtures, and SQL assertion helpers | `net10.0` | ⚠️ Test harness |
 
-### Internal & Test Packages
+### Internal & Benchmark Projects
 
-| Package | Description | Target Frameworks |
+| Project | Description | Target Frameworks |
 |---|---|:---:|
-| `EricksonLopez.SqlBuilder.Testing` | Shared test framework: `MockSqlCompiler`, `QueryAssert`, Testcontainers fixtures, and SQL assertion helpers | `net8.0`, `net9.0`, `net10.0` |
-| `EricksonLopez.SqlBuilder.Benchmarks` | BenchmarkDotNet performance suite validating memory allocation and compiler throughput | `net8.0`, `net9.0`, `net10.0` |
+| `EricksonLopez.SqlBuilder.Benchmarks` | BenchmarkDotNet performance suite validating memory allocation and compiler throughput (`IsPackable=false`) | `net10.0` |
 
 ### Recommended Architectural Stacks
 
@@ -158,7 +159,8 @@ Modern .NET data access architectures frequently suffer from five structural cha
 
 ## 📚 Documentation
 
-> 🌐 **Official Documentation Hub:** [https://github.com/ericksonlopezf/dotnet-sql-builder/tree/main/docs](https://github.com/ericksonlopezf/dotnet-sql-builder/tree/main/docs)
+> 🌐 **Official Portal & Landing:** [ericksonlopez.dev/libraries/sql-builder/](https://ericksonlopez.dev/libraries/sql-builder/) · [Conceptual Docs](https://ericksonlopez.dev/docs/sql-builder/) · [API Reference](https://ericksonlopez.dev/api-reference/sql-builder/)  
+> 📚 **Repository Documentation Hub:** [https://github.com/ericksonlopezf/dotnet-sql-builder/tree/main/docs](https://github.com/ericksonlopezf/dotnet-sql-builder/tree/main/docs)
 
 ### 🎓 Thematic Technical Guides (Guides 02 to 14)
 
@@ -178,27 +180,29 @@ Modern .NET data access architectures frequently suffer from five structural cha
 | [**Guide 13**](https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/13-performance-and-benchmarks.md) | **Performance Optimization** | Zero-allocation tuning, query sharing, and BenchmarkDotNet validation |
 | [**Guide 14**](https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/14-testing-and-integration.md) | **Testing & Testcontainers** | QueryAssert, snapshot verification, and multi-dialect container suites |
 
-### 🚀 Step-by-Step Interactive Showcase (Levels 00 to 11)
+### 🎓 Step-by-Step Interactive Showcase (Levels 00 to 11)
 
-The repository includes a dedicated, runnable multi-engine showcase project in [`samples/EricksonLopez.SqlBuilder.Samples`](https://github.com/ericksonlopezf/dotnet-sql-builder/tree/main/samples/EricksonLopez.SqlBuilder.Samples) accompanied by walk-through guides in [`docs/showcase`](https://github.com/ericksonlopezf/dotnet-sql-builder/tree/main/docs/showcase):
+The repository includes a dedicated, runnable multi-engine showcase project in [`samples/EricksonLopez.SqlBuilder.Showcase`](https://github.com/ericksonlopezf/dotnet-sql-builder/tree/main/samples/EricksonLopez.SqlBuilder.Showcase) accompanied by walk-through guides in [`docs/showcase`](https://github.com/ericksonlopezf/dotnet-sql-builder/tree/main/docs/showcase):
 
 | Level | Topic | Executable Sample | Guide |
 |---|---|---|---|
-| **Level 00** | Introduction & Quickstart | [`ConceptualSample.cs`](https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/samples/EricksonLopez.SqlBuilder.Samples/Level00_Conceptual/ConceptualSample.cs) | [**level-00-introduction.md**](https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/showcase/level-00-introduction.md) |
-| **Level 01** | Basic Query Building | [`QuickStartSample.cs`](https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/samples/EricksonLopez.SqlBuilder.Samples/Level01_QuickStart/QuickStartSample.cs) | [**level-01-basic-query-building.md**](https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/showcase/level-01-basic-query-building.md) |
-| **Level 02** | Window Functions & CTEs | [`FullConfigurationSample.cs`](https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/samples/EricksonLopez.SqlBuilder.Samples/Level02_FullConfiguration/FullConfigurationSample.cs) | [**level-02-window-functions-and-ctes.md**](https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/showcase/level-02-window-functions-and-ctes.md) |
-| **Level 03** | Zero-Allocation & Native AOT | [Level03_RealUseCases](https://github.com/ericksonlopezf/dotnet-sql-builder/tree/main/samples/EricksonLopez.SqlBuilder.Samples/Level03_RealUseCases) | [**level-03-zero-allocation-aot.md**](https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/showcase/level-03-zero-allocation-aot.md) |
-| **Level 04** | Advanced Dialect Integration | [Level04_AdvancedIntegration](https://github.com/ericksonlopezf/dotnet-sql-builder/tree/main/samples/EricksonLopez.SqlBuilder.Samples/Level04_AdvancedIntegration) | [**level-04-advanced-integration.md**](https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/showcase/level-04-advanced-integration.md) |
-| **Level 05** | Bulk Processing | [Level05_Processing](https://github.com/ericksonlopezf/dotnet-sql-builder/tree/main/samples/EricksonLopez.SqlBuilder.Samples/Level05_Processing) | [**level-05-processing.md**](https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/showcase/level-05-processing.md) |
-| **Level 06** | Concurrency & Error Handling | [Level06_ErrorHandling](https://github.com/ericksonlopezf/dotnet-sql-builder/tree/main/samples/EricksonLopez.SqlBuilder.Samples/Level06_ErrorHandling) | [**level-06-error-handling.md**](https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/showcase/level-06-error-handling.md) |
-| **Level 07** | Scalability & High-Throughput | [Level07_Scalability](https://github.com/ericksonlopezf/dotnet-sql-builder/tree/main/samples/EricksonLopez.SqlBuilder.Samples/Level07_Scalability) | [**level-07-scalability.md**](https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/showcase/level-07-scalability.md) |
-| **Level 08** | Customization & Filters | [Level08_Customization](https://github.com/ericksonlopezf/dotnet-sql-builder/tree/main/samples/EricksonLopez.SqlBuilder.Samples/Level08_Customization) | [**level-08-customization.md**](https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/showcase/level-08-customization.md) |
-| **Level 09** | Ecosystem Extensions | [Level09_Extensions](https://github.com/ericksonlopezf/dotnet-sql-builder/tree/main/samples/EricksonLopez.SqlBuilder.Samples/Level09_Extensions) | [**level-09-extensions.md**](https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/showcase/level-09-extensions.md) |
-| **Level 10** | Enterprise Architecture & CQRS | [Level10_EnterpriseArchitecture](https://github.com/ericksonlopezf/dotnet-sql-builder/tree/main/samples/EricksonLopez.SqlBuilder.Samples/Level10_EnterpriseArchitecture) | [**level-10-enterprise-architecture.md**](https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/showcase/level-10-enterprise-architecture.md) |
-| **Level 11** | Comprehensive API Coverage | [Level11_ComprehensiveApiCoverage](https://github.com/ericksonlopezf/dotnet-sql-builder/tree/main/samples/EricksonLopez.SqlBuilder.Samples/Level11_ComprehensiveApiCoverage) | [**level-11-comprehensive-api-coverage.md**](https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/showcase/level-11-comprehensive-api-coverage.md) |
+| **Level 00** | Conceptual & Invariant Foundation | [`Level00_ConceptualFoundation.cs`](https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/samples/EricksonLopez.SqlBuilder.Showcase/Levels/Level00_ConceptualFoundation.cs) | [**level-00-introduction.md**](https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/showcase/level-00-introduction.md) |
+| **Level 01** | Quick Start & Minimal Setup | [`Level01_QuickStart.cs`](https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/samples/EricksonLopez.SqlBuilder.Showcase/Levels/Level01_QuickStart.cs) | [**level-01-basic-query-building.md**](https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/showcase/level-01-basic-query-building.md) |
+| **Level 02** | Configuration, Builders & AOT Serialization | [`Level02_ConfigurationAndAotSerialization.cs`](https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/samples/EricksonLopez.SqlBuilder.Showcase/Levels/Level02_ConfigurationAndAotSerialization.cs) | [**level-02-window-functions-and-ctes.md**](https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/showcase/level-02-window-functions-and-ctes.md) |
+| **Level 03** | Real-World Domain Scenarios | [`Level03_RealWorldDomainScenarios.cs`](https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/samples/EricksonLopez.SqlBuilder.Showcase/Levels/Level03_RealWorldDomainScenarios.cs) | [**level-03-zero-allocation-aot.md**](https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/showcase/level-03-zero-allocation-aot.md) |
+| **Level 04** | Pipelines & Compile-Time Tooling | [`Level04_PipelinesAndCompileTimeTooling.cs`](https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/samples/EricksonLopez.SqlBuilder.Showcase/Levels/Level04_PipelinesAndCompileTimeTooling.cs) | [**level-04-advanced-integration.md**](https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/showcase/level-04-advanced-integration.md) |
+| **Level 05** | Execution Mechanics & Batching | [`Level05_ExecutionMechanicsAndBatching.cs`](https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/samples/EricksonLopez.SqlBuilder.Showcase/Levels/Level05_ExecutionMechanicsAndBatching.cs) | [**level-05-processing.md**](https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/showcase/level-05-processing.md) |
+| **Level 06** | Fault Models & Error Handling | [`Level06_FaultModelsAndErrorHandling.cs`](https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/samples/EricksonLopez.SqlBuilder.Showcase/Levels/Level06_FaultModelsAndErrorHandling.cs) | [**level-06-error-handling.md**](https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/showcase/level-06-error-handling.md) |
+| **Level 07** | High-Throughput & Scalability | [`Level07_HighThroughputAndScalability.cs`](https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/samples/EricksonLopez.SqlBuilder.Showcase/Levels/Level07_HighThroughputAndScalability.cs) | [**level-07-scalability.md**](https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/showcase/level-07-scalability.md) |
+| **Level 08** | Custom Extensibility & Seams | [`Level08_ExtensibilityAndSeams.cs`](https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/samples/EricksonLopez.SqlBuilder.Showcase/Levels/Level08_ExtensibilityAndSeams.cs) | [**level-08-customization.md**](https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/showcase/level-08-customization.md) |
+| **Level 09** | Satellite Packages & Adapters | [`Level09_SatellitePackagesAndAdapters.cs`](https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/samples/EricksonLopez.SqlBuilder.Showcase/Levels/Level09_SatellitePackagesAndAdapters.cs) | [**level-09-extensions.md**](https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/showcase/level-09-extensions.md) |
+| **Level 10** | Enterprise Reference Architecture | [`Level10_EnterpriseArchitecture.cs`](https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/samples/EricksonLopez.SqlBuilder.Showcase/Levels/Level10_EnterpriseArchitecture.cs) | [**level-10-enterprise-architecture.md**](https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/showcase/level-10-enterprise-architecture.md) |
+| **Level 11** | Comprehensive API Coverage Gate | [`Level11_ComprehensiveApiCoverage.cs`](https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/samples/EricksonLopez.SqlBuilder.Showcase/Levels/Level11_ComprehensiveApiCoverage.cs) | [**level-11-comprehensive-api-coverage.md**](https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/showcase/level-11-comprehensive-api-coverage.md) |
 
 ### 📖 Technical Reference & Architecture Guides
 
+- [**Showcase API Inventory (9-Column AST Contract)**](https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/showcase/api-inventory.md) — Exhaustive AST-extracted public symbol inventory across all 16 `src/` packages.
+- [**Functional Map & Invariant Axes**](https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/showcase/functional-map.md) — Archetype II end-to-end transitions, formal invariant axes, and Mermaid architecture suite.
 - [**Architecture & Invariants**](https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/architecture.md) — Complete architectural blueprint, memory layouts, AST design, and internal boundaries.
 - [**Architectural Decision Records (ADRs)**](https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/decisions/index.md) — Index of all 50+ ADRs documenting design rationale and rejected alternatives.
 - [**Package Catalog & Compatibility**](https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/packages.md) — Target framework matrix, dependencies, and Central Package Management.
@@ -208,7 +212,7 @@ The repository includes a dedicated, runnable multi-engine showcase project in [
 - [**Bulk Operations Guide**](https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/bulk-operations.md) — Native bulk copy strategies, batch limits, and identity management rules.
 - [**Resilience & Fault Tolerance**](https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/resilience.md) — Polly v8 retry pipelines, transient error detectors, and transaction safety.
 - [**Unit of Work & Transactions**](https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/unit-of-work.md) — Async transaction scopes, auto-rollback on dispose, and savepoint management.
-- [**Multi-Mapping Guide**](https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/multi-mapping.md) — 2–7 entity mapping with Dapper and planned 8+ entity mapping specification.
+- [**Multi-Mapping Guide**](https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/multi-mapping.md) — 2–7 entity mapping with Dapper and source-generated multi-map descriptors for Native AOT.
 - [**Native AOT Guarantees & Limits**](https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/aot.md) — Invariants, reflection-free execution paths, and third-party driver constraints.
 - [**Roslyn Analyzers Catalog**](https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/analyzers.md) — Full diagnostic rule catalog (`ESQL001`–`ESQL026`, `ELSB004`, `ELSB006`, `SQL0003`–`SQL0009`), severities, and remediation fixes.
 - [**Performance & Benchmarks**](https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/performance.md) — BenchmarkDotNet specifications, zero-allocation AST proofs, and guidelines.
@@ -216,14 +220,14 @@ The repository includes a dedicated, runnable multi-engine showcase project in [
 - [**Dependency Management**](https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/dependency-management.md) — Global CPM version pinning in `Directory.Packages.props`.
 - [**Safety & Correctness Guarantees**](https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/guarantees.md) — Architectural invariants, compile-time safety promises, and boundary policies.
 - [**CI/CD & Quality Gates**](https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/ci-cd.md) — GitHub Actions workflows, Stryker mutation testing, Sigstore attestation, and NuGet OIDC publishing.
-- [**FAQ & Troubleshooting**](https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/faq-troubleshooting.md) — Diagnostic resolutions, common gotchas, and performance FAQ.
+- [**Troubleshooting & FAQ**](https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/troubleshooting.md) — Diagnostic resolutions, common gotchas, and performance FAQ.
 - [**Best Practices & Anti-Patterns**](https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/best-practices.md) — Architectural recommendations, parameterized queries, and query reuse.
 - [**Window Functions Guide**](https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/window-functions.md) — Analytical ranking, windowing aggregates, offset functions, and FILTER clauses.
 - [**Grouping Sets, ROLLUP & CUBE**](https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/grouping-sets.md) — Multi-dimensional aggregation syntax across supported dialects.
 - [**Case Expressions Guide**](https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/case-expressions.md) — Type-safe `CASE WHEN...THEN...ELSE` conditional expressions.
 - [**Dialect Compatibility Matrix**](https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/dialect-compatibility.md) — Comprehensive dialect feature parity comparison.
 - [**Migration from SqlKata**](https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/migration-sqlkata.md) — API mapping and migration guide from SqlKata to EricksonLopez.SqlBuilder.
-- [**Migration from DapperExtensions**](https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/migration-dapper-extensions-pg.md) — Transitioning from DapperExtensions to SqlBuilder PostgreSQL.
+- [**DapperExtensions Boundary (ADR-049)**](https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/decisions/adr-049-boundary-and-coexistence-with-dapper-extensions.md) — Architectural coexistence boundary between SqlBuilder and DapperExtensions.
 
 ---
 
@@ -255,6 +259,9 @@ dotnet add package EricksonLopez.SqlBuilder.OpenTelemetry # Distributed tracing 
 # 5. Developer Tooling & Analyzers (Highly Recommended)
 dotnet add package EricksonLopez.SqlBuilder.Analyzers
 dotnet add package EricksonLopez.SqlBuilder.SourceGenerators
+
+# 6. Testing & Snapshot Assertions (Test Projects)
+dotnet add package EricksonLopez.SqlBuilder.Testing
 ```
 
 ---
@@ -319,31 +326,38 @@ public partial class User
 
 ### 3. Option A: Pure Native AOT Execution (Zero Reflection)
 
-Use `AotQueryExecutor` with the source-generated `IDataReader` parser to execute queries with **zero runtime reflection**:
+Use `RawQuery` with `SqlResult` and the source-generated `IDataReader` parser (`User.GetReaderParser()`) to execute parameterized queries with **zero runtime reflection** and zero `IL2026`/`IL3050` warnings:
 
 ```csharp
 using System;
+using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.Data.SqlClient;
 using EricksonLopez.SqlBuilder;
+using EricksonLopez.SqlBuilder.Abstractions;
 using EricksonLopez.SqlBuilder.Aot;
-using EricksonLopez.SqlBuilder.SqlServer;
 using MyProject.Domain;
 
-var compiler = new SqlServerCompiler();
+bool isActive = true;
+decimal minBalance = 100m;
 
-// Build strongly-typed query AST
-var query = Sql.From<User>()
-               .Where(u => u.IsActive && u.Balance > 100m)
-               .OrderBy(u => u.Name)
-               .Limit(10);
+// Build parameterized SQL via interpolated RawQuery and wrap in pre-compiled SqlResult
+var rawQuery = new RawQuery(
+    $"SELECT [Id], [Name], [Email], [IsActive], [Balance], [CreatedAt] FROM [users] WHERE [IsActive] = {isActive} AND [Balance] > {minBalance} ORDER BY [Name] ASC OFFSET 0 ROWS FETCH NEXT 10 ROWS ONLY");
 
-await using var connection = new SqlConnection("Server=tcp:localhost,1433;Database=Prod;...");
+var compiledSql = new SqlResult(
+    rawQuery.RawSql,
+    (IReadOnlyDictionary<string, object?>)rawQuery.Parameters!);
+
+await using var connection = new SqlConnection("Server=tcp:localhost,1433;Database=Prod;Integrated Security=True;");
 await connection.OpenAsync();
 
-// Execute via AOT executor using source-generated parser (100% Trim & AOT safe)
-var users = await connection.AotQueryAsync(query, compiler, User.GetReaderParser(), cancellationToken: CancellationToken.None);
+// Execute via AOT executor using source-generated parser (100% Trim & AOT safe — zero IL2026/IL3050 warnings)
+var users = await connection.AotQueryAsync<User>(
+    compiledSql,
+    User.GetReaderParser(),
+    cancellationToken: CancellationToken.None);
 
 foreach (var user in users)
 {
@@ -420,7 +434,7 @@ public sealed class GetActiveUsersHandler
                        .OrderBy(u => u.Name);
 
         await using var connection = _connectionFactory();
-        return await connection.AotQueryAsync(query, _compiler, User.GetReaderParser(), ct);
+        return await connection.AotQueryAsync(query, _compiler, User.GetReaderParser(), cancellationToken: ct);
     }
 }
 ```
@@ -645,7 +659,7 @@ public partial class AppJsonSerializerContext : JsonSerializerContext
 
 ### 🛠️ Dapper Synergy & DynamicParameters Cookbook
 
-`EricksonLopez.SqlBuilder.Dapper` provides seamless, zero-copy handoffs from AST queries directly into Dapper execution pipelines:
+`EricksonLopez.SqlBuilder.Dapper` maps compiled AST queries directly into Dapper execution pipelines:
 
 ```csharp
 using Dapper;
@@ -689,25 +703,25 @@ var activeUser = await connection.QueryFirstOrDefaultAsync<User>(cmd);
 | **`ESQL002`** | **Error** | Security | Unsafe raw string concatenation detected (SQL injection vector) | ✅ (Parameterized conversion) |
 | **`ESQL003`** | **Error** | SQL Safety | `UPDATE` query without a `WHERE` clause (prevents full-table overwrite) | ✅ (`.Where()` stub) |
 | **`ESQL004`** | **Warning** | Performance | Query performance hazard (e.g. non-sargable predicate) | ❌ |
-| **`ESQL005`** | **Warning** | Configuration | Dapper compiler registration missing or invalid | ❌ |
+| **`ESQL005`** | **Info** | Usage | Dapper compiler registration missing or invalid | ❌ |
 | **`ESQL006`** | **Warning** | Correctness | Missing `ON` condition in `JOIN` clause | ❌ |
-| **`ESQL007`** | **Info** | Performance | Potential missing index on filtered column | ❌ |
+| **`ESQL007`** | **Warning** | Performance | Potential missing index on filtered column | ❌ |
 | **`ESQL008`** | **Warning** | Performance | Large `OFFSET` detected; Keyset pagination recommended | ❌ |
-| **`ESQL009`** | **Info** | Performance | Use of `LIKE` without wildcards (prefer `=` / `Equals`) | ❌ |
+| **`ESQL009`** | **Warning** | Performance | Use of `LIKE` without wildcards (prefer `=` / `Equals`) | ❌ |
 | **`ESQL010`** | **Warning** | Performance | Leading wildcard in `LIKE '%...'` predicate (non-sargable scan) | ❌ |
 | **`ESQL011`** | **Warning** | Security | Unsafe overload `Sql.Raw(string)` used instead of `FormattableString` | ✅ (Interpolation fix) |
 | **`ESQL012`** | **Warning** | Correctness | Retry policy configured inside active `IUnitOfWork` (data corruption risk) | ❌ |
 | **`ESQL020`** | **Warning** | Compatibility | Dialect-specific API called with incompatible `ISqlCompiler` | ❌ |
 | **`ESQL021`** | **Warning** | AOT Safety | `[SqlEntity]` model declared without Source Generator configured | ❌ |
-| **`ESQL022`** | **Warning** | Configuration | Invalid type mapping registration | ❌ |
-| **`ESQL023`** | **Warning** | Reliability | Synchronous SQL execution detected on UI thread | ❌ |
+| **`ESQL022`** | **Info** | Usage | Invalid type mapping registration | ❌ |
+| **`ESQL023`** | **Warning** | Performance | Synchronous SQL execution detected on UI thread | ❌ |
 | **`ESQL024`** | **Warning** | Correctness | Cartesian join detected due to missing join predicates | ❌ |
 | **`ESQL025`** | **Info** | Migration | SqlKata API detected — automated migration code fix available | ✅ (SqlBuilder conversion) |
 | **`ESQL026`** | **Error** | Correctness | Deprecated generic `MergeQuery<T>` detected (use dialect-specific UPSERT) | ❌ |
 | **`ELSB004`** | **Warning** | Security | Dynamically constructed SQL table or column identifier passed without allowlist check | ❌ |
 | **`ELSB006`** | **Warning** | Performance | Batch size exceeds database provider parameter limits | ❌ |
 | **`SQL0003`** | **Warning** | Performance | Legacy `SELECT *` projection detected (use explicit column list) | ✅ (Explicit projection) |
-| **`SQL0004`** | **Warning** | Correctness | Redundant or contradictory `WHERE` condition detected | ❌ |
+| **`SQL0004`** | **Info** | Maintainability | Redundant or contradictory `WHERE` condition detected | ❌ |
 | **`SQL0009`** | **Warning** | Correctness | Referenced property has no mapped database column | ❌ |
 
 ---
@@ -824,7 +838,7 @@ The repository enforces strict mutation quality thresholds via [Stryker.NET](htt
 
 | Dimension | Score | Verification Method |
 |---|:---:|---|
-| **Architecture Isolation** | **10/10** | Layer boundary enforcement via `ArchUnitNET` & `NetArchTest` |
+| **Architecture Isolation** | **10/10** | Layer boundary enforcement via `ArchUnitNET` & BCL `System.Reflection` |
 | **Line Coverage** | **≥99%** | Coverlet + Codecov automated PR verification |
 | **Branch Coverage** | **≥98%** | Coverlet automated CI branch analysis |
 | **Mutation Score** | **≥95%** | Stryker.NET 15-project configuration matrix |
@@ -835,21 +849,24 @@ The repository enforces strict mutation quality thresholds via [Stryker.NET](htt
 
 ## ⚡ Performance Benchmarks
 
-> **Environment:** .NET 10.0.10, X64 RyuJIT AVX-512, BenchmarkDotNet v0.14.0  
-> *These are reference results measured on a specific hardware configuration. Actual numbers vary by runtime version, CPU model, and OS. Run the benchmark suite locally for environment-specific measurements.*
+> **Measured BenchmarkDotNet Report:** [`BenchmarkDotNet.Artifacts/results/EricksonLopez.SqlBuilder.Benchmarks.SelectBenchmarks-report-github.md`](https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/BenchmarkDotNet.Artifacts/results/EricksonLopez.SqlBuilder.Benchmarks.SelectBenchmarks-report-github.md) (.NET 10.0.11, X64 RyuJIT AVX-512, BenchmarkDotNet v0.14.0) and [`benchmarks/results/baseline.json`](https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/benchmarks/results/baseline.json) (.NET 10.0 Release, CI regression gate baseline).  
+> *Actual numbers vary by runtime version, CPU model, and OS. Run the benchmark suite locally for environment-specific measurements.*
 
 ### Query Compilation & Materialization Benchmarks
 
-| Method | Mean | Allocated Memory | Gen 0 / 1000 ops |
-|---|---:|---:|---:|
-| `SqlBuilder.SimpleSelect_Compile` | 42.15 ns | ~32 B | — |
-| `SqlBuilder.ComplexMultiJoin_Compile` | 118.30 ns | ~128 B | — |
-| `SqlBuilder.GroupByHaving_Compile` | 84.62 ns | ~96 B | — |
-| `SqlBuilder.KeysetSeek_Compile` | 65.10 ns | ~64 B | — |
-| `SqlBuilder.AotDataReaderMaterialization` | 14.80 ns | **0 B** | — |
-| `SqlBuilder.ApplyDiffUpdate_Compile` | 52.40 ns | ~48 B | — |
+| Benchmark Method | Mean Latency | Allocated Memory | Notes / Source |
+|---|---:|---:|---|
+| `ZeroAlloc_ColumnSelection_Stackalloc` | **5.82 ns** | **0 B** | Stack-allocated column mask (`baseline.json`) |
+| `ZeroAlloc_EscapeIdentifier_Span` | **28.06 ns** | **0 B** | `ReadOnlySpan<char>` identifier escaping (`baseline.json`) |
+| `SourceGen_GetColumnNames` | **9.38 ns** | 64 B | Compile-time `[SqlEntity]` column metadata (`baseline.json`) |
+| `SourceGen_GetValues` | **26.87 ns** | 136 B | Compile-time `[SqlEntity]` value extraction (`baseline.json`) |
+| `RawQuery_FormattableString_Compile` | **502.96 ns** | 1,392 B | `SqlInterpolatedStringHandler` (`baseline.json`) |
+| `SqlBuilder_SimpleSelect` (`SelectBenchmarks`) | **544.00 ns** | 1,966 B (1.92 KB) | `BenchmarkDotNet.Artifacts/results` (.NET 10.0.11) |
+| `SqlBuilder_ComplexSelect` (`SelectBenchmarks`) | **1,305.30 ns** | 3,738 B (3.65 KB) | `BenchmarkDotNet.Artifacts/results` (.NET 10.0.11) |
+| `SqlBuilder_GroupBy` (`SelectBenchmarks`) | **1,567.20 ns** | 2,478 B (2.42 KB) | `BenchmarkDotNet.Artifacts/results` (.NET 10.0.11) |
+| `Expression_AstVisitor_Evaluation` | **8.76 ns** | 32 B | Recursive AST closure evaluation vs `133,844.91 ns` cold `Compile()` (`baseline.json`) |
 
-*Ultra-low allocations during query compilation are achieved via StringBuilderPool object pooling, internal value buffers, and immutable AST node sharing (ADR-014, ADR-048).*
+*Ultra-low allocations during query compilation are achieved via `StringBuilderPool` object pooling, `ReadOnlySpan<char>` escaping, `stackalloc` masks, and immutable AST node sharing (`ADR-014`, `ADR-048`).*
 
 ### Executing Benchmarks Locally
 
@@ -864,23 +881,24 @@ dotnet run --project benchmarks/EricksonLopez.SqlBuilder.Benchmarks/EricksonLope
 
 ### Framework & Native AOT Support Matrix
 
-| Package | `netstandard2.0` | `net8.0` | `net9.0` | `net10.0` | Native AOT | Trimmable | Driver / Core Dependency |
-|---|:---:|:---:|:---:|:---:|:---:|:---:|---|
-| `EricksonLopez.SqlBuilder` | — | ✅ | ✅ | ✅ | ✅ | ✅ | `Logging.Abstractions`, `ObjectPool` |
-| `EricksonLopez.SqlBuilder.Abstractions` | — | ✅ | ✅ | ✅ | ✅ | ✅ | `EricksonLopez.Result` |
-| `EricksonLopez.SqlBuilder.SqlServer` | — | ✅ | ✅ | ✅ | ✅ | ✅ | `Microsoft.Data.SqlClient` |
-| `EricksonLopez.SqlBuilder.PostgreSql` | — | ✅ | ✅ | ✅ | ✅ | ✅ | `Npgsql` |
-| `EricksonLopez.SqlBuilder.MySql` | — | ✅ | ✅ | ✅ | ✅ | ✅ | `MySqlConnector` |
-| `EricksonLopez.SqlBuilder.MariaDb` | — | ✅ | ✅ | ✅ | ✅ | ✅ | `MySqlConnector` |
-| `EricksonLopez.SqlBuilder.Sqlite` | — | ✅ | ✅ | ✅ | ✅ | ✅ | `Microsoft.Data.Sqlite` |
-| `EricksonLopez.SqlBuilder.Oracle` | — | ✅ | ✅ | ✅ | ⚠️ * | ⚠️ * | `Oracle.ManagedDataAccess.Core` |
-| `EricksonLopez.SqlBuilder.Aot` | — | ✅ | ✅ | ✅ | ✅ | ✅ | Standard `System.Data.Common` |
-| `EricksonLopez.SqlBuilder.Dapper` | — | ✅ | ✅ | ✅ | ⚠️ | ⚠️ | `Dapper` |
-| `EricksonLopez.SqlBuilder.Dapper.Aot` | — | ✅ | ✅ | ✅ | ✅ | ✅ | `Dapper.AOT` |
-| `EricksonLopez.SqlBuilder.Pagination` | — | ✅ | ✅ | ✅ | ✅ | ✅ | `EricksonLopez.Pagination` |
-| `EricksonLopez.SqlBuilder.OpenTelemetry` | — | ✅ | ✅ | ✅ | ✅ | ✅ | `OpenTelemetry.Api` |
-| `EricksonLopez.SqlBuilder.Analyzers` | ✅ | — | — | — | ✅ | ✅ | Roslyn 4.8.0 SDK |
-| `EricksonLopez.SqlBuilder.SourceGenerators` | ✅ | — | — | — | ✅ | ✅ | Roslyn 4.8.0 SDK |
+| Package | `netstandard2.0` | `net10.0` | Native AOT | Trimmable | Driver / Core Dependency |
+|---|:---:|:---:|:---:|:---:|---|
+| `EricksonLopez.SqlBuilder` | — | ✅ | ✅ | ✅ | `Logging.Abstractions`, `ObjectPool` |
+| `EricksonLopez.SqlBuilder.Abstractions` | — | ✅ | ✅ | ✅ | `EricksonLopez.Result` |
+| `EricksonLopez.SqlBuilder.SqlServer` | — | ✅ | ✅ | ✅ | `Microsoft.Data.SqlClient` |
+| `EricksonLopez.SqlBuilder.PostgreSql` | — | ✅ | ✅ | ✅ | `Npgsql` |
+| `EricksonLopez.SqlBuilder.MySql` | — | ✅ | ✅ | ✅ | `MySqlConnector` |
+| `EricksonLopez.SqlBuilder.MariaDb` | — | ✅ | ✅ | ✅ | `MySqlConnector` |
+| `EricksonLopez.SqlBuilder.Sqlite` | — | ✅ | ✅ | ✅ | `Microsoft.Data.Sqlite` |
+| `EricksonLopez.SqlBuilder.Oracle` | — | ✅ | ⚠️ * | ⚠️ * | `Oracle.ManagedDataAccess.Core` |
+| `EricksonLopez.SqlBuilder.Aot` | — | ✅ | ✅ | ✅ | Standard `System.Data.Common` |
+| `EricksonLopez.SqlBuilder.Dapper` | — | ✅ | ⚠️ | ⚠️ | `Dapper` |
+| `EricksonLopez.SqlBuilder.Dapper.Aot` | — | ✅ | ✅ | ✅ | `Dapper.AOT` |
+| `EricksonLopez.SqlBuilder.Pagination` | — | ✅ | ✅ | ✅ | `EricksonLopez.Pagination` |
+| `EricksonLopez.SqlBuilder.OpenTelemetry` | — | ✅ | ✅ | ✅ | `OpenTelemetry.Api` |
+| `EricksonLopez.SqlBuilder.Analyzers` | ✅ | — | ✅ | ✅ | Roslyn 5.9.0 SDK |
+| `EricksonLopez.SqlBuilder.SourceGenerators` | ✅ | — | ✅ | ✅ | Roslyn 5.9.0 SDK |
+| `EricksonLopez.SqlBuilder.Testing` | — | ✅ | ❌ Test Harness | ❌ Test Harness | `xUnit`, `Verify.Xunit`, `Bogus`, `Testcontainers` (`EX-AOT-PARTIAL`) |
 
 *\* Oracle driver relies internally on reflection outside the framework's control (see [ADR-013](https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/decisions/adr-013-aot-guarantees.md)).*
 
@@ -902,7 +920,7 @@ dotnet run --project benchmarks/EricksonLopez.SqlBuilder.Benchmarks/EricksonLope
 
 ---
 
-> 🛡️ **Target Framework & Lifecycle Policy**: First-class multi-targeting across `.NET 10` (Modern LTS), `.NET 9` (STS), and `.NET 8` (Enterprise LTS) — along with `.NET Standard 2.0` for Roslyn analyzers and source generators — is actively maintained. Full backward compatibility is guaranteed until Microsoft officially reaches End-of-Life (EOL) for .NET 8 and .NET 9 in November 2026, at which milestone the ecosystem will transition to .NET 10 and .NET 11.
+> **Target Framework & Lifecycle Policy**: Pure `.NET 10` (`net10.0` Modern LTS) runtime floor with zero legacy polyfills and 100% Native AOT & trimming compliance — alongside `.NET Standard 2.0` (`netstandard2.0`) exclusively for Roslyn analyzers and incremental source generators.
 
 ---
 
@@ -912,12 +930,12 @@ dotnet run --project benchmarks/EricksonLopez.SqlBuilder.Benchmarks/EricksonLope
 
 ```mermaid
 flowchart TD
-    A["C# Lambda & Typed Builders\nSql.From<T>().Where(...)"] --> B["Immutable AST Nodes\nSelectQuery<T>, WhereNode"]
-    B --> C["Dialect Compiler (ISqlCompiler)\nSqlServerCompiler, PostgreSqlCompiler..."]
-    C --> D["SqlResult\nParameterized SQL + Param Dictionary"]
-    D --> E1["AotQueryExecutor\nZero Reflection + GetReaderParser()"]
-    D --> E2["Dapper Execution\nconnection.QueryAsync<T>()"]
-    E1 --> F["Strongly-Typed Domain Entities\nIReadOnlyList<T>"]
+    A["C# Lambda & Typed Builders: Sql.From&lt;T&gt;().Where(...)"] --> B["Immutable AST Nodes: SelectQuery&lt;T&gt;, ExpressionWhereNode"]
+    B --> C["Dialect Compiler (ISqlCompiler): SqlServerCompiler / PostgreSqlCompiler"]
+    C --> D["SqlResult: Parameterized SQL + Param Dictionary"]
+    D --> E1["AotQueryExecutor: Zero Reflection + GetReaderParser()"]
+    D --> E2["Dapper Execution: connection.QueryAsync&lt;T&gt;()"]
+    E1 --> F["Strongly-Typed Domain Entities: IReadOnlyList&lt;T&gt;"]
     E2 --> F
 ```
 
@@ -999,8 +1017,13 @@ flowchart TD
 2. **Zero-Allocation Delimiter Escaping (SQL-SEC-001)**: All table, schema, and column identifiers undergo dialect-specific closing delimiter doubling (`"` $\to$ `""` in PostgreSQL/SQLite/Oracle, `]` $\to$ `]]` in SQL Server, `` ` `` $\to$ ```` `` ```` in MySQL). Deliberate quote injection attempts cannot escape identifier boundaries.
 3. **Whitelist Identifier Validation (SQL-SEC-002)**: Aggregate projections (`AsCount`, `AsSum`, `AsAvg`, `AsMin`, `AsMax`) and raw column expressions validate identifiers against the character whitelist `[a-zA-Z0-9_.*]`. Invalid characters trigger immediate `ArgumentException`.
 4. **Collision-Immune Parameter Registry (SQL-PARAM-001)**: `ParameterManager` verifies that duplicate named parameters carry identical values. Conflicting values throw a fail-fast `InvalidOperationException`, preventing silent query corruption. Auto-generated parameters (`@p0`) automatically skip existing named keys.
-5. **Fail-Fast Boundary Validation (SQL-SEM-001)**: `Limit`, `Offset`, and `Fetch` reject negative integers at invocation time via `ArgumentOutOfRangeException.ThrowIfNegative`.
+5. **Fail-Fast Boundary Validation (SQL-SEM-001)**: `Limit` and `Offset` reject negative integers at invocation time via `ArgumentOutOfRangeException.ThrowIfNegative`.
 6. **Raw SQL Boundaries**: Unchecked user input must **never** be passed to `.RawSql()`, `.RawWhere()`, or `.Where(FormattableString)`. These APIs are reserved exclusively for trusted, static, or developer-authored fragments.
+
+### Architectural Boundaries & Non-Goals
+
+- **What `EricksonLopez.SqlBuilder` Guarantees**: Immutable AST query construction (`SelectQuery<T>`, `InsertQuery<T>`, `UpdateQuery<T>`, `DeleteQuery<T>`), dialect-accurate SQL compilation across 6 RDBMS providers, compile-time `[SqlEntity]` source generation, Roslyn SQL safety diagnostics, and reflection-free ADO.NET/Dapper.AOT execution.
+- **Explicit Non-Goals (Delegated Elsewhere)**: Full ORM change tracking or lazy loading (intentionally excluded), transaction/Unit of Work lifecycle orchestration and Polly savepoint retries (delegated to `EricksonLopez.DapperExtensions` and `EricksonLopez.Transaction` per [ADR-049](https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/decisions/adr-049-boundary-and-coexistence-with-dapper-extensions.md)), and domain-layer specification predicates (`Expression<Func<T, bool>>`, delegated to `EricksonLopez.Specification`).
 
 ---
 
@@ -1056,7 +1079,7 @@ flowchart TD
 - 🔍 [**EricksonLopez.Specification**](https://github.com/ericksonlopezf/dotnet-specification) — Composable, AOT-first Specification Pattern for domain validation and querying.
 - 📬 [**EricksonLopez.Mediator**](https://github.com/ericksonlopezf/dotnet-mediator) — Zero-allocation, struct-based mediator and in-process messaging pipeline.
 - 🏢 [**EricksonLopez.MultiTenancy**](https://github.com/ericksonlopezf/dotnet-multitenancy) — Multi-tenant resolution, tenant isolation, and PostgreSQL RLS security framework.
-- 📑 [**EricksonLopez.Pagination**](https://github.com/ericksonlopezf/dotnet-pagination) — Keyset, Cursor, and Offset pagination primitives for .NET 8, 9, and 10.
+- 📑 [**EricksonLopez.Pagination**](https://github.com/ericksonlopezf/dotnet-pagination) — Keyset, Cursor, and Offset pagination primitives for .NET 10 LTS.
 
 ---
 
@@ -1066,7 +1089,7 @@ We welcome community contributions! Please follow these steps to build and test 
 
 ### Prerequisites
 
-- [.NET 10.0 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) (or [.NET 9.0 SDK](https://dotnet.microsoft.com/download/dotnet/9.0))
+- [.NET 10.0 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)
 - [Docker Desktop](https://www.docker.com/) or [Podman](https://podman.io/) (required for Testcontainers integration test suites)
 - [Git](https://git-scm.com/)
 
@@ -1081,7 +1104,7 @@ cd dotnet-sql-builder
 dotnet restore
 
 # 3. Build the entire solution (TreatWarningsAsErrors is enabled)
-dotnet build --configuration Release
+dotnet build dotnet-sql-builder.slnx --configuration Release
 
 # 4. Run unit and architecture tests
 dotnet test tests/EricksonLopez.SqlBuilder.UnitTests/EricksonLopez.SqlBuilder.UnitTests.csproj
@@ -1096,7 +1119,8 @@ Please review our governance and community standards:
 - [**Contributing Guidelines**](https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/CONTRIBUTING.md)
 - [**Code of Conduct**](https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/CODE_OF_CONDUCT.md)
 - [**Security Policy**](https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/SECURITY.md)
-- [**Project Roadmap**](https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/roadmap.md)
+- [**Migration Guide (v3.0.0)**](https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/migration-v3.md)
+- [**Changelog**](https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/CHANGELOG.md)
 - [**Support Guide**](https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/SUPPORT.md)
 
 ---

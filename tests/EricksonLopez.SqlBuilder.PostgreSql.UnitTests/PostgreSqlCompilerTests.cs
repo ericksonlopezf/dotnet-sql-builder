@@ -173,7 +173,7 @@ public class PostgreSqlCompilerTests
 
         result.Sql.Trim().Should().Be("SELECT * FROM \"users\" WHERE status = 1 AND (id = @p0)");
     }
-    
+
     [Fact]
     public void Compile_NonAstQuery_ReturnsEmptyResult()
     {
@@ -181,7 +181,7 @@ public class PostgreSqlCompilerTests
         var result = _compiler.Compile(query);
         result.Sql.Trim().Should().Be("");
     }
-    
+
     [Fact]
     public void Visit_UnknownNode_DoesNothing()
     {
@@ -193,10 +193,10 @@ public class PostgreSqlCompilerTests
             new FromNode("users", null),
             unknownNode
         }.ToImmutableList());
-        
+
         var result = _compiler.Compile((ISqlQuery)query);
         result.Sql.Trim().Should().Be("SELECT * FROM \"users\"");
-        
+
     }
 
     [Fact]
@@ -212,7 +212,7 @@ public class PostgreSqlCompilerTests
     public void Compile_UnknownQueryType_DoesNotThrow()
     {
         var query = Substitute.For<IAstQuery>();
-        query.Nodes.Returns(new ISqlNode[] { 
+        query.Nodes.Returns(new ISqlNode[] {
             new LimitOffsetNode(10, null),
             new LimitOffsetNode(null, 20)
         }.ToImmutableList()); // no select, insert, etc
@@ -247,7 +247,7 @@ public class PostgreSqlCompilerTests
         var context = new CompilationContext(new ParameterManager());
         var copyNode = new CopyNode("test_table", new[] { "col1" }, "STDIN", "BINARY");
         var partition = new SqlNodePartition(new List<ISqlNode> { copyNode });
-        
+
         var result = compiler.CompileBeforeSelect(partition, null!, context);
 
         result.Should().BeTrue();
@@ -261,7 +261,7 @@ public class PostgreSqlCompilerTests
         var context = new CompilationContext(new ParameterManager());
         var copyNode = new CopyNode("test_table", new[] { "col1" }, "STDIN", null!);
         var partition = new SqlNodePartition(new List<ISqlNode> { copyNode });
-        
+
         var result = compiler.CompileBeforeSelect(partition, null!, context);
 
         result.Should().BeTrue();
@@ -274,19 +274,19 @@ public class PostgreSqlCompilerTests
         var compiler = new PostgreSqlCompiler();
         var context = new CompilationContext(new ParameterManager());
         var partition = new SqlNodePartition(new List<ISqlNode>());
-        
+
         var result = compiler.CompileBeforeSelect(partition, null!, context);
 
         result.Should().BeFalse();
     }
-    
+
     [Fact]
     public void CompileBeforeSelect_WithoutExtensionNodes_ReturnsFalse()
     {
         var compiler = new PostgreSqlCompiler();
         var context = new CompilationContext(new ParameterManager());
         var partition = new SqlNodePartition(new List<ISqlNode> { new SelectNode(Array.Empty<string>(), false) });
-        
+
         var result = compiler.CompileBeforeSelect(partition, null!, context);
 
         result.Should().BeFalse();
@@ -305,7 +305,7 @@ public class PostgreSqlCompilerTests
 
         context.Sql.ToString().Should().Be("DISTINCT ON (\"col\") ");
     }
-    
+
     [Fact]
     public void CompileDistinct_WithoutDistinctOnNode_ShouldNotThrow()
     {
@@ -356,9 +356,9 @@ public class PostgreSqlCompilerTests
         var delete = new DeleteNode("table1");
         var fromNode = new FromNode("table2", "t2");
         var join = new JoinNode(JoinType.Inner, "table3", "t3", "table2.Id = table3.Id");
-        
+
         var nodes = new List<ISqlNode> { delete, fromNode, join };
-        
+
         compiler.CompileDelete(nodes, visitor, context);
 
         context.Sql.ToString().Should().StartWith("DELETE FROM \"table1\" USING \"table2\" AS \"t2\" ");

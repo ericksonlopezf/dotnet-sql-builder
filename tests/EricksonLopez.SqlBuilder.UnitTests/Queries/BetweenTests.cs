@@ -7,9 +7,6 @@ using Xunit;
 
 namespace EricksonLopez.SqlBuilder.UnitTests.Queries;
 
-/// <summary>
-/// Unit tests for the BETWEEN SQL expression built via Sql.Between extension method.
-/// </summary>
 public class BetweenTests
 {
     private class Product : EricksonLopez.SqlBuilder.Annotations.ISqlEntity
@@ -49,10 +46,6 @@ public class BetweenTests
         };
         public string[] GetIndexedColumns() => System.Array.Empty<string>();
     }
-
-    // ─────────────────────────────────────────────────────────────────────────
-    // BETWEEN on integer column
-    // ─────────────────────────────────────────────────────────────────────────
 
     [Fact]
     public void Between_Int_EmitsBetweenSql()
@@ -110,10 +103,6 @@ public class BetweenTests
         values.Should().Contain(60);
     }
 
-    // ─────────────────────────────────────────────────────────────────────────
-    // Combination: BETWEEN + other WHERE predicates
-    // ─────────────────────────────────────────────────────────────────────────
-
     [Fact]
     public void Between_CombinedWithAnd_EmitsCorrectSql()
     {
@@ -130,10 +119,6 @@ public class BetweenTests
         result.Parameters.Should().HaveCount(3); // from, to, name
     }
 
-    // ─────────────────────────────────────────────────────────────────────────
-    // PostgreSQL dialect
-    // ─────────────────────────────────────────────────────────────────────────
-
     [Fact]
     public void Between_PostgreSql_EmitsBetweenSql()
     {
@@ -146,10 +131,6 @@ public class BetweenTests
         result.Sql.Should().Contain("AND");
     }
 
-    // ─────────────────────────────────────────────────────────────────────────
-    // SQL structure verification
-    // ─────────────────────────────────────────────────────────────────────────
-
     [Fact]
     public void Between_Int_SqlContainsColumnName()
     {
@@ -159,7 +140,7 @@ public class BetweenTests
         var result = query.Build(compiler);
 
         // SQLite doesn't quote column names the same way — confirm 'age' appears
-        result.Sql.ToLower().Should().Contain("age");
+        result.Sql.ToLowerInvariant().Should().Contain("age");
     }
 
     [Fact]

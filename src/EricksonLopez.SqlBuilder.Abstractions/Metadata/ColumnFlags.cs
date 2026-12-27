@@ -1,5 +1,6 @@
 // Copyright © Erickson Lopez. MIT License.
 using System;
+using System.Diagnostics.CodeAnalysis;
 
 namespace EricksonLopez.SqlBuilder.Abstractions.Metadata;
 
@@ -7,6 +8,7 @@ namespace EricksonLopez.SqlBuilder.Abstractions.Metadata;
 /// Specifies flags that describe the behavior and characteristics of a database column.
 /// </summary>
 [Flags]
+[SuppressMessage("Naming", "CA1711:Identifiers should not have incorrect suffix", Justification = "Established public [Flags] enum contract documented in v3.0.0 changelog (BC-017).")]
 public enum ColumnFlags
 {
     /// <summary>Indicates that no special column flags are applied.</summary>

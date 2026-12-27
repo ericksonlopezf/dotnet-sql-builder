@@ -34,8 +34,8 @@ SqlKata.Compilers (PostgreSQL)              → EricksonLopez.SqlBuilder.Postgre
 SqlKata.Compilers (MySQL)                   → EricksonLopez.SqlBuilder.MySql
 SqlKata.Compilers (SQLite)                  → EricksonLopez.SqlBuilder.Sqlite
 SqlKata.Compilers (Oracle)                  → EricksonLopez.SqlBuilder.Oracle
-— (not available)                           → EricksonLopez.SqlBuilder.Dapper.UnitOfWork
-— (not available)                           → EricksonLopez.SqlBuilder.Dapper.Resilience
+— (Unit of Work integration)                → EricksonLopez.SqlBuilder.Dapper (IUnitOfWork)
+— (Resilience integration)                  → EricksonLopez.SqlBuilder.Dapper + Microsoft.Extensions.Resilience
 ```
 
 ---
@@ -55,7 +55,7 @@ var query = new Query("users");
 var query = Sql.From<User>();
 
 // Untyped (for raw/dynamic scenarios)
-var query = Sql.FromRaw("users");
+var query = Sql.Raw("SELECT * FROM users");
 ```
 
 ### 2. Immutable vs Mutable Builders

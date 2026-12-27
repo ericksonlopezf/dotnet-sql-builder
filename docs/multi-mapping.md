@@ -1,6 +1,6 @@
 # Multi-Mapping — EricksonLopez.SqlBuilder
 
-> **Package:** `EricksonLopez.SqlBuilder.Dapper` (2-7 entities). *Note: 8+ entity mapping via MultiMapBuilder is a planned architectural specification (ADR-005, v1.2+).*
+> **Package:** `EricksonLopez.SqlBuilder.Dapper` (2-7 entities) and `EricksonLopez.SqlBuilder.SourceGenerators` (`MultiMapDescriptorGenerator`).
 > **ADR:** [ADR-005](decisions/adr-005-multi-mapping-beyond-7-entities.md)
 
 ---
@@ -25,8 +25,10 @@ Dapper provides generic overloads up to `Query<T1, T2, T3, T4, T5, T6, T7, TRetu
 
 Beyond 7 entities, you must use:
 ```csharp
-connection.Query<TReturn>(sql, types: new[] { typeof(T1), typeof(T2), ..., typeof(T8) },
-    map: objects => { /* unsafe object[] casting */ });
+connection.Query<TReturn>(
+    sql,
+    types: [typeof(T1), typeof(T2), typeof(T3), typeof(T4), typeof(T5), typeof(T6), typeof(T7), typeof(T8)],
+    map: objects => { /* unsafe object[] casting */ return default!; });
 ```
 
 This is:
@@ -71,17 +73,12 @@ var result = await connection.QueryAsync<User, Order, Product, User>(
 
 ---
 
-## 8+ Entity Mapping (Planned Specification — ADR-005, v1.2+)
+## Reflection-Free Multi-Mapping (Source Generators)
 
 > [!NOTE]
-> The `MultiMapBuilder<TReturn>` fluent API described below is an architectural specification from ADR-005 planned for future releases. In v1.0, use the 2–7 entity overloads or `QueryMultipleAsync` (described in the next section) for deep entity hierarchies.
+> Use the 2–7 entity overloads in `EricksonLopez.SqlBuilder.Dapper` or `QueryMultipleAsync` (described in the next section) for deep entity hierarchies.
 >
-> The Roslyn generator `MultiMapDescriptorGenerator` currently emits compile-time `GetMultiMapReaderFactory()` methods on `[SqlEntity]` models to support reflection-free tuple hydration.
-
-```csharp
-// Target design for v1.2+ fluent 8+ multi-mapping:
-// var result = await connection.MultiMapAsync<User>(query, map => map.Split<Order>(...).Into(...));
-```
+> The Roslyn generator `MultiMapDescriptorGenerator` emits compile-time `GetMultiMapReaderFactory()` methods on `[SqlEntity]` models to support reflection-free tuple hydration with `EricksonLopez.SqlBuilder.Dapper.Aot`.
 
 ---
 
@@ -118,8 +115,7 @@ For independent aggregation:
 var query1 = Sql.From<User>().Where(u => u.IsActive);
 var query2 = Sql.From<Order>().Where(o => o.Status == "pending");
 
-// Execute both in one round-trip (not yet implemented — future feature)
-// Currently: execute separately with transaction
+// Execute separate queries within an explicit transaction scope
 using var tx = connection.BeginTransaction();
 var users = await connection.QueryAsync<User>(query1, tx);
 var orders = await connection.QueryAsync<Order>(query2, tx);

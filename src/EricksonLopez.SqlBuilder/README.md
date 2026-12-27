@@ -1,29 +1,50 @@
-# EricksonLopez.SqlBuilder (Core)
+# EricksonLopez.SqlBuilder
 
-The immutable, allocation-conscious, strongly typed SQL compiler core.
+Immutable, strongly typed SQL Abstract Syntax Tree (AST) query builders, expression visitors, and parameter coordination core for `.NET 10 LTS` (`net10.0`), compiled with `<IsAotCompatible>true</IsAotCompatible>`.
 
-## Purpose
+> **Full Ecosystem Documentation:** [Repository README](https://github.com/ericksonlopezf/dotnet-sql-builder#readme) | [Official Docs](https://github.com/ericksonlopezf/dotnet-sql-builder/tree/main/docs) | [Web Portal](https://ericksonlopez.dev/sql-builder)
 
-Building dynamic SQL statements via raw string concatenation is error-prone, insecure, and difficult to compose. Conversely, full-featured ORMs introduce heavyweight dependencies, unpredictable query plan generation, and substantial memory overhead.
+## Installation
 
-`EricksonLopez.SqlBuilder` provides a fluent, strongly typed API for constructing an immutable Abstract Syntax Tree (AST) of SQL queries. All builders are built on immutable C# `record` semantics, guaranteeing thread safety and zero side effects when sharing query templates. The architecture compiles ASTs into dialect-optimized SQL and parameter dictionaries across all major database engines.
+```bash
+dotnet add package EricksonLopez.SqlBuilder
+```
 
-## Core Components
-
-- **`SelectQuery<T>`, `InsertQuery<T>`, `UpdateQuery<T>`, `DeleteQuery<T>`:** Strongly typed query builders.
-- **AST Nodes (`ISqlNode`):** Immutable record hierarchy (`SelectNode`, `WhereNode`, `JoinNode`, `CteNode`, etc.).
-- **`ParameterManager`:** Injection-safe parameter coordinator supporting custom type handlers and domain primitive unwrapping.
-- **Fluent API:** `.Where()`, `.OrderBy()`, `.Paginate()`, `.Join()`, `.WithCte()`, `.Window()`.
-
-## Quick Example
+## Quick Start
 
 ```csharp
-var query = Sql.From<Order>()
-    .Select(o => new { o.Id, o.Total, o.CreatedAt })
-    .Where(o => o.Total > 500)
+using System;
+using EricksonLopez.SqlBuilder;
+using EricksonLopez.SqlBuilder.Abstractions;
+using EricksonLopez.SqlBuilder.PostgreSql;
+
+var baseQuery = Sql.From<Order>()
+    .Select("Id", "CustomerId", "Total", "CreatedAt")
+    .Where(o => o.Total > 500m)
     .OrderByDescending(o => o.CreatedAt);
 
-// The 'query' instance is immutable and can be safely branched without side effects:
-var pagedQuery = query.Paginate(1, 10);
-var countQuery = query.Select("COUNT(*)");
+// Immutable branching produces a new SelectQuery<Order> without mutating baseQuery
+var pagedQuery = baseQuery.Limit(20).Offset(0);
+SqlResult compiled = pagedQuery.Build(new PostgreSqlCompiler());
+
+Console.WriteLine(compiled.Sql);
+
+public sealed class Order
+{
+    public int Id { get; set; }
+    public int CustomerId { get; set; }
+    public decimal Total { get; set; }
+    public DateTimeOffset CreatedAt { get; set; }
+}
 ```
+
+## Key Types & Capabilities
+
+| Type / Extension | Responsibility | Native AOT |
+|---|---|---|
+| `Sql` | Static entry points (`From<T>`, `Insert<T>`, `Update<T>`, `Delete<T>`, `Bulk<T>`, `Raw`) | ✅ (`Raw` / `Bulk` trim-safe; LINQ AST uses `[RequiresDynamicCode]`) |
+| `SelectQuery<T>` | Immutable `SELECT` AST builder (`Where`, `Join`, `GroupBy`, `Window`, `Limit`, `Offset`) | ⚠️ (`Raw` / explicit nodes AOT-safe; `Build` LINQ path requires dynamic code) |
+| `InsertQuery<T>` / `UpdateQuery<T>` / `DeleteQuery<T>` | Immutable DML builders with `Returning`, `OnConflict`, and optimistic concurrency checks | ⚠️ (`AotRenderer` paths AOT-safe) |
+| `RawQuery` | Parameterized raw SQL wrapper accepting `SqlInterpolatedStringHandler` / `FormattableString` | ✅ |
+| `Window` / `WindowBuilder<TEntity>` | Analytical window functions (`RowNumber`, `Rank`, `Lag`, `Lead`, `Sum`, `Avg`) | ✅ |
+| `SqlCompilerBase` / `AotSqlRendererBase` | Base dialect compiler infrastructure and zero-reflection AOT DML renderer | ✅ |

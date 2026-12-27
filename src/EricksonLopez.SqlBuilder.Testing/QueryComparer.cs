@@ -11,6 +11,7 @@ namespace EricksonLopez.SqlBuilder.Testing;
 /// </summary>
 public static class QueryComparer
 {
+    private static readonly char[] WhitespaceSeparators = [' ', '\r', '\n', '\t'];
     /// <summary>
     /// Compares two queries by compiling them and comparing their AST nodes, SQL strings, and parameters.
     /// </summary>
@@ -84,7 +85,7 @@ public static class QueryComparer
             return string.Empty;
         }
 
-        var words = sql.Split(new[] { ' ', '\r', '\n', '\t' }, StringSplitOptions.RemoveEmptyEntries);
+        var words = sql.Split(WhitespaceSeparators, StringSplitOptions.RemoveEmptyEntries);
         return string.Join(" ", words);
     }
 }

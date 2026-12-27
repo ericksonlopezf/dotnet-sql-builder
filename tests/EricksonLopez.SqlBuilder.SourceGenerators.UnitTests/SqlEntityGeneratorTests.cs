@@ -7,7 +7,7 @@ using Xunit;
 
 namespace EricksonLopez.SqlBuilder.SourceGenerators.Tests
 {
-    
+
     public class SqlEntityGeneratorTests : GeneratorTestBase
     {
         [Fact]
@@ -62,7 +62,7 @@ public partial class GlobalConfig
 ";
             return VerifyGeneratedSourceAsync<SqlEntityGenerator>(source);
         }
-        
+
         [Fact]
         public Task Generator_Handles_Structs()
         {
@@ -149,7 +149,7 @@ namespace TestNamespace
 }";
             return VerifyGeneratedSourceAsync<SqlEntityGenerator>(source);
         }
-        
+
         [Fact]
         public Task Generator_Handles_KeyAttribute()
         {
@@ -304,7 +304,7 @@ namespace TestNamespace
 }";
             return VerifyGeneratedSourceAsync<SqlEntityGenerator>(source);
         }
-        
+
         [Fact]
         public Task Generator_Handles_CustomKeyAttributes()
         {

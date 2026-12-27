@@ -10,14 +10,13 @@ using Microsoft.CodeAnalysis.Diagnostics;
 namespace EricksonLopez.SqlBuilder.Analyzers
 {
     /// <summary>
-    /// Detects when a Polly resilience pipeline's <c>ExecuteAsync</c> lambda contains a direct
-    /// call to <c>CommitAsync</c> on an <c>IUnitOfWork</c>, which is an anti-pattern that can
-    /// cause data corruption on retry (ESQL005).
+    /// Detects when a Polly resilience pipeline's <c>ExecuteAsync</c> or <c>Execute</c> lambda contains a direct
+    /// call to <c>CommitAsync</c> or <c>Commit</c> on a unit of work, which can cause data corruption on retry (ESQL012).
     /// </summary>
     /// <remarks>
     /// <para>
-    /// The correct pattern is to wrap the <em>entire</em> transactional unit (BeginUnitOfWork →
-    /// Execute → Commit) inside the retry lambda. Wrapping only the commit is dangerous because
+    /// The correct pattern is to wrap the entire transactional unit (<c>BeginUnitOfWork</c> →
+    /// <c>Execute</c> → <c>Commit</c>) inside the retry lambda. Wrapping only the commit is dangerous because
     /// a retry can re-execute the commit on a transaction that was already partially committed.
     /// </para>
     /// <para>See ADR-016 for the correct pattern.</para>
@@ -49,7 +48,7 @@ namespace EricksonLopez.SqlBuilder.Analyzers
             DiagnosticSeverity.Warning,
             isEnabledByDefault: true,
             description: Description,
-            helpLinkUri: "https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/analyzers/esql012.md");
+            helpLinkUri: "https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/analyzers.md#esql012--retry-pipeline-inside-transaction");
 
         /// <inheritdoc />
         public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics =>

@@ -13,7 +13,7 @@ public class UpdateQueryTests
 {
 
     [Fact]
-    public void WhereExists_SetsIsNotAndIsOrToFalse()
+    public void WhereExists_ValidInput_SetsIsNotAndIsOrToFalse()
     {
         var subquery = Sql.From<User>();
         var query = new UpdateQuery<User>().WhereExists(subquery);
@@ -24,7 +24,7 @@ public class UpdateQueryTests
     }
 
     [Fact]
-    public void WhereNotExists_SetsIsNotToTrueAndIsOrToFalse()
+    public void WhereNotExists_ValidInput_SetsIsNotToTrueAndIsOrToFalse()
     {
         var subquery = Sql.From<User>();
         var query = new UpdateQuery<User>().WhereNotExists(subquery);
@@ -57,7 +57,7 @@ public class UpdateQueryTests
     }
 
     [Fact]
-    public void WithConcurrencyTokenExplicitValue_SetsAutoIncrementFalse()
+    public void WithConcurrencyTokenExplicitValue_ValidInput_SetsAutoIncrementFalse()
     {
         var guid = Guid.NewGuid();
         var query = new UpdateQuery<DummyEntity>().WithConcurrencyToken(x => x.RowGuid, Guid.Empty, guid);

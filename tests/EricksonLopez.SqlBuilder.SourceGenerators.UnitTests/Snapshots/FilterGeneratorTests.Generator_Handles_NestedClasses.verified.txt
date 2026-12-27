@@ -6,37 +6,80 @@ using EricksonLopez.SqlBuilder;
 
 namespace TestNamespace
 {
+    /// <summary>Provides strongly-typed query filter extension methods for <see cref="Item"/>.</summary>
     [global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]
     public static partial class ItemFilters
     {
+        /// <summary>Filters rows where Id equals the specified value.</summary>
+        /// <param name="query">The query to apply the equality predicate to.</param>
+        /// <param name="value">The value to compare against Id.</param>
+        /// <returns>A new <see cref="SelectQuery{Item}"/> with the equality predicate applied.</returns>
         public static SelectQuery<Item> WhereIdEq(this SelectQuery<Item> query, int value)
             => query.Where((System.FormattableString)$"id = {value}");
+        /// <summary>Filters rows where Id does not equal the specified value.</summary>
+        /// <param name="query">The query to apply the inequality predicate to.</param>
+        /// <param name="value">The value to compare against Id.</param>
+        /// <returns>A new <see cref="SelectQuery{Item}"/> with the inequality predicate applied.</returns>
         public static SelectQuery<Item> WhereIdNotEq(this SelectQuery<Item> query, int value)
             => query.Where((System.FormattableString)$"id != {value}");
+        /// <summary>Filters rows where Id is greater than the specified value.</summary>
+        /// <param name="query">The query to apply the greater-than predicate to.</param>
+        /// <param name="value">The lower-bound value (exclusive).</param>
+        /// <returns>A new <see cref="SelectQuery{Item}"/> with the greater-than predicate applied.</returns>
         public static SelectQuery<Item> WhereIdGt(this SelectQuery<Item> query, int value)
             => query.Where((System.FormattableString)$"id > {value}");
+        /// <summary>Filters rows where Id is less than the specified value.</summary>
+        /// <param name="query">The query to apply the less-than predicate to.</param>
+        /// <param name="value">The upper-bound value (exclusive).</param>
+        /// <returns>A new <see cref="SelectQuery{Item}"/> with the less-than predicate applied.</returns>
         public static SelectQuery<Item> WhereIdLt(this SelectQuery<Item> query, int value)
             => query.Where((System.FormattableString)$"id < {value}");
+        /// <summary>Filters rows where Price equals the specified value.</summary>
+        /// <param name="query">The query to apply the equality predicate to.</param>
+        /// <param name="value">The value to compare against Price.</param>
+        /// <returns>A new <see cref="SelectQuery{Item}"/> with the equality predicate applied.</returns>
         public static SelectQuery<Item> WherePriceEq(this SelectQuery<Item> query, decimal value)
             => query.Where((System.FormattableString)$"price = {value}");
+        /// <summary>Filters rows where Price does not equal the specified value.</summary>
+        /// <param name="query">The query to apply the inequality predicate to.</param>
+        /// <param name="value">The value to compare against Price.</param>
+        /// <returns>A new <see cref="SelectQuery{Item}"/> with the inequality predicate applied.</returns>
         public static SelectQuery<Item> WherePriceNotEq(this SelectQuery<Item> query, decimal value)
             => query.Where((System.FormattableString)$"price != {value}");
+        /// <summary>Filters rows where Price is greater than the specified value.</summary>
+        /// <param name="query">The query to apply the greater-than predicate to.</param>
+        /// <param name="value">The lower-bound value (exclusive).</param>
+        /// <returns>A new <see cref="SelectQuery{Item}"/> with the greater-than predicate applied.</returns>
         public static SelectQuery<Item> WherePriceGt(this SelectQuery<Item> query, decimal value)
             => query.Where((System.FormattableString)$"price > {value}");
+        /// <summary>Filters rows where Price is less than the specified value.</summary>
+        /// <param name="query">The query to apply the less-than predicate to.</param>
+        /// <param name="value">The upper-bound value (exclusive).</param>
+        /// <returns>A new <see cref="SelectQuery{Item}"/> with the less-than predicate applied.</returns>
         public static SelectQuery<Item> WherePriceLt(this SelectQuery<Item> query, decimal value)
             => query.Where((System.FormattableString)$"price < {value}");
     }
 
+    /// <summary>Represents a strongly-typed filter DTO for <see cref="Item"/>.</summary>
     [global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]
     public class ItemFilter : EricksonLopez.SqlBuilder.Filters.ISqlFilter<Item>
     {
+        /// <summary>Gets or sets the equality filter for Id.</summary>
         public int? IdEq { get; set; }
+        /// <summary>Gets or sets the greater-than filter for Id.</summary>
         public int? IdGt { get; set; }
+        /// <summary>Gets or sets the less-than filter for Id.</summary>
         public int? IdLt { get; set; }
+        /// <summary>Gets or sets the equality filter for Price.</summary>
         public decimal? PriceEq { get; set; }
+        /// <summary>Gets or sets the greater-than filter for Price.</summary>
         public decimal? PriceGt { get; set; }
+        /// <summary>Gets or sets the less-than filter for Price.</summary>
         public decimal? PriceLt { get; set; }
 
+        /// <summary>Applies all configured filters to the query.</summary>
+        /// <param name="query">The target query to apply configured filters to.</param>
+        /// <returns>A new <see cref="SelectQuery{Item}"/> with all non-null filter criteria applied.</returns>
         public SelectQuery<Item> Apply(SelectQuery<Item> query)
         {
             if (IdEq != null) query = query.WhereIdEq(IdEq.Value);

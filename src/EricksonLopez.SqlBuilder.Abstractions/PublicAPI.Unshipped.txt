@@ -1,0 +1,1059 @@
+#nullable enable
+abstract EricksonLopez.SqlBuilder.Abstractions.Nodes.SqlExtensionNode.<Clone>$() -> EricksonLopez.SqlBuilder.Abstractions.Nodes.SqlExtensionNode!
+abstract EricksonLopez.SqlBuilder.Abstractions.Nodes.SqlExtensionNode.Accept(EricksonLopez.SqlBuilder.Abstractions.ISqlVisitor! visitor) -> void
+EricksonLopez.SqlBuilder.Abstractions.DbConcurrencyException
+EricksonLopez.SqlBuilder.Abstractions.DbConcurrencyException.DbConcurrencyException(string! entityTypeName) -> void
+EricksonLopez.SqlBuilder.Abstractions.DbConcurrencyException.DbConcurrencyException(string! entityTypeName, int rowsAffected) -> void
+EricksonLopez.SqlBuilder.Abstractions.DbConcurrencyException.DbConcurrencyException(string! entityTypeName, int rowsAffected, System.Exception! innerException) -> void
+EricksonLopez.SqlBuilder.Abstractions.DbConcurrencyException.EntityTypeName.get -> string!
+EricksonLopez.SqlBuilder.Abstractions.DbConcurrencyException.RowsAffected.get -> int
+EricksonLopez.SqlBuilder.Abstractions.Exceptions.SqlBuilderException
+EricksonLopez.SqlBuilder.Abstractions.Exceptions.SqlBuilderException.SqlBuilderException(string! message) -> void
+EricksonLopez.SqlBuilder.Abstractions.Exceptions.SqlBuilderException.SqlBuilderException(string! message, System.Exception! innerException) -> void
+EricksonLopez.SqlBuilder.Abstractions.Exceptions.SqlSafetyException
+EricksonLopez.SqlBuilder.Abstractions.Exceptions.SqlSafetyException.SqlSafetyException(string! message) -> void
+EricksonLopez.SqlBuilder.Abstractions.Exceptions.SqlSafetyException.SqlSafetyException(string! message, System.Exception! innerException) -> void
+EricksonLopez.SqlBuilder.Abstractions.Exceptions.SqlSyntaxException
+EricksonLopez.SqlBuilder.Abstractions.Exceptions.SqlSyntaxException.SqlSyntaxException(string! message) -> void
+EricksonLopez.SqlBuilder.Abstractions.Exceptions.SqlSyntaxException.SqlSyntaxException(string! message, System.Exception! innerException) -> void
+EricksonLopez.SqlBuilder.Abstractions.Exceptions.SqlValidationException
+EricksonLopez.SqlBuilder.Abstractions.Exceptions.SqlValidationException.SqlValidationException(string! message) -> void
+EricksonLopez.SqlBuilder.Abstractions.Exceptions.SqlValidationException.SqlValidationException(string! message, System.Exception! innerException) -> void
+EricksonLopez.SqlBuilder.Abstractions.IAstQuery
+EricksonLopez.SqlBuilder.Abstractions.IAstQuery.Nodes.get -> System.Collections.Generic.IReadOnlyList<EricksonLopez.SqlBuilder.Abstractions.ISqlNode!>!
+EricksonLopez.SqlBuilder.Abstractions.IBulkSerializer<T>
+EricksonLopez.SqlBuilder.Abstractions.IBulkSerializer<T>.Serialize(T entity, object?[]! values) -> void
+EricksonLopez.SqlBuilder.Abstractions.IDeleteFromBuilder<T>
+EricksonLopez.SqlBuilder.Abstractions.IDeleteFromBuilder<T>.Where(System.FormattableString! condition) -> EricksonLopez.SqlBuilder.Abstractions.IDeleteWhereBuilder<T!>!
+EricksonLopez.SqlBuilder.Abstractions.IDeleteFromBuilder<T>.Where(System.Linq.Expressions.Expression<System.Func<T!, bool>!>! predicate) -> EricksonLopez.SqlBuilder.Abstractions.IDeleteWhereBuilder<T!>!
+EricksonLopez.SqlBuilder.Abstractions.IDeleteFromBuilder<T>.WhereAll() -> EricksonLopez.SqlBuilder.Abstractions.IDeleteWhereBuilder<T!>!
+EricksonLopez.SqlBuilder.Abstractions.IDeleteFromBuilder<T>.WhereExists(EricksonLopez.SqlBuilder.Abstractions.ISqlQuery! subquery) -> EricksonLopez.SqlBuilder.Abstractions.IDeleteWhereBuilder<T!>!
+EricksonLopez.SqlBuilder.Abstractions.IDeleteFromBuilder<T>.WhereNotExists(EricksonLopez.SqlBuilder.Abstractions.ISqlQuery! subquery) -> EricksonLopez.SqlBuilder.Abstractions.IDeleteWhereBuilder<T!>!
+EricksonLopez.SqlBuilder.Abstractions.IDeleteWhereBuilder<T>
+EricksonLopez.SqlBuilder.Abstractions.IDeleteWhereBuilder<T>.And(System.Linq.Expressions.Expression<System.Func<T!, bool>!>! predicate) -> EricksonLopez.SqlBuilder.Abstractions.IDeleteWhereBuilder<T!>!
+EricksonLopez.SqlBuilder.Abstractions.IDeleteWhereBuilder<T>.Or(System.Linq.Expressions.Expression<System.Func<T!, bool>!>! predicate) -> EricksonLopez.SqlBuilder.Abstractions.IDeleteWhereBuilder<T!>!
+EricksonLopez.SqlBuilder.Abstractions.IDeleteWhereBuilder<T>.Returning(params string![]! columns) -> EricksonLopez.SqlBuilder.Abstractions.IDeleteWhereBuilder<T!>!
+EricksonLopez.SqlBuilder.Abstractions.IDeleteWhereBuilder<T>.Returning<TResult>(System.Linq.Expressions.Expression<System.Func<T!, TResult>!>! selector) -> EricksonLopez.SqlBuilder.Abstractions.IDeleteWhereBuilder<T!>!
+EricksonLopez.SqlBuilder.Abstractions.IParameterManager
+EricksonLopez.SqlBuilder.Abstractions.IParameterManager.Add(object? value) -> string!
+EricksonLopez.SqlBuilder.Abstractions.IParameterManager.AddNamed(string! name, object? value) -> string!
+EricksonLopez.SqlBuilder.Abstractions.IParameterManager.GetParameters() -> System.Collections.Generic.IReadOnlyDictionary<string!, object?>!
+EricksonLopez.SqlBuilder.Abstractions.IQueryFingerprinter
+EricksonLopez.SqlBuilder.Abstractions.IQueryFingerprinter.Contribute(bool value) -> void
+EricksonLopez.SqlBuilder.Abstractions.IQueryFingerprinter.Contribute(int value) -> void
+EricksonLopez.SqlBuilder.Abstractions.IQueryFingerprinter.Contribute(string? value) -> void
+EricksonLopez.SqlBuilder.Abstractions.IQueryFingerprinter.Contribute(System.Type? type) -> void
+EricksonLopez.SqlBuilder.Abstractions.ISqlCompiler
+EricksonLopez.SqlBuilder.Abstractions.ISqlCompiler.Compile(EricksonLopez.SqlBuilder.Abstractions.ISqlQuery! query) -> EricksonLopez.SqlBuilder.Abstractions.SqlResult!
+EricksonLopez.SqlBuilder.Abstractions.ISqlCompiler.Compile(EricksonLopez.SqlBuilder.Abstractions.ISqlQuery! query, EricksonLopez.SqlBuilder.Abstractions.IParameterManager? existingParameters) -> EricksonLopez.SqlBuilder.Abstractions.SqlResult!
+EricksonLopez.SqlBuilder.Abstractions.ISqlCompiler.CreateParameterManager() -> EricksonLopez.SqlBuilder.Abstractions.IParameterManager!
+EricksonLopez.SqlBuilder.Abstractions.ISqlCompiler.Escape(string! identifier) -> string!
+EricksonLopez.SqlBuilder.Abstractions.ISqlCompiler.EscapeIdentifier(string! identifier) -> string!
+EricksonLopez.SqlBuilder.Abstractions.ISqlCompiler.SupportsCapability(EricksonLopez.SqlBuilder.Abstractions.ProviderCapability capability) -> bool
+EricksonLopez.SqlBuilder.Abstractions.ISqlNode
+EricksonLopez.SqlBuilder.Abstractions.ISqlNode.Accept(EricksonLopez.SqlBuilder.Abstractions.ISqlVisitor! visitor) -> void
+EricksonLopez.SqlBuilder.Abstractions.ISqlNode.ContributeToFingerprint(EricksonLopez.SqlBuilder.Abstractions.IQueryFingerprinter! fingerprinter) -> void
+EricksonLopez.SqlBuilder.Abstractions.ISqlQuery
+EricksonLopez.SqlBuilder.Abstractions.ISqlQuery.Build(EricksonLopez.SqlBuilder.Abstractions.ISqlCompiler! compiler) -> EricksonLopez.SqlBuilder.Abstractions.SqlResult!
+EricksonLopez.SqlBuilder.Abstractions.ISqlQuery.ContributeToFingerprint(EricksonLopez.SqlBuilder.Abstractions.IQueryFingerprinter! fingerprinter) -> void
+EricksonLopez.SqlBuilder.Abstractions.ISqlQuery.Tag.get -> string?
+EricksonLopez.SqlBuilder.Abstractions.ISqlVisitor
+EricksonLopez.SqlBuilder.Abstractions.ISqlVisitor.Visit(EricksonLopez.SqlBuilder.Abstractions.Nodes.CaseNode! node) -> void
+EricksonLopez.SqlBuilder.Abstractions.ISqlVisitor.Visit(EricksonLopez.SqlBuilder.Abstractions.Nodes.CompositeCursorNode! node) -> void
+EricksonLopez.SqlBuilder.Abstractions.ISqlVisitor.Visit(EricksonLopez.SqlBuilder.Abstractions.Nodes.ConcurrencyTokenNode! node) -> void
+EricksonLopez.SqlBuilder.Abstractions.ISqlVisitor.Visit(EricksonLopez.SqlBuilder.Abstractions.Nodes.CteNode! node) -> void
+EricksonLopez.SqlBuilder.Abstractions.ISqlVisitor.Visit(EricksonLopez.SqlBuilder.Abstractions.Nodes.DefaultValuesNode! node) -> void
+EricksonLopez.SqlBuilder.Abstractions.ISqlVisitor.Visit(EricksonLopez.SqlBuilder.Abstractions.Nodes.DeleteNode! node) -> void
+EricksonLopez.SqlBuilder.Abstractions.ISqlVisitor.Visit(EricksonLopez.SqlBuilder.Abstractions.Nodes.DistinctOnNode! node) -> void
+EricksonLopez.SqlBuilder.Abstractions.ISqlVisitor.Visit(EricksonLopez.SqlBuilder.Abstractions.Nodes.ExistsWhereNode! node) -> void
+EricksonLopez.SqlBuilder.Abstractions.ISqlVisitor.Visit(EricksonLopez.SqlBuilder.Abstractions.Nodes.ExpressionHavingNode! node) -> void
+EricksonLopez.SqlBuilder.Abstractions.ISqlVisitor.Visit(EricksonLopez.SqlBuilder.Abstractions.Nodes.ExpressionSelectNode! node) -> void
+EricksonLopez.SqlBuilder.Abstractions.ISqlVisitor.Visit(EricksonLopez.SqlBuilder.Abstractions.Nodes.ExpressionWhereNode! node) -> void
+EricksonLopez.SqlBuilder.Abstractions.ISqlVisitor.Visit(EricksonLopez.SqlBuilder.Abstractions.Nodes.FromNode! node) -> void
+EricksonLopez.SqlBuilder.Abstractions.ISqlVisitor.Visit(EricksonLopez.SqlBuilder.Abstractions.Nodes.GroupByNode! node) -> void
+EricksonLopez.SqlBuilder.Abstractions.ISqlVisitor.Visit(EricksonLopez.SqlBuilder.Abstractions.Nodes.InsertNode! node) -> void
+EricksonLopez.SqlBuilder.Abstractions.ISqlVisitor.Visit(EricksonLopez.SqlBuilder.Abstractions.Nodes.InsertSelectNode! node) -> void
+EricksonLopez.SqlBuilder.Abstractions.ISqlVisitor.Visit(EricksonLopez.SqlBuilder.Abstractions.Nodes.JoinNode! node) -> void
+EricksonLopez.SqlBuilder.Abstractions.ISqlVisitor.Visit(EricksonLopez.SqlBuilder.Abstractions.Nodes.LimitOffsetNode! node) -> void
+EricksonLopez.SqlBuilder.Abstractions.ISqlVisitor.Visit(EricksonLopez.SqlBuilder.Abstractions.Nodes.OnConflictNode! node) -> void
+EricksonLopez.SqlBuilder.Abstractions.ISqlVisitor.Visit(EricksonLopez.SqlBuilder.Abstractions.Nodes.OrderByNode! node) -> void
+EricksonLopez.SqlBuilder.Abstractions.ISqlVisitor.Visit(EricksonLopez.SqlBuilder.Abstractions.Nodes.QueryAliasNode! node) -> void
+EricksonLopez.SqlBuilder.Abstractions.ISqlVisitor.Visit(EricksonLopez.SqlBuilder.Abstractions.Nodes.RawHavingNode! node) -> void
+EricksonLopez.SqlBuilder.Abstractions.ISqlVisitor.Visit(EricksonLopez.SqlBuilder.Abstractions.Nodes.RawJoinNode! node) -> void
+EricksonLopez.SqlBuilder.Abstractions.ISqlVisitor.Visit(EricksonLopez.SqlBuilder.Abstractions.Nodes.RawOrderByNode! node) -> void
+EricksonLopez.SqlBuilder.Abstractions.ISqlVisitor.Visit(EricksonLopez.SqlBuilder.Abstractions.Nodes.RawSelectNode! node) -> void
+EricksonLopez.SqlBuilder.Abstractions.ISqlVisitor.Visit(EricksonLopez.SqlBuilder.Abstractions.Nodes.RawWhereNode! node) -> void
+EricksonLopez.SqlBuilder.Abstractions.ISqlVisitor.Visit(EricksonLopez.SqlBuilder.Abstractions.Nodes.ReturningNode! node) -> void
+EricksonLopez.SqlBuilder.Abstractions.ISqlVisitor.Visit(EricksonLopez.SqlBuilder.Abstractions.Nodes.ScalarSubquerySelectNode! node) -> void
+EricksonLopez.SqlBuilder.Abstractions.ISqlVisitor.Visit(EricksonLopez.SqlBuilder.Abstractions.Nodes.SelectNode! node) -> void
+EricksonLopez.SqlBuilder.Abstractions.ISqlVisitor.Visit(EricksonLopez.SqlBuilder.Abstractions.Nodes.SetNode! node) -> void
+EricksonLopez.SqlBuilder.Abstractions.ISqlVisitor.Visit(EricksonLopez.SqlBuilder.Abstractions.Nodes.SetOperationNode! node) -> void
+EricksonLopez.SqlBuilder.Abstractions.ISqlVisitor.Visit(EricksonLopez.SqlBuilder.Abstractions.Nodes.SubqueryFromNode! node) -> void
+EricksonLopez.SqlBuilder.Abstractions.ISqlVisitor.Visit(EricksonLopez.SqlBuilder.Abstractions.Nodes.SubqueryJoinNode! node) -> void
+EricksonLopez.SqlBuilder.Abstractions.ISqlVisitor.Visit(EricksonLopez.SqlBuilder.Abstractions.Nodes.ThenByNode! node) -> void
+EricksonLopez.SqlBuilder.Abstractions.ISqlVisitor.Visit(EricksonLopez.SqlBuilder.Abstractions.Nodes.UnnestNode! node) -> void
+EricksonLopez.SqlBuilder.Abstractions.ISqlVisitor.Visit(EricksonLopez.SqlBuilder.Abstractions.Nodes.UpdateNode! node) -> void
+EricksonLopez.SqlBuilder.Abstractions.ISqlVisitor.Visit(EricksonLopez.SqlBuilder.Abstractions.Nodes.ValuesNode! node) -> void
+EricksonLopez.SqlBuilder.Abstractions.ISqlVisitor.Visit(EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowFunctionNode! node) -> void
+EricksonLopez.SqlBuilder.Abstractions.ISqlVisitor.Visit(EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowNode! node) -> void
+EricksonLopez.SqlBuilder.Abstractions.ISqlVisitor.Visit(EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowPageNode! node) -> void
+EricksonLopez.SqlBuilder.Abstractions.ISqlVisitor.VisitExtension(EricksonLopez.SqlBuilder.Abstractions.Nodes.SqlExtensionNode! node) -> void
+EricksonLopez.SqlBuilder.Abstractions.ISqlVisitor.VisitUnknown(EricksonLopez.SqlBuilder.Abstractions.ISqlNode! node) -> void
+EricksonLopez.SqlBuilder.Abstractions.ITypeHandler
+EricksonLopez.SqlBuilder.Abstractions.ITypeHandler.Parse(System.Type! destinationType, object? value) -> object?
+EricksonLopez.SqlBuilder.Abstractions.ITypeHandler.SetValue(System.Data.IDbDataParameter! parameter, object? value) -> void
+EricksonLopez.SqlBuilder.Abstractions.IUpdateSetBuilder<T>
+EricksonLopez.SqlBuilder.Abstractions.IUpdateSetBuilder<T>.From(string! tableName, string? alias = null) -> EricksonLopez.SqlBuilder.Abstractions.IUpdateSetBuilder<T!>!
+EricksonLopez.SqlBuilder.Abstractions.IUpdateSetBuilder<T>.Join(string! tableName, string! alias, string! on) -> EricksonLopez.SqlBuilder.Abstractions.IUpdateSetBuilder<T!>!
+EricksonLopez.SqlBuilder.Abstractions.IUpdateSetBuilder<T>.Join<TOther>(System.Linq.Expressions.Expression<System.Func<T!, TOther, bool>!>! onExpression) -> EricksonLopez.SqlBuilder.Abstractions.IUpdateSetBuilder<T!>!
+EricksonLopez.SqlBuilder.Abstractions.IUpdateSetBuilder<T>.Set(System.FormattableString! sql) -> EricksonLopez.SqlBuilder.Abstractions.IUpdateSetBuilder<T!>!
+EricksonLopez.SqlBuilder.Abstractions.IUpdateSetBuilder<T>.Set<TProperty>(System.Linq.Expressions.Expression<System.Func<T!, TProperty>!>! property, TProperty value) -> EricksonLopez.SqlBuilder.Abstractions.IUpdateSetBuilder<T!>!
+EricksonLopez.SqlBuilder.Abstractions.IUpdateSetBuilder<T>.Where(System.FormattableString! condition) -> EricksonLopez.SqlBuilder.Abstractions.IUpdateWhereBuilder<T!>!
+EricksonLopez.SqlBuilder.Abstractions.IUpdateSetBuilder<T>.Where(System.Linq.Expressions.Expression<System.Func<T!, bool>!>! predicate) -> EricksonLopez.SqlBuilder.Abstractions.IUpdateWhereBuilder<T!>!
+EricksonLopez.SqlBuilder.Abstractions.IUpdateSetBuilder<T>.WhereAll() -> EricksonLopez.SqlBuilder.Abstractions.IUpdateWhereBuilder<T!>!
+EricksonLopez.SqlBuilder.Abstractions.IUpdateSetBuilder<T>.WhereExists(EricksonLopez.SqlBuilder.Abstractions.ISqlQuery! subquery) -> EricksonLopez.SqlBuilder.Abstractions.IUpdateWhereBuilder<T!>!
+EricksonLopez.SqlBuilder.Abstractions.IUpdateSetBuilder<T>.WhereNotExists(EricksonLopez.SqlBuilder.Abstractions.ISqlQuery! subquery) -> EricksonLopez.SqlBuilder.Abstractions.IUpdateWhereBuilder<T!>!
+EricksonLopez.SqlBuilder.Abstractions.IUpdateSetBuilder<T>.WithConcurrencyToken<TToken>(System.Linq.Expressions.Expression<System.Func<T!, TToken>!>! tokenSelector, TToken expectedValue) -> EricksonLopez.SqlBuilder.Abstractions.IUpdateWhereBuilder<T!>!
+EricksonLopez.SqlBuilder.Abstractions.IUpdateSetBuilder<T>.WithConcurrencyToken<TToken>(System.Linq.Expressions.Expression<System.Func<T!, TToken>!>! tokenSelector, TToken expectedValue, TToken newValue) -> EricksonLopez.SqlBuilder.Abstractions.IUpdateWhereBuilder<T!>!
+EricksonLopez.SqlBuilder.Abstractions.IUpdateWhereBuilder<T>
+EricksonLopez.SqlBuilder.Abstractions.IUpdateWhereBuilder<T>.And(System.Linq.Expressions.Expression<System.Func<T!, bool>!>! predicate) -> EricksonLopez.SqlBuilder.Abstractions.IUpdateWhereBuilder<T!>!
+EricksonLopez.SqlBuilder.Abstractions.IUpdateWhereBuilder<T>.Or(System.Linq.Expressions.Expression<System.Func<T!, bool>!>! predicate) -> EricksonLopez.SqlBuilder.Abstractions.IUpdateWhereBuilder<T!>!
+EricksonLopez.SqlBuilder.Abstractions.IUpdateWhereBuilder<T>.Returning(params string![]! columns) -> EricksonLopez.SqlBuilder.Abstractions.IUpdateWhereBuilder<T!>!
+EricksonLopez.SqlBuilder.Abstractions.IUpdateWhereBuilder<T>.Returning<TResult>(System.Linq.Expressions.Expression<System.Func<T!, TResult>!>! selector) -> EricksonLopez.SqlBuilder.Abstractions.IUpdateWhereBuilder<T!>!
+EricksonLopez.SqlBuilder.Abstractions.IUpdateWhereBuilder<T>.WithConcurrencyToken<TToken>(System.Linq.Expressions.Expression<System.Func<T!, TToken>!>! tokenSelector, TToken expectedValue) -> EricksonLopez.SqlBuilder.Abstractions.IUpdateWhereBuilder<T!>!
+EricksonLopez.SqlBuilder.Abstractions.IUpdateWhereBuilder<T>.WithConcurrencyToken<TToken>(System.Linq.Expressions.Expression<System.Func<T!, TToken>!>! tokenSelector, TToken expectedValue, TToken newValue) -> EricksonLopez.SqlBuilder.Abstractions.IUpdateWhereBuilder<T!>!
+EricksonLopez.SqlBuilder.Abstractions.Metadata.ColumnFlags
+EricksonLopez.SqlBuilder.Abstractions.Metadata.ColumnFlags.Computed = 8 -> EricksonLopez.SqlBuilder.Abstractions.Metadata.ColumnFlags
+EricksonLopez.SqlBuilder.Abstractions.Metadata.ColumnFlags.GeneratedAlways = 4 -> EricksonLopez.SqlBuilder.Abstractions.Metadata.ColumnFlags
+EricksonLopez.SqlBuilder.Abstractions.Metadata.ColumnFlags.Identity = 2 -> EricksonLopez.SqlBuilder.Abstractions.Metadata.ColumnFlags
+EricksonLopez.SqlBuilder.Abstractions.Metadata.ColumnFlags.None = 0 -> EricksonLopez.SqlBuilder.Abstractions.Metadata.ColumnFlags
+EricksonLopez.SqlBuilder.Abstractions.Metadata.ColumnFlags.Nullable = 16 -> EricksonLopez.SqlBuilder.Abstractions.Metadata.ColumnFlags
+EricksonLopez.SqlBuilder.Abstractions.Metadata.ColumnFlags.PrimaryKey = 1 -> EricksonLopez.SqlBuilder.Abstractions.Metadata.ColumnFlags
+EricksonLopez.SqlBuilder.Abstractions.Metadata.ColumnMetadata
+EricksonLopez.SqlBuilder.Abstractions.Metadata.ColumnMetadata.ColumnMetadata() -> void
+EricksonLopez.SqlBuilder.Abstractions.Metadata.ColumnMetadata.ColumnMetadata(int Index, string! Name, EricksonLopez.SqlBuilder.Abstractions.Metadata.ColumnFlags Flags) -> void
+EricksonLopez.SqlBuilder.Abstractions.Metadata.ColumnMetadata.Deconstruct(out int Index, out string! Name, out EricksonLopez.SqlBuilder.Abstractions.Metadata.ColumnFlags Flags) -> void
+EricksonLopez.SqlBuilder.Abstractions.Metadata.ColumnMetadata.Equals(EricksonLopez.SqlBuilder.Abstractions.Metadata.ColumnMetadata other) -> bool
+EricksonLopez.SqlBuilder.Abstractions.Metadata.ColumnMetadata.Flags.get -> EricksonLopez.SqlBuilder.Abstractions.Metadata.ColumnFlags
+EricksonLopez.SqlBuilder.Abstractions.Metadata.ColumnMetadata.Flags.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Metadata.ColumnMetadata.HasFlag(EricksonLopez.SqlBuilder.Abstractions.Metadata.ColumnFlags flag) -> bool
+EricksonLopez.SqlBuilder.Abstractions.Metadata.ColumnMetadata.Index.get -> int
+EricksonLopez.SqlBuilder.Abstractions.Metadata.ColumnMetadata.Index.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Metadata.ColumnMetadata.Name.get -> string!
+EricksonLopez.SqlBuilder.Abstractions.Metadata.ColumnMetadata.Name.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Metadata.ColumnToken
+EricksonLopez.SqlBuilder.Abstractions.Metadata.ColumnToken.ColumnToken() -> void
+EricksonLopez.SqlBuilder.Abstractions.Metadata.ColumnToken.ColumnToken(int Index) -> void
+EricksonLopez.SqlBuilder.Abstractions.Metadata.ColumnToken.Deconstruct(out int Index) -> void
+EricksonLopez.SqlBuilder.Abstractions.Metadata.ColumnToken.Equals(EricksonLopez.SqlBuilder.Abstractions.Metadata.ColumnToken other) -> bool
+EricksonLopez.SqlBuilder.Abstractions.Metadata.ColumnToken.Index.get -> int
+EricksonLopez.SqlBuilder.Abstractions.Metadata.ColumnToken.Index.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Metadata.IStaticEntityMetadata<TEntity>
+EricksonLopez.SqlBuilder.Abstractions.Metadata.IStaticEntityMetadata<TEntity>.AreEqual(TEntity entity, TEntity snapshot, int columnIndex) -> bool
+EricksonLopez.SqlBuilder.Abstractions.Metadata.IStaticEntityMetadata<TEntity>.BindParameter(TEntity entity, int columnIndex, EricksonLopez.SqlBuilder.Abstractions.IParameterManager! parameters) -> string!
+EricksonLopez.SqlBuilder.Abstractions.Metadata.IStaticEntityMetadata<TEntity>.ColumnCount.get -> int
+EricksonLopez.SqlBuilder.Abstractions.Metadata.IStaticEntityMetadata<TEntity>.ExtractColumnArrays(System.ReadOnlySpan<TEntity> entities, System.ReadOnlySpan<bool> activeColumns, EricksonLopez.SqlBuilder.Abstractions.IParameterManager! parameters) -> void
+EricksonLopez.SqlBuilder.Abstractions.Metadata.IStaticEntityMetadata<TEntity>.FromReader(System.Data.IDataReader! reader) -> TEntity
+EricksonLopez.SqlBuilder.Abstractions.Metadata.IStaticEntityMetadata<TEntity>.GetColumnName(int columnIndex) -> string!
+EricksonLopez.SqlBuilder.Abstractions.Metadata.IStaticEntityMetadata<TEntity>.GetColumns() -> System.ReadOnlySpan<EricksonLopez.SqlBuilder.Abstractions.Metadata.ColumnMetadata>
+EricksonLopez.SqlBuilder.Abstractions.Metadata.IStaticEntityMetadata<TEntity>.GetReaderParser() -> System.Func<System.Data.IDataReader!, TEntity>!
+EricksonLopez.SqlBuilder.Abstractions.Metadata.IStaticEntityMetadata<TEntity>.IsDefault(TEntity entity, int columnIndex) -> bool
+EricksonLopez.SqlBuilder.Abstractions.Metadata.IStaticEntityMetadata<TEntity>.IsNull(TEntity entity, int columnIndex) -> bool
+EricksonLopez.SqlBuilder.Abstractions.Metadata.IStaticEntityMetadata<TEntity>.TableName.get -> string!
+EricksonLopez.SqlBuilder.Abstractions.Metadata.SqlOperation
+EricksonLopez.SqlBuilder.Abstractions.Metadata.SqlOperation.Delete = 3 -> EricksonLopez.SqlBuilder.Abstractions.Metadata.SqlOperation
+EricksonLopez.SqlBuilder.Abstractions.Metadata.SqlOperation.Insert = 1 -> EricksonLopez.SqlBuilder.Abstractions.Metadata.SqlOperation
+EricksonLopez.SqlBuilder.Abstractions.Metadata.SqlOperation.Merge = 4 -> EricksonLopez.SqlBuilder.Abstractions.Metadata.SqlOperation
+EricksonLopez.SqlBuilder.Abstractions.Metadata.SqlOperation.Select = 0 -> EricksonLopez.SqlBuilder.Abstractions.Metadata.SqlOperation
+EricksonLopez.SqlBuilder.Abstractions.Metadata.SqlOperation.Update = 2 -> EricksonLopez.SqlBuilder.Abstractions.Metadata.SqlOperation
+EricksonLopez.SqlBuilder.Abstractions.Nodes.CaseNode
+EricksonLopez.SqlBuilder.Abstractions.Nodes.CaseNode.<Clone>$() -> EricksonLopez.SqlBuilder.Abstractions.Nodes.CaseNode!
+EricksonLopez.SqlBuilder.Abstractions.Nodes.CaseNode.Accept(EricksonLopez.SqlBuilder.Abstractions.ISqlVisitor! visitor) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.CaseNode.Alias.get -> string?
+EricksonLopez.SqlBuilder.Abstractions.Nodes.CaseNode.Alias.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.CaseNode.Branches.get -> EricksonLopez.SqlBuilder.Abstractions.Nodes.CaseWhenBranch![]!
+EricksonLopez.SqlBuilder.Abstractions.Nodes.CaseNode.Branches.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.CaseNode.CaseNode(EricksonLopez.SqlBuilder.Abstractions.Nodes.CaseWhenBranch![]! Branches, string? ElseSql, object?[]? ElseParameters, string? Alias) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.CaseNode.Deconstruct(out EricksonLopez.SqlBuilder.Abstractions.Nodes.CaseWhenBranch![]! Branches, out string? ElseSql, out object?[]? ElseParameters, out string? Alias) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.CaseNode.ElseParameters.get -> object?[]?
+EricksonLopez.SqlBuilder.Abstractions.Nodes.CaseNode.ElseParameters.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.CaseNode.ElseSql.get -> string?
+EricksonLopez.SqlBuilder.Abstractions.Nodes.CaseNode.ElseSql.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.CaseNode.Equals(EricksonLopez.SqlBuilder.Abstractions.Nodes.CaseNode? other) -> bool
+EricksonLopez.SqlBuilder.Abstractions.Nodes.CaseWhenBranch
+EricksonLopez.SqlBuilder.Abstractions.Nodes.CaseWhenBranch.CaseWhenBranch(EricksonLopez.SqlBuilder.Abstractions.Nodes.CaseWhenBranch! original) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.CaseWhenBranch.CaseWhenBranch(string! WhenSql, object?[]? WhenParameters, string! ThenSql, object?[]? ThenParameters) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.CaseWhenBranch.Deconstruct(out string! WhenSql, out object?[]? WhenParameters, out string! ThenSql, out object?[]? ThenParameters) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.CaseWhenBranch.ThenParameters.get -> object?[]?
+EricksonLopez.SqlBuilder.Abstractions.Nodes.CaseWhenBranch.ThenParameters.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.CaseWhenBranch.ThenSql.get -> string!
+EricksonLopez.SqlBuilder.Abstractions.Nodes.CaseWhenBranch.ThenSql.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.CaseWhenBranch.WhenParameters.get -> object?[]?
+EricksonLopez.SqlBuilder.Abstractions.Nodes.CaseWhenBranch.WhenParameters.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.CaseWhenBranch.WhenSql.get -> string!
+EricksonLopez.SqlBuilder.Abstractions.Nodes.CaseWhenBranch.WhenSql.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.CompositeCursorNode
+EricksonLopez.SqlBuilder.Abstractions.Nodes.CompositeCursorNode.<Clone>$() -> EricksonLopez.SqlBuilder.Abstractions.Nodes.CompositeCursorNode!
+EricksonLopez.SqlBuilder.Abstractions.Nodes.CompositeCursorNode.Accept(EricksonLopez.SqlBuilder.Abstractions.ISqlVisitor! visitor) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.CompositeCursorNode.CompositeCursorNode(EricksonLopez.SqlBuilder.Abstractions.Nodes.CursorKey![]! Keys, bool IsAfter = true) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.CompositeCursorNode.Deconstruct(out EricksonLopez.SqlBuilder.Abstractions.Nodes.CursorKey![]! Keys, out bool IsAfter) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.CompositeCursorNode.Equals(EricksonLopez.SqlBuilder.Abstractions.Nodes.CompositeCursorNode? other) -> bool
+EricksonLopez.SqlBuilder.Abstractions.Nodes.CompositeCursorNode.IsAfter.get -> bool
+EricksonLopez.SqlBuilder.Abstractions.Nodes.CompositeCursorNode.IsAfter.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.CompositeCursorNode.Keys.get -> EricksonLopez.SqlBuilder.Abstractions.Nodes.CursorKey![]!
+EricksonLopez.SqlBuilder.Abstractions.Nodes.CompositeCursorNode.Keys.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.ConcurrencyTokenNode
+EricksonLopez.SqlBuilder.Abstractions.Nodes.ConcurrencyTokenNode.<Clone>$() -> EricksonLopez.SqlBuilder.Abstractions.Nodes.ConcurrencyTokenNode!
+EricksonLopez.SqlBuilder.Abstractions.Nodes.ConcurrencyTokenNode.Accept(EricksonLopez.SqlBuilder.Abstractions.ISqlVisitor! visitor) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.ConcurrencyTokenNode.AutoIncrement.get -> bool
+EricksonLopez.SqlBuilder.Abstractions.Nodes.ConcurrencyTokenNode.AutoIncrement.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.ConcurrencyTokenNode.ColumnName.get -> string!
+EricksonLopez.SqlBuilder.Abstractions.Nodes.ConcurrencyTokenNode.ColumnName.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.ConcurrencyTokenNode.ConcurrencyTokenNode(string! ColumnName, object? ExpectedValue, object? NewValue = null, bool AutoIncrement = true) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.ConcurrencyTokenNode.Deconstruct(out string! ColumnName, out object? ExpectedValue, out object? NewValue, out bool AutoIncrement) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.ConcurrencyTokenNode.Equals(EricksonLopez.SqlBuilder.Abstractions.Nodes.ConcurrencyTokenNode? other) -> bool
+EricksonLopez.SqlBuilder.Abstractions.Nodes.ConcurrencyTokenNode.ExpectedValue.get -> object?
+EricksonLopez.SqlBuilder.Abstractions.Nodes.ConcurrencyTokenNode.ExpectedValue.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.ConcurrencyTokenNode.NewValue.get -> object?
+EricksonLopez.SqlBuilder.Abstractions.Nodes.ConcurrencyTokenNode.NewValue.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.CteNode
+EricksonLopez.SqlBuilder.Abstractions.Nodes.CteNode.<Clone>$() -> EricksonLopez.SqlBuilder.Abstractions.Nodes.CteNode!
+EricksonLopez.SqlBuilder.Abstractions.Nodes.CteNode.Accept(EricksonLopez.SqlBuilder.Abstractions.ISqlVisitor! visitor) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.CteNode.CteNode(string! Name, EricksonLopez.SqlBuilder.Abstractions.ISqlQuery! Query, bool IsRecursive = false, EricksonLopez.SqlBuilder.Abstractions.Nodes.MaterializationHint Materialization = EricksonLopez.SqlBuilder.Abstractions.Nodes.MaterializationHint.Default) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.CteNode.Deconstruct(out string! Name, out EricksonLopez.SqlBuilder.Abstractions.ISqlQuery! Query, out bool IsRecursive, out EricksonLopez.SqlBuilder.Abstractions.Nodes.MaterializationHint Materialization) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.CteNode.Equals(EricksonLopez.SqlBuilder.Abstractions.Nodes.CteNode? other) -> bool
+EricksonLopez.SqlBuilder.Abstractions.Nodes.CteNode.IsRecursive.get -> bool
+EricksonLopez.SqlBuilder.Abstractions.Nodes.CteNode.IsRecursive.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.CteNode.Materialization.get -> EricksonLopez.SqlBuilder.Abstractions.Nodes.MaterializationHint
+EricksonLopez.SqlBuilder.Abstractions.Nodes.CteNode.Materialization.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.CteNode.Name.get -> string!
+EricksonLopez.SqlBuilder.Abstractions.Nodes.CteNode.Name.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.CteNode.Query.get -> EricksonLopez.SqlBuilder.Abstractions.ISqlQuery!
+EricksonLopez.SqlBuilder.Abstractions.Nodes.CteNode.Query.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.CursorKey
+EricksonLopez.SqlBuilder.Abstractions.Nodes.CursorKey.ColumnName.get -> string!
+EricksonLopez.SqlBuilder.Abstractions.Nodes.CursorKey.ColumnName.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.CursorKey.CursorKey(EricksonLopez.SqlBuilder.Abstractions.Nodes.CursorKey! original) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.CursorKey.CursorKey(string! ColumnName, object? Value, bool IsDescending = false) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.CursorKey.Deconstruct(out string! ColumnName, out object? Value, out bool IsDescending) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.CursorKey.IsDescending.get -> bool
+EricksonLopez.SqlBuilder.Abstractions.Nodes.CursorKey.IsDescending.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.CursorKey.Value.get -> object?
+EricksonLopez.SqlBuilder.Abstractions.Nodes.CursorKey.Value.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.DefaultValuesNode
+EricksonLopez.SqlBuilder.Abstractions.Nodes.DefaultValuesNode.<Clone>$() -> EricksonLopez.SqlBuilder.Abstractions.Nodes.DefaultValuesNode!
+EricksonLopez.SqlBuilder.Abstractions.Nodes.DefaultValuesNode.Accept(EricksonLopez.SqlBuilder.Abstractions.ISqlVisitor! visitor) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.DefaultValuesNode.DefaultValuesNode() -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.DefaultValuesNode.Equals(EricksonLopez.SqlBuilder.Abstractions.Nodes.DefaultValuesNode? other) -> bool
+EricksonLopez.SqlBuilder.Abstractions.Nodes.DeleteNode
+EricksonLopez.SqlBuilder.Abstractions.Nodes.DeleteNode.<Clone>$() -> EricksonLopez.SqlBuilder.Abstractions.Nodes.DeleteNode!
+EricksonLopez.SqlBuilder.Abstractions.Nodes.DeleteNode.Accept(EricksonLopez.SqlBuilder.Abstractions.ISqlVisitor! visitor) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.DeleteNode.ContributeToFingerprint(EricksonLopez.SqlBuilder.Abstractions.IQueryFingerprinter! fingerprinter) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.DeleteNode.Deconstruct(out string! TableName) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.DeleteNode.DeleteNode(string! TableName) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.DeleteNode.Equals(EricksonLopez.SqlBuilder.Abstractions.Nodes.DeleteNode? other) -> bool
+EricksonLopez.SqlBuilder.Abstractions.Nodes.DeleteNode.TableName.get -> string!
+EricksonLopez.SqlBuilder.Abstractions.Nodes.DeleteNode.TableName.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.DistinctOnNode
+EricksonLopez.SqlBuilder.Abstractions.Nodes.DistinctOnNode.<Clone>$() -> EricksonLopez.SqlBuilder.Abstractions.Nodes.DistinctOnNode!
+EricksonLopez.SqlBuilder.Abstractions.Nodes.DistinctOnNode.Accept(EricksonLopez.SqlBuilder.Abstractions.ISqlVisitor! visitor) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.DistinctOnNode.Columns.get -> string![]!
+EricksonLopez.SqlBuilder.Abstractions.Nodes.DistinctOnNode.Columns.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.DistinctOnNode.ContributeToFingerprint(EricksonLopez.SqlBuilder.Abstractions.IQueryFingerprinter! fingerprinter) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.DistinctOnNode.Deconstruct(out string![]! Columns) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.DistinctOnNode.DistinctOnNode(string![]! Columns) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.DistinctOnNode.Equals(EricksonLopez.SqlBuilder.Abstractions.Nodes.DistinctOnNode? other) -> bool
+EricksonLopez.SqlBuilder.Abstractions.Nodes.ExistsWhereNode
+EricksonLopez.SqlBuilder.Abstractions.Nodes.ExistsWhereNode.<Clone>$() -> EricksonLopez.SqlBuilder.Abstractions.Nodes.ExistsWhereNode!
+EricksonLopez.SqlBuilder.Abstractions.Nodes.ExistsWhereNode.Accept(EricksonLopez.SqlBuilder.Abstractions.ISqlVisitor! visitor) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.ExistsWhereNode.Deconstruct(out EricksonLopez.SqlBuilder.Abstractions.ISqlQuery! Subquery, out bool IsNot, out bool IsOr) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.ExistsWhereNode.Equals(EricksonLopez.SqlBuilder.Abstractions.Nodes.ExistsWhereNode? other) -> bool
+EricksonLopez.SqlBuilder.Abstractions.Nodes.ExistsWhereNode.ExistsWhereNode(EricksonLopez.SqlBuilder.Abstractions.ISqlQuery! Subquery, bool IsNot = false, bool IsOr = false) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.ExistsWhereNode.IsNot.get -> bool
+EricksonLopez.SqlBuilder.Abstractions.Nodes.ExistsWhereNode.IsNot.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.ExistsWhereNode.IsOr.get -> bool
+EricksonLopez.SqlBuilder.Abstractions.Nodes.ExistsWhereNode.IsOr.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.ExistsWhereNode.Subquery.get -> EricksonLopez.SqlBuilder.Abstractions.ISqlQuery!
+EricksonLopez.SqlBuilder.Abstractions.Nodes.ExistsWhereNode.Subquery.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.ExpressionHavingNode
+EricksonLopez.SqlBuilder.Abstractions.Nodes.ExpressionHavingNode.<Clone>$() -> EricksonLopez.SqlBuilder.Abstractions.Nodes.ExpressionHavingNode!
+EricksonLopez.SqlBuilder.Abstractions.Nodes.ExpressionHavingNode.Accept(EricksonLopez.SqlBuilder.Abstractions.ISqlVisitor! visitor) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.ExpressionHavingNode.ContributeToFingerprint(EricksonLopez.SqlBuilder.Abstractions.IQueryFingerprinter! fingerprinter) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.ExpressionHavingNode.Deconstruct(out System.Linq.Expressions.Expression! Expression, out bool IsOr) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.ExpressionHavingNode.Equals(EricksonLopez.SqlBuilder.Abstractions.Nodes.ExpressionHavingNode? other) -> bool
+EricksonLopez.SqlBuilder.Abstractions.Nodes.ExpressionHavingNode.Expression.get -> System.Linq.Expressions.Expression!
+EricksonLopez.SqlBuilder.Abstractions.Nodes.ExpressionHavingNode.Expression.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.ExpressionHavingNode.ExpressionHavingNode(System.Linq.Expressions.Expression! Expression, bool IsOr = false) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.ExpressionHavingNode.IsOr.get -> bool
+EricksonLopez.SqlBuilder.Abstractions.Nodes.ExpressionHavingNode.IsOr.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.ExpressionSelectNode
+EricksonLopez.SqlBuilder.Abstractions.Nodes.ExpressionSelectNode.<Clone>$() -> EricksonLopez.SqlBuilder.Abstractions.Nodes.ExpressionSelectNode!
+EricksonLopez.SqlBuilder.Abstractions.Nodes.ExpressionSelectNode.Accept(EricksonLopez.SqlBuilder.Abstractions.ISqlVisitor! visitor) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.ExpressionSelectNode.ContributeToFingerprint(EricksonLopez.SqlBuilder.Abstractions.IQueryFingerprinter! fingerprinter) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.ExpressionSelectNode.Deconstruct(out System.Linq.Expressions.Expression! Selector, out bool IsDistinct) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.ExpressionSelectNode.Equals(EricksonLopez.SqlBuilder.Abstractions.Nodes.ExpressionSelectNode? other) -> bool
+EricksonLopez.SqlBuilder.Abstractions.Nodes.ExpressionSelectNode.ExpressionSelectNode(System.Linq.Expressions.Expression! Selector, bool IsDistinct) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.ExpressionSelectNode.IsDistinct.get -> bool
+EricksonLopez.SqlBuilder.Abstractions.Nodes.ExpressionSelectNode.IsDistinct.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.ExpressionSelectNode.Selector.get -> System.Linq.Expressions.Expression!
+EricksonLopez.SqlBuilder.Abstractions.Nodes.ExpressionSelectNode.Selector.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.ExpressionWhereNode
+EricksonLopez.SqlBuilder.Abstractions.Nodes.ExpressionWhereNode.<Clone>$() -> EricksonLopez.SqlBuilder.Abstractions.Nodes.ExpressionWhereNode!
+EricksonLopez.SqlBuilder.Abstractions.Nodes.ExpressionWhereNode.Accept(EricksonLopez.SqlBuilder.Abstractions.ISqlVisitor! visitor) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.ExpressionWhereNode.ContributeToFingerprint(EricksonLopez.SqlBuilder.Abstractions.IQueryFingerprinter! fingerprinter) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.ExpressionWhereNode.Deconstruct(out System.Linq.Expressions.Expression! Expression, out bool IsOr) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.ExpressionWhereNode.Equals(EricksonLopez.SqlBuilder.Abstractions.Nodes.ExpressionWhereNode? other) -> bool
+EricksonLopez.SqlBuilder.Abstractions.Nodes.ExpressionWhereNode.Expression.get -> System.Linq.Expressions.Expression!
+EricksonLopez.SqlBuilder.Abstractions.Nodes.ExpressionWhereNode.Expression.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.ExpressionWhereNode.ExpressionWhereNode(System.Linq.Expressions.Expression! Expression, bool IsOr = false) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.ExpressionWhereNode.IsOr.get -> bool
+EricksonLopez.SqlBuilder.Abstractions.Nodes.ExpressionWhereNode.IsOr.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.FromNode
+EricksonLopez.SqlBuilder.Abstractions.Nodes.FromNode.<Clone>$() -> EricksonLopez.SqlBuilder.Abstractions.Nodes.FromNode!
+EricksonLopez.SqlBuilder.Abstractions.Nodes.FromNode.Accept(EricksonLopez.SqlBuilder.Abstractions.ISqlVisitor! visitor) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.FromNode.Alias.get -> string?
+EricksonLopez.SqlBuilder.Abstractions.Nodes.FromNode.Alias.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.FromNode.ContributeToFingerprint(EricksonLopez.SqlBuilder.Abstractions.IQueryFingerprinter! fingerprinter) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.FromNode.Deconstruct(out string! TableName, out string? Alias) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.FromNode.Equals(EricksonLopez.SqlBuilder.Abstractions.Nodes.FromNode? other) -> bool
+EricksonLopez.SqlBuilder.Abstractions.Nodes.FromNode.FromNode(string! TableName, string? Alias = null) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.FromNode.TableName.get -> string!
+EricksonLopez.SqlBuilder.Abstractions.Nodes.FromNode.TableName.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.GroupByNode
+EricksonLopez.SqlBuilder.Abstractions.Nodes.GroupByNode.<Clone>$() -> EricksonLopez.SqlBuilder.Abstractions.Nodes.GroupByNode!
+EricksonLopez.SqlBuilder.Abstractions.Nodes.GroupByNode.Accept(EricksonLopez.SqlBuilder.Abstractions.ISqlVisitor! visitor) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.GroupByNode.Columns.get -> System.Collections.Generic.IReadOnlyList<string!>!
+EricksonLopez.SqlBuilder.Abstractions.Nodes.GroupByNode.Columns.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.GroupByNode.ContributeToFingerprint(EricksonLopez.SqlBuilder.Abstractions.IQueryFingerprinter! fingerprinter) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.GroupByNode.ContributeToFingerprinter(EricksonLopez.SqlBuilder.Abstractions.IQueryFingerprinter! fingerprinter) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.GroupByNode.Deconstruct(out System.Collections.Generic.IReadOnlyList<string!>! Columns, out EricksonLopez.SqlBuilder.Abstractions.Nodes.GroupByType Type, out System.Collections.Generic.IReadOnlyList<System.Collections.Generic.IReadOnlyList<string!>!>? Sets) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.GroupByNode.Equals(EricksonLopez.SqlBuilder.Abstractions.Nodes.GroupByNode? other) -> bool
+EricksonLopez.SqlBuilder.Abstractions.Nodes.GroupByNode.GroupByNode(System.Collections.Generic.IReadOnlyList<string!>! Columns, EricksonLopez.SqlBuilder.Abstractions.Nodes.GroupByType Type = EricksonLopez.SqlBuilder.Abstractions.Nodes.GroupByType.Standard, System.Collections.Generic.IReadOnlyList<System.Collections.Generic.IReadOnlyList<string!>!>? Sets = null) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.GroupByNode.Sets.get -> System.Collections.Generic.IReadOnlyList<System.Collections.Generic.IReadOnlyList<string!>!>?
+EricksonLopez.SqlBuilder.Abstractions.Nodes.GroupByNode.Sets.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.GroupByNode.Type.get -> EricksonLopez.SqlBuilder.Abstractions.Nodes.GroupByType
+EricksonLopez.SqlBuilder.Abstractions.Nodes.GroupByNode.Type.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.GroupByType
+EricksonLopez.SqlBuilder.Abstractions.Nodes.GroupByType.Cube = 2 -> EricksonLopez.SqlBuilder.Abstractions.Nodes.GroupByType
+EricksonLopez.SqlBuilder.Abstractions.Nodes.GroupByType.GroupingSets = 3 -> EricksonLopez.SqlBuilder.Abstractions.Nodes.GroupByType
+EricksonLopez.SqlBuilder.Abstractions.Nodes.GroupByType.Rollup = 1 -> EricksonLopez.SqlBuilder.Abstractions.Nodes.GroupByType
+EricksonLopez.SqlBuilder.Abstractions.Nodes.GroupByType.Standard = 0 -> EricksonLopez.SqlBuilder.Abstractions.Nodes.GroupByType
+EricksonLopez.SqlBuilder.Abstractions.Nodes.InsertNode
+EricksonLopez.SqlBuilder.Abstractions.Nodes.InsertNode.<Clone>$() -> EricksonLopez.SqlBuilder.Abstractions.Nodes.InsertNode!
+EricksonLopez.SqlBuilder.Abstractions.Nodes.InsertNode.Accept(EricksonLopez.SqlBuilder.Abstractions.ISqlVisitor! visitor) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.InsertNode.Columns.get -> System.Collections.Generic.IReadOnlyList<string!>!
+EricksonLopez.SqlBuilder.Abstractions.Nodes.InsertNode.Columns.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.InsertNode.ContributeToFingerprint(EricksonLopez.SqlBuilder.Abstractions.IQueryFingerprinter! fingerprinter) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.InsertNode.Deconstruct(out string! TableName, out System.Collections.Generic.IReadOnlyList<string!>! Columns) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.InsertNode.Equals(EricksonLopez.SqlBuilder.Abstractions.Nodes.InsertNode? other) -> bool
+EricksonLopez.SqlBuilder.Abstractions.Nodes.InsertNode.InsertNode(string! TableName, System.Collections.Generic.IReadOnlyList<string!>! Columns) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.InsertNode.TableName.get -> string!
+EricksonLopez.SqlBuilder.Abstractions.Nodes.InsertNode.TableName.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.InsertSelectNode
+EricksonLopez.SqlBuilder.Abstractions.Nodes.InsertSelectNode.<Clone>$() -> EricksonLopez.SqlBuilder.Abstractions.Nodes.InsertSelectNode!
+EricksonLopez.SqlBuilder.Abstractions.Nodes.InsertSelectNode.Accept(EricksonLopez.SqlBuilder.Abstractions.ISqlVisitor! visitor) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.InsertSelectNode.Columns.get -> string![]?
+EricksonLopez.SqlBuilder.Abstractions.Nodes.InsertSelectNode.Columns.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.InsertSelectNode.Deconstruct(out string! TableName, out string![]? Columns, out EricksonLopez.SqlBuilder.Abstractions.ISqlQuery! SelectQuery) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.InsertSelectNode.Equals(EricksonLopez.SqlBuilder.Abstractions.Nodes.InsertSelectNode? other) -> bool
+EricksonLopez.SqlBuilder.Abstractions.Nodes.InsertSelectNode.InsertSelectNode(string! TableName, string![]? Columns, EricksonLopez.SqlBuilder.Abstractions.ISqlQuery! SelectQuery) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.InsertSelectNode.SelectQuery.get -> EricksonLopez.SqlBuilder.Abstractions.ISqlQuery!
+EricksonLopez.SqlBuilder.Abstractions.Nodes.InsertSelectNode.SelectQuery.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.InsertSelectNode.TableName.get -> string!
+EricksonLopez.SqlBuilder.Abstractions.Nodes.InsertSelectNode.TableName.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.JoinNode
+EricksonLopez.SqlBuilder.Abstractions.Nodes.JoinNode.<Clone>$() -> EricksonLopez.SqlBuilder.Abstractions.Nodes.JoinNode!
+EricksonLopez.SqlBuilder.Abstractions.Nodes.JoinNode.Accept(EricksonLopez.SqlBuilder.Abstractions.ISqlVisitor! visitor) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.JoinNode.Alias.get -> string?
+EricksonLopez.SqlBuilder.Abstractions.Nodes.JoinNode.Alias.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.JoinNode.ContributeToFingerprint(EricksonLopez.SqlBuilder.Abstractions.IQueryFingerprinter! fingerprinter) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.JoinNode.Deconstruct(out EricksonLopez.SqlBuilder.Abstractions.Nodes.JoinType Type, out string! TableName, out string? Alias, out string? RawCondition, out System.Linq.Expressions.Expression? ExpressionCondition) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.JoinNode.Equals(EricksonLopez.SqlBuilder.Abstractions.Nodes.JoinNode? other) -> bool
+EricksonLopez.SqlBuilder.Abstractions.Nodes.JoinNode.ExpressionCondition.get -> System.Linq.Expressions.Expression?
+EricksonLopez.SqlBuilder.Abstractions.Nodes.JoinNode.ExpressionCondition.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.JoinNode.JoinNode(EricksonLopez.SqlBuilder.Abstractions.Nodes.JoinType Type, string! TableName, string? Alias, string? RawCondition = null, System.Linq.Expressions.Expression? ExpressionCondition = null) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.JoinNode.RawCondition.get -> string?
+EricksonLopez.SqlBuilder.Abstractions.Nodes.JoinNode.RawCondition.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.JoinNode.TableName.get -> string!
+EricksonLopez.SqlBuilder.Abstractions.Nodes.JoinNode.TableName.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.JoinNode.Type.get -> EricksonLopez.SqlBuilder.Abstractions.Nodes.JoinType
+EricksonLopez.SqlBuilder.Abstractions.Nodes.JoinNode.Type.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.JoinType
+EricksonLopez.SqlBuilder.Abstractions.Nodes.JoinType.Cross = 3 -> EricksonLopez.SqlBuilder.Abstractions.Nodes.JoinType
+EricksonLopez.SqlBuilder.Abstractions.Nodes.JoinType.CrossApply = 5 -> EricksonLopez.SqlBuilder.Abstractions.Nodes.JoinType
+EricksonLopez.SqlBuilder.Abstractions.Nodes.JoinType.Full = 4 -> EricksonLopez.SqlBuilder.Abstractions.Nodes.JoinType
+EricksonLopez.SqlBuilder.Abstractions.Nodes.JoinType.Inner = 0 -> EricksonLopez.SqlBuilder.Abstractions.Nodes.JoinType
+EricksonLopez.SqlBuilder.Abstractions.Nodes.JoinType.Left = 1 -> EricksonLopez.SqlBuilder.Abstractions.Nodes.JoinType
+EricksonLopez.SqlBuilder.Abstractions.Nodes.JoinType.OuterApply = 6 -> EricksonLopez.SqlBuilder.Abstractions.Nodes.JoinType
+EricksonLopez.SqlBuilder.Abstractions.Nodes.JoinType.Right = 2 -> EricksonLopez.SqlBuilder.Abstractions.Nodes.JoinType
+EricksonLopez.SqlBuilder.Abstractions.Nodes.LimitOffsetNode
+EricksonLopez.SqlBuilder.Abstractions.Nodes.LimitOffsetNode.<Clone>$() -> EricksonLopez.SqlBuilder.Abstractions.Nodes.LimitOffsetNode!
+EricksonLopez.SqlBuilder.Abstractions.Nodes.LimitOffsetNode.Accept(EricksonLopez.SqlBuilder.Abstractions.ISqlVisitor! visitor) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.LimitOffsetNode.ContributeToFingerprint(EricksonLopez.SqlBuilder.Abstractions.IQueryFingerprinter! fingerprinter) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.LimitOffsetNode.Deconstruct(out int? limit, out int? offset) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.LimitOffsetNode.Equals(EricksonLopez.SqlBuilder.Abstractions.Nodes.LimitOffsetNode? other) -> bool
+EricksonLopez.SqlBuilder.Abstractions.Nodes.LimitOffsetNode.Limit.get -> int?
+EricksonLopez.SqlBuilder.Abstractions.Nodes.LimitOffsetNode.Limit.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.LimitOffsetNode.LimitOffsetNode(int? limit, int? offset) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.LimitOffsetNode.Offset.get -> int?
+EricksonLopez.SqlBuilder.Abstractions.Nodes.LimitOffsetNode.Offset.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.MaterializationHint
+EricksonLopez.SqlBuilder.Abstractions.Nodes.MaterializationHint.Default = 0 -> EricksonLopez.SqlBuilder.Abstractions.Nodes.MaterializationHint
+EricksonLopez.SqlBuilder.Abstractions.Nodes.MaterializationHint.Materialized = 1 -> EricksonLopez.SqlBuilder.Abstractions.Nodes.MaterializationHint
+EricksonLopez.SqlBuilder.Abstractions.Nodes.MaterializationHint.NotMaterialized = 2 -> EricksonLopez.SqlBuilder.Abstractions.Nodes.MaterializationHint
+EricksonLopez.SqlBuilder.Abstractions.Nodes.NullsPosition
+EricksonLopez.SqlBuilder.Abstractions.Nodes.NullsPosition.First = 1 -> EricksonLopez.SqlBuilder.Abstractions.Nodes.NullsPosition
+EricksonLopez.SqlBuilder.Abstractions.Nodes.NullsPosition.Last = 2 -> EricksonLopez.SqlBuilder.Abstractions.Nodes.NullsPosition
+EricksonLopez.SqlBuilder.Abstractions.Nodes.NullsPosition.None = 0 -> EricksonLopez.SqlBuilder.Abstractions.Nodes.NullsPosition
+EricksonLopez.SqlBuilder.Abstractions.Nodes.OnConflictNode
+EricksonLopez.SqlBuilder.Abstractions.Nodes.OnConflictNode.<Clone>$() -> EricksonLopez.SqlBuilder.Abstractions.Nodes.OnConflictNode!
+EricksonLopez.SqlBuilder.Abstractions.Nodes.OnConflictNode.Accept(EricksonLopez.SqlBuilder.Abstractions.ISqlVisitor! visitor) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.OnConflictNode.Deconstruct(out string![]! TargetColumns, out string? UpdateAction, out System.Linq.Expressions.Expression? UpdateExpression, out object?[]? Parameters) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.OnConflictNode.Equals(EricksonLopez.SqlBuilder.Abstractions.Nodes.OnConflictNode? other) -> bool
+EricksonLopez.SqlBuilder.Abstractions.Nodes.OnConflictNode.OnConflictNode(string![]! TargetColumns, string? UpdateAction = null, System.Linq.Expressions.Expression? UpdateExpression = null, object?[]? Parameters = null) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.OnConflictNode.Parameters.get -> object?[]?
+EricksonLopez.SqlBuilder.Abstractions.Nodes.OnConflictNode.Parameters.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.OnConflictNode.TargetColumns.get -> string![]!
+EricksonLopez.SqlBuilder.Abstractions.Nodes.OnConflictNode.TargetColumns.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.OnConflictNode.UpdateAction.get -> string?
+EricksonLopez.SqlBuilder.Abstractions.Nodes.OnConflictNode.UpdateAction.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.OnConflictNode.UpdateExpression.get -> System.Linq.Expressions.Expression?
+EricksonLopez.SqlBuilder.Abstractions.Nodes.OnConflictNode.UpdateExpression.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.OrderByNode
+EricksonLopez.SqlBuilder.Abstractions.Nodes.OrderByNode.Deconstruct(out System.Linq.Expressions.Expression! KeySelector, out bool IsDescending, out EricksonLopez.SqlBuilder.Abstractions.Nodes.NullsPosition Nulls) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.OrderByNode.IsDescending.get -> bool
+EricksonLopez.SqlBuilder.Abstractions.Nodes.OrderByNode.IsDescending.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.OrderByNode.KeySelector.get -> System.Linq.Expressions.Expression!
+EricksonLopez.SqlBuilder.Abstractions.Nodes.OrderByNode.KeySelector.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.OrderByNode.Nulls.get -> EricksonLopez.SqlBuilder.Abstractions.Nodes.NullsPosition
+EricksonLopez.SqlBuilder.Abstractions.Nodes.OrderByNode.Nulls.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.OrderByNode.OrderByNode(EricksonLopez.SqlBuilder.Abstractions.Nodes.OrderByNode! original) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.OrderByNode.OrderByNode(System.Linq.Expressions.Expression! KeySelector, bool IsDescending = false, EricksonLopez.SqlBuilder.Abstractions.Nodes.NullsPosition Nulls = EricksonLopez.SqlBuilder.Abstractions.Nodes.NullsPosition.None) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.QueryAliasNode
+EricksonLopez.SqlBuilder.Abstractions.Nodes.QueryAliasNode.<Clone>$() -> EricksonLopez.SqlBuilder.Abstractions.Nodes.QueryAliasNode!
+EricksonLopez.SqlBuilder.Abstractions.Nodes.QueryAliasNode.Accept(EricksonLopez.SqlBuilder.Abstractions.ISqlVisitor! visitor) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.QueryAliasNode.Alias.get -> string!
+EricksonLopez.SqlBuilder.Abstractions.Nodes.QueryAliasNode.Alias.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.QueryAliasNode.ContributeToFingerprint(EricksonLopez.SqlBuilder.Abstractions.IQueryFingerprinter! fingerprinter) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.QueryAliasNode.Deconstruct(out string! Alias) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.QueryAliasNode.Equals(EricksonLopez.SqlBuilder.Abstractions.Nodes.QueryAliasNode? other) -> bool
+EricksonLopez.SqlBuilder.Abstractions.Nodes.QueryAliasNode.QueryAliasNode(string! Alias) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.RawHavingNode
+EricksonLopez.SqlBuilder.Abstractions.Nodes.RawHavingNode.<Clone>$() -> EricksonLopez.SqlBuilder.Abstractions.Nodes.RawHavingNode!
+EricksonLopez.SqlBuilder.Abstractions.Nodes.RawHavingNode.Accept(EricksonLopez.SqlBuilder.Abstractions.ISqlVisitor! visitor) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.RawHavingNode.Condition.get -> string!
+EricksonLopez.SqlBuilder.Abstractions.Nodes.RawHavingNode.Condition.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.RawHavingNode.ContributeToFingerprint(EricksonLopez.SqlBuilder.Abstractions.IQueryFingerprinter! fingerprinter) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.RawHavingNode.Deconstruct(out string! Condition, out object?[]? Parameters, out bool IsOr) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.RawHavingNode.Equals(EricksonLopez.SqlBuilder.Abstractions.Nodes.RawHavingNode? other) -> bool
+EricksonLopez.SqlBuilder.Abstractions.Nodes.RawHavingNode.IsOr.get -> bool
+EricksonLopez.SqlBuilder.Abstractions.Nodes.RawHavingNode.IsOr.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.RawHavingNode.Parameters.get -> object?[]?
+EricksonLopez.SqlBuilder.Abstractions.Nodes.RawHavingNode.Parameters.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.RawHavingNode.RawHavingNode(string! Condition, object?[]? Parameters = null, bool IsOr = false) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.RawJoinNode
+EricksonLopez.SqlBuilder.Abstractions.Nodes.RawJoinNode.<Clone>$() -> EricksonLopez.SqlBuilder.Abstractions.Nodes.RawJoinNode!
+EricksonLopez.SqlBuilder.Abstractions.Nodes.RawJoinNode.Accept(EricksonLopez.SqlBuilder.Abstractions.ISqlVisitor! visitor) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.RawJoinNode.ContributeToFingerprint(EricksonLopez.SqlBuilder.Abstractions.IQueryFingerprinter! fingerprinter) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.RawJoinNode.Deconstruct(out string! JoinSql, out object?[]? Parameters) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.RawJoinNode.Equals(EricksonLopez.SqlBuilder.Abstractions.Nodes.RawJoinNode? other) -> bool
+EricksonLopez.SqlBuilder.Abstractions.Nodes.RawJoinNode.JoinSql.get -> string!
+EricksonLopez.SqlBuilder.Abstractions.Nodes.RawJoinNode.JoinSql.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.RawJoinNode.Parameters.get -> object?[]?
+EricksonLopez.SqlBuilder.Abstractions.Nodes.RawJoinNode.Parameters.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.RawJoinNode.RawJoinNode(string! JoinSql, object?[]? Parameters = null) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.RawOrderByNode
+EricksonLopez.SqlBuilder.Abstractions.Nodes.RawOrderByNode.<Clone>$() -> EricksonLopez.SqlBuilder.Abstractions.Nodes.RawOrderByNode!
+EricksonLopez.SqlBuilder.Abstractions.Nodes.RawOrderByNode.Accept(EricksonLopez.SqlBuilder.Abstractions.ISqlVisitor! visitor) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.RawOrderByNode.Condition.get -> string!
+EricksonLopez.SqlBuilder.Abstractions.Nodes.RawOrderByNode.Condition.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.RawOrderByNode.ContributeToFingerprint(EricksonLopez.SqlBuilder.Abstractions.IQueryFingerprinter! fingerprinter) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.RawOrderByNode.Deconstruct(out string! Condition, out bool IsDescending, out object?[]? Parameters) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.RawOrderByNode.Equals(EricksonLopez.SqlBuilder.Abstractions.Nodes.RawOrderByNode? other) -> bool
+EricksonLopez.SqlBuilder.Abstractions.Nodes.RawOrderByNode.IsDescending.get -> bool
+EricksonLopez.SqlBuilder.Abstractions.Nodes.RawOrderByNode.IsDescending.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.RawOrderByNode.Parameters.get -> object?[]?
+EricksonLopez.SqlBuilder.Abstractions.Nodes.RawOrderByNode.Parameters.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.RawOrderByNode.RawOrderByNode(string! Condition, bool IsDescending = false, object?[]? Parameters = null) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.RawSelectNode
+EricksonLopez.SqlBuilder.Abstractions.Nodes.RawSelectNode.<Clone>$() -> EricksonLopez.SqlBuilder.Abstractions.Nodes.RawSelectNode!
+EricksonLopez.SqlBuilder.Abstractions.Nodes.RawSelectNode.Accept(EricksonLopez.SqlBuilder.Abstractions.ISqlVisitor! visitor) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.RawSelectNode.ContributeToFingerprint(EricksonLopez.SqlBuilder.Abstractions.IQueryFingerprinter! fingerprinter) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.RawSelectNode.Deconstruct(out string! RawSql, out object?[]? Parameters, out bool IsDistinct) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.RawSelectNode.Equals(EricksonLopez.SqlBuilder.Abstractions.Nodes.RawSelectNode? other) -> bool
+EricksonLopez.SqlBuilder.Abstractions.Nodes.RawSelectNode.IsDistinct.get -> bool
+EricksonLopez.SqlBuilder.Abstractions.Nodes.RawSelectNode.IsDistinct.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.RawSelectNode.Parameters.get -> object?[]?
+EricksonLopez.SqlBuilder.Abstractions.Nodes.RawSelectNode.Parameters.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.RawSelectNode.RawSelectNode(string! RawSql, object?[]? Parameters, bool IsDistinct) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.RawSelectNode.RawSql.get -> string!
+EricksonLopez.SqlBuilder.Abstractions.Nodes.RawSelectNode.RawSql.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.RawWhereNode
+EricksonLopez.SqlBuilder.Abstractions.Nodes.RawWhereNode.<Clone>$() -> EricksonLopez.SqlBuilder.Abstractions.Nodes.RawWhereNode!
+EricksonLopez.SqlBuilder.Abstractions.Nodes.RawWhereNode.Accept(EricksonLopez.SqlBuilder.Abstractions.ISqlVisitor! visitor) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.RawWhereNode.Condition.get -> string!
+EricksonLopez.SqlBuilder.Abstractions.Nodes.RawWhereNode.Condition.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.RawWhereNode.ContributeToFingerprint(EricksonLopez.SqlBuilder.Abstractions.IQueryFingerprinter! fingerprinter) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.RawWhereNode.Deconstruct(out string! Condition, out object?[]? Parameters, out bool IsOr) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.RawWhereNode.Equals(EricksonLopez.SqlBuilder.Abstractions.Nodes.RawWhereNode? other) -> bool
+EricksonLopez.SqlBuilder.Abstractions.Nodes.RawWhereNode.IsOr.get -> bool
+EricksonLopez.SqlBuilder.Abstractions.Nodes.RawWhereNode.IsOr.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.RawWhereNode.Parameters.get -> object?[]?
+EricksonLopez.SqlBuilder.Abstractions.Nodes.RawWhereNode.Parameters.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.RawWhereNode.RawWhereNode(string! Condition, object?[]? Parameters = null, bool IsOr = false) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.ReturningNode
+EricksonLopez.SqlBuilder.Abstractions.Nodes.ReturningNode.<Clone>$() -> EricksonLopez.SqlBuilder.Abstractions.Nodes.ReturningNode!
+EricksonLopez.SqlBuilder.Abstractions.Nodes.ReturningNode.Accept(EricksonLopez.SqlBuilder.Abstractions.ISqlVisitor! visitor) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.ReturningNode.Columns.get -> string![]!
+EricksonLopez.SqlBuilder.Abstractions.Nodes.ReturningNode.Columns.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.ReturningNode.ContributeToFingerprint(EricksonLopez.SqlBuilder.Abstractions.IQueryFingerprinter! fingerprinter) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.ReturningNode.Deconstruct(out string![]! Columns) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.ReturningNode.Equals(EricksonLopez.SqlBuilder.Abstractions.Nodes.ReturningNode? other) -> bool
+EricksonLopez.SqlBuilder.Abstractions.Nodes.ReturningNode.ReturningNode(string![]! Columns) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.ScalarSubquerySelectNode
+EricksonLopez.SqlBuilder.Abstractions.Nodes.ScalarSubquerySelectNode.<Clone>$() -> EricksonLopez.SqlBuilder.Abstractions.Nodes.ScalarSubquerySelectNode!
+EricksonLopez.SqlBuilder.Abstractions.Nodes.ScalarSubquerySelectNode.Accept(EricksonLopez.SqlBuilder.Abstractions.ISqlVisitor! visitor) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.ScalarSubquerySelectNode.Alias.get -> string!
+EricksonLopez.SqlBuilder.Abstractions.Nodes.ScalarSubquerySelectNode.Alias.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.ScalarSubquerySelectNode.ContributeToFingerprint(EricksonLopez.SqlBuilder.Abstractions.IQueryFingerprinter! fingerprinter) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.ScalarSubquerySelectNode.Deconstruct(out EricksonLopez.SqlBuilder.Abstractions.ISqlQuery! Subquery, out string! Alias) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.ScalarSubquerySelectNode.Equals(EricksonLopez.SqlBuilder.Abstractions.Nodes.ScalarSubquerySelectNode? other) -> bool
+EricksonLopez.SqlBuilder.Abstractions.Nodes.ScalarSubquerySelectNode.ScalarSubquerySelectNode(EricksonLopez.SqlBuilder.Abstractions.ISqlQuery! Subquery, string! Alias) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.ScalarSubquerySelectNode.Subquery.get -> EricksonLopez.SqlBuilder.Abstractions.ISqlQuery!
+EricksonLopez.SqlBuilder.Abstractions.Nodes.ScalarSubquerySelectNode.Subquery.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.SelectNode
+EricksonLopez.SqlBuilder.Abstractions.Nodes.SelectNode.<Clone>$() -> EricksonLopez.SqlBuilder.Abstractions.Nodes.SelectNode!
+EricksonLopez.SqlBuilder.Abstractions.Nodes.SelectNode.Accept(EricksonLopez.SqlBuilder.Abstractions.ISqlVisitor! visitor) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.SelectNode.Columns.get -> string![]!
+EricksonLopez.SqlBuilder.Abstractions.Nodes.SelectNode.Columns.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.SelectNode.ContributeToFingerprint(EricksonLopez.SqlBuilder.Abstractions.IQueryFingerprinter! fingerprinter) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.SelectNode.Deconstruct(out string![]! Columns, out bool IsDistinct) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.SelectNode.Equals(EricksonLopez.SqlBuilder.Abstractions.Nodes.SelectNode? other) -> bool
+EricksonLopez.SqlBuilder.Abstractions.Nodes.SelectNode.IsDistinct.get -> bool
+EricksonLopez.SqlBuilder.Abstractions.Nodes.SelectNode.IsDistinct.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.SelectNode.SelectNode(string![]! Columns, bool IsDistinct) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.SetNode
+EricksonLopez.SqlBuilder.Abstractions.Nodes.SetNode.<Clone>$() -> EricksonLopez.SqlBuilder.Abstractions.Nodes.SetNode!
+EricksonLopez.SqlBuilder.Abstractions.Nodes.SetNode.Accept(EricksonLopez.SqlBuilder.Abstractions.ISqlVisitor! visitor) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.SetNode.Column.get -> string?
+EricksonLopez.SqlBuilder.Abstractions.Nodes.SetNode.Column.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.SetNode.ContributeToFingerprint(EricksonLopez.SqlBuilder.Abstractions.IQueryFingerprinter! fingerprinter) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.SetNode.Deconstruct(out string? Column, out object? Value, out string? RawExpression, out object?[]? Parameters) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.SetNode.Equals(EricksonLopez.SqlBuilder.Abstractions.Nodes.SetNode? other) -> bool
+EricksonLopez.SqlBuilder.Abstractions.Nodes.SetNode.Parameters.get -> object?[]?
+EricksonLopez.SqlBuilder.Abstractions.Nodes.SetNode.Parameters.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.SetNode.RawExpression.get -> string?
+EricksonLopez.SqlBuilder.Abstractions.Nodes.SetNode.RawExpression.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.SetNode.SetNode(string? Column, object? Value, string? RawExpression = null, object?[]? Parameters = null) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.SetNode.Value.get -> object?
+EricksonLopez.SqlBuilder.Abstractions.Nodes.SetNode.Value.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.SetOperationNode
+EricksonLopez.SqlBuilder.Abstractions.Nodes.SetOperationNode.<Clone>$() -> EricksonLopez.SqlBuilder.Abstractions.Nodes.SetOperationNode!
+EricksonLopez.SqlBuilder.Abstractions.Nodes.SetOperationNode.Accept(EricksonLopez.SqlBuilder.Abstractions.ISqlVisitor! visitor) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.SetOperationNode.Deconstruct(out string! Operation, out EricksonLopez.SqlBuilder.Abstractions.ISqlQuery! Query) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.SetOperationNode.Equals(EricksonLopez.SqlBuilder.Abstractions.Nodes.SetOperationNode? other) -> bool
+EricksonLopez.SqlBuilder.Abstractions.Nodes.SetOperationNode.Operation.get -> string!
+EricksonLopez.SqlBuilder.Abstractions.Nodes.SetOperationNode.Operation.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.SetOperationNode.Query.get -> EricksonLopez.SqlBuilder.Abstractions.ISqlQuery!
+EricksonLopez.SqlBuilder.Abstractions.Nodes.SetOperationNode.Query.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.SetOperationNode.SetOperationNode(string! Operation, EricksonLopez.SqlBuilder.Abstractions.ISqlQuery! Query) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.SqlExtensionNode
+EricksonLopez.SqlBuilder.Abstractions.Nodes.SqlExtensionNode.SqlExtensionNode() -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.SqlExtensionNode.SqlExtensionNode(EricksonLopez.SqlBuilder.Abstractions.Nodes.SqlExtensionNode! original) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.SubqueryFromNode
+EricksonLopez.SqlBuilder.Abstractions.Nodes.SubqueryFromNode.<Clone>$() -> EricksonLopez.SqlBuilder.Abstractions.Nodes.SubqueryFromNode!
+EricksonLopez.SqlBuilder.Abstractions.Nodes.SubqueryFromNode.Accept(EricksonLopez.SqlBuilder.Abstractions.ISqlVisitor! visitor) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.SubqueryFromNode.Alias.get -> string!
+EricksonLopez.SqlBuilder.Abstractions.Nodes.SubqueryFromNode.Alias.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.SubqueryFromNode.ContributeToFingerprint(EricksonLopez.SqlBuilder.Abstractions.IQueryFingerprinter! fingerprinter) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.SubqueryFromNode.Deconstruct(out EricksonLopez.SqlBuilder.Abstractions.ISqlQuery! Query, out string! Alias) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.SubqueryFromNode.Equals(EricksonLopez.SqlBuilder.Abstractions.Nodes.SubqueryFromNode? other) -> bool
+EricksonLopez.SqlBuilder.Abstractions.Nodes.SubqueryFromNode.Query.get -> EricksonLopez.SqlBuilder.Abstractions.ISqlQuery!
+EricksonLopez.SqlBuilder.Abstractions.Nodes.SubqueryFromNode.Query.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.SubqueryFromNode.SubqueryFromNode(EricksonLopez.SqlBuilder.Abstractions.ISqlQuery! Query, string! Alias) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.SubqueryJoinNode
+EricksonLopez.SqlBuilder.Abstractions.Nodes.SubqueryJoinNode.<Clone>$() -> EricksonLopez.SqlBuilder.Abstractions.Nodes.SubqueryJoinNode!
+EricksonLopez.SqlBuilder.Abstractions.Nodes.SubqueryJoinNode.Accept(EricksonLopez.SqlBuilder.Abstractions.ISqlVisitor! visitor) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.SubqueryJoinNode.Alias.get -> string!
+EricksonLopez.SqlBuilder.Abstractions.Nodes.SubqueryJoinNode.Alias.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.SubqueryJoinNode.ContributeToFingerprint(EricksonLopez.SqlBuilder.Abstractions.IQueryFingerprinter! fingerprinter) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.SubqueryJoinNode.Deconstruct(out EricksonLopez.SqlBuilder.Abstractions.Nodes.JoinType Type, out EricksonLopez.SqlBuilder.Abstractions.IAstQuery! Subquery, out string! Alias, out string? OnCondition, out bool IsLateral, out System.Linq.Expressions.Expression? ExpressionCondition) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.SubqueryJoinNode.Equals(EricksonLopez.SqlBuilder.Abstractions.Nodes.SubqueryJoinNode? other) -> bool
+EricksonLopez.SqlBuilder.Abstractions.Nodes.SubqueryJoinNode.ExpressionCondition.get -> System.Linq.Expressions.Expression?
+EricksonLopez.SqlBuilder.Abstractions.Nodes.SubqueryJoinNode.ExpressionCondition.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.SubqueryJoinNode.IsLateral.get -> bool
+EricksonLopez.SqlBuilder.Abstractions.Nodes.SubqueryJoinNode.IsLateral.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.SubqueryJoinNode.OnCondition.get -> string?
+EricksonLopez.SqlBuilder.Abstractions.Nodes.SubqueryJoinNode.OnCondition.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.SubqueryJoinNode.Subquery.get -> EricksonLopez.SqlBuilder.Abstractions.IAstQuery!
+EricksonLopez.SqlBuilder.Abstractions.Nodes.SubqueryJoinNode.Subquery.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.SubqueryJoinNode.SubqueryJoinNode(EricksonLopez.SqlBuilder.Abstractions.Nodes.JoinType Type, EricksonLopez.SqlBuilder.Abstractions.IAstQuery! Subquery, string! Alias, string? OnCondition = null, bool IsLateral = false, System.Linq.Expressions.Expression? ExpressionCondition = null) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.SubqueryJoinNode.Type.get -> EricksonLopez.SqlBuilder.Abstractions.Nodes.JoinType
+EricksonLopez.SqlBuilder.Abstractions.Nodes.SubqueryJoinNode.Type.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.ThenByNode
+EricksonLopez.SqlBuilder.Abstractions.Nodes.ThenByNode.Deconstruct(out System.Linq.Expressions.Expression! KeySelector, out bool IsDescending, out EricksonLopez.SqlBuilder.Abstractions.Nodes.NullsPosition Nulls) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.ThenByNode.Equals(EricksonLopez.SqlBuilder.Abstractions.Nodes.ThenByNode? other) -> bool
+EricksonLopez.SqlBuilder.Abstractions.Nodes.ThenByNode.ThenByNode(System.Linq.Expressions.Expression! KeySelector, bool IsDescending = false, EricksonLopez.SqlBuilder.Abstractions.Nodes.NullsPosition Nulls = EricksonLopez.SqlBuilder.Abstractions.Nodes.NullsPosition.None) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.UnnestNode
+EricksonLopez.SqlBuilder.Abstractions.Nodes.UnnestNode.<Clone>$() -> EricksonLopez.SqlBuilder.Abstractions.Nodes.UnnestNode!
+EricksonLopez.SqlBuilder.Abstractions.Nodes.UnnestNode.Accept(EricksonLopez.SqlBuilder.Abstractions.ISqlVisitor! visitor) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.UnnestNode.Alias.get -> string!
+EricksonLopez.SqlBuilder.Abstractions.Nodes.UnnestNode.Alias.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.UnnestNode.Arrays.get -> object![]!
+EricksonLopez.SqlBuilder.Abstractions.Nodes.UnnestNode.Arrays.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.UnnestNode.ContributeToFingerprint(EricksonLopez.SqlBuilder.Abstractions.IQueryFingerprinter! fingerprinter) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.UnnestNode.Deconstruct(out object![]! Arrays, out string! Alias) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.UnnestNode.Equals(EricksonLopez.SqlBuilder.Abstractions.Nodes.UnnestNode? other) -> bool
+EricksonLopez.SqlBuilder.Abstractions.Nodes.UnnestNode.UnnestNode(object![]! Arrays, string! Alias) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.UpdateNode
+EricksonLopez.SqlBuilder.Abstractions.Nodes.UpdateNode.<Clone>$() -> EricksonLopez.SqlBuilder.Abstractions.Nodes.UpdateNode!
+EricksonLopez.SqlBuilder.Abstractions.Nodes.UpdateNode.Accept(EricksonLopez.SqlBuilder.Abstractions.ISqlVisitor! visitor) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.UpdateNode.ContributeToFingerprint(EricksonLopez.SqlBuilder.Abstractions.IQueryFingerprinter! fingerprinter) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.UpdateNode.Deconstruct(out string! TableName) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.UpdateNode.Equals(EricksonLopez.SqlBuilder.Abstractions.Nodes.UpdateNode? other) -> bool
+EricksonLopez.SqlBuilder.Abstractions.Nodes.UpdateNode.TableName.get -> string!
+EricksonLopez.SqlBuilder.Abstractions.Nodes.UpdateNode.TableName.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.UpdateNode.UpdateNode(string! TableName) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.ValuesNode
+EricksonLopez.SqlBuilder.Abstractions.Nodes.ValuesNode.<Clone>$() -> EricksonLopez.SqlBuilder.Abstractions.Nodes.ValuesNode!
+EricksonLopez.SqlBuilder.Abstractions.Nodes.ValuesNode.Accept(EricksonLopez.SqlBuilder.Abstractions.ISqlVisitor! visitor) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.ValuesNode.Deconstruct(out System.Collections.Generic.IReadOnlyList<System.Collections.Generic.IReadOnlyList<object?>!>! ValuesSets) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.ValuesNode.Equals(EricksonLopez.SqlBuilder.Abstractions.Nodes.ValuesNode? other) -> bool
+EricksonLopez.SqlBuilder.Abstractions.Nodes.ValuesNode.ValuesNode(System.Collections.Generic.IReadOnlyList<System.Collections.Generic.IReadOnlyList<object?>!>! ValuesSets) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.ValuesNode.ValuesSets.get -> System.Collections.Generic.IReadOnlyList<System.Collections.Generic.IReadOnlyList<object?>!>!
+EricksonLopez.SqlBuilder.Abstractions.Nodes.ValuesNode.ValuesSets.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowFunctionNode
+EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowFunctionNode.<Clone>$() -> EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowFunctionNode!
+EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowFunctionNode.Accept(EricksonLopez.SqlBuilder.Abstractions.ISqlVisitor! visitor) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowFunctionNode.Alias.get -> string!
+EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowFunctionNode.Alias.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowFunctionNode.ColumnName.get -> string?
+EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowFunctionNode.ColumnName.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowFunctionNode.Deconstruct(out string! FunctionName, out string? ColumnName, out int? Offset, out object? DefaultValue, out string![]! PartitionByColumns, out string![]! OrderByColumns, out bool[]! OrderByDescending, out string! Alias, out System.Linq.Expressions.Expression? FilterExpression, out string? FilterRaw, out object?[]? FilterRawArgs) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowFunctionNode.DefaultValue.get -> object?
+EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowFunctionNode.DefaultValue.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowFunctionNode.Equals(EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowFunctionNode? other) -> bool
+EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowFunctionNode.FilterExpression.get -> System.Linq.Expressions.Expression?
+EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowFunctionNode.FilterExpression.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowFunctionNode.FilterRaw.get -> string?
+EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowFunctionNode.FilterRaw.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowFunctionNode.FilterRawArgs.get -> object?[]?
+EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowFunctionNode.FilterRawArgs.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowFunctionNode.FunctionName.get -> string!
+EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowFunctionNode.FunctionName.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowFunctionNode.Offset.get -> int?
+EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowFunctionNode.Offset.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowFunctionNode.OrderByColumns.get -> string![]!
+EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowFunctionNode.OrderByColumns.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowFunctionNode.OrderByDescending.get -> bool[]!
+EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowFunctionNode.OrderByDescending.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowFunctionNode.PartitionByColumns.get -> string![]!
+EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowFunctionNode.PartitionByColumns.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowFunctionNode.WindowFunctionNode(string! FunctionName, string? ColumnName, int? Offset, object? DefaultValue, string![]! PartitionByColumns, string![]! OrderByColumns, bool[]! OrderByDescending, string! Alias, System.Linq.Expressions.Expression? FilterExpression = null, string? FilterRaw = null, object?[]? FilterRawArgs = null) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowNode
+EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowNode.<Clone>$() -> EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowNode!
+EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowNode.Accept(EricksonLopez.SqlBuilder.Abstractions.ISqlVisitor! visitor) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowNode.Deconstruct(out string! Name, out string![]? PartitionBy, out string![]? OrderBy) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowNode.Equals(EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowNode? other) -> bool
+EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowNode.Name.get -> string!
+EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowNode.Name.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowNode.OrderBy.get -> string![]?
+EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowNode.OrderBy.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowNode.PartitionBy.get -> string![]?
+EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowNode.PartitionBy.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowNode.WindowNode(string! Name, string![]? PartitionBy, string![]? OrderBy) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowPageNode
+EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowPageNode.<Clone>$() -> EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowPageNode!
+EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowPageNode.Accept(EricksonLopez.SqlBuilder.Abstractions.ISqlVisitor! visitor) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowPageNode.Deconstruct(out int PageNumber, out int PageSize, out string! OrderByColumn, out bool Descending) -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowPageNode.Descending.get -> bool
+EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowPageNode.Descending.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowPageNode.Equals(EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowPageNode? other) -> bool
+EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowPageNode.OrderByColumn.get -> string!
+EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowPageNode.OrderByColumn.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowPageNode.PageNumber.get -> int
+EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowPageNode.PageNumber.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowPageNode.PageSize.get -> int
+EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowPageNode.PageSize.init -> void
+EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowPageNode.WindowPageNode(int PageNumber, int PageSize, string! OrderByColumn, bool Descending) -> void
+EricksonLopez.SqlBuilder.Abstractions.ProviderCapability
+EricksonLopez.SqlBuilder.Abstractions.ProviderCapability.Apply = 1 -> EricksonLopez.SqlBuilder.Abstractions.ProviderCapability
+EricksonLopez.SqlBuilder.Abstractions.ProviderCapability.Cte = 32 -> EricksonLopez.SqlBuilder.Abstractions.ProviderCapability
+EricksonLopez.SqlBuilder.Abstractions.ProviderCapability.Lateral = 2 -> EricksonLopez.SqlBuilder.Abstractions.ProviderCapability
+EricksonLopez.SqlBuilder.Abstractions.ProviderCapability.Merge = 8 -> EricksonLopez.SqlBuilder.Abstractions.ProviderCapability
+EricksonLopez.SqlBuilder.Abstractions.ProviderCapability.None = 0 -> EricksonLopez.SqlBuilder.Abstractions.ProviderCapability
+EricksonLopez.SqlBuilder.Abstractions.ProviderCapability.Returning = 4 -> EricksonLopez.SqlBuilder.Abstractions.ProviderCapability
+EricksonLopez.SqlBuilder.Abstractions.ProviderCapability.WindowFunctions = 16 -> EricksonLopez.SqlBuilder.Abstractions.ProviderCapability
+EricksonLopez.SqlBuilder.Abstractions.RequiresCapabilityAttribute
+EricksonLopez.SqlBuilder.Abstractions.RequiresCapabilityAttribute.Capability.get -> EricksonLopez.SqlBuilder.Abstractions.ProviderCapability
+EricksonLopez.SqlBuilder.Abstractions.RequiresCapabilityAttribute.RequiresCapabilityAttribute(EricksonLopez.SqlBuilder.Abstractions.ProviderCapability capability) -> void
+EricksonLopez.SqlBuilder.Abstractions.SqlResult
+EricksonLopez.SqlBuilder.Abstractions.SqlResult.<Clone>$() -> EricksonLopez.SqlBuilder.Abstractions.SqlResult!
+EricksonLopez.SqlBuilder.Abstractions.SqlResult.Deconstruct(out string! Sql, out System.Collections.Generic.IReadOnlyDictionary<string!, object?>! Parameters) -> void
+EricksonLopez.SqlBuilder.Abstractions.SqlResult.Equals(EricksonLopez.SqlBuilder.Abstractions.SqlResult? other) -> bool
+EricksonLopez.SqlBuilder.Abstractions.SqlResult.Parameters.get -> System.Collections.Generic.IReadOnlyDictionary<string!, object?>!
+EricksonLopez.SqlBuilder.Abstractions.SqlResult.Parameters.init -> void
+EricksonLopez.SqlBuilder.Abstractions.SqlResult.Sql.get -> string!
+EricksonLopez.SqlBuilder.Abstractions.SqlResult.Sql.init -> void
+EricksonLopez.SqlBuilder.Abstractions.SqlResult.SqlResult(string! Sql, System.Collections.Generic.IReadOnlyDictionary<string!, object?>! Parameters) -> void
+EricksonLopez.SqlBuilder.Abstractions.SqlVisitorBase
+EricksonLopez.SqlBuilder.Abstractions.SqlVisitorBase.SqlVisitorBase() -> void
+EricksonLopez.SqlBuilder.Annotations.DatabaseGeneratedAttribute
+EricksonLopez.SqlBuilder.Annotations.DatabaseGeneratedAttribute.DatabaseGeneratedAttribute() -> void
+EricksonLopez.SqlBuilder.Annotations.GeneratedColumnAttribute
+EricksonLopez.SqlBuilder.Annotations.GeneratedColumnAttribute.GeneratedColumnAttribute() -> void
+EricksonLopez.SqlBuilder.Annotations.IndexedAttribute
+EricksonLopez.SqlBuilder.Annotations.IndexedAttribute.IndexedAttribute() -> void
+EricksonLopez.SqlBuilder.Annotations.ISqlEntity
+EricksonLopez.SqlBuilder.Annotations.ISqlEntity.GetAllColumnNames() -> string![]!
+EricksonLopez.SqlBuilder.Annotations.ISqlEntity.GetAllValues() -> object?[]!
+EricksonLopez.SqlBuilder.Annotations.ISqlEntity.GetColumnNames() -> string![]!
+EricksonLopez.SqlBuilder.Annotations.ISqlEntity.GetIndexedColumns() -> string![]!
+EricksonLopez.SqlBuilder.Annotations.ISqlEntity.GetPropertyMap() -> System.Collections.Generic.IReadOnlyDictionary<string!, string!>!
+EricksonLopez.SqlBuilder.Annotations.ISqlEntity.GetTableName() -> string!
+EricksonLopez.SqlBuilder.Annotations.ISqlEntity.GetValues() -> object?[]!
+EricksonLopez.SqlBuilder.Annotations.PostgreSqlCompositeTypeAttribute
+EricksonLopez.SqlBuilder.Annotations.PostgreSqlCompositeTypeAttribute.PostgreSqlCompositeTypeAttribute(string! typeName) -> void
+EricksonLopez.SqlBuilder.Annotations.PostgreSqlCompositeTypeAttribute.TypeName.get -> string!
+EricksonLopez.SqlBuilder.Annotations.PostgreSqlEnumAttribute
+EricksonLopez.SqlBuilder.Annotations.PostgreSqlEnumAttribute.PostgreSqlEnumAttribute(string! typeName) -> void
+EricksonLopez.SqlBuilder.Annotations.PostgreSqlEnumAttribute.TypeName.get -> string!
+EricksonLopez.SqlBuilder.Annotations.SqlEntityAttribute
+EricksonLopez.SqlBuilder.Annotations.SqlEntityAttribute.SqlEntityAttribute(string! tableName) -> void
+EricksonLopez.SqlBuilder.Annotations.SqlEntityAttribute.TableName.get -> string!
+EricksonLopez.SqlBuilder.Builders.Bulk.BulkInsertResult<T>
+EricksonLopez.SqlBuilder.Builders.Bulk.BulkInsertResult<T>.BulkInsertResult(int rowsAffected, System.Collections.Generic.IReadOnlyList<T>! insertedEntities) -> void
+EricksonLopez.SqlBuilder.Builders.Bulk.BulkInsertResult<T>.InsertedEntities.get -> System.Collections.Generic.IReadOnlyList<T>!
+EricksonLopez.SqlBuilder.Builders.Bulk.BulkInsertResult<T>.RowsAffected.get -> int
+EricksonLopez.SqlBuilder.Builders.Bulk.BulkOptions
+EricksonLopez.SqlBuilder.Builders.Bulk.BulkOptions.BatchSize.get -> int
+EricksonLopez.SqlBuilder.Builders.Bulk.BulkOptions.BatchSize.set -> void
+EricksonLopez.SqlBuilder.Builders.Bulk.BulkOptions.BulkOptions() -> void
+EricksonLopez.SqlBuilder.Builders.Bulk.BulkOptions.ReturnIdentities.get -> bool
+EricksonLopez.SqlBuilder.Builders.Bulk.BulkOptions.ReturnIdentities.set -> void
+EricksonLopez.SqlBuilder.Builders.Bulk.BulkOptions.TimeoutSeconds.get -> int
+EricksonLopez.SqlBuilder.Builders.Bulk.BulkOptions.TimeoutSeconds.set -> void
+EricksonLopez.SqlBuilder.Builders.Bulk.Operations.BulkSqlResult
+EricksonLopez.SqlBuilder.Builders.Bulk.Operations.BulkSqlResult.Batches.get -> System.Collections.Generic.IReadOnlyList<EricksonLopez.SqlBuilder.Abstractions.SqlResult!>!
+EricksonLopez.SqlBuilder.Builders.Bulk.Operations.BulkSqlResult.BulkSqlResult(System.Collections.Generic.IReadOnlyList<EricksonLopez.SqlBuilder.Abstractions.SqlResult!>! batches) -> void
+EricksonLopez.SqlBuilder.Builders.Bulk.Operations.IBulkOperation<T>
+EricksonLopez.SqlBuilder.Builders.Bulk.Operations.IBulkOperation<T>.Build(EricksonLopez.SqlBuilder.Builders.ISqlRenderer! dialect) -> EricksonLopez.SqlBuilder.Builders.Bulk.Operations.BulkSqlResult!
+EricksonLopez.SqlBuilder.Builders.Bulk.Operations.IEntitySource<T>
+EricksonLopez.SqlBuilder.Builders.Bulk.Operations.IEntitySource<T>.Entities.get -> System.Collections.Generic.IEnumerable<T>!
+EricksonLopez.SqlBuilder.Builders.ISqlRenderer
+EricksonLopez.SqlBuilder.Builders.ISqlRenderer.RenderBulkInsert<T>(System.Collections.Generic.IEnumerable<T>! entities, System.Collections.Generic.List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>!>! rules, int batchSize) -> EricksonLopez.SqlBuilder.Builders.Bulk.Operations.BulkSqlResult!
+EricksonLopez.SqlBuilder.Builders.ISqlRenderer.RenderBulkInsertIgnore<T>(System.Collections.Generic.IEnumerable<T>! entities, System.Collections.Generic.List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>!>! rules, int batchSize) -> EricksonLopez.SqlBuilder.Builders.Bulk.Operations.BulkSqlResult!
+EricksonLopez.SqlBuilder.Builders.ISqlRenderer.RenderBulkMerge<T>(System.Collections.Generic.IEnumerable<T>! entities, System.Collections.Generic.List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>!>! rules, int batchSize) -> EricksonLopez.SqlBuilder.Builders.Bulk.Operations.BulkSqlResult!
+EricksonLopez.SqlBuilder.Builders.ISqlRenderer.RenderBulkUpdate<T>(System.Collections.Generic.IEnumerable<T>! entities, System.Collections.Generic.List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>!>! rules, int batchSize) -> EricksonLopez.SqlBuilder.Builders.Bulk.Operations.BulkSqlResult!
+EricksonLopez.SqlBuilder.Builders.ISqlRenderer.RenderBulkUpsert<T>(System.Collections.Generic.IEnumerable<T>! entities, System.Collections.Generic.List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>!>! rules, int batchSize) -> EricksonLopez.SqlBuilder.Builders.Bulk.Operations.BulkSqlResult!
+EricksonLopez.SqlBuilder.Builders.ISqlRenderer.RenderInsert<T>(T entity, System.Span<bool> insertMask) -> EricksonLopez.SqlBuilder.Abstractions.SqlResult!
+EricksonLopez.SqlBuilder.Builders.ISqlRenderer.RenderUpdate<T>(T entity, System.Span<bool> setMask, System.Span<bool> whereMask) -> EricksonLopez.SqlBuilder.Abstractions.SqlResult!
+EricksonLopez.SqlBuilder.ColumnSelection.ColumnSelectionContext<TEntity>
+EricksonLopez.SqlBuilder.ColumnSelection.ColumnSelectionContext<TEntity>.AreEqual(int index) -> bool
+EricksonLopez.SqlBuilder.ColumnSelection.ColumnSelectionContext<TEntity>.ColumnSelectionContext() -> void
+EricksonLopez.SqlBuilder.ColumnSelection.ColumnSelectionContext<TEntity>.ColumnSelectionContext(TEntity entity, EricksonLopez.SqlBuilder.Abstractions.Metadata.SqlOperation operation, System.Span<bool> includedColumns, TEntity? snapshot = default(TEntity?)) -> void
+EricksonLopez.SqlBuilder.ColumnSelection.ColumnSelectionContext<TEntity>.Entity.get -> TEntity
+EricksonLopez.SqlBuilder.ColumnSelection.ColumnSelectionContext<TEntity>.Exclude(EricksonLopez.SqlBuilder.Abstractions.Metadata.ColumnToken token) -> void
+EricksonLopez.SqlBuilder.ColumnSelection.ColumnSelectionContext<TEntity>.Include(EricksonLopez.SqlBuilder.Abstractions.Metadata.ColumnToken token) -> void
+EricksonLopez.SqlBuilder.ColumnSelection.ColumnSelectionContext<TEntity>.IncludedColumns.get -> System.Span<bool>
+EricksonLopez.SqlBuilder.ColumnSelection.ColumnSelectionContext<TEntity>.IsDefault(int index) -> bool
+EricksonLopez.SqlBuilder.ColumnSelection.ColumnSelectionContext<TEntity>.IsNull(int index) -> bool
+EricksonLopez.SqlBuilder.ColumnSelection.ColumnSelectionContext<TEntity>.Operation.get -> EricksonLopez.SqlBuilder.Abstractions.Metadata.SqlOperation
+EricksonLopez.SqlBuilder.ColumnSelection.ColumnSelectionContext<TEntity>.Snapshot.get -> TEntity?
+EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<TEntity>
+EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<TEntity>.Apply(ref EricksonLopez.SqlBuilder.ColumnSelection.ColumnSelectionContext<TEntity> context) -> void
+EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<TEntity>.Phase.get -> EricksonLopez.SqlBuilder.ColumnSelection.RulePhase
+EricksonLopez.SqlBuilder.ColumnSelection.RulePhase
+EricksonLopez.SqlBuilder.ColumnSelection.RulePhase.Phase1Baseline = 0 -> EricksonLopez.SqlBuilder.ColumnSelection.RulePhase
+EricksonLopez.SqlBuilder.ColumnSelection.RulePhase.Phase2Structural = 1 -> EricksonLopez.SqlBuilder.ColumnSelection.RulePhase
+EricksonLopez.SqlBuilder.ColumnSelection.RulePhase.Phase3ValueBased = 2 -> EricksonLopez.SqlBuilder.ColumnSelection.RulePhase
+EricksonLopez.SqlBuilder.ColumnSelection.RulePhase.Phase4Overrides = 3 -> EricksonLopez.SqlBuilder.ColumnSelection.RulePhase
+override EricksonLopez.SqlBuilder.Abstractions.Metadata.ColumnMetadata.GetHashCode() -> int
+override EricksonLopez.SqlBuilder.Abstractions.Metadata.ColumnToken.GetHashCode() -> int
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.CaseNode.Equals(object? obj) -> bool
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.CaseNode.GetHashCode() -> int
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.CaseNode.ToString() -> string!
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.CaseWhenBranch.Equals(object? obj) -> bool
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.CaseWhenBranch.GetHashCode() -> int
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.CaseWhenBranch.ToString() -> string!
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.CompositeCursorNode.Equals(object? obj) -> bool
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.CompositeCursorNode.GetHashCode() -> int
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.CompositeCursorNode.ToString() -> string!
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.ConcurrencyTokenNode.Equals(object? obj) -> bool
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.ConcurrencyTokenNode.GetHashCode() -> int
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.ConcurrencyTokenNode.ToString() -> string!
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.CteNode.Equals(object? obj) -> bool
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.CteNode.GetHashCode() -> int
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.CteNode.ToString() -> string!
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.CursorKey.Equals(object? obj) -> bool
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.CursorKey.GetHashCode() -> int
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.CursorKey.ToString() -> string!
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.DefaultValuesNode.Equals(object? obj) -> bool
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.DefaultValuesNode.GetHashCode() -> int
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.DefaultValuesNode.ToString() -> string!
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.DeleteNode.Equals(object? obj) -> bool
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.DeleteNode.GetHashCode() -> int
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.DeleteNode.ToString() -> string!
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.DistinctOnNode.Equals(object? obj) -> bool
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.DistinctOnNode.GetHashCode() -> int
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.DistinctOnNode.ToString() -> string!
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.ExistsWhereNode.Equals(object? obj) -> bool
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.ExistsWhereNode.GetHashCode() -> int
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.ExistsWhereNode.ToString() -> string!
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.ExpressionHavingNode.Equals(object? obj) -> bool
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.ExpressionHavingNode.GetHashCode() -> int
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.ExpressionHavingNode.ToString() -> string!
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.ExpressionSelectNode.Equals(object? obj) -> bool
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.ExpressionSelectNode.GetHashCode() -> int
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.ExpressionSelectNode.ToString() -> string!
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.ExpressionWhereNode.Equals(object? obj) -> bool
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.ExpressionWhereNode.GetHashCode() -> int
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.ExpressionWhereNode.ToString() -> string!
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.FromNode.Equals(object? obj) -> bool
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.FromNode.GetHashCode() -> int
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.FromNode.ToString() -> string!
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.GroupByNode.Equals(object? obj) -> bool
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.GroupByNode.GetHashCode() -> int
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.GroupByNode.ToString() -> string!
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.InsertNode.Equals(object? obj) -> bool
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.InsertNode.GetHashCode() -> int
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.InsertNode.ToString() -> string!
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.InsertSelectNode.Equals(object? obj) -> bool
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.InsertSelectNode.GetHashCode() -> int
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.InsertSelectNode.ToString() -> string!
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.JoinNode.Equals(object? obj) -> bool
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.JoinNode.GetHashCode() -> int
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.JoinNode.ToString() -> string!
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.LimitOffsetNode.Equals(object? obj) -> bool
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.LimitOffsetNode.GetHashCode() -> int
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.LimitOffsetNode.ToString() -> string!
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.OnConflictNode.Equals(object? obj) -> bool
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.OnConflictNode.GetHashCode() -> int
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.OnConflictNode.ToString() -> string!
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.OrderByNode.Equals(object? obj) -> bool
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.OrderByNode.GetHashCode() -> int
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.OrderByNode.ToString() -> string!
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.QueryAliasNode.Equals(object? obj) -> bool
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.QueryAliasNode.GetHashCode() -> int
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.QueryAliasNode.ToString() -> string!
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.RawHavingNode.Equals(object? obj) -> bool
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.RawHavingNode.GetHashCode() -> int
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.RawHavingNode.ToString() -> string!
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.RawJoinNode.Equals(object? obj) -> bool
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.RawJoinNode.GetHashCode() -> int
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.RawJoinNode.ToString() -> string!
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.RawOrderByNode.Equals(object? obj) -> bool
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.RawOrderByNode.GetHashCode() -> int
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.RawOrderByNode.ToString() -> string!
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.RawSelectNode.Equals(object? obj) -> bool
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.RawSelectNode.GetHashCode() -> int
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.RawSelectNode.ToString() -> string!
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.RawWhereNode.Equals(object? obj) -> bool
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.RawWhereNode.GetHashCode() -> int
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.RawWhereNode.ToString() -> string!
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.ReturningNode.Equals(object? obj) -> bool
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.ReturningNode.GetHashCode() -> int
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.ReturningNode.ToString() -> string!
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.ScalarSubquerySelectNode.Equals(object? obj) -> bool
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.ScalarSubquerySelectNode.GetHashCode() -> int
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.ScalarSubquerySelectNode.ToString() -> string!
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.SelectNode.Equals(object? obj) -> bool
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.SelectNode.GetHashCode() -> int
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.SelectNode.ToString() -> string!
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.SetNode.Equals(object? obj) -> bool
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.SetNode.GetHashCode() -> int
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.SetNode.ToString() -> string!
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.SetOperationNode.Equals(object? obj) -> bool
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.SetOperationNode.GetHashCode() -> int
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.SetOperationNode.ToString() -> string!
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.SqlExtensionNode.Equals(object? obj) -> bool
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.SqlExtensionNode.GetHashCode() -> int
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.SqlExtensionNode.ToString() -> string!
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.SubqueryFromNode.Equals(object? obj) -> bool
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.SubqueryFromNode.GetHashCode() -> int
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.SubqueryFromNode.ToString() -> string!
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.SubqueryJoinNode.Equals(object? obj) -> bool
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.SubqueryJoinNode.GetHashCode() -> int
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.SubqueryJoinNode.ToString() -> string!
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.ThenByNode.<Clone>$() -> EricksonLopez.SqlBuilder.Abstractions.Nodes.ThenByNode!
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.ThenByNode.Accept(EricksonLopez.SqlBuilder.Abstractions.ISqlVisitor! visitor) -> void
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.ThenByNode.ContributeToFingerprint(EricksonLopez.SqlBuilder.Abstractions.IQueryFingerprinter! fingerprinter) -> void
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.ThenByNode.Equals(object? obj) -> bool
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.ThenByNode.GetHashCode() -> int
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.ThenByNode.ToString() -> string!
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.UnnestNode.Equals(object? obj) -> bool
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.UnnestNode.GetHashCode() -> int
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.UnnestNode.ToString() -> string!
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.UpdateNode.Equals(object? obj) -> bool
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.UpdateNode.GetHashCode() -> int
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.UpdateNode.ToString() -> string!
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.ValuesNode.Equals(object? obj) -> bool
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.ValuesNode.GetHashCode() -> int
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.ValuesNode.ToString() -> string!
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowFunctionNode.Equals(object? obj) -> bool
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowFunctionNode.GetHashCode() -> int
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowFunctionNode.ToString() -> string!
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowNode.Equals(object? obj) -> bool
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowNode.GetHashCode() -> int
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowNode.ToString() -> string!
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowPageNode.Equals(object? obj) -> bool
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowPageNode.GetHashCode() -> int
+override EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowPageNode.ToString() -> string!
+override EricksonLopez.SqlBuilder.Abstractions.SqlResult.Equals(object? obj) -> bool
+override EricksonLopez.SqlBuilder.Abstractions.SqlResult.GetHashCode() -> int
+override EricksonLopez.SqlBuilder.Abstractions.SqlResult.ToString() -> string!
+override sealed EricksonLopez.SqlBuilder.Abstractions.Nodes.ThenByNode.Equals(EricksonLopez.SqlBuilder.Abstractions.Nodes.OrderByNode? other) -> bool
+static EricksonLopez.SqlBuilder.Abstractions.Metadata.ColumnMetadata.operator !=(EricksonLopez.SqlBuilder.Abstractions.Metadata.ColumnMetadata left, EricksonLopez.SqlBuilder.Abstractions.Metadata.ColumnMetadata right) -> bool
+static EricksonLopez.SqlBuilder.Abstractions.Metadata.ColumnMetadata.operator ==(EricksonLopez.SqlBuilder.Abstractions.Metadata.ColumnMetadata left, EricksonLopez.SqlBuilder.Abstractions.Metadata.ColumnMetadata right) -> bool
+static EricksonLopez.SqlBuilder.Abstractions.Metadata.ColumnToken.operator !=(EricksonLopez.SqlBuilder.Abstractions.Metadata.ColumnToken left, EricksonLopez.SqlBuilder.Abstractions.Metadata.ColumnToken right) -> bool
+static EricksonLopez.SqlBuilder.Abstractions.Metadata.ColumnToken.operator ==(EricksonLopez.SqlBuilder.Abstractions.Metadata.ColumnToken left, EricksonLopez.SqlBuilder.Abstractions.Metadata.ColumnToken right) -> bool
+static EricksonLopez.SqlBuilder.Abstractions.Nodes.CaseNode.operator !=(EricksonLopez.SqlBuilder.Abstractions.Nodes.CaseNode? left, EricksonLopez.SqlBuilder.Abstractions.Nodes.CaseNode? right) -> bool
+static EricksonLopez.SqlBuilder.Abstractions.Nodes.CaseNode.operator ==(EricksonLopez.SqlBuilder.Abstractions.Nodes.CaseNode? left, EricksonLopez.SqlBuilder.Abstractions.Nodes.CaseNode? right) -> bool
+static EricksonLopez.SqlBuilder.Abstractions.Nodes.CaseWhenBranch.operator !=(EricksonLopez.SqlBuilder.Abstractions.Nodes.CaseWhenBranch? left, EricksonLopez.SqlBuilder.Abstractions.Nodes.CaseWhenBranch? right) -> bool
+static EricksonLopez.SqlBuilder.Abstractions.Nodes.CaseWhenBranch.operator ==(EricksonLopez.SqlBuilder.Abstractions.Nodes.CaseWhenBranch? left, EricksonLopez.SqlBuilder.Abstractions.Nodes.CaseWhenBranch? right) -> bool
+static EricksonLopez.SqlBuilder.Abstractions.Nodes.CompositeCursorNode.operator !=(EricksonLopez.SqlBuilder.Abstractions.Nodes.CompositeCursorNode? left, EricksonLopez.SqlBuilder.Abstractions.Nodes.CompositeCursorNode? right) -> bool
+static EricksonLopez.SqlBuilder.Abstractions.Nodes.CompositeCursorNode.operator ==(EricksonLopez.SqlBuilder.Abstractions.Nodes.CompositeCursorNode? left, EricksonLopez.SqlBuilder.Abstractions.Nodes.CompositeCursorNode? right) -> bool
+static EricksonLopez.SqlBuilder.Abstractions.Nodes.ConcurrencyTokenNode.operator !=(EricksonLopez.SqlBuilder.Abstractions.Nodes.ConcurrencyTokenNode? left, EricksonLopez.SqlBuilder.Abstractions.Nodes.ConcurrencyTokenNode? right) -> bool
+static EricksonLopez.SqlBuilder.Abstractions.Nodes.ConcurrencyTokenNode.operator ==(EricksonLopez.SqlBuilder.Abstractions.Nodes.ConcurrencyTokenNode? left, EricksonLopez.SqlBuilder.Abstractions.Nodes.ConcurrencyTokenNode? right) -> bool
+static EricksonLopez.SqlBuilder.Abstractions.Nodes.CteNode.operator !=(EricksonLopez.SqlBuilder.Abstractions.Nodes.CteNode? left, EricksonLopez.SqlBuilder.Abstractions.Nodes.CteNode? right) -> bool
+static EricksonLopez.SqlBuilder.Abstractions.Nodes.CteNode.operator ==(EricksonLopez.SqlBuilder.Abstractions.Nodes.CteNode? left, EricksonLopez.SqlBuilder.Abstractions.Nodes.CteNode? right) -> bool
+static EricksonLopez.SqlBuilder.Abstractions.Nodes.CursorKey.operator !=(EricksonLopez.SqlBuilder.Abstractions.Nodes.CursorKey? left, EricksonLopez.SqlBuilder.Abstractions.Nodes.CursorKey? right) -> bool
+static EricksonLopez.SqlBuilder.Abstractions.Nodes.CursorKey.operator ==(EricksonLopez.SqlBuilder.Abstractions.Nodes.CursorKey? left, EricksonLopez.SqlBuilder.Abstractions.Nodes.CursorKey? right) -> bool
+static EricksonLopez.SqlBuilder.Abstractions.Nodes.DefaultValuesNode.operator !=(EricksonLopez.SqlBuilder.Abstractions.Nodes.DefaultValuesNode? left, EricksonLopez.SqlBuilder.Abstractions.Nodes.DefaultValuesNode? right) -> bool
+static EricksonLopez.SqlBuilder.Abstractions.Nodes.DefaultValuesNode.operator ==(EricksonLopez.SqlBuilder.Abstractions.Nodes.DefaultValuesNode? left, EricksonLopez.SqlBuilder.Abstractions.Nodes.DefaultValuesNode? right) -> bool
+static EricksonLopez.SqlBuilder.Abstractions.Nodes.DeleteNode.operator !=(EricksonLopez.SqlBuilder.Abstractions.Nodes.DeleteNode? left, EricksonLopez.SqlBuilder.Abstractions.Nodes.DeleteNode? right) -> bool
+static EricksonLopez.SqlBuilder.Abstractions.Nodes.DeleteNode.operator ==(EricksonLopez.SqlBuilder.Abstractions.Nodes.DeleteNode? left, EricksonLopez.SqlBuilder.Abstractions.Nodes.DeleteNode? right) -> bool
+static EricksonLopez.SqlBuilder.Abstractions.Nodes.DistinctOnNode.operator !=(EricksonLopez.SqlBuilder.Abstractions.Nodes.DistinctOnNode? left, EricksonLopez.SqlBuilder.Abstractions.Nodes.DistinctOnNode? right) -> bool
+static EricksonLopez.SqlBuilder.Abstractions.Nodes.DistinctOnNode.operator ==(EricksonLopez.SqlBuilder.Abstractions.Nodes.DistinctOnNode? left, EricksonLopez.SqlBuilder.Abstractions.Nodes.DistinctOnNode? right) -> bool
+static EricksonLopez.SqlBuilder.Abstractions.Nodes.ExistsWhereNode.operator !=(EricksonLopez.SqlBuilder.Abstractions.Nodes.ExistsWhereNode? left, EricksonLopez.SqlBuilder.Abstractions.Nodes.ExistsWhereNode? right) -> bool
+static EricksonLopez.SqlBuilder.Abstractions.Nodes.ExistsWhereNode.operator ==(EricksonLopez.SqlBuilder.Abstractions.Nodes.ExistsWhereNode? left, EricksonLopez.SqlBuilder.Abstractions.Nodes.ExistsWhereNode? right) -> bool
+static EricksonLopez.SqlBuilder.Abstractions.Nodes.ExpressionHavingNode.operator !=(EricksonLopez.SqlBuilder.Abstractions.Nodes.ExpressionHavingNode? left, EricksonLopez.SqlBuilder.Abstractions.Nodes.ExpressionHavingNode? right) -> bool
+static EricksonLopez.SqlBuilder.Abstractions.Nodes.ExpressionHavingNode.operator ==(EricksonLopez.SqlBuilder.Abstractions.Nodes.ExpressionHavingNode? left, EricksonLopez.SqlBuilder.Abstractions.Nodes.ExpressionHavingNode? right) -> bool
+static EricksonLopez.SqlBuilder.Abstractions.Nodes.ExpressionSelectNode.operator !=(EricksonLopez.SqlBuilder.Abstractions.Nodes.ExpressionSelectNode? left, EricksonLopez.SqlBuilder.Abstractions.Nodes.ExpressionSelectNode? right) -> bool
+static EricksonLopez.SqlBuilder.Abstractions.Nodes.ExpressionSelectNode.operator ==(EricksonLopez.SqlBuilder.Abstractions.Nodes.ExpressionSelectNode? left, EricksonLopez.SqlBuilder.Abstractions.Nodes.ExpressionSelectNode? right) -> bool
+static EricksonLopez.SqlBuilder.Abstractions.Nodes.ExpressionWhereNode.operator !=(EricksonLopez.SqlBuilder.Abstractions.Nodes.ExpressionWhereNode? left, EricksonLopez.SqlBuilder.Abstractions.Nodes.ExpressionWhereNode? right) -> bool
+static EricksonLopez.SqlBuilder.Abstractions.Nodes.ExpressionWhereNode.operator ==(EricksonLopez.SqlBuilder.Abstractions.Nodes.ExpressionWhereNode? left, EricksonLopez.SqlBuilder.Abstractions.Nodes.ExpressionWhereNode? right) -> bool
+static EricksonLopez.SqlBuilder.Abstractions.Nodes.FromNode.operator !=(EricksonLopez.SqlBuilder.Abstractions.Nodes.FromNode? left, EricksonLopez.SqlBuilder.Abstractions.Nodes.FromNode? right) -> bool
+static EricksonLopez.SqlBuilder.Abstractions.Nodes.FromNode.operator ==(EricksonLopez.SqlBuilder.Abstractions.Nodes.FromNode? left, EricksonLopez.SqlBuilder.Abstractions.Nodes.FromNode? right) -> bool
+static EricksonLopez.SqlBuilder.Abstractions.Nodes.GroupByNode.operator !=(EricksonLopez.SqlBuilder.Abstractions.Nodes.GroupByNode? left, EricksonLopez.SqlBuilder.Abstractions.Nodes.GroupByNode? right) -> bool
+static EricksonLopez.SqlBuilder.Abstractions.Nodes.GroupByNode.operator ==(EricksonLopez.SqlBuilder.Abstractions.Nodes.GroupByNode? left, EricksonLopez.SqlBuilder.Abstractions.Nodes.GroupByNode? right) -> bool
+static EricksonLopez.SqlBuilder.Abstractions.Nodes.InsertNode.operator !=(EricksonLopez.SqlBuilder.Abstractions.Nodes.InsertNode? left, EricksonLopez.SqlBuilder.Abstractions.Nodes.InsertNode? right) -> bool
+static EricksonLopez.SqlBuilder.Abstractions.Nodes.InsertNode.operator ==(EricksonLopez.SqlBuilder.Abstractions.Nodes.InsertNode? left, EricksonLopez.SqlBuilder.Abstractions.Nodes.InsertNode? right) -> bool
+static EricksonLopez.SqlBuilder.Abstractions.Nodes.InsertSelectNode.operator !=(EricksonLopez.SqlBuilder.Abstractions.Nodes.InsertSelectNode? left, EricksonLopez.SqlBuilder.Abstractions.Nodes.InsertSelectNode? right) -> bool
+static EricksonLopez.SqlBuilder.Abstractions.Nodes.InsertSelectNode.operator ==(EricksonLopez.SqlBuilder.Abstractions.Nodes.InsertSelectNode? left, EricksonLopez.SqlBuilder.Abstractions.Nodes.InsertSelectNode? right) -> bool
+static EricksonLopez.SqlBuilder.Abstractions.Nodes.JoinNode.operator !=(EricksonLopez.SqlBuilder.Abstractions.Nodes.JoinNode? left, EricksonLopez.SqlBuilder.Abstractions.Nodes.JoinNode? right) -> bool
+static EricksonLopez.SqlBuilder.Abstractions.Nodes.JoinNode.operator ==(EricksonLopez.SqlBuilder.Abstractions.Nodes.JoinNode? left, EricksonLopez.SqlBuilder.Abstractions.Nodes.JoinNode? right) -> bool
+static EricksonLopez.SqlBuilder.Abstractions.Nodes.LimitOffsetNode.operator !=(EricksonLopez.SqlBuilder.Abstractions.Nodes.LimitOffsetNode? left, EricksonLopez.SqlBuilder.Abstractions.Nodes.LimitOffsetNode? right) -> bool
+static EricksonLopez.SqlBuilder.Abstractions.Nodes.LimitOffsetNode.operator ==(EricksonLopez.SqlBuilder.Abstractions.Nodes.LimitOffsetNode? left, EricksonLopez.SqlBuilder.Abstractions.Nodes.LimitOffsetNode? right) -> bool
+static EricksonLopez.SqlBuilder.Abstractions.Nodes.OnConflictNode.operator !=(EricksonLopez.SqlBuilder.Abstractions.Nodes.OnConflictNode? left, EricksonLopez.SqlBuilder.Abstractions.Nodes.OnConflictNode? right) -> bool
+static EricksonLopez.SqlBuilder.Abstractions.Nodes.OnConflictNode.operator ==(EricksonLopez.SqlBuilder.Abstractions.Nodes.OnConflictNode? left, EricksonLopez.SqlBuilder.Abstractions.Nodes.OnConflictNode? right) -> bool
+static EricksonLopez.SqlBuilder.Abstractions.Nodes.OrderByNode.operator !=(EricksonLopez.SqlBuilder.Abstractions.Nodes.OrderByNode? left, EricksonLopez.SqlBuilder.Abstractions.Nodes.OrderByNode? right) -> bool
+static EricksonLopez.SqlBuilder.Abstractions.Nodes.OrderByNode.operator ==(EricksonLopez.SqlBuilder.Abstractions.Nodes.OrderByNode? left, EricksonLopez.SqlBuilder.Abstractions.Nodes.OrderByNode? right) -> bool
+static EricksonLopez.SqlBuilder.Abstractions.Nodes.QueryAliasNode.operator !=(EricksonLopez.SqlBuilder.Abstractions.Nodes.QueryAliasNode? left, EricksonLopez.SqlBuilder.Abstractions.Nodes.QueryAliasNode? right) -> bool
+static EricksonLopez.SqlBuilder.Abstractions.Nodes.QueryAliasNode.operator ==(EricksonLopez.SqlBuilder.Abstractions.Nodes.QueryAliasNode? left, EricksonLopez.SqlBuilder.Abstractions.Nodes.QueryAliasNode? right) -> bool
+static EricksonLopez.SqlBuilder.Abstractions.Nodes.RawHavingNode.operator !=(EricksonLopez.SqlBuilder.Abstractions.Nodes.RawHavingNode? left, EricksonLopez.SqlBuilder.Abstractions.Nodes.RawHavingNode? right) -> bool
+static EricksonLopez.SqlBuilder.Abstractions.Nodes.RawHavingNode.operator ==(EricksonLopez.SqlBuilder.Abstractions.Nodes.RawHavingNode? left, EricksonLopez.SqlBuilder.Abstractions.Nodes.RawHavingNode? right) -> bool
+static EricksonLopez.SqlBuilder.Abstractions.Nodes.RawJoinNode.operator !=(EricksonLopez.SqlBuilder.Abstractions.Nodes.RawJoinNode? left, EricksonLopez.SqlBuilder.Abstractions.Nodes.RawJoinNode? right) -> bool
+static EricksonLopez.SqlBuilder.Abstractions.Nodes.RawJoinNode.operator ==(EricksonLopez.SqlBuilder.Abstractions.Nodes.RawJoinNode? left, EricksonLopez.SqlBuilder.Abstractions.Nodes.RawJoinNode? right) -> bool
+static EricksonLopez.SqlBuilder.Abstractions.Nodes.RawOrderByNode.operator !=(EricksonLopez.SqlBuilder.Abstractions.Nodes.RawOrderByNode? left, EricksonLopez.SqlBuilder.Abstractions.Nodes.RawOrderByNode? right) -> bool
+static EricksonLopez.SqlBuilder.Abstractions.Nodes.RawOrderByNode.operator ==(EricksonLopez.SqlBuilder.Abstractions.Nodes.RawOrderByNode? left, EricksonLopez.SqlBuilder.Abstractions.Nodes.RawOrderByNode? right) -> bool
+static EricksonLopez.SqlBuilder.Abstractions.Nodes.RawSelectNode.operator !=(EricksonLopez.SqlBuilder.Abstractions.Nodes.RawSelectNode? left, EricksonLopez.SqlBuilder.Abstractions.Nodes.RawSelectNode? right) -> bool
+static EricksonLopez.SqlBuilder.Abstractions.Nodes.RawSelectNode.operator ==(EricksonLopez.SqlBuilder.Abstractions.Nodes.RawSelectNode? left, EricksonLopez.SqlBuilder.Abstractions.Nodes.RawSelectNode? right) -> bool
+static EricksonLopez.SqlBuilder.Abstractions.Nodes.RawWhereNode.operator !=(EricksonLopez.SqlBuilder.Abstractions.Nodes.RawWhereNode? left, EricksonLopez.SqlBuilder.Abstractions.Nodes.RawWhereNode? right) -> bool
+static EricksonLopez.SqlBuilder.Abstractions.Nodes.RawWhereNode.operator ==(EricksonLopez.SqlBuilder.Abstractions.Nodes.RawWhereNode? left, EricksonLopez.SqlBuilder.Abstractions.Nodes.RawWhereNode? right) -> bool
+static EricksonLopez.SqlBuilder.Abstractions.Nodes.ReturningNode.operator !=(EricksonLopez.SqlBuilder.Abstractions.Nodes.ReturningNode? left, EricksonLopez.SqlBuilder.Abstractions.Nodes.ReturningNode? right) -> bool
+static EricksonLopez.SqlBuilder.Abstractions.Nodes.ReturningNode.operator ==(EricksonLopez.SqlBuilder.Abstractions.Nodes.ReturningNode? left, EricksonLopez.SqlBuilder.Abstractions.Nodes.ReturningNode? right) -> bool
+static EricksonLopez.SqlBuilder.Abstractions.Nodes.ScalarSubquerySelectNode.operator !=(EricksonLopez.SqlBuilder.Abstractions.Nodes.ScalarSubquerySelectNode? left, EricksonLopez.SqlBuilder.Abstractions.Nodes.ScalarSubquerySelectNode? right) -> bool
+static EricksonLopez.SqlBuilder.Abstractions.Nodes.ScalarSubquerySelectNode.operator ==(EricksonLopez.SqlBuilder.Abstractions.Nodes.ScalarSubquerySelectNode? left, EricksonLopez.SqlBuilder.Abstractions.Nodes.ScalarSubquerySelectNode? right) -> bool
+static EricksonLopez.SqlBuilder.Abstractions.Nodes.SelectNode.operator !=(EricksonLopez.SqlBuilder.Abstractions.Nodes.SelectNode? left, EricksonLopez.SqlBuilder.Abstractions.Nodes.SelectNode? right) -> bool
+static EricksonLopez.SqlBuilder.Abstractions.Nodes.SelectNode.operator ==(EricksonLopez.SqlBuilder.Abstractions.Nodes.SelectNode? left, EricksonLopez.SqlBuilder.Abstractions.Nodes.SelectNode? right) -> bool
+static EricksonLopez.SqlBuilder.Abstractions.Nodes.SetNode.operator !=(EricksonLopez.SqlBuilder.Abstractions.Nodes.SetNode? left, EricksonLopez.SqlBuilder.Abstractions.Nodes.SetNode? right) -> bool
+static EricksonLopez.SqlBuilder.Abstractions.Nodes.SetNode.operator ==(EricksonLopez.SqlBuilder.Abstractions.Nodes.SetNode? left, EricksonLopez.SqlBuilder.Abstractions.Nodes.SetNode? right) -> bool
+static EricksonLopez.SqlBuilder.Abstractions.Nodes.SetOperationNode.operator !=(EricksonLopez.SqlBuilder.Abstractions.Nodes.SetOperationNode? left, EricksonLopez.SqlBuilder.Abstractions.Nodes.SetOperationNode? right) -> bool
+static EricksonLopez.SqlBuilder.Abstractions.Nodes.SetOperationNode.operator ==(EricksonLopez.SqlBuilder.Abstractions.Nodes.SetOperationNode? left, EricksonLopez.SqlBuilder.Abstractions.Nodes.SetOperationNode? right) -> bool
+static EricksonLopez.SqlBuilder.Abstractions.Nodes.SqlExtensionNode.operator !=(EricksonLopez.SqlBuilder.Abstractions.Nodes.SqlExtensionNode? left, EricksonLopez.SqlBuilder.Abstractions.Nodes.SqlExtensionNode? right) -> bool
+static EricksonLopez.SqlBuilder.Abstractions.Nodes.SqlExtensionNode.operator ==(EricksonLopez.SqlBuilder.Abstractions.Nodes.SqlExtensionNode? left, EricksonLopez.SqlBuilder.Abstractions.Nodes.SqlExtensionNode? right) -> bool
+static EricksonLopez.SqlBuilder.Abstractions.Nodes.SubqueryFromNode.operator !=(EricksonLopez.SqlBuilder.Abstractions.Nodes.SubqueryFromNode? left, EricksonLopez.SqlBuilder.Abstractions.Nodes.SubqueryFromNode? right) -> bool
+static EricksonLopez.SqlBuilder.Abstractions.Nodes.SubqueryFromNode.operator ==(EricksonLopez.SqlBuilder.Abstractions.Nodes.SubqueryFromNode? left, EricksonLopez.SqlBuilder.Abstractions.Nodes.SubqueryFromNode? right) -> bool
+static EricksonLopez.SqlBuilder.Abstractions.Nodes.SubqueryJoinNode.operator !=(EricksonLopez.SqlBuilder.Abstractions.Nodes.SubqueryJoinNode? left, EricksonLopez.SqlBuilder.Abstractions.Nodes.SubqueryJoinNode? right) -> bool
+static EricksonLopez.SqlBuilder.Abstractions.Nodes.SubqueryJoinNode.operator ==(EricksonLopez.SqlBuilder.Abstractions.Nodes.SubqueryJoinNode? left, EricksonLopez.SqlBuilder.Abstractions.Nodes.SubqueryJoinNode? right) -> bool
+static EricksonLopez.SqlBuilder.Abstractions.Nodes.ThenByNode.operator !=(EricksonLopez.SqlBuilder.Abstractions.Nodes.ThenByNode? left, EricksonLopez.SqlBuilder.Abstractions.Nodes.ThenByNode? right) -> bool
+static EricksonLopez.SqlBuilder.Abstractions.Nodes.ThenByNode.operator ==(EricksonLopez.SqlBuilder.Abstractions.Nodes.ThenByNode? left, EricksonLopez.SqlBuilder.Abstractions.Nodes.ThenByNode? right) -> bool
+static EricksonLopez.SqlBuilder.Abstractions.Nodes.UnnestNode.operator !=(EricksonLopez.SqlBuilder.Abstractions.Nodes.UnnestNode? left, EricksonLopez.SqlBuilder.Abstractions.Nodes.UnnestNode? right) -> bool
+static EricksonLopez.SqlBuilder.Abstractions.Nodes.UnnestNode.operator ==(EricksonLopez.SqlBuilder.Abstractions.Nodes.UnnestNode? left, EricksonLopez.SqlBuilder.Abstractions.Nodes.UnnestNode? right) -> bool
+static EricksonLopez.SqlBuilder.Abstractions.Nodes.UpdateNode.operator !=(EricksonLopez.SqlBuilder.Abstractions.Nodes.UpdateNode? left, EricksonLopez.SqlBuilder.Abstractions.Nodes.UpdateNode? right) -> bool
+static EricksonLopez.SqlBuilder.Abstractions.Nodes.UpdateNode.operator ==(EricksonLopez.SqlBuilder.Abstractions.Nodes.UpdateNode? left, EricksonLopez.SqlBuilder.Abstractions.Nodes.UpdateNode? right) -> bool
+static EricksonLopez.SqlBuilder.Abstractions.Nodes.ValuesNode.operator !=(EricksonLopez.SqlBuilder.Abstractions.Nodes.ValuesNode? left, EricksonLopez.SqlBuilder.Abstractions.Nodes.ValuesNode? right) -> bool
+static EricksonLopez.SqlBuilder.Abstractions.Nodes.ValuesNode.operator ==(EricksonLopez.SqlBuilder.Abstractions.Nodes.ValuesNode? left, EricksonLopez.SqlBuilder.Abstractions.Nodes.ValuesNode? right) -> bool
+static EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowFunctionNode.operator !=(EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowFunctionNode? left, EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowFunctionNode? right) -> bool
+static EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowFunctionNode.operator ==(EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowFunctionNode? left, EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowFunctionNode? right) -> bool
+static EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowNode.operator !=(EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowNode? left, EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowNode? right) -> bool
+static EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowNode.operator ==(EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowNode? left, EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowNode? right) -> bool
+static EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowPageNode.operator !=(EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowPageNode? left, EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowPageNode? right) -> bool
+static EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowPageNode.operator ==(EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowPageNode? left, EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowPageNode? right) -> bool
+static EricksonLopez.SqlBuilder.Abstractions.SqlResult.operator !=(EricksonLopez.SqlBuilder.Abstractions.SqlResult? left, EricksonLopez.SqlBuilder.Abstractions.SqlResult? right) -> bool
+static EricksonLopez.SqlBuilder.Abstractions.SqlResult.operator ==(EricksonLopez.SqlBuilder.Abstractions.SqlResult? left, EricksonLopez.SqlBuilder.Abstractions.SqlResult? right) -> bool
+static EricksonLopez.SqlBuilder.Builders.Bulk.BulkInsertResult<T>.WithoutIdentities(int rowsAffected) -> EricksonLopez.SqlBuilder.Builders.Bulk.BulkInsertResult<T>!
+static EricksonLopez.SqlBuilder.Builders.Bulk.BulkOptions.Default.get -> EricksonLopez.SqlBuilder.Builders.Bulk.BulkOptions!
+virtual EricksonLopez.SqlBuilder.Abstractions.Nodes.CaseWhenBranch.<Clone>$() -> EricksonLopez.SqlBuilder.Abstractions.Nodes.CaseWhenBranch!
+virtual EricksonLopez.SqlBuilder.Abstractions.Nodes.CaseWhenBranch.EqualityContract.get -> System.Type!
+virtual EricksonLopez.SqlBuilder.Abstractions.Nodes.CaseWhenBranch.Equals(EricksonLopez.SqlBuilder.Abstractions.Nodes.CaseWhenBranch? other) -> bool
+virtual EricksonLopez.SqlBuilder.Abstractions.Nodes.CaseWhenBranch.PrintMembers(System.Text.StringBuilder! builder) -> bool
+virtual EricksonLopez.SqlBuilder.Abstractions.Nodes.CursorKey.<Clone>$() -> EricksonLopez.SqlBuilder.Abstractions.Nodes.CursorKey!
+virtual EricksonLopez.SqlBuilder.Abstractions.Nodes.CursorKey.EqualityContract.get -> System.Type!
+virtual EricksonLopez.SqlBuilder.Abstractions.Nodes.CursorKey.Equals(EricksonLopez.SqlBuilder.Abstractions.Nodes.CursorKey? other) -> bool
+virtual EricksonLopez.SqlBuilder.Abstractions.Nodes.CursorKey.PrintMembers(System.Text.StringBuilder! builder) -> bool
+virtual EricksonLopez.SqlBuilder.Abstractions.Nodes.OrderByNode.<Clone>$() -> EricksonLopez.SqlBuilder.Abstractions.Nodes.OrderByNode!
+virtual EricksonLopez.SqlBuilder.Abstractions.Nodes.OrderByNode.Accept(EricksonLopez.SqlBuilder.Abstractions.ISqlVisitor! visitor) -> void
+virtual EricksonLopez.SqlBuilder.Abstractions.Nodes.OrderByNode.ContributeToFingerprint(EricksonLopez.SqlBuilder.Abstractions.IQueryFingerprinter! fingerprinter) -> void
+virtual EricksonLopez.SqlBuilder.Abstractions.Nodes.OrderByNode.EqualityContract.get -> System.Type!
+virtual EricksonLopez.SqlBuilder.Abstractions.Nodes.OrderByNode.Equals(EricksonLopez.SqlBuilder.Abstractions.Nodes.OrderByNode? other) -> bool
+virtual EricksonLopez.SqlBuilder.Abstractions.Nodes.OrderByNode.PrintMembers(System.Text.StringBuilder! builder) -> bool
+virtual EricksonLopez.SqlBuilder.Abstractions.Nodes.SqlExtensionNode.EqualityContract.get -> System.Type!
+virtual EricksonLopez.SqlBuilder.Abstractions.Nodes.SqlExtensionNode.Equals(EricksonLopez.SqlBuilder.Abstractions.Nodes.SqlExtensionNode? other) -> bool
+virtual EricksonLopez.SqlBuilder.Abstractions.Nodes.SqlExtensionNode.PrintMembers(System.Text.StringBuilder! builder) -> bool
+virtual EricksonLopez.SqlBuilder.Abstractions.SqlVisitorBase.Visit(EricksonLopez.SqlBuilder.Abstractions.Nodes.CaseNode! node) -> void
+virtual EricksonLopez.SqlBuilder.Abstractions.SqlVisitorBase.Visit(EricksonLopez.SqlBuilder.Abstractions.Nodes.CompositeCursorNode! node) -> void
+virtual EricksonLopez.SqlBuilder.Abstractions.SqlVisitorBase.Visit(EricksonLopez.SqlBuilder.Abstractions.Nodes.ConcurrencyTokenNode! node) -> void
+virtual EricksonLopez.SqlBuilder.Abstractions.SqlVisitorBase.Visit(EricksonLopez.SqlBuilder.Abstractions.Nodes.CteNode! node) -> void
+virtual EricksonLopez.SqlBuilder.Abstractions.SqlVisitorBase.Visit(EricksonLopez.SqlBuilder.Abstractions.Nodes.DefaultValuesNode! node) -> void
+virtual EricksonLopez.SqlBuilder.Abstractions.SqlVisitorBase.Visit(EricksonLopez.SqlBuilder.Abstractions.Nodes.DeleteNode! node) -> void
+virtual EricksonLopez.SqlBuilder.Abstractions.SqlVisitorBase.Visit(EricksonLopez.SqlBuilder.Abstractions.Nodes.DistinctOnNode! node) -> void
+virtual EricksonLopez.SqlBuilder.Abstractions.SqlVisitorBase.Visit(EricksonLopez.SqlBuilder.Abstractions.Nodes.ExistsWhereNode! node) -> void
+virtual EricksonLopez.SqlBuilder.Abstractions.SqlVisitorBase.Visit(EricksonLopez.SqlBuilder.Abstractions.Nodes.ExpressionHavingNode! node) -> void
+virtual EricksonLopez.SqlBuilder.Abstractions.SqlVisitorBase.Visit(EricksonLopez.SqlBuilder.Abstractions.Nodes.ExpressionSelectNode! node) -> void
+virtual EricksonLopez.SqlBuilder.Abstractions.SqlVisitorBase.Visit(EricksonLopez.SqlBuilder.Abstractions.Nodes.ExpressionWhereNode! node) -> void
+virtual EricksonLopez.SqlBuilder.Abstractions.SqlVisitorBase.Visit(EricksonLopez.SqlBuilder.Abstractions.Nodes.FromNode! node) -> void
+virtual EricksonLopez.SqlBuilder.Abstractions.SqlVisitorBase.Visit(EricksonLopez.SqlBuilder.Abstractions.Nodes.GroupByNode! node) -> void
+virtual EricksonLopez.SqlBuilder.Abstractions.SqlVisitorBase.Visit(EricksonLopez.SqlBuilder.Abstractions.Nodes.InsertNode! node) -> void
+virtual EricksonLopez.SqlBuilder.Abstractions.SqlVisitorBase.Visit(EricksonLopez.SqlBuilder.Abstractions.Nodes.InsertSelectNode! node) -> void
+virtual EricksonLopez.SqlBuilder.Abstractions.SqlVisitorBase.Visit(EricksonLopez.SqlBuilder.Abstractions.Nodes.JoinNode! node) -> void
+virtual EricksonLopez.SqlBuilder.Abstractions.SqlVisitorBase.Visit(EricksonLopez.SqlBuilder.Abstractions.Nodes.LimitOffsetNode! node) -> void
+virtual EricksonLopez.SqlBuilder.Abstractions.SqlVisitorBase.Visit(EricksonLopez.SqlBuilder.Abstractions.Nodes.OnConflictNode! node) -> void
+virtual EricksonLopez.SqlBuilder.Abstractions.SqlVisitorBase.Visit(EricksonLopez.SqlBuilder.Abstractions.Nodes.OrderByNode! node) -> void
+virtual EricksonLopez.SqlBuilder.Abstractions.SqlVisitorBase.Visit(EricksonLopez.SqlBuilder.Abstractions.Nodes.QueryAliasNode! node) -> void
+virtual EricksonLopez.SqlBuilder.Abstractions.SqlVisitorBase.Visit(EricksonLopez.SqlBuilder.Abstractions.Nodes.RawHavingNode! node) -> void
+virtual EricksonLopez.SqlBuilder.Abstractions.SqlVisitorBase.Visit(EricksonLopez.SqlBuilder.Abstractions.Nodes.RawJoinNode! node) -> void
+virtual EricksonLopez.SqlBuilder.Abstractions.SqlVisitorBase.Visit(EricksonLopez.SqlBuilder.Abstractions.Nodes.RawOrderByNode! node) -> void
+virtual EricksonLopez.SqlBuilder.Abstractions.SqlVisitorBase.Visit(EricksonLopez.SqlBuilder.Abstractions.Nodes.RawSelectNode! node) -> void
+virtual EricksonLopez.SqlBuilder.Abstractions.SqlVisitorBase.Visit(EricksonLopez.SqlBuilder.Abstractions.Nodes.RawWhereNode! node) -> void
+virtual EricksonLopez.SqlBuilder.Abstractions.SqlVisitorBase.Visit(EricksonLopez.SqlBuilder.Abstractions.Nodes.ReturningNode! node) -> void
+virtual EricksonLopez.SqlBuilder.Abstractions.SqlVisitorBase.Visit(EricksonLopez.SqlBuilder.Abstractions.Nodes.ScalarSubquerySelectNode! node) -> void
+virtual EricksonLopez.SqlBuilder.Abstractions.SqlVisitorBase.Visit(EricksonLopez.SqlBuilder.Abstractions.Nodes.SelectNode! node) -> void
+virtual EricksonLopez.SqlBuilder.Abstractions.SqlVisitorBase.Visit(EricksonLopez.SqlBuilder.Abstractions.Nodes.SetNode! node) -> void
+virtual EricksonLopez.SqlBuilder.Abstractions.SqlVisitorBase.Visit(EricksonLopez.SqlBuilder.Abstractions.Nodes.SetOperationNode! node) -> void
+virtual EricksonLopez.SqlBuilder.Abstractions.SqlVisitorBase.Visit(EricksonLopez.SqlBuilder.Abstractions.Nodes.SubqueryFromNode! node) -> void
+virtual EricksonLopez.SqlBuilder.Abstractions.SqlVisitorBase.Visit(EricksonLopez.SqlBuilder.Abstractions.Nodes.SubqueryJoinNode! node) -> void
+virtual EricksonLopez.SqlBuilder.Abstractions.SqlVisitorBase.Visit(EricksonLopez.SqlBuilder.Abstractions.Nodes.ThenByNode! node) -> void
+virtual EricksonLopez.SqlBuilder.Abstractions.SqlVisitorBase.Visit(EricksonLopez.SqlBuilder.Abstractions.Nodes.UnnestNode! node) -> void
+virtual EricksonLopez.SqlBuilder.Abstractions.SqlVisitorBase.Visit(EricksonLopez.SqlBuilder.Abstractions.Nodes.UpdateNode! node) -> void
+virtual EricksonLopez.SqlBuilder.Abstractions.SqlVisitorBase.Visit(EricksonLopez.SqlBuilder.Abstractions.Nodes.ValuesNode! node) -> void
+virtual EricksonLopez.SqlBuilder.Abstractions.SqlVisitorBase.Visit(EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowFunctionNode! node) -> void
+virtual EricksonLopez.SqlBuilder.Abstractions.SqlVisitorBase.Visit(EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowNode! node) -> void
+virtual EricksonLopez.SqlBuilder.Abstractions.SqlVisitorBase.Visit(EricksonLopez.SqlBuilder.Abstractions.Nodes.WindowPageNode! node) -> void
+virtual EricksonLopez.SqlBuilder.Abstractions.SqlVisitorBase.VisitExtension(EricksonLopez.SqlBuilder.Abstractions.Nodes.SqlExtensionNode! node) -> void
+virtual EricksonLopez.SqlBuilder.Abstractions.SqlVisitorBase.VisitUnknown(EricksonLopez.SqlBuilder.Abstractions.ISqlNode! node) -> void
+~override EricksonLopez.SqlBuilder.Abstractions.Metadata.ColumnMetadata.Equals(object obj) -> bool
+~override EricksonLopez.SqlBuilder.Abstractions.Metadata.ColumnMetadata.ToString() -> string
+~override EricksonLopez.SqlBuilder.Abstractions.Metadata.ColumnToken.Equals(object obj) -> bool
+~override EricksonLopez.SqlBuilder.Abstractions.Metadata.ColumnToken.ToString() -> string

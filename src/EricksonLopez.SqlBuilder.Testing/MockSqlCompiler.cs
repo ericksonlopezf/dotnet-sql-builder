@@ -31,7 +31,7 @@ public class MockSqlCompiler : ISqlCompiler
         public override void Visit(EricksonLopez.SqlBuilder.Abstractions.Nodes.FromNode node) => VisitUnknown(node);
         public override void Visit(EricksonLopez.SqlBuilder.Abstractions.Nodes.ExpressionWhereNode node) => VisitUnknown(node);
     }
-    
+
     /// <inheritdoc />
     public SqlResult Compile(ISqlQuery query) => Compile(query, null);
 
@@ -41,7 +41,7 @@ public class MockSqlCompiler : ISqlCompiler
         var parameters = existingParameters ?? new ParameterManager();
         using var context = new CompilationContext(parameters);
         var visitor = new MockVisitor(context.Sql);
-        
+
         if (query is IAstQuery astQuery)
         {
             foreach (var node in astQuery.Nodes)
@@ -52,6 +52,13 @@ public class MockSqlCompiler : ISqlCompiler
         else if (query is RawQuery raw)
         {
             context.Sql.Append(raw.RawSql);
+            if (raw.Parameters is IReadOnlyDictionary<string, object?> rawDict)
+            {
+                foreach (var kvp in rawDict)
+                {
+                    context.Parameters.AddNamed(kvp.Key, kvp.Value);
+                }
+            }
         }
         return new SqlResult(context.Sql.ToString().Trim(), context.Parameters.GetParameters());
     }
@@ -60,21 +67,21 @@ public class MockSqlCompiler : ISqlCompiler
     public string Escape(string identifier) => identifier;
     /// <inheritdoc />
     public string EscapeIdentifier(string identifier) => identifier;
-    
+
     /// <inheritdoc />
-    public void EscapeIdentifier(System.Text.StringBuilder sb, System.ReadOnlySpan<char> identifier)
+    public virtual void EscapeIdentifier(System.Text.StringBuilder sb, System.ReadOnlySpan<char> identifier)
     {
         sb.Append(identifier);
     }
 
     /// <inheritdoc />
-    public void CompileSelect(IReadOnlyList<ISqlNode> nodes, ISqlVisitor visitor) {}
+    public virtual void CompileSelect(IReadOnlyList<ISqlNode> nodes, ISqlVisitor visitor) { }
     /// <inheritdoc />
-    public void CompileInsert(IReadOnlyList<ISqlNode> nodes, ISqlVisitor visitor) {}
+    public virtual void CompileInsert(IReadOnlyList<ISqlNode> nodes, ISqlVisitor visitor) { }
     /// <inheritdoc />
-    public void CompileUpdate(IReadOnlyList<ISqlNode> nodes, ISqlVisitor visitor) {}
+    public virtual void CompileUpdate(IReadOnlyList<ISqlNode> nodes, ISqlVisitor visitor) { }
     /// <inheritdoc />
-    public void CompileDelete(IReadOnlyList<ISqlNode> nodes, ISqlVisitor visitor) {}
+    public virtual void CompileDelete(IReadOnlyList<ISqlNode> nodes, ISqlVisitor visitor) { }
 
     /// <inheritdoc />
     public IParameterManager CreateParameterManager() => new ParameterManager();

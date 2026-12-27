@@ -22,16 +22,13 @@ namespace EricksonLopez.SqlBuilder.Testing.Infrastructure;
 /// </remarks>
 public sealed class MySqlFixture : DatabaseFixture
 {
-    // ─── Container configuration ──────────────────────────────────────────────
 
-    private const string Image       = "mysql:8.0.36";
-    private const string Database    = "sqlbuilder_test";
-    private const string Username    = "sqlbuilder";
-    private const string Password    = "S3cure@SqlB!";
+    private const string Image = "mysql:8.0.36";
+    private const string Database = "sqlbuilder_test";
+    private const string Username = "sqlbuilder";
+    private const string Password = "S3cure@SqlB!";
 
     private MySqlContainer? _container;
-
-    // ─── DatabaseFixture implementation ───────────────────────────────────────
 
     /// <inheritdoc/>
     public override string ConnectionString =>
@@ -52,13 +49,10 @@ public sealed class MySqlFixture : DatabaseFixture
     /// <inheritdoc/>
     public override ISqlCompiler CreateCompiler() => new MySqlCompiler();
 
-    // ─── Container lifecycle ──────────────────────────────────────────────────
-
     /// <inheritdoc/>
     protected override async Task StartContainerAsync()
     {
-        _container = new MySqlBuilder()
-            .WithImage(Image)
+        _container = new MySqlBuilder(Image)
             .WithDatabase(Database)
             .WithUsername(Username)
             .WithPassword(Password)
@@ -84,8 +78,6 @@ public sealed class MySqlFixture : DatabaseFixture
         }
     }
 
-    // ─── Schema initialization ────────────────────────────────────────────────
-
     /// <inheritdoc/>
     protected override async Task InitializeSchemaAsync(System.Data.Common.DbConnection connection)
     {
@@ -102,7 +94,6 @@ public sealed class MySqlFixture : DatabaseFixture
 
     private static IEnumerable<string> GetMySqlDdl() =>
     [
-        // ─── categories ───────────────────────────────────────────────────────
         """
         CREATE TABLE IF NOT EXISTS `categories` (
             `id`                 INT            NOT NULL AUTO_INCREMENT,
@@ -118,7 +109,6 @@ public sealed class MySqlFixture : DatabaseFixture
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
         """,
 
-        // ─── test_users ───────────────────────────────────────────────────────
         """
         CREATE TABLE IF NOT EXISTS `test_users` (
             `id`         INT            NOT NULL AUTO_INCREMENT,
@@ -131,7 +121,6 @@ public sealed class MySqlFixture : DatabaseFixture
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
         """,
 
-        // ─── customers ────────────────────────────────────────────────────────
         """
         CREATE TABLE IF NOT EXISTS `customers` (
             `id`         INT            NOT NULL AUTO_INCREMENT,
@@ -147,7 +136,6 @@ public sealed class MySqlFixture : DatabaseFixture
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
         """,
 
-        // ─── products ─────────────────────────────────────────────────────────
         """
         CREATE TABLE IF NOT EXISTS `products` (
             `id`          INT            NOT NULL AUTO_INCREMENT,
@@ -169,7 +157,6 @@ public sealed class MySqlFixture : DatabaseFixture
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
         """,
 
-        // ─── orders ───────────────────────────────────────────────────────────
         """
         CREATE TABLE IF NOT EXISTS `orders` (
             `id`              INT            NOT NULL AUTO_INCREMENT,
@@ -194,7 +181,6 @@ public sealed class MySqlFixture : DatabaseFixture
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
         """,
 
-        // ─── order_items ──────────────────────────────────────────────────────
         """
         CREATE TABLE IF NOT EXISTS `order_items` (
             `id`               INT            NOT NULL AUTO_INCREMENT,
@@ -212,7 +198,6 @@ public sealed class MySqlFixture : DatabaseFixture
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
         """,
 
-        // ─── users ────────────────────────────────────────────────────────────
         """
         CREATE TABLE IF NOT EXISTS `users` (
             `id`                    INT          NOT NULL AUTO_INCREMENT,
@@ -233,7 +218,6 @@ public sealed class MySqlFixture : DatabaseFixture
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
         """,
 
-        // ─── roles ────────────────────────────────────────────────────────────
         """
         CREATE TABLE IF NOT EXISTS `roles` (
             `id`          INT          NOT NULL AUTO_INCREMENT,
@@ -247,7 +231,6 @@ public sealed class MySqlFixture : DatabaseFixture
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
         """,
 
-        // ─── user_roles ───────────────────────────────────────────────────────
         """
         CREATE TABLE IF NOT EXISTS `user_roles` (
             `user_id`             INT          NOT NULL,
@@ -260,7 +243,6 @@ public sealed class MySqlFixture : DatabaseFixture
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
         """,
 
-        // ─── invoices ─────────────────────────────────────────────────────────
         """
         CREATE TABLE IF NOT EXISTS `invoices` (
             `id`              INT            NOT NULL AUTO_INCREMENT,
@@ -282,7 +264,6 @@ public sealed class MySqlFixture : DatabaseFixture
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
         """,
 
-        // ─── payments ─────────────────────────────────────────────────────────
         """
         CREATE TABLE IF NOT EXISTS `payments` (
             `id`               INT            NOT NULL AUTO_INCREMENT,
@@ -300,7 +281,6 @@ public sealed class MySqlFixture : DatabaseFixture
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
         """,
 
-        // ─── audit_logs ───────────────────────────────────────────────────────
         """
         CREATE TABLE IF NOT EXISTS `audit_logs` (
             `id`             BIGINT       NOT NULL AUTO_INCREMENT,
@@ -320,8 +300,6 @@ public sealed class MySqlFixture : DatabaseFixture
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
         """
     ];
-
-    // ─── Data seeding ─────────────────────────────────────────────────────────
 
     /// <inheritdoc/>
     protected override async Task SeedCoreDataAsync(System.Data.Common.DbConnection connection)
@@ -352,8 +330,17 @@ public sealed class MySqlFixture : DatabaseFixture
                 INSERT IGNORE INTO `customers` (`id`,`name`,`email`,`phone`,`tax_id`,`is_active`,`created_at`,`updated_at`)
                 VALUES (@Id, @Name, @Email, @Phone, @TaxId, @IsActive, @CreatedAt, @UpdatedAt)
                 """,
-                new { c.Id, c.Name, c.Email, c.Phone, c.TaxId, IsActive = c.IsActive ? 1 : 0,
-                      c.CreatedAt, c.UpdatedAt },
+                new
+                {
+                    c.Id,
+                    c.Name,
+                    c.Email,
+                    c.Phone,
+                    c.TaxId,
+                    IsActive = c.IsActive ? 1 : 0,
+                    c.CreatedAt,
+                    c.UpdatedAt
+                },
                 tx);
         }
 
@@ -365,8 +352,20 @@ public sealed class MySqlFixture : DatabaseFixture
                 INSERT IGNORE INTO `products` (`id`,`category_id`,`name`,`sku`,`description`,`price`,`cost_price`,`stock`,`min_stock`,`is_active`,`created_at`)
                 VALUES (@Id, @CategoryId, @Name, @Sku, @Description, @Price, @CostPrice, @Stock, @MinStock, @IsActive, @CreatedAt)
                 """,
-                new { p.Id, p.CategoryId, p.Name, p.Sku, p.Description, p.Price, p.CostPrice, p.Stock, p.MinStock,
-                      IsActive = p.IsActive ? 1 : 0, p.CreatedAt },
+                new
+                {
+                    p.Id,
+                    p.CategoryId,
+                    p.Name,
+                    p.Sku,
+                    p.Description,
+                    p.Price,
+                    p.CostPrice,
+                    p.Stock,
+                    p.MinStock,
+                    IsActive = p.IsActive ? 1 : 0,
+                    p.CreatedAt
+                },
                 tx);
         }
 
@@ -378,8 +377,20 @@ public sealed class MySqlFixture : DatabaseFixture
                 INSERT IGNORE INTO `orders` (`id`,`customer_id`,`status`,`notes`,`total_amount`,`tax_amount`,`discount_amount`,`currency`,`created_at`,`is_deleted`,`deleted_at`)
                 VALUES (@Id, @CustomerId, @Status, @Notes, @TotalAmount, @TaxAmount, @DiscountAmount, @Currency, @CreatedAt, @IsDeleted, @DeletedAt)
                 """,
-                new { o.Id, o.CustomerId, o.Status, o.Notes, o.TotalAmount, o.TaxAmount, o.DiscountAmount,
-                      o.Currency, o.CreatedAt, IsDeleted = o.IsDeleted ? 1 : 0, o.DeletedAt },
+                new
+                {
+                    o.Id,
+                    o.CustomerId,
+                    o.Status,
+                    o.Notes,
+                    o.TotalAmount,
+                    o.TaxAmount,
+                    o.DiscountAmount,
+                    o.Currency,
+                    o.CreatedAt,
+                    IsDeleted = o.IsDeleted ? 1 : 0,
+                    o.DeletedAt
+                },
                 tx);
         }
 

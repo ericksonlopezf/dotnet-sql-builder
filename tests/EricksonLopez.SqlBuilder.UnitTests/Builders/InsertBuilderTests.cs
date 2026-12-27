@@ -85,14 +85,14 @@ public class InsertBuilderTests
     private class DummyRule : EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<TestEntity>
     {
         public EricksonLopez.SqlBuilder.ColumnSelection.RulePhase Phase => EricksonLopez.SqlBuilder.ColumnSelection.RulePhase.Phase4Overrides;
-        public void Apply(ref EricksonLopez.SqlBuilder.ColumnSelection.ColumnSelectionContext<TestEntity> context) 
+        public void Apply(ref EricksonLopez.SqlBuilder.ColumnSelection.ColumnSelectionContext<TestEntity> context)
         {
             context.Exclude(new EricksonLopez.SqlBuilder.Abstractions.Metadata.ColumnToken(1));
         }
     }
 
     [Fact]
-    public void AddRule_AddsCustomRule()
+    public void AddRule_ValidInput_AddsCustomRule()
     {
         var entity = new TestEntity { Id = 1, Name = "Test", Age = 30 };
         var builder = new InsertBuilder<TestEntity>(entity);

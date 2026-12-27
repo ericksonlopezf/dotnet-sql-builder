@@ -116,19 +116,20 @@ Sql.From<Order>()
 ### 4. Parser (O(1) IDataReader Hydration)
 
 ```csharp
-    public class Parser
+public sealed partial class Order
+{
+    public sealed class Parser
     {
         private bool _initialized;
         private int _ordinal_Id;
         private int _ordinal_CustomerId;
-        // ... per column
+        // additional column ordinals
 
         public void Initialize(IDataReader reader)
         {
             if (_initialized) return;
             _ordinal_Id         = reader.GetOrdinal(Columns.Id);
             _ordinal_CustomerId = reader.GetOrdinal(Columns.CustomerId);
-            // ...
             _initialized = true;
         }
 
@@ -138,7 +139,6 @@ Sql.From<Order>()
             var entity = new Order();
             if (!reader.IsDBNull(_ordinal_Id))         entity.Id = (int)reader.GetInt32(_ordinal_Id);
             if (!reader.IsDBNull(_ordinal_CustomerId)) entity.CustomerId = reader.GetString(_ordinal_CustomerId);
-            // ...
             return entity;
         }
     }
@@ -154,6 +154,7 @@ Sql.From<Order>()
         var parser = new Parser();
         return parser.Parse(reader);
     }
+}
 ```
 
 **Usage with `QueryAotAsync<T>`:**
@@ -231,10 +232,9 @@ Column names are derived from property names via `ToSnakeCase`:
 | `CustomerId` | `customer_id` |
 | `TotalAmount` | `total_amount` |
 | `CreatedAt` | `created_at` |
-| `HTTPStatusCode` | `h_t_t_p_status_code` *(limitation — acronyms not detected)* |
+| `HTTPStatusCode` | `h_t_t_p_status_code` *(consecutive uppercase letters split per character)* |
 
-> **Note:** The `HTTPStatusCode` → `h_t_t_p_status_code` behavior is a known limitation.
-> Use `[SqlColumn("http_status_code")]` to override *(not yet implemented — TD future item)*.
+> **Note:** Consecutive uppercase letters in acronyms (such as `HTTPStatusCode` → `h_t_t_p_status_code`) are split per character by `ToSnakeCase`; prefer standard PascalCase acronym casing (`HttpStatusCode` → `http_status_code`) when matching snake_case database columns.
 
 ---
 
@@ -254,14 +254,10 @@ Column names are derived from property names via `ToSnakeCase`:
 ```xml
 <ItemGroup>
   <!-- Build-time only; PrivateAssets prevents transitive dependency -->
-  <PackageReference Include="EricksonLopez.SqlBuilder.SourceGenerators" 
-                    Version="1.1.*" 
-                    PrivateAssets="all" />
-  
+  <PackageReference Include="EricksonLopez.SqlBuilder.SourceGenerators" PrivateAssets="all" />
+
   <!-- Also add the Analyzers package -->
-  <PackageReference Include="EricksonLopez.SqlBuilder.Analyzers"
-                    Version="1.1.*"
-                    PrivateAssets="all" />
+  <PackageReference Include="EricksonLopez.SqlBuilder.Analyzers" PrivateAssets="all" />
 </ItemGroup>
 ```
 

@@ -4,30 +4,34 @@ using System;
 namespace EricksonLopez.SqlBuilder.Abstractions
 {
     /// <summary>
-    /// Represents specific capabilities that a SQL provider might or might not support.
+    /// Specifies specific capabilities that a SQL provider might or might not support.
     /// </summary>
+    /// <remarks>
+    /// This enumeration carries <see cref="FlagsAttribute"/>; values may be combined using bitwise OR
+    /// operations to express multiple capability requirements. <see cref="None"/> indicates no required capabilities.
+    /// </remarks>
     [Flags]
     public enum ProviderCapability
     {
-        /// <summary>No special capabilities.</summary>
+        /// <summary>Specifies that no special provider capabilities are required.</summary>
         None = 0,
-        
-        /// <summary>Supports CROSS APPLY and OUTER APPLY.</summary>
+
+        /// <summary>Specifies support for <c>CROSS APPLY</c> and <c>OUTER APPLY</c> lateral table expressions.</summary>
         Apply = 1 << 0,
-        
-        /// <summary>Supports INNER JOIN LATERAL and LEFT JOIN LATERAL.</summary>
+
+        /// <summary>Specifies support for <c>INNER JOIN LATERAL</c> and <c>LEFT JOIN LATERAL</c> joins.</summary>
         Lateral = 1 << 1,
-        
-        /// <summary>Supports INSERT ... RETURNING or OUTPUT.</summary>
+
+        /// <summary>Specifies support for <c>RETURNING</c> or <c>OUTPUT</c> clauses on DML statements.</summary>
         Returning = 1 << 2,
-        
-        /// <summary>Supports the MERGE (UPSERT) statement.</summary>
+
+        /// <summary>Specifies support for the <c>MERGE</c> (upsert) statement.</summary>
         Merge = 1 << 3,
-        
-        /// <summary>Supports Window Functions (OVER, PARTITION BY, etc.).</summary>
+
+        /// <summary>Specifies support for SQL window functions (<c>OVER</c>, <c>PARTITION BY</c>, and frame clauses).</summary>
         WindowFunctions = 1 << 4,
-        
-        /// <summary>Supports Common Table Expressions (WITH).</summary>
+
+        /// <summary>Specifies support for Common Table Expressions (<c>WITH</c>).</summary>
         Cte = 1 << 5
     }
 }

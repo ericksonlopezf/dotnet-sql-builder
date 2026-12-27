@@ -122,7 +122,7 @@ public class AotSqlRendererBaseTests
     }
 
     [Fact]
-    public void RenderInsert_EmitsDiagnosticActivityAndTags()
+    public void RenderInsert_ValidInput_EmitsDiagnosticActivityAndTags()
     {
         var compiler = new SqlServerCompiler();
         var renderer = new ConcreteRenderer(compiler);
@@ -147,7 +147,7 @@ public class AotSqlRendererBaseTests
     }
 
     [Fact]
-    public void RenderUpdate_EmitsDiagnosticActivityAndTags()
+    public void RenderUpdate_ValidInput_EmitsDiagnosticActivityAndTags()
     {
         var compiler = new SqlServerCompiler();
         var renderer = new ConcreteRenderer(compiler);

@@ -35,7 +35,6 @@ public sealed class CaseExpressionBuilder
     private object?[]? _elseParameters;
     private string? _alias;
 
-    // State for the pending WHEN
     private string? _pendingWhenSql;
     private object?[]? _pendingWhenParameters;
 
@@ -58,7 +57,7 @@ public sealed class CaseExpressionBuilder
     /// <param name="thenSql">The SQL result expression (e.g., <c>"'Active'"</c> or <c>"{0}"</c>).</param>
     /// <param name="parameters">Optional parameters for the result expression.</param>
     /// <returns>This builder for fluent chaining.</returns>
-    /// <exception cref="InvalidOperationException"><see cref="When(string, object?[])"/> was not called prior to <see cref="Then(string, object?[])"/></exception>
+    /// <exception cref="InvalidOperationException"><see cref="When(string, object?[])"/> was not called prior to <see cref="Then(string, object?[])"/>.</exception>
     public CaseExpressionBuilder Then(string thenSql, params object?[] parameters)
     {
         if (_pendingWhenSql == null)
@@ -105,7 +104,7 @@ public sealed class CaseExpressionBuilder
     /// Builds and returns the <see cref="CaseNode"/> AST node.
     /// </summary>
     /// <returns>A <see cref="CaseNode"/> representing the complete CASE expression.</returns>
-    /// <exception cref="InvalidOperationException">No WHEN branches have been added to the CASE expression</exception>
+    /// <exception cref="InvalidOperationException">No WHEN branches have been added to the CASE expression.</exception>
     public CaseNode Build()
     {
         if (_branches.Count == 0)
@@ -125,6 +124,7 @@ public sealed class CaseExpressionBuilder
     /// </summary>
     /// <param name="builder">The builder instance to convert.</param>
     /// <returns>The compiled <see cref="CaseNode"/> AST node.</returns>
+    /// <exception cref="InvalidOperationException">No WHEN branches have been added to <paramref name="builder"/>.</exception>
     public static implicit operator CaseNode(CaseExpressionBuilder builder) => builder.Build();
 }
 

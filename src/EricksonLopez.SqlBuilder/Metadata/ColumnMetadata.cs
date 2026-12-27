@@ -10,12 +10,12 @@ public sealed class ColumnMetadata
     /// Gets the name of the column in the database.
     /// </summary>
     public string ColumnName { get; }
-    
+
     /// <summary>
     /// Gets the name of the property on the entity class.
     /// </summary>
     public string PropertyName { get; }
-    
+
     /// <summary>
     /// Gets the bitwise flags describing the column's characteristics.
     /// </summary>

@@ -4,7 +4,7 @@ using System;
 namespace EricksonLopez.SqlBuilder.Abstractions.Exceptions;
 
 /// <summary>
-/// Exception thrown when an abstract syntax tree contains conflicting, incomplete, or unsupported SQL constructs.
+/// Represents the exception thrown when an abstract syntax tree contains conflicting, incomplete, or unsupported SQL constructs.
 /// </summary>
 public class SqlSyntaxException : SqlBuilderException
 {

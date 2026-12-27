@@ -8,7 +8,7 @@ namespace EricksonLopez.SqlBuilder.Builders;
 
 /// <summary>
 /// Defines a contract for rendering SQL operations based on entity metadata and selected column masks.
-/// Dialect-specific renderers implement this interface to provide optimized, AOT-compatible SQL generation.
+/// Dialect-specific renderers provide optimized, AOT-compatible SQL generation.
 /// </summary>
 public interface ISqlRenderer
 {
@@ -20,7 +20,7 @@ public interface ISqlRenderer
     /// <param name="insertMask">A span representing which columns to include in the INSERT.</param>
     /// <returns>A <see cref="SqlResult"/> containing the generated SQL and parameters.</returns>
     SqlResult RenderInsert<T>(T entity, Span<bool> insertMask) where T : IStaticEntityMetadata<T>;
-    
+
     /// <summary>
     /// Renders an UPDATE statement for a single entity.
     /// </summary>
@@ -40,8 +40,8 @@ public interface ISqlRenderer
     /// <param name="batchSize">The maximum number of entities to process per batch.</param>
     /// <returns>A <see cref="EricksonLopez.SqlBuilder.Builders.Bulk.Operations.BulkSqlResult"/> containing the generated batches.</returns>
     EricksonLopez.SqlBuilder.Builders.Bulk.Operations.BulkSqlResult RenderBulkInsert<T>(
-        IEnumerable<T> entities, 
-        List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>> rules, 
+        IEnumerable<T> entities,
+        List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>> rules,
         int batchSize) where T : IStaticEntityMetadata<T>;
 
     /// <summary>
@@ -53,8 +53,8 @@ public interface ISqlRenderer
     /// <param name="batchSize">The maximum number of entities to process per batch.</param>
     /// <returns>A <see cref="EricksonLopez.SqlBuilder.Builders.Bulk.Operations.BulkSqlResult"/> containing the generated batches.</returns>
     EricksonLopez.SqlBuilder.Builders.Bulk.Operations.BulkSqlResult RenderBulkUpdate<T>(
-        IEnumerable<T> entities, 
-        List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>> rules, 
+        IEnumerable<T> entities,
+        List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>> rules,
         int batchSize) where T : IStaticEntityMetadata<T>;
 
     /// <summary>
@@ -66,8 +66,8 @@ public interface ISqlRenderer
     /// <param name="batchSize">The maximum number of entities to process per batch.</param>
     /// <returns>A <see cref="EricksonLopez.SqlBuilder.Builders.Bulk.Operations.BulkSqlResult"/> containing the generated batches.</returns>
     EricksonLopez.SqlBuilder.Builders.Bulk.Operations.BulkSqlResult RenderBulkMerge<T>(
-        IEnumerable<T> entities, 
-        List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>> rules, 
+        IEnumerable<T> entities,
+        List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>> rules,
         int batchSize) where T : IStaticEntityMetadata<T>;
 
     /// <summary>
@@ -79,8 +79,8 @@ public interface ISqlRenderer
     /// <param name="batchSize">The maximum number of entities to process per batch.</param>
     /// <returns>A <see cref="EricksonLopez.SqlBuilder.Builders.Bulk.Operations.BulkSqlResult"/> containing the generated batches.</returns>
     EricksonLopez.SqlBuilder.Builders.Bulk.Operations.BulkSqlResult RenderBulkUpsert<T>(
-        IEnumerable<T> entities, 
-        List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>> rules, 
+        IEnumerable<T> entities,
+        List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>> rules,
         int batchSize) where T : IStaticEntityMetadata<T>;
 
     /// <summary>
@@ -92,8 +92,8 @@ public interface ISqlRenderer
     /// <param name="batchSize">The maximum number of entities to process per batch.</param>
     /// <returns>A <see cref="EricksonLopez.SqlBuilder.Builders.Bulk.Operations.BulkSqlResult"/> containing the generated batches.</returns>
     EricksonLopez.SqlBuilder.Builders.Bulk.Operations.BulkSqlResult RenderBulkInsertIgnore<T>(
-        IEnumerable<T> entities, 
-        List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>> rules, 
+        IEnumerable<T> entities,
+        List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>> rules,
         int batchSize) where T : IStaticEntityMetadata<T>;
 }
 

@@ -24,7 +24,7 @@ public class UpdateBuilderTests
     }
 
     [Fact]
-    public void IgnoreNulls_AddsRule()
+    public void IgnoreNulls_ValidInput_AddsRule()
     {
         var entity = new TestEntity { Id = 1, Name = "Test" };
         var builder = new UpdateBuilder<TestEntity>(entity)
@@ -62,14 +62,14 @@ public class UpdateBuilderTests
     private class DummyRule : EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<TestEntity>
     {
         public EricksonLopez.SqlBuilder.ColumnSelection.RulePhase Phase => EricksonLopez.SqlBuilder.ColumnSelection.RulePhase.Phase4Overrides;
-        public void Apply(ref EricksonLopez.SqlBuilder.ColumnSelection.ColumnSelectionContext<TestEntity> context) 
+        public void Apply(ref EricksonLopez.SqlBuilder.ColumnSelection.ColumnSelectionContext<TestEntity> context)
         {
             context.Exclude(new EricksonLopez.SqlBuilder.Abstractions.Metadata.ColumnToken(1));
         }
     }
 
     [Fact]
-    public void AddRule_AddsCustomRule()
+    public void AddRule_ValidInput_AddsCustomRule()
     {
         var entity = new TestEntity { Id = 1, Name = "Test", Age = 30 };
         var builder = new UpdateBuilder<TestEntity>(entity);
@@ -80,7 +80,7 @@ public class UpdateBuilderTests
     }
 
     [Fact]
-    public void Only_AddsOnlyRule()
+    public void Only_ValidInput_AddsOnlyRule()
     {
         var entity = new TestEntity { Id = 1, Name = "Test", Age = 30 };
         var builder = new UpdateBuilder<TestEntity>(entity).Only(1);
@@ -105,15 +105,15 @@ public class UpdateBuilderTests
         public static object?[] GetValues(NoPkEntity entity) => new object?[] { entity.Name };
         public static object? GetBoxedValue(NoPkEntity entity, int columnIndex) => entity.Name;
         public static bool AreEqual(NoPkEntity entity1, NoPkEntity entity2, int columnIndex) => entity1.Name == entity2.Name;
-        public static void BindColumns(NoPkEntity entity, System.ReadOnlySpan<bool> mask, EricksonLopez.SqlBuilder.Abstractions.IParameterManager parameters) {}
+        public static void BindColumns(NoPkEntity entity, System.ReadOnlySpan<bool> mask, EricksonLopez.SqlBuilder.Abstractions.IParameterManager parameters) { }
         public static bool IsNull(NoPkEntity entity, int columnIndex) => entity.Name == null;
         public static bool IsDefault(NoPkEntity entity, int columnIndex) => entity.Name == null;
         public static string GetColumnName(int columnIndex) => "Name";
         public static string BindParameter(NoPkEntity entity, int columnIndex, EricksonLopez.SqlBuilder.Abstractions.IParameterManager parameters) => parameters.Add(entity.Name);
-        public static void ExtractColumnArrays(System.ReadOnlySpan<NoPkEntity> entities, System.ReadOnlySpan<bool> activeColumns, EricksonLopez.SqlBuilder.Abstractions.IParameterManager parameters) {}
+        public static void ExtractColumnArrays(System.ReadOnlySpan<NoPkEntity> entities, System.ReadOnlySpan<bool> activeColumns, EricksonLopez.SqlBuilder.Abstractions.IParameterManager parameters) { }
         public static NoPkEntity FromReader(System.Data.IDataReader reader) => new NoPkEntity { Name = reader.GetString(0) };
         public static Func<System.Data.IDataReader, NoPkEntity> GetReaderParser() => FromReader;
-        
+
         public string Name { get; set; } = "Test";
     }
 
@@ -132,15 +132,15 @@ public class UpdateBuilderTests
         public static object?[] GetValues(CustomEntity entity) => new object?[] { entity.NonGenPk, entity.GenNonPk };
         public static object? GetBoxedValue(CustomEntity entity, int columnIndex) => columnIndex == 0 ? entity.NonGenPk : entity.GenNonPk;
         public static bool AreEqual(CustomEntity entity1, CustomEntity entity2, int columnIndex) => true;
-        public static void BindColumns(CustomEntity entity, System.ReadOnlySpan<bool> mask, EricksonLopez.SqlBuilder.Abstractions.IParameterManager parameters) {}
+        public static void BindColumns(CustomEntity entity, System.ReadOnlySpan<bool> mask, EricksonLopez.SqlBuilder.Abstractions.IParameterManager parameters) { }
         public static bool IsNull(CustomEntity entity, int columnIndex) => false;
         public static bool IsDefault(CustomEntity entity, int columnIndex) => false;
         public static string GetColumnName(int columnIndex) => columnIndex == 0 ? "NonGenPk" : "GenNonPk";
         public static string BindParameter(CustomEntity entity, int columnIndex, EricksonLopez.SqlBuilder.Abstractions.IParameterManager parameters) => "?";
-        public static void ExtractColumnArrays(System.ReadOnlySpan<CustomEntity> entities, System.ReadOnlySpan<bool> activeColumns, EricksonLopez.SqlBuilder.Abstractions.IParameterManager parameters) {}
+        public static void ExtractColumnArrays(System.ReadOnlySpan<CustomEntity> entities, System.ReadOnlySpan<bool> activeColumns, EricksonLopez.SqlBuilder.Abstractions.IParameterManager parameters) { }
         public static CustomEntity FromReader(System.Data.IDataReader reader) => new CustomEntity { NonGenPk = reader.GetInt32(0), GenNonPk = reader.GetInt32(1) };
         public static Func<System.Data.IDataReader, CustomEntity> GetReaderParser() => FromReader;
-        
+
         public int NonGenPk { get; set; } = 1;
         public int GenNonPk { get; set; } = 2;
     }
@@ -150,7 +150,7 @@ public class UpdateBuilderTests
     {
         var entity = new CustomEntity();
         var builder = new UpdateBuilder<CustomEntity>(entity);
-        
+
         Action act = () => builder.Build(_renderer);
         // Both columns are excluded by default rules (one is PK, one is Generated), so SET is empty!
         act.Should().Throw<InvalidOperationException>()
@@ -162,7 +162,7 @@ public class UpdateBuilderTests
     {
         var entity = new NoPkEntity();
         var builder = new UpdateBuilder<NoPkEntity>(entity);
-        
+
         Action act = () => builder.Build(_renderer);
         act.Should().Throw<InvalidOperationException>()
            .WithMessage("No columns selected for WHERE clause. Unconditional updates must use the AST query builder.");

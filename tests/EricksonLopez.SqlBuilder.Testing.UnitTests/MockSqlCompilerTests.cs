@@ -11,7 +11,7 @@ namespace EricksonLopez.SqlBuilder.Testing.UnitTests;
 public class MockSqlCompilerTests
 {
     [Fact]
-    public void SupportsCapability_ReturnsTrueForAnyCapability()
+    public void SupportsCapability_ValidInput_ReturnsTrueForAnyCapability()
     {
         var compiler = new MockSqlCompiler();
         Assert.True(compiler.SupportsCapability(ProviderCapability.Merge));
@@ -19,7 +19,7 @@ public class MockSqlCompilerTests
     }
 
     [Fact]
-    public void Escape_ReturnsSameString()
+    public void Escape_ValidInput_ReturnsSameString()
     {
         var compiler = new MockSqlCompiler();
         Assert.Equal("test_identifier", compiler.Escape("test_identifier"));

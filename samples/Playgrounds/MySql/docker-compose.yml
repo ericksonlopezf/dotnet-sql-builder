@@ -1,3 +1,4 @@
+# Copyright © Erickson Lopez. MIT License.
 services:
   mysql:
     image: mysql:8.0.36

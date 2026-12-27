@@ -8,7 +8,7 @@ namespace EricksonLopez.SqlBuilder.ColumnSelection.Rules;
 /// Represents a column selection rule that dynamically excludes any columns whose underlying property value is <see langword="null"/>.
 /// </summary>
 /// <typeparam name="TEntity">The type of the entity being processed.</typeparam>
-public readonly struct IgnoreNullsRule<TEntity> : IColumnSelectionRule<TEntity> 
+public readonly struct IgnoreNullsRule<TEntity> : IColumnSelectionRule<TEntity>
     where TEntity : IStaticEntityMetadata<TEntity>
 {
     /// <inheritdoc />

@@ -17,8 +17,6 @@
     },
     "ignore-methods": [
       "*ConfigureAwait",
-      "*EnableConcurrentExecution",
-      "*ConfigureGeneratedCodeAnalysis",
       "*GetFixAllProvider"
     ],
     "mutate": [

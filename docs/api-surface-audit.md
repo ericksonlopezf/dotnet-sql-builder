@@ -75,7 +75,7 @@
 | `.Limit(int)` | | STABLE |
 | `.Offset(int)` | | STABLE |
 | `.Page(pageNumber, pageSize)` | Convenience wrapper | STABLE |
-| `.Fetch(int)` | | DEPRECATED → use `.Limit()` |
+| `SelectQuery<T>.Fetch(int)` | *(Removed in v2.0.0; use `.Limit(int)`)* | REMOVED |
 | `.WindowPage(page, size, col, desc)` | ROW_NUMBER pagination | STABLE |
 | `.SeekAfter(CursorKey[])` | Forward cursor | STABLE |
 | `.SeekBefore(CursorKey[])` | Backward cursor | STABLE |
@@ -186,40 +186,12 @@
 | `connection.ExecuteScalarAsync<T>(...)` | STABLE |
 | `connection.QueryMultipleAsync(...)` | STABLE |
 | `connection.QueryAsAsyncEnumerable<T>(...)` | STABLE |
-| `MultiMapBuilder<...>.MapAsync(splitOn, mapper)` | PROPOSED (ADR-005, v1.2+) |
 
 ---
 
-## 9. Resilience API (Planned Specification — v1.2+, ADR-015)
+## 9. Resilience & Unit of Work Patterns
 
-> Note: The package `EricksonLopez.SqlBuilder.Dapper.Resilience` is planned for future release. Until published, use Polly v8 pipelines directly.
-
-| Method | Stability |
-|--------|----------|
-| `connection.ExecuteWithResilienceAsync(query, pipeline, ...)` | PLANNED |
-| `connection.QueryWithResilienceAsync<T>(...)` | PLANNED |
-| `connection.QueryFirstWithResilienceAsync<T>(...)` | PLANNED |
-| `SqlResilienceDefaults.Standard(detector)` | PLANNED |
-| `SqlServerTransientErrorDetector.Default` | PLANNED |
-| `PostgreSqlTransientErrorDetector.Default` | PLANNED |
-| `MySqlTransientErrorDetector.Default` | PLANNED |
-
----
-
-## 10. Unit of Work API (Planned Specification — v1.2+, ADR-004)
-
-> Note: The package `EricksonLopez.SqlBuilder.Dapper.UnitOfWork` is under design for v1.2+. Current transactional workflows use direct `IDbTransaction` or `DapperConcurrencyExtensions`.
-
-| Method | Stability |
-|--------|----------|
-| `connection.BeginUnitOfWorkAsync(level, ct)` | PLANNED |
-| `IUnitOfWork.CommitAsync(ct)` | PLANNED |
-| `IUnitOfWork.RollbackAsync(ct)` | PLANNED |
-| `IUnitOfWork.CreateSavepointAsync(name, ct)` | PLANNED |
-| `IUnitOfWork.Transaction` | PLANNED |
-| `IUnitOfWork.IsolationLevel` | PLANNED |
-| `ISavepoint.RollbackAsync(ct)` | PLANNED |
-| `ISavepoint.ReleaseAsync(ct)` | PLANNED |
+> Note: Transactional scopes use `IDbTransaction` directly or `DapperConcurrencyExtensions`. Resilience retries should wrap the outer transaction boundary using Polly v8 (`Microsoft.Extensions.Resilience`), never individual commands inside an active transaction (`ESQL012`).
 
 ---
 
@@ -246,7 +218,7 @@ All generated members are `public` and form part of the contract for AOT users:
 
 | API | Deprecated Since | Status / Target |
 |-----|-----------------|-----------------|
-| `SelectQuery<T>.Fetch(int)` | v0.8 | `[Obsolete]` in v1.0; remove in v2.0 |
+| `SelectQuery<T>.Fetch(int)` | v1.0 (comment) | Removed in v2.0.0; use `.Limit(int)` |
 | `MergeQuery<T>` + all methods | v1.0 | Removed (ADR-025); ESQL026 error |
 | `Sql.Merge<T>()` | v1.0 | Removed (ADR-025); ESQL026 error |
 

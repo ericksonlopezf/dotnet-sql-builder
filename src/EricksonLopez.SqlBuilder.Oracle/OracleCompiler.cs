@@ -18,10 +18,28 @@ namespace EricksonLopez.SqlBuilder.Oracle;
 public class OracleCompiler : SqlCompilerBase
 {
     /// <inheritdoc />
-    public override IParameterManager CreateParameterManager() => new OracleParameterManager();
+    public override IParameterManager CreateParameterManager() => new OracleParameterManager(":", 65535);
+
+    /// <inheritdoc />
+    public override bool SupportsCapability(ProviderCapability capability)
+    {
+        if (capability == ProviderCapability.None)
+        {
+            return true;
+        }
+
+        var supported = ProviderCapability.Returning | ProviderCapability.Merge | ProviderCapability.WindowFunctions | ProviderCapability.Cte;
+        if (DialectVersion == OracleDialectVersion.Oracle12cPlus)
+        {
+            supported |= ProviderCapability.Apply;
+        }
+
+        return (capability & supported) == capability;
+    }
+
     /// <inheritdoc />
     public override string EscapeIdentifier(string identifier) => $"\"{identifier.ToUpperInvariant().Replace("\"", "\"\"")}\"";
-    
+
     /// <inheritdoc />
     public override void EscapeIdentifier(StringBuilder sb, ReadOnlySpan<char> identifier)
     {
@@ -66,6 +84,7 @@ public class OracleCompiler : SqlCompilerBase
     protected override ISqlRenderer AotRenderer => _aotRenderer;
 
     internal override SqlVisitorBase CreateVisitor(CompilationContext context) => new OracleVisitor(this, context);
+    internal override bool IncludeRecursiveKeywordInCte => false;
 
     internal override void CompileSelect(IReadOnlyList<ISqlNode> nodes, ISqlVisitor visitor, CompilationContext context)
     {
@@ -75,7 +94,7 @@ public class OracleCompiler : SqlCompilerBase
         if (DialectVersion == OracleDialectVersion.Oracle11g && limitNode != null)
         {
             var innerNodes = nodes.Where(n => !(n is LimitOffsetNode)).ToList();
-            var innerContext = new CompilationContext(context.Parameters);
+            using var innerContext = new CompilationContext(context.Parameters);
             var innerVisitor = CreateVisitor(innerContext);
             base.CompileSelect(innerNodes, innerVisitor, innerContext);
             var innerSql = innerContext.Sql.ToString().TrimEnd();
@@ -146,7 +165,7 @@ public class OracleCompiler : SqlCompilerBase
                 context.Sql.Append(System.Globalization.CultureInfo.InvariantCulture, $"INSERT INTO {Escape(insertNode.TableName)} ");
                 if (insertNode.Columns.Count > 0)
                 {
-                    context.Sql.Append("(");
+                    context.Sql.Append('(');
                     context.Sql.Append(string.Join(", ", insertNode.Columns.Select(c => Escape(c))));
                     context.Sql.Append(") ");
                 }
@@ -197,6 +216,12 @@ public class OracleCompiler : SqlCompilerBase
     internal override void CompileUpdate(IReadOnlyList<ISqlNode> nodes, ISqlVisitor visitor, CompilationContext context)
     {
         var partition = new SqlNodePartition(nodes);
+        if (partition.FromNode != null || partition.JoinNodes.Count > 0)
+        {
+            throw new NotSupportedException("Oracle does not support FROM or JOIN clauses directly in UPDATE statements.");
+        }
+
+        CompileCtes(partition.CteNodes, visitor, context);
         var updateNode = partition.UpdateNodes.OfType<UpdateNode>().LastOrDefault();
         if (updateNode != null)
         {
@@ -237,10 +262,10 @@ public class OracleCompiler : SqlCompilerBase
                 }
                 firstSet = false;
             }
-            context.Sql.Append(" ");
+            context.Sql.Append(' ');
         }
 
-        CompileWheres(partition.WhereNodes, visitor, context);
+        CompileWheres(partition.WhereNodes, visitor, context, tokenNodes.Count > 0);
 
         bool hasWhere = partition.WhereNodes.Count > 0;
         for (int i = 0; i < tokenNodes.Count; i++)
@@ -252,7 +277,7 @@ public class OracleCompiler : SqlCompilerBase
             context.Sql.Append(Escape(token.ColumnName))
                        .Append(" = ")
                        .Append(paramName)
-                       .Append(" ");
+                       .Append(' ');
         }
 
         partition.ReturningNode?.Accept(visitor);
@@ -261,6 +286,12 @@ public class OracleCompiler : SqlCompilerBase
     internal override void CompileDelete(IReadOnlyList<ISqlNode> nodes, ISqlVisitor visitor, CompilationContext context)
     {
         var partition = new SqlNodePartition(nodes);
+        if (partition.FromNode != null || partition.JoinNodes.Count > 0)
+        {
+            throw new NotSupportedException("Oracle does not support USING/FROM or JOIN clauses directly in DELETE statements.");
+        }
+
+        CompileCtes(partition.CteNodes, visitor, context);
         var deleteNode = partition.DeleteNode;
         if (deleteNode != null)
         {

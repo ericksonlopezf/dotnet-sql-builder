@@ -91,7 +91,7 @@ internal class SqliteVisitor : SqlCompilerVisitor
 
         if (node.TargetColumns != null && node.TargetColumns.Length > 0)
         {
-            Context.Sql.Append("(");
+            Context.Sql.Append('(');
             Context.Sql.Append(string.Join(", ", node.TargetColumns.Select(c => Escape(c))));
             Context.Sql.Append(") ");
         }
@@ -99,8 +99,11 @@ internal class SqliteVisitor : SqlCompilerVisitor
         if (node.UpdateExpression is System.Linq.Expressions.LambdaExpression lambda)
         {
             Context.Sql.Append("DO UPDATE SET ");
+            var body = lambda.Body is System.Linq.Expressions.UnaryExpression { NodeType: System.Linq.Expressions.ExpressionType.Convert or System.Linq.Expressions.ExpressionType.ConvertChecked } unary
+                ? unary.Operand
+                : lambda.Body;
 
-            if (lambda.Body is System.Linq.Expressions.NewExpression newExpr && newExpr.Members != null)
+            if (body is System.Linq.Expressions.NewExpression newExpr && newExpr.Members != null)
             {
                 var assignments = newExpr.Members
                     .Select(m => SqlNamingHelper.ToSnakeCase(m.Name))
@@ -109,7 +112,7 @@ internal class SqliteVisitor : SqlCompilerVisitor
                 return;
             }
 
-            if (lambda.Body is System.Linq.Expressions.MemberExpression memberExpr)
+            if (body is System.Linq.Expressions.MemberExpression memberExpr)
             {
                 var col = SqlNamingHelper.ToSnakeCase(memberExpr.Member.Name);
                 Context.Sql.Append(System.Globalization.CultureInfo.InvariantCulture, $"{Escape(col)} = EXCLUDED.{Escape(col)}");
@@ -124,14 +127,7 @@ internal class SqliteVisitor : SqlCompilerVisitor
                 Context.Sql.Append("DO UPDATE SET ");
             }
 
-            Context.Sql.Append(node.UpdateAction);
-            if (node.Parameters != null)
-            {
-                foreach (var param in node.Parameters)
-                {
-                    Context.Parameters.Add(param);
-                }
-            }
+            AppendRaw(node.UpdateAction, node.Parameters);
         }
     }
 }

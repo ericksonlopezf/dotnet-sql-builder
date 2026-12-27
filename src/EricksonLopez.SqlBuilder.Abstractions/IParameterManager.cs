@@ -15,7 +15,7 @@ public interface IParameterManager
     /// <param name="value">The value to add as a parameter.</param>
     /// <returns>The generated parameter name (e.g., '@p0').</returns>
     string Add(object? value);
-    
+
     /// <summary>
     /// Adds a named parameter value and returns its formatted parameter name in the dialect's syntax.
     /// </summary>
@@ -23,7 +23,7 @@ public interface IParameterManager
     /// <param name="value">The value to add.</param>
     /// <returns>The formatted parameter name (e.g., '@name').</returns>
     string AddNamed(string name, object? value);
-    
+
     /// <summary>
     /// Gets the read-only dictionary of all registered parameters.
     /// </summary>

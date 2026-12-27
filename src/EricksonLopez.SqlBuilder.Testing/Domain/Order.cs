@@ -47,7 +47,7 @@ public partial class Order
     public DateTime? DeliveredAt { get; set; }
 
     /// <summary>Gets or sets a value indicating whether the order has been soft-deleted.</summary>
-    public bool IsDeleted { get; set; } = false;
+    public bool IsDeleted { get; set; }
 
     /// <summary>Gets or sets the optional UTC timestamp when the order was soft-deleted.</summary>
     public DateTime? DeletedAt { get; set; }

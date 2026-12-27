@@ -13,7 +13,7 @@ All MSBuild properties are centralized in [`Directory.Build.props`](../Directory
 ## Version Management
 
 ```xml
-<VersionPrefix>2.0.0</VersionPrefix>
+<VersionPrefix>3.0.0</VersionPrefix>
 <VersionSuffix></VersionSuffix>
 ```
 
@@ -44,12 +44,12 @@ All packages share these metadata properties:
 
 | Property | Value | Purpose |
 |----------|-------|---------|
-| `LangVersion` | `latest` | Always uses the latest C# language version |
+| `LangVersion` | `14.0` | Pinned C# 14 language version for .NET 10 LTS |
 | `Nullable` | `enable` | Full nullable reference types enabled |
 | `ImplicitUsings` | `disable` | Implicit usings disabled; explicit using directives required for clarity and deterministic resolution |
 | `TreatWarningsAsErrors` | `true` | All warnings are errors in Release; relaxed in CI with `-p:TreatWarningsAsErrors=false` |
 | `WarningLevel` | `5` | Maximum warning level |
-| `AnalysisLevel` | `latest-recommended` | Latest Roslyn analysis ruleset |
+| `AnalysisLevel` | `10.0-recommended` | Pinned .NET 10 Roslyn analysis ruleset |
 | `EnforceCodeStyleInBuild` | `true` | `.editorconfig` style rules enforced at build time |
 | `EnablePackageValidation` | `true` | Package API surface compared against shipped baseline on each pack |
 | `GenerateDocumentationFile` | `true` | XML documentation generated for IntelliSense and tooling |

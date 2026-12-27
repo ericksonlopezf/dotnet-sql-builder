@@ -17,7 +17,7 @@ public class SqlNodePartitionCoverageTests
     }
 
     [Fact]
-    public void VisitExtension_AddsToExtensionNodes()
+    public void VisitExtension_ValidInput_AddsToExtensionNodes()
     {
         var node = new DummyNode();
         var partition = new SqlNodePartition(new[] { node });
@@ -28,7 +28,7 @@ public class SqlNodePartitionCoverageTests
     public void EmptyProperties_ReturnEmptyArray_NotNull()
     {
         var partition = new SqlNodePartition(Array.Empty<ISqlNode>());
-        
+
         partition.CteNodes.Should().NotBeNull();
         partition.SelectNodes.Should().NotBeNull();
         partition.JoinNodes.Should().NotBeNull();
@@ -45,12 +45,12 @@ public class SqlNodePartitionCoverageTests
     }
 
     [Fact]
-    public void VisitLimitOffsetNode_MergesValues()
+    public void VisitLimitOffsetNode_ValidInput_MergesValues()
     {
         var node1 = new LimitOffsetNode(10, null);
         var node2 = new LimitOffsetNode(null, 5);
         var partition = new SqlNodePartition(new[] { node1, node2 });
-        
+
         partition.LimitNode.Should().NotBeNull();
         partition.LimitNode.Limit.Should().Be(10);
         partition.LimitNode.Offset.Should().Be(5);
@@ -61,18 +61,18 @@ public class SqlNodePartitionCoverageTests
     {
         var node = new UnnestNode(new object[] { "col" }, "alias");
         var partition = new SqlNodePartition(new[] { node });
-        
+
         partition.UnnestNodes.Should().Contain(node);
         partition.FromNode.Should().Be(node);
     }
 
     [Fact]
-    public void VisitUnnestNode_DoesNotOverwriteFromNode()
+    public void VisitUnnestNode_ValidInput_DoesNotOverwriteFromNode()
     {
         var fromNode = new FromNode("table");
         var node = new UnnestNode(new object[] { "col" }, "alias");
         var partition = new SqlNodePartition(new ISqlNode[] { fromNode, node });
-        
+
         partition.UnnestNodes.Should().Contain(node);
         partition.FromNode.Should().Be(fromNode);
     }

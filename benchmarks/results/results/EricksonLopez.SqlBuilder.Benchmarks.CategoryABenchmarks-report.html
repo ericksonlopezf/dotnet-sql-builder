@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8' />
+<title>EricksonLopez.SqlBuilder.Benchmarks.CategoryABenchmarks-20261227-080630</title>
+
+<style type="text/css">
+	table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
+	td, th { padding: 6px 13px; border: 1px solid #ddd; text-align: right; }
+	tr { background-color: #fff; border-top: 1px solid #ccc; }
+	tr:nth-child(even) { background: #f8f8f8; }
+</style>
+</head>
+<body>
+<pre><code>
+BenchmarkDotNet v0.15.8, Linux Ubuntu 26.04.1 LTS (Resolute Raccoon)
+AMD EPYC 7763 2.56GHz, 1 CPU, 4 logical and 2 physical cores
+.NET SDK 10.0.405
+  [Host]    : .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3
+  .NET 10.0 : .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3
+</code></pre>
+<pre><code>Job=.NET 10.0  Runtime=.NET 10.0  Toolchain=net10.0  
+</code></pre>
+
+<table>
+<thead><tr><th>Method                               </th><th>Mean   </th><th>Error</th><th>StdDev</th><th>Ratio</th><th>RatioSD</th><th>Gen0</th><th>Allocated</th><th>Alloc Ratio</th>
+</tr>
+</thead><tbody><tr><td>Ast_ImmutableArray_AllocationAndEnumeration</td><td>24.7515 ns</td><td>0.3946 ns</td><td>0.3295 ns</td><td>93.48</td><td>1.45</td><td>0.0029</td><td>48 B</td><td>NA</td>
+</tr><tr><td>Ast_List_AllocationAndEnumeration</td><td>30.4990 ns</td><td>0.5165 ns</td><td>0.4832 ns</td><td>115.19</td><td>2.03</td><td>0.0048</td><td>80 B</td><td>NA</td>
+</tr><tr><td>SqlBuilder_CaseExpression</td><td>878.5370 ns</td><td>6.0983 ns</td><td>5.7043 ns</td><td>3,318.11</td><td>35.61</td><td>0.1373</td><td>2312 B</td><td>NA</td>
+</tr><tr><td>Baseline_RawString_Delete</td><td>0.2727 ns</td><td>0.0103 ns</td><td>0.0096 ns</td><td>1.03</td><td>0.04</td><td>-</td><td>-</td><td>NA</td>
+</tr><tr><td>SqlBuilder_DeleteWithWhere</td><td>1,192.2104 ns</td><td>20.9995 ns</td><td>19.6430 ns</td><td>4,502.81</td><td>81.84</td><td>0.1144</td><td>1992 B</td><td>NA</td>
+</tr><tr><td>Baseline_RawString_Insert</td><td>0.2874 ns</td><td>0.0199 ns</td><td>0.0186 ns</td><td>1.09</td><td>0.07</td><td>-</td><td>-</td><td>NA</td>
+</tr><tr><td>SqlBuilder_InsertSingleEntity</td><td>1,103.5401 ns</td><td>14.1649 ns</td><td>13.2498 ns</td><td>4,167.92</td><td>60.52</td><td>0.1488</td><td>2504 B</td><td>NA</td>
+</tr><tr><td>SqlBuilder_KeysetPagination_SingleKey</td><td>2,530.2139 ns</td><td>24.0077 ns</td><td>20.0475 ns</td><td>9,556.26</td><td>110.61</td><td>0.1984</td><td>3376 B</td><td>NA</td>
+</tr><tr><td>SqlBuilder_CompositeCursorPagination</td><td>2,369.5848 ns</td><td>46.7713 ns</td><td>39.0561 ns</td><td>8,949.59</td><td>162.07</td><td>0.2136</td><td>3656 B</td><td>NA</td>
+</tr><tr><td>SqlBuilder_RawQuery</td><td>259.6621 ns</td><td>3.0670 ns</td><td>2.8688 ns</td><td>980.71</td><td>13.52</td><td>0.0625</td><td>1048 B</td><td>NA</td>
+</tr><tr><td>Baseline_RawString_SimpleSelect</td><td>0.2648 ns</td><td>0.0029 ns</td><td>0.0024 ns</td><td>1.00</td><td>0.01</td><td>-</td><td>-</td><td>NA</td>
+</tr><tr><td>Baseline_RawString_ComplexSelect</td><td>0.2926 ns</td><td>0.0220 ns</td><td>0.0206 ns</td><td>1.11</td><td>0.08</td><td>-</td><td>-</td><td>NA</td>
+</tr><tr><td>SqlBuilder_SimpleSelect</td><td>1,295.9774 ns</td><td>15.3267 ns</td><td>14.3366 ns</td><td>4,894.73</td><td>67.55</td><td>0.1068</td><td>1976 B</td><td>NA</td>
+</tr><tr><td>SqlBuilder_ComplexSelect</td><td>2,619.0352 ns</td><td>18.0402 ns</td><td>14.0846 ns</td><td>9,891.73</td><td>100.10</td><td>0.2136</td><td>3632 B</td><td>NA</td>
+</tr><tr><td>SqlBuilder_SelectWithPagination</td><td>2,655.7286 ns</td><td>24.0023 ns</td><td>21.2774 ns</td><td>10,030.31</td><td>116.79</td><td>0.1831</td><td>3520 B</td><td>NA</td>
+</tr><tr><td>SqlBuilder_SelectWithGroupBy</td><td>1,817.7532 ns</td><td>9.3135 ns</td><td>7.7772 ns</td><td>6,865.40</td><td>66.09</td><td>0.1373</td><td>2488 B</td><td>NA</td>
+</tr><tr><td>SqlBuilder_SelectWithCte</td><td>2,127.4447 ns</td><td>8.6415 ns</td><td>6.7467 ns</td><td>8,035.06</td><td>74.08</td><td>0.1831</td><td>3288 B</td><td>NA</td>
+</tr><tr><td>Baseline_RawString_Update</td><td>0.2710 ns</td><td>0.0101 ns</td><td>0.0094 ns</td><td>1.02</td><td>0.04</td><td>-</td><td>-</td><td>NA</td>
+</tr><tr><td>SqlBuilder_UpdateWithWhere</td><td>2,034.0554 ns</td><td>8.4739 ns</td><td>6.6158 ns</td><td>7,682.34</td><td>71.03</td><td>0.1831</td><td>3208 B</td><td>NA</td>
+</tr></tbody></table>
+</body>
+</html>

@@ -19,8 +19,13 @@ namespace EricksonLopez.SqlBuilder.PostgreSql;
 /// </summary>
 /// <remarks>
 /// <para>
-/// PostgreSQL's COPY protocol is the fastest way to insert large volumes of data.
-/// This strategy uses the binary format, which is even faster than text-format COPY.
+/// PostgreSQL's COPY protocol is the fastest way to insert large volumes of data into unguarded staging or analytical tables.
+/// This strategy uses the binary format, which avoids text parsing overhead.
+/// </para>
+/// <para>
+/// Row-Level Security (RLS) limitation: PostgreSQL rejects <c>COPY ... FROM STDIN</c> on tables with active
+/// Row-Level Security policies under non-superuser roles (<c>SQLSTATE 0A000</c>). For RLS-protected tables, use
+/// <c>EricksonLopez.DapperExtensions.PostgreSql</c> typed-array <c>UNNEST</c> (<c>BulkParameters</c> + <c>BulkInsertAsync</c>).
 /// </para>
 /// <para>
 /// Requires <see cref="NpgsqlConnection"/> from the <c>Npgsql</c> package.
@@ -28,6 +33,30 @@ namespace EricksonLopez.SqlBuilder.PostgreSql;
 /// </remarks>
 public static class NpgsqlCopyStrategy
 {
+    private sealed class SingleValueParameterCapture : EricksonLopez.SqlBuilder.Abstractions.IParameterManager
+    {
+        private static readonly IReadOnlyDictionary<string, object?> EmptyDictionary =
+            new Dictionary<string, object?>(0);
+
+        public object? Value { get; private set; }
+
+        public void Reset() => Value = null;
+
+        public string Add(object? value)
+        {
+            Value = value;
+            return "@p0";
+        }
+
+        public string AddNamed(string name, object? value)
+        {
+            Value = value;
+            return name;
+        }
+
+        public IReadOnlyDictionary<string, object?> GetParameters() => EmptyDictionary;
+    }
+
     /// <summary>
     /// Bulk-inserts a collection of entities into the PostgreSQL table associated with <typeparamref name="T"/>
     /// using the binary COPY protocol.
@@ -43,13 +72,39 @@ public static class NpgsqlCopyStrategy
     /// <returns>
     /// A task representing the asynchronous operation. The task result contains a <see cref="BulkInsertResult{T}"/> with the total number of rows inserted.
     /// </returns>
-    /// <exception cref="ArgumentNullException"><paramref name="connection"/> or <paramref name="entities"/> is <see langword="null"/></exception>
+    /// <exception cref="ArgumentNullException"><paramref name="connection"/> or <paramref name="entities"/> is <see langword="null"/>.</exception>
     [ExcludeFromCodeCoverage(Justification = "Requires live PostgreSQL; covered by integration tests.")]
-    public static async Task<BulkInsertResult<T>> BulkInsertAsync<T>(
+    public static Task<BulkInsertResult<T>> BulkInsertAsync<T>(
         NpgsqlConnection connection,
         IEnumerable<T> entities,
         BulkOptions? options = null,
         NpgsqlTransaction? transaction = null,
+        CancellationToken cancellationToken = default)
+        where T : IStaticEntityMetadata<T>
+    {
+        return BulkInsertAsync(connection, entities, options, transaction, targetTableOverride: null, cancellationToken);
+    }
+
+    /// <summary>
+    /// Bulk-inserts a collection of entities into the specified target table (or <typeparamref name="T"/>'s default table when <paramref name="targetTableOverride"/> is <see langword="null"/>)
+    /// using the binary COPY protocol.
+    /// </summary>
+    /// <typeparam name="T">The entity type. Must implement <see cref="IStaticEntityMetadata{T}"/>.</typeparam>
+    /// <param name="connection">An open <see cref="NpgsqlConnection"/>.</param>
+    /// <param name="entities">The entities to insert.</param>
+    /// <param name="options">Optional bulk operation options.</param>
+    /// <param name="transaction">An optional open <see cref="NpgsqlTransaction"/> to enlist.</param>
+    /// <param name="targetTableOverride">Optional override table name (e.g., a temporary staging table).</param>
+    /// <param name="cancellationToken">A token that can be used to cancel the asynchronous operation.</param>
+    /// <returns>A task representing the asynchronous operation. The task result contains a <see cref="BulkInsertResult{T}"/> with the total number of rows inserted.</returns>
+    /// <exception cref="ArgumentNullException"><paramref name="connection"/> or <paramref name="entities"/> is <see langword="null"/>.</exception>
+    [ExcludeFromCodeCoverage(Justification = "Requires live PostgreSQL; covered by integration tests.")]
+    public static async Task<BulkInsertResult<T>> BulkInsertAsync<T>(
+        NpgsqlConnection connection,
+        IEnumerable<T> entities,
+        BulkOptions? options,
+        NpgsqlTransaction? transaction,
+        string? targetTableOverride,
         CancellationToken cancellationToken = default)
         where T : IStaticEntityMetadata<T>
     {
@@ -64,14 +119,19 @@ public static class NpgsqlCopyStrategy
             return BulkInsertResult<T>.WithoutIdentities(0);
         }
 
+        var targetTable = string.IsNullOrWhiteSpace(targetTableOverride) ? T.TableName : targetTableOverride;
+        SqlNamingHelper.ValidateIdentifier(targetTable, nameof(targetTableOverride));
+
         var columnsArr = T.GetColumns().ToArray(); // materialize before first await
         var columnNames = BuildActiveColumnNames(columnsArr, options);
 
         // Build COPY command: COPY "table_name" ("col1", "col2", ...) FROM STDIN (FORMAT BINARY)
-        var copyCommand = BuildCopyCommand(T.TableName, columnNames);
+        var copyCommand = BuildCopyCommand(targetTable, columnNames);
 
-        using var writer = await connection.BeginBinaryImportAsync(copyCommand, cancellationToken)
+        await using var writer = await connection.BeginBinaryImportAsync(copyCommand, cancellationToken)
             .ConfigureAwait(false);
+
+        var capture = new SingleValueParameterCapture();
 
         foreach (var entity in list)
         {
@@ -92,12 +152,9 @@ public static class NpgsqlCopyStrategy
                 }
                 else
                 {
-                    // Extract value via parameter binding
-                    var pm = new EricksonLopez.SqlBuilder.ParameterManager();
-                    T.BindParameter(entity, col.Index, pm);
-                    var paramDict = pm.GetParameters();
-                    object? value = paramDict.Values.FirstOrDefault();
-                    await writer.WriteAsync(value, cancellationToken).ConfigureAwait(false);
+                    capture.Reset();
+                    T.BindParameter(entity, col.Index, capture);
+                    await writer.WriteAsync(capture.Value, cancellationToken).ConfigureAwait(false);
                 }
             }
         }
@@ -119,7 +176,7 @@ public static class NpgsqlCopyStrategy
     /// <returns>
     /// A task representing the asynchronous operation. The task result contains a <see cref="BulkInsertResult{T}"/> with the total number of rows inserted.
     /// </returns>
-    /// <exception cref="InvalidOperationException"><paramref name="connection"/> is not an instance of <see cref="NpgsqlConnection"/></exception>
+    /// <exception cref="InvalidOperationException"><paramref name="connection"/> is not an instance of <see cref="NpgsqlConnection"/>.</exception>
     [ExcludeFromCodeCoverage(Justification = "Requires live PostgreSQL; covered by integration tests.")]
     public static Task<BulkInsertResult<T>> BulkInsertAsync<T>(
         IDbConnection connection,
@@ -138,7 +195,6 @@ public static class NpgsqlCopyStrategy
         return BulkInsertAsync<T>(npgConn, entities, options, transaction as NpgsqlTransaction, cancellationToken);
     }
 
-    // ─── Internal helpers ──────────────────────────────────────────────────────
     internal static List<string> BuildActiveColumnNames(
         ReadOnlySpan<ColumnMetadata> columns,
         BulkOptions options)

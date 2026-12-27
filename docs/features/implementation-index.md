@@ -15,7 +15,7 @@
 | **Security** | 🟢 Verified | 21 Roslyn static safety analyzers (`ESQL001`–`ESQL025`) active; parameterized emission verified. |
 | **NativeAOT** | 🟡 P1 In Progress | Core AST & SrcGen AOT-ready; `<IsAotCompatible>` metadata (TD-002) and `SqlEntityCache` guard (TD-003) pending. |
 | **Performance** | 🟢 High / Verified | Low allocation AST design; BenchmarkDotNet harness present in `src/EricksonLopez.SqlBuilder.Benchmarks`. |
-| **Public API** | 🟢 Stable | Verified in `api-surface-audit.md`; `[Obsolete]` policy defined for `MergeQuery<T>`. |
+| **Public API** | 🟢 Stable | Verified in [`api-surface-audit.md`](../api-surface-audit.md); `[Obsolete]` policy defined for `MergeQuery<T>`. |
 | **Dialect Coverage** | 🟢 5 Dialects | SQL Server, PostgreSQL, MySQL/MariaDB, SQLite, Oracle compilers active. |
 | **Testing** | 🟢 High Coverage | 20 unit and integration test assemblies passing. |
 | **Documentation** | 🟢 Normalized | All competitive references and marketing claims purged. |

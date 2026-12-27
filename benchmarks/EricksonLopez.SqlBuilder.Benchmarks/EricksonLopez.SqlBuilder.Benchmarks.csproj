@@ -4,8 +4,6 @@
     <OutputType>Exe</OutputType>
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
-    <!-- Ignore vulnerability warnings for benchmarks -->
-    <NoWarn>$(NoWarn);NU1903;NU1902</NoWarn>
     <IsPackable>false</IsPackable>
     <EnablePackageValidation>false</EnablePackageValidation>
     <EnableNETAnalyzers>false</EnableNETAnalyzers>
@@ -15,7 +13,7 @@
 
   <ItemGroup>
     <PackageReference Include="BenchmarkDotNet" />
-    <PackageReference Include="Dapper" VersionOverride="2.1.79" />
+    <PackageReference Include="Dapper" />
   </ItemGroup>
 
 
@@ -29,9 +27,5 @@
   </ItemGroup>
 
 
-  <ItemGroup>
-    <AdditionalFiles Include="PublicAPI.Shipped.txt" />
-    <AdditionalFiles Include="PublicAPI.Unshipped.txt" />
-  </ItemGroup>
 </Project>
 

@@ -23,7 +23,7 @@ namespace EricksonLopez.SqlBuilder.UnitTests
     {
         private class FakeQuery : EricksonLopez.SqlBuilder.Abstractions.IAstQuery
         {
-        public string? Tag => null;
+            public string? Tag => null;
             private readonly EricksonLopez.SqlBuilder.Abstractions.ISqlNode[] _nodes;
             public FakeQuery(params EricksonLopez.SqlBuilder.Abstractions.ISqlNode[] nodes) => _nodes = nodes;
             IReadOnlyList<EricksonLopez.SqlBuilder.Abstractions.ISqlNode> IAstQuery.Nodes => _nodes;
@@ -62,7 +62,7 @@ namespace EricksonLopez.SqlBuilder.UnitTests
         public void Compile_RawQuery_CompilesForAll()
         {
             var rawQuery = new RawQuery("SELECT * FROM Dummy WHERE Id = @p0", new Dictionary<string, object?> { { "p0", 1 } });
-            
+
             foreach (var compiler in _compilers)
             {
                 var result = compiler.Compile(rawQuery);
@@ -99,7 +99,7 @@ namespace EricksonLopez.SqlBuilder.UnitTests
                 var result = compiler.Compile(query);
                 result.Sql.Should().NotBeEmpty();
                 // Ensure values are compiled
-                result.Parameters.Count.Should().Be(2); 
+                result.Parameters.Count.Should().Be(2);
             }
         }
 
@@ -191,7 +191,7 @@ namespace EricksonLopez.SqlBuilder.UnitTests
             var windowPageAscNoSelect = new SelectQuery<DummyEntity>().Select(System.Array.Empty<string>()).WindowPage(2, 10, "id", false);
             var windowPageDescNoSelect = new SelectQuery<DummyEntity>().Select(System.Array.Empty<string>()).WindowPage(2, 10, "id", true);
             var multipleWindows = new SelectQuery<DummyEntity>().Window("w1", new[] { "id" }, System.Array.Empty<string>()).Window("w2", new[] { "name" }, System.Array.Empty<string>());
-            
+
             var expTrue = System.Linq.Expressions.Expression.Lambda(System.Linq.Expressions.Expression.Constant(true));
             var whereCombos = new SelectQuery<DummyEntity>()
                 .Where(x => x.Id == 1) // index 0
@@ -214,7 +214,7 @@ namespace EricksonLopez.SqlBuilder.UnitTests
             var compiler = new DefaultCompiler();
             var expNode = new EricksonLopez.SqlBuilder.Abstractions.Nodes.ExpressionSelectNode(System.Linq.Expressions.Expression.Lambda(System.Linq.Expressions.Expression.Constant(1), System.Linq.Expressions.Expression.Parameter(typeof(DummyEntity), "x")), false);
             var expNodeDistinct = new EricksonLopez.SqlBuilder.Abstractions.Nodes.ExpressionSelectNode(System.Linq.Expressions.Expression.Lambda(System.Linq.Expressions.Expression.Constant(1), System.Linq.Expressions.Expression.Parameter(typeof(DummyEntity), "x")), true);
-            
+
             var insert = new InsertQuery<DummyEntity>().Into("dummy_table").Values(new DummyEntity()).AddNode(expNode).OnConflict("id").DoNothing();
             var insert2 = new InsertQuery<DummyEntity>().Into("dummy_table").Values(new DummyEntity()).OnConflict("id").DoUpdate(x => 1);
             var insert3 = new InsertQuery<DummyEntity>().Into("dummy_table").Values(new DummyEntity()).OnConflict("id").DoUpdate((System.FormattableString)$"name = 't'");
@@ -227,7 +227,7 @@ namespace EricksonLopez.SqlBuilder.UnitTests
             compiler.Compile(new InsertQuery<DummyEntity>());
             var insertConflictOnly = new InsertQuery<DummyEntity>().Into("dummy_table").Values(new DummyEntity()).OnConflict("id");
             compiler.Compile(insertConflictOnly);
-            
+
             compiler.ClearProperties();
             compiler.Compile(update);
             compiler.Compile(new UpdateQuery<DummyEntity>());
@@ -269,7 +269,7 @@ namespace EricksonLopez.SqlBuilder.UnitTests
         public void Compile_BaseCrudImplementations_CoversAllNodes()
         {
             var defaultCompiler = new DefaultCompiler();
-            
+
             // Testing base CompileInsert, CompileUpdate, CompileDelete directly on SqlCompilerBase
             var insert = new InsertQuery<DummyEntity>()
                 .Into("dummy_table")
@@ -337,29 +337,29 @@ namespace EricksonLopez.SqlBuilder.UnitTests
                 .Delete("dummy_table")
                 .Where(x => x.Id == 1)
                 .Returning("id");
-                
+
             var cte = new SelectQuery<DummyEntity>()
                 .CTE("cte1", new SelectQuery<DummyEntity>().Select(x => x.Id))
                 .CTE("cte2", new SelectQuery<DummyEntity>().Select(x => x.Id))
                 .Select(x => x.Id);
-                
+
             var cteRecursive = new SelectQuery<DummyEntity>()
                 .RecursiveCTE("cte1", new SelectQuery<DummyEntity>().Select(x => x.Id))
                 .Select(x => x.Id);
-                
+
             var window = new SelectQuery<DummyEntity>()
                 .Window("w1", new[] { "id" }, new[] { "name DESC" })
                 .Select(x => x.Id);
-                
+
             var windowPage = new SelectQuery<DummyEntity>()
                 .RecursiveCTE("cte1", new SelectQuery<DummyEntity>().Select(x => x.Id))
                 .CTE("cte2", new SelectQuery<DummyEntity>().Select(x => x.Id))
                 .WindowPage(1, 10, "Id", true)
                 .Select(x => x.Id);
-                
+
             var windowPageNoSelect = new SelectQuery<DummyEntity>()
                 .WindowPage(1, 10, "Id", false);
-                
+
             var union = new SelectQuery<DummyEntity>()
                 .Select(x => x.Id)
                 .Union(new SelectQuery<DummyEntity>().Select(x => x.Id));
@@ -372,7 +372,7 @@ namespace EricksonLopez.SqlBuilder.UnitTests
                     Action actInsert = () => compiler.Compile(insert);
                     actInsert.Should().Throw<NotSupportedException>().WithMessage("*Oracle does not support ON CONFLICT*");
                 }
-                else if (compiler is MySqlCompiler)
+                else if (compiler is MySqlCompiler && compiler is not EricksonLopez.SqlBuilder.MariaDb.MariaDbCompiler)
                 {
                     Action actInsert = () => compiler.Compile(insert);
                     actInsert.Should().Throw<NotSupportedException>().WithMessage("*RETURNING clause is not natively supported in MySQL*");
@@ -389,21 +389,31 @@ namespace EricksonLopez.SqlBuilder.UnitTests
                 }
 
                 compiler.Compile(insertDefault).Sql.Should().Contain("INSERT INTO");
-                compiler.Compile(update).Sql.Should().Contain("UPDATE");
-                compiler.Compile(delete).Sql.Should().Contain("DELETE");
+                if (compiler is MySqlCompiler && compiler is not EricksonLopez.SqlBuilder.MariaDb.MariaDbCompiler)
+                {
+                    Action actUpdate = () => compiler.Compile(update);
+                    actUpdate.Should().Throw<NotSupportedException>().WithMessage("*RETURNING clause is not natively supported in MySQL*");
+                    Action actDelete = () => compiler.Compile(delete);
+                    actDelete.Should().Throw<NotSupportedException>().WithMessage("*RETURNING clause is not natively supported in MySQL*");
+                }
+                else
+                {
+                    compiler.Compile(update).Sql.Should().Contain("UPDATE");
+                    compiler.Compile(delete).Sql.Should().Contain("DELETE");
+                }
                 compiler.Compile(cte).Sql.Should().Contain("WITH");
                 compiler.Compile(cteRecursive).Sql.Should().Contain("WITH");
                 compiler.Compile(window).Sql.Should().Contain("WINDOW");
                 compiler.Compile(windowPage).Sql.Should().Contain("ROW_NUMBER()");
                 compiler.Compile(windowPageNoSelect).Sql.Should().Contain("ROW_NUMBER()");
                 compiler.Compile(union).Sql.Should().Contain("UNION");
-                
+
                 // Test exception throwing to hit catch block and activity error
                 Action act = () => compiler.Compile(new ExceptionQuery());
                 act.Should().Throw<Exception>();
             }
         }
-        
+
         [Fact]
         public void Compile_EdgeCases_CoversAllBranches()
         {
@@ -426,13 +436,13 @@ namespace EricksonLopez.SqlBuilder.UnitTests
                 .Returning("id");
 
             var selectEmpty = new SelectQuery<DummyEntity>().Select(System.Array.Empty<string>());
-            
+
             var selectMethod = new SelectQuery<DummyEntity>().Select(x => x.ToString());
-            
+
             var selectNullString = new SelectQuery<DummyEntity>().Select((string)null!);
 
             var selectDistinct = new SelectQuery<DummyEntity>().Select(x => x.Id).Distinct();
-            
+
             var rawSelectDistinct = new SelectQuery<DummyEntity>().RawSelect((System.FormattableString)$"1").Distinct();
 
             var selectFromAlias = new SelectQuery<DummyEntity>().From("table", "alias");
@@ -457,7 +467,7 @@ namespace EricksonLopez.SqlBuilder.UnitTests
             var orderByNull = new SelectQuery<DummyEntity>().OrderBy((System.Linq.Expressions.Expression<System.Func<DummyEntity, object>>)null!);
 
             var returningEmpty = new InsertQuery<DummyEntity>().Into("dummy_table").Values(new DummyEntity()).Returning(System.Array.Empty<string>());
-            
+
             var onConflictEmptyTargets = new InsertQuery<DummyEntity>().Into("table").Values(new DummyEntity()).OnConflict(System.Array.Empty<string>());
             var onConflictNullTargets = new InsertQuery<DummyEntity>().Into("table").Values(new DummyEntity()).OnConflict((string[])null!);
 
@@ -484,12 +494,12 @@ namespace EricksonLopez.SqlBuilder.UnitTests
             defaultCompiler.Compile(onConflictEmptyTargets).Sql.Should().Contain("ON CONFLICT");
             defaultCompiler.Compile(onConflictNullTargets).Sql.Should().Contain("ON CONFLICT");
         }
-        
+
         [Fact]
         public void CompileSelect_ExactStrings_KillsFormattingMutations()
         {
             var defaultCompiler = new DefaultCompiler();
-            
+
             // Explicit SelectNode
             var selectExplicit = new SelectQuery<DummyEntity>().Select("Id").From("dummy_table");
             defaultCompiler.Compile(selectExplicit).Sql.Should().Be("SELECT \"Id\" FROM \"dummy_table\"");
@@ -497,42 +507,42 @@ namespace EricksonLopez.SqlBuilder.UnitTests
             // Implicit SelectNode
             var selectImplicit = new SelectQuery<DummyEntity>().From("dummy_table");
             defaultCompiler.Compile(selectImplicit).Sql.Should().Be("SELECT * FROM \"dummy_table\"");
-            
+
             // CTE Recursive Exact
             var cteRecursive = new SelectQuery<DummyEntity>().RecursiveCTE("cte_name", selectImplicit).From("cte_name");
             defaultCompiler.Compile(cteRecursive).Sql.Should().Be("WITH RECURSIVE \"cte_name\" AS (SELECT * FROM \"dummy_table\") SELECT * FROM \"cte_name\"");
-            
+
             // CTE Exact
             var cte = new SelectQuery<DummyEntity>().CTE("cte_name", selectImplicit).From("cte_name");
             defaultCompiler.Compile(cte).Sql.Should().Be("WITH \"cte_name\" AS (SELECT * FROM \"dummy_table\") SELECT * FROM \"cte_name\"");
-            
+
             // Window Page with Select
             var windowPage = new SelectQuery<DummyEntity>().Select("Id").From("dummy_table").WindowPage(2, 20, "Id", false);
             defaultCompiler.Compile(windowPage).Sql.Should().Be("WITH __wp AS (SELECT \"Id\", ROW_NUMBER() OVER(ORDER BY \"Id\" ASC) AS __row_num FROM \"dummy_table\" ) SELECT * FROM __wp WHERE __row_num BETWEEN 21 AND 40");
-            
+
             // Window Page without Select
             var windowPageNoSelect = new SelectQuery<DummyEntity>().From("dummy_table").WindowPage(2, 20, "Id", true);
             defaultCompiler.Compile(windowPageNoSelect).Sql.Should().Be("WITH __wp AS (SELECT *, ROW_NUMBER() OVER(ORDER BY \"Id\" DESC) AS __row_num FROM \"dummy_table\" ) SELECT * FROM __wp WHERE __row_num BETWEEN 21 AND 40");
-            
+
             // Distinct
             var selectDistinct = new SelectQuery<DummyEntity>().Select("Id").Distinct().From("dummy_table");
             defaultCompiler.Compile(selectDistinct).Sql.Should().Be("SELECT DISTINCT \"Id\" FROM \"dummy_table\"");
-            
+
             // GroupBy and Having
             var groupByHaving = new SelectQuery<DummyEntity>().Select("Id").From("dummy_table").GroupBy("Id").Having(x => x.Id > 1);
             defaultCompiler.Compile(groupByHaving).Sql.Should().Be("SELECT \"Id\" FROM \"dummy_table\" GROUP BY \"Id\" HAVING (id > @p0)");
         }
-        
+
         [Fact]
         public void Compile_MultipleNodes_UsesLast()
         {
             var defaultCompiler = new DefaultCompiler();
-            
+
             var insertQuery = new InsertQuery<DummyEntity>()
                 .Into("table1")
                 .AddNode(new InsertNode("table2", System.Array.Empty<string>())) // This one is the last one
                 .Values(new DummyEntity());
-            
+
             var updateQuery = new UpdateQuery<DummyEntity>()
                 .Update("table1")
                 .AddNode(new UpdateNode("table2"))
@@ -556,7 +566,7 @@ namespace EricksonLopez.SqlBuilder.UnitTests
             deleteRes.Sql.Should().Contain("table2");
             deleteRes.Sql.Should().NotContain("table1");
         }
-        
+
         private class InspectingQuery : IAstQuery
         {
             public string? Tag => null;
@@ -600,7 +610,7 @@ namespace EricksonLopez.SqlBuilder.UnitTests
 
         private class ExceptionQuery : IAstQuery
         {
-        public string? Tag => null;
+            public string? Tag => null;
             IReadOnlyList<ISqlNode> IAstQuery.Nodes => throw new Exception("Test Exception");
             public SqlResult Build(ISqlCompiler compiler) => compiler.Compile(this);
         }
@@ -609,48 +619,48 @@ namespace EricksonLopez.SqlBuilder.UnitTests
         {
             public void Accept(ISqlVisitor visitor) => visitor.VisitUnknown(this);
         }
-    [Fact]
-    public void Compile_DeleteWithReturning_BuildsCorrectSql()
-    {
-        var compiler = new PostgreSqlCompiler();
-        var query = Sql.Delete<DummyEntity>().Where(u => u.Id == 1).Returning(u => u.Id);
-        var result = compiler.Compile(query);
-        result.Sql.Should().Contain("RETURNING \"id\"");
-    }
+        [Fact]
+        public void Compile_DeleteWithReturning_BuildsCorrectSql()
+        {
+            var compiler = new PostgreSqlCompiler();
+            var query = Sql.Delete<DummyEntity>().Where(u => u.Id == 1).Returning(u => u.Id);
+            var result = compiler.Compile(query);
+            result.Sql.Should().Contain("RETURNING \"id\"");
+        }
 
-    [Fact]
-    public void Compile_UpdateWithReturning_BuildsCorrectSql()
-    {
-        var compiler = new PostgreSqlCompiler();
-        var query = Sql.Update<DummyEntity>().Set(u => u.Name, "Test").Where(u => u.Id == 1).Returning(u => u.Id);
-        var result = compiler.Compile(query);
-        result.Sql.Should().Contain("RETURNING \"id\"");
-    }
+        [Fact]
+        public void Compile_UpdateWithReturning_BuildsCorrectSql()
+        {
+            var compiler = new PostgreSqlCompiler();
+            var query = Sql.Update<DummyEntity>().Set(u => u.Name, "Test").Where(u => u.Id == 1).Returning(u => u.Id);
+            var result = compiler.Compile(query);
+            result.Sql.Should().Contain("RETURNING \"id\"");
+        }
 
-    [Fact]
-    public void Compile_UnknownNode_Throws()
-    {
-        var compiler = new PostgreSqlCompiler();
-        var query = new FakeQuery(new UnsupportedNode());
-        Action act = () => compiler.Compile(query);
-        act.Should().Throw<System.NotSupportedException>();
-    }
+        [Fact]
+        public void Compile_UnknownNode_Throws()
+        {
+            var compiler = new PostgreSqlCompiler();
+            var query = new FakeQuery(new UnsupportedNode());
+            Action act = () => compiler.Compile(query);
+            act.Should().Throw<System.NotSupportedException>();
+        }
 
-    private class NoOpNode : ISqlNode
-    {
-        public void Accept(ISqlVisitor visitor) { }
-    }
+        private class NoOpNode : ISqlNode
+        {
+            public void Accept(ISqlVisitor visitor) { }
+        }
 
-    [Fact]
-    public void Compile_NoOpNode_DoesNotThrow()
-    {
-        var compiler = new PostgreSqlCompiler();
-        var query = new FakeQuery(new NoOpNode());
-        Action act = () => compiler.Compile(query);
-        act.Should().NotThrow();
-    }
+        [Fact]
+        public void Compile_NoOpNode_DoesNotThrow()
+        {
+            var compiler = new PostgreSqlCompiler();
+            var query = new FakeQuery(new NoOpNode());
+            Action act = () => compiler.Compile(query);
+            act.Should().NotThrow();
+        }
 
-}
+    }
 }
 
 

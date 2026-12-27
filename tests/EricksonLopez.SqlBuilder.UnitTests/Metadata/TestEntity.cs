@@ -9,7 +9,7 @@ namespace EricksonLopez.SqlBuilder.UnitTests;
 public class TestEntity : IStaticEntityMetadata<TestEntity>, EricksonLopez.SqlBuilder.Annotations.ISqlEntity
 {
     public int Id { get; set; }
-    public string Name { get; set; }
+    public string Name { get; set; } = string.Empty;
     public int? Age { get; set; }
 
     public static string TableName => "test_entity";

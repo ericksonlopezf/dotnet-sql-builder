@@ -1,5 +1,5 @@
 ﻿{
-  Sql: INSERT INTO "test_entity" ("Id", "Name") VALUES (@p0, @p1) ON CONFLICT ("id") DO UPDATE SET name,
+  Sql: INSERT INTO "test_entity" ("Id", "Name") VALUES (@p0, @p1) ON CONFLICT ("id") DO UPDATE SET "name" = EXCLUDED."name",
   Parameters: {
     p0: 1,
     p1: Test

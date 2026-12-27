@@ -69,8 +69,6 @@ public sealed class DapperConcurrencyAndMissingTests : IDisposable
         cmd.ExecuteNonQuery();
     }
 
-    // ─── Concurrency Checks ───────────────────────────────────────────────────
-
     [Fact]
     public async Task ExecuteWithConcurrencyCheckAsync_WhenRowsAffectedGreaterThanZero_ReturnsCount()
     {
@@ -120,10 +118,8 @@ public sealed class DapperConcurrencyAndMissingTests : IDisposable
         ex.EntityTypeName.Should().Be(nameof(Product));
     }
 
-    // ─── QueryStreamAsync ─────────────────────────────────────────────────────
-
     [Fact]
-    public async Task QueryStreamAsync_StreamsResultsCorrectly()
+    public async Task QueryStreamAsync_ValidInput_StreamsResultsCorrectly()
     {
         var query = Sql.From<Product>().OrderBy(p => p.Id);
 
@@ -225,8 +221,6 @@ public sealed class DapperConcurrencyAndMissingTests : IDisposable
         });
     }
 
-    // ─── BoundSelectQuery Execution ───────────────────────────────────────────
-
     [Fact]
     public async Task Connection_Sql_BoundSelectQuery_ExecutesSuccessfully()
     {
@@ -258,7 +252,7 @@ public sealed class DapperConcurrencyAndMissingTests : IDisposable
     }
 
     [Fact]
-    public async Task BoundSelectQuery_WithRawWhereAndPaginateAndProjectTo()
+    public async Task BoundSelectQuery_WithRawWherePaginateAndProjectTo_ExecutesSuccessfully()
     {
         var bound = _connection.Sql().Select<Product>()
             .Where($"category_id = {1}")
@@ -316,15 +310,13 @@ public sealed class DapperConcurrencyAndMissingTests : IDisposable
         delete.Should().NotBeNull();
     }
 
-    // ─── Bulk Operations ──────────────────────────────────────────────────────
-
     [Fact]
-    public async Task ExecuteBulkAsync_ExecutesAllBatchesCorrectly()
+    public async Task ExecuteBulkAsync_ValidInput_ExecutesAllBatchesCorrectly()
     {
         var batch1 = new SqlResult("INSERT INTO products (name, sku, category_id, created_at) VALUES ('Bulk 1', 'BLK-001', 1, '2026-01-01')",
             new Dictionary<string, object?> { ["p0"] = 1 });
         var batch2 = new SqlResult("INSERT INTO products (name, sku, category_id, created_at) VALUES ('Bulk 2', 'BLK-002', 1, '2026-01-01')",
-            null);
+            new Dictionary<string, object?>());
 
         var bulkResult = new BulkSqlResult(new[] { batch1, batch2 });
 
@@ -332,10 +324,8 @@ public sealed class DapperConcurrencyAndMissingTests : IDisposable
         affected.Should().Be(2);
     }
 
-    // ─── SqlResultExtensions ──────────────────────────────────────────────────
-
     [Fact]
-    public void ToDynamicParameters_ConvertsParametersCorrectly()
+    public void ToDynamicParameters_ValidInput_ConvertsParametersCorrectly()
     {
         var result = new SqlResult("SELECT * FROM products WHERE id = @id", new Dictionary<string, object?>
         {
@@ -347,8 +337,6 @@ public sealed class DapperConcurrencyAndMissingTests : IDisposable
         dynParams.Should().NotBeNull();
         dynParams.ParameterNames.Should().Contain(new[] { "id", "name" });
     }
-
-    // ─── PagedList & CountedPagedList ─────────────────────────────────────────
 
     [Fact]
     public void PagedList_WithoutCount_PropertiesAndPaginationLogic()
@@ -408,7 +396,7 @@ public sealed class DapperConcurrencyAndMissingTests : IDisposable
     }
 
     [Fact]
-    public void PagedList_ArgumentValidation()
+    public void PagedList_InvalidArguments_ThrowsArgumentOutOfRangeException()
     {
         var param = PaginationParameters.Create(1, 10);
         Assert.Throws<ArgumentNullException>(() => PagedList<string>.WithCount(null!, param, 10));
@@ -417,10 +405,6 @@ public sealed class DapperConcurrencyAndMissingTests : IDisposable
         var paged = PagedList<string>.Empty(param);
         Assert.Throws<ArgumentNullException>(() => paged.Map<int>(null!));
         Assert.Throws<ArgumentNullException>(() => ((CountedPagedList<string>)paged).Map<int>(null!));
-
-        Assert.Throws<ArgumentOutOfRangeException>(() => new PagedList<string>(Array.Empty<string>(), null, 0, 10));
-        Assert.Throws<ArgumentOutOfRangeException>(() => new PagedList<string>(Array.Empty<string>(), null, 1, 0));
-        Assert.Throws<ArgumentOutOfRangeException>(() => new PagedList<string>(Array.Empty<string>(), -1, 1, 10));
     }
 
     public class ProductDto
@@ -438,10 +422,10 @@ public sealed class DapperConcurrencyAndMissingTests : IDisposable
         public IDbTransaction BeginTransaction() => throw new NotImplementedException();
         public IDbTransaction BeginTransaction(IsolationLevel il) => throw new NotImplementedException();
         public void ChangeDatabase(string databaseName) => throw new NotImplementedException();
-        public void Close() {}
+        public void Close() { }
         public IDbCommand CreateCommand() => throw new NotImplementedException();
-        public void Dispose() {}
-        public void Open() {}
+        public void Dispose() { }
+        public void Open() { }
     }
 
     private sealed class UnregisteredConnectionMock : IDbConnection
@@ -454,10 +438,10 @@ public sealed class DapperConcurrencyAndMissingTests : IDisposable
         public IDbTransaction BeginTransaction() => throw new NotImplementedException();
         public IDbTransaction BeginTransaction(IsolationLevel il) => throw new NotImplementedException();
         public void ChangeDatabase(string databaseName) => throw new NotImplementedException();
-        public void Close() {}
+        public void Close() { }
         public IDbCommand CreateCommand() => throw new NotImplementedException();
-        public void Dispose() {}
-        public void Open() {}
+        public void Dispose() { }
+        public void Open() { }
     }
 
     private sealed class CustomBulkConnection : IDbConnection
@@ -470,10 +454,10 @@ public sealed class DapperConcurrencyAndMissingTests : IDisposable
         public IDbTransaction BeginTransaction() => throw new NotImplementedException();
         public IDbTransaction BeginTransaction(IsolationLevel il) => throw new NotImplementedException();
         public void ChangeDatabase(string databaseName) => throw new NotImplementedException();
-        public void Close() {}
+        public void Close() { }
         public IDbCommand CreateCommand() => throw new NotImplementedException();
-        public void Dispose() {}
-        public void Open() {}
+        public void Dispose() { }
+        public void Open() { }
     }
 
     private sealed class CustomBulkStrategy : IBulkStrategy

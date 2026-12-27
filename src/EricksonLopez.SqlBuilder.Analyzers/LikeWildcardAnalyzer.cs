@@ -31,10 +31,12 @@ namespace EricksonLopez.SqlBuilder.Analyzers
         private const string Category = "Performance";
 
         private static readonly DiagnosticDescriptor RuleNoWildcard = new DiagnosticDescriptor(
-            DiagnosticIdNoWildcard, TitleNoWildcard, MessageFormatNoWildcard, Category, DiagnosticSeverity.Warning, isEnabledByDefault: true, description: DescriptionNoWildcard);
+            DiagnosticIdNoWildcard, TitleNoWildcard, MessageFormatNoWildcard, Category, DiagnosticSeverity.Warning, isEnabledByDefault: true, description: DescriptionNoWildcard,
+            helpLinkUri: "https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/analyzers.md#esql009--like-without-wildcards");
 
         private static readonly DiagnosticDescriptor RuleLeadingWildcard = new DiagnosticDescriptor(
-            DiagnosticIdLeadingWildcard, TitleLeadingWildcard, MessageFormatLeadingWildcard, Category, DiagnosticSeverity.Warning, isEnabledByDefault: true, description: DescriptionLeadingWildcard);
+            DiagnosticIdLeadingWildcard, TitleLeadingWildcard, MessageFormatLeadingWildcard, Category, DiagnosticSeverity.Warning, isEnabledByDefault: true, description: DescriptionLeadingWildcard,
+            helpLinkUri: "https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/analyzers.md#esql010--like-leading-wildcard");
 
         /// <inheritdoc />
         public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics => ImmutableArray.Create(RuleNoWildcard, RuleLeadingWildcard);

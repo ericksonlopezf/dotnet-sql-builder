@@ -3,17 +3,18 @@
   <ItemGroup>
     <ProjectReference Include="..\EricksonLopez.SqlBuilder\EricksonLopez.SqlBuilder.csproj" />
     <PackageReference Include="EricksonLopez.Pagination.Abstractions" />
+    <PackageReference Include="EricksonLopez.Pagination" />
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Dapper" VersionOverride="2.1.79" />
+    <PackageReference Include="Dapper" />
 
-    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" VersionOverride="8.0.2" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
     
   </ItemGroup>
 
   <PropertyGroup>
-    <TargetFrameworks>net8.0;net9.0;net10.0</TargetFrameworks>
+    <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
 
     <PackageId>EricksonLopez.SqlBuilder.Dapper</PackageId>
@@ -22,8 +23,7 @@
     <RepositoryUrl>https://github.com/ericksonlopezf/dotnet-sql-builder</RepositoryUrl>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageTags>$(CommonPackageTags);sql;sql-builder;dapper;micro-orm;data-access;multi-mapping</PackageTags>
-    <!-- QueryAsync<T> relies on Dapper's reflection-based IL-emitted mapper — not NativeAOT compatible -->
-    <!-- For NativeAOT scenarios, use QueryAotAsync<T> in EricksonLopez.SqlBuilder.Aot -->
+    <!-- EX-AOT-PARTIAL: QueryAsync<T> relies on Dapper's reflection-based IL-emitted mapper — not NativeAOT compatible; use QueryAotAsync<T> in EricksonLopez.SqlBuilder.Aot for NativeAOT scenarios -->
     <IsAotCompatible>false</IsAotCompatible>
     <EnableTrimAnalyzer>false</EnableTrimAnalyzer>
   </PropertyGroup>
@@ -36,6 +36,3 @@
     <AdditionalFiles Include="PublicAPI.Unshipped.txt" />
   </ItemGroup>
 </Project>
-
-
-

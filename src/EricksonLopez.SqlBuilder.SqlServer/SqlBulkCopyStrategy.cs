@@ -46,7 +46,7 @@ public static class SqlBulkCopyStrategy
     /// When <see cref="BulkOptions.ReturnIdentities"/> is <see langword="true"/>, the original entity
     /// list is returned (identity population requires OUTPUT clause — use <see cref="InsertQuery{T}"/> for that).
     /// </returns>
-    /// <exception cref="ArgumentNullException"><paramref name="connection"/> or <paramref name="entities"/> is <see langword="null"/></exception>
+    /// <exception cref="ArgumentNullException"><paramref name="connection"/> or <paramref name="entities"/> is <see langword="null"/>.</exception>
     [ExcludeFromCodeCoverage(Justification = "Requires live SQL Server; covered by integration tests.")]
     public static async Task<BulkInsertResult<T>> BulkInsertAsync<T>(
         SqlConnection connection,
@@ -112,7 +112,7 @@ public static class SqlBulkCopyStrategy
     /// <returns>
     /// A task representing the asynchronous operation. The task result contains a <see cref="BulkInsertResult{T}"/> with the total number of rows inserted.
     /// </returns>
-    /// <exception cref="InvalidOperationException"><paramref name="connection"/> is not a <see cref="SqlConnection"/></exception>
+    /// <exception cref="InvalidOperationException"><paramref name="connection"/> is not a <see cref="SqlConnection"/>.</exception>
     [ExcludeFromCodeCoverage(Justification = "Requires live SQL Server; covered by integration tests.")]
     public static Task<BulkInsertResult<T>> BulkInsertAsync<T>(
         IDbConnection connection,

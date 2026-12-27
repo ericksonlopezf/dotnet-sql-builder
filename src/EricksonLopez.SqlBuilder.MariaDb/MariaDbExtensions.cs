@@ -1,4 +1,5 @@
 // Copyright © Erickson Lopez. MIT License.
+using System;
 using System.Linq;
 
 namespace EricksonLopez.SqlBuilder.MariaDb;
@@ -13,7 +14,6 @@ namespace EricksonLopez.SqlBuilder.MariaDb;
 /// </remarks>
 public static class MariaDbExtensions
 {
-    // ─── JSON Functions ───────────────────────────────────────────────────────
 
     /// <summary>
     /// Adds a raw WHERE clause using MariaDB <c>JSON_EXTRACT</c> function.
@@ -34,8 +34,12 @@ public static class MariaDbExtensions
     public static SelectQuery<T> WhereJsonExtract<T>(
         this SelectQuery<T> query, string column, string path, object value) where T : class, new()
     {
+        ArgumentNullException.ThrowIfNull(query);
+        ValidateIdentifier(column, nameof(column));
+        ValidateJsonPath(path, nameof(path));
+
         return query.Where(System.Runtime.CompilerServices.FormattableStringFactory.Create(
-            $"JSON_EXTRACT(`{column}`, '{path}') = {{0}}", value));
+            $"JSON_EXTRACT({FormatBacktickIdentifier(column)}, '{path}') = {{0}}", value));
     }
 
     /// <summary>
@@ -50,8 +54,12 @@ public static class MariaDbExtensions
     public static SelectQuery<T> SelectJsonArrayAgg<T>(
         this SelectQuery<T> query, string column, string alias) where T : class, new()
     {
+        ArgumentNullException.ThrowIfNull(query);
+        ValidateIdentifier(column, nameof(column));
+        ValidateSimpleIdentifier(alias, nameof(alias));
+
         return query.RawSelect(System.Runtime.CompilerServices.FormattableStringFactory.Create(
-            $"JSON_ARRAYAGG(`{column}`) AS `{alias}`"));
+            $"JSON_ARRAYAGG({FormatBacktickIdentifier(column)}) AS `{alias}`"));
     }
 
     /// <summary>
@@ -67,11 +75,14 @@ public static class MariaDbExtensions
     public static SelectQuery<T> SelectJsonObjectAgg<T>(
         this SelectQuery<T> query, string keyColumn, string valueColumn, string alias) where T : class, new()
     {
-        return query.RawSelect(System.Runtime.CompilerServices.FormattableStringFactory.Create(
-            $"JSON_OBJECTAGG(`{keyColumn}`, `{valueColumn}`) AS `{alias}`"));
-    }
+        ArgumentNullException.ThrowIfNull(query);
+        ValidateIdentifier(keyColumn, nameof(keyColumn));
+        ValidateIdentifier(valueColumn, nameof(valueColumn));
+        ValidateSimpleIdentifier(alias, nameof(alias));
 
-    // ─── Full-Text Search ─────────────────────────────────────────────────────
+        return query.RawSelect(System.Runtime.CompilerServices.FormattableStringFactory.Create(
+            $"JSON_OBJECTAGG({FormatBacktickIdentifier(keyColumn)}, {FormatBacktickIdentifier(valueColumn)}) AS `{alias}`"));
+    }
 
     /// <summary>
     /// Adds a <c>WHERE MATCH AGAINST</c> full-text search clause.
@@ -89,12 +100,22 @@ public static class MariaDbExtensions
     public static SelectQuery<T> WhereFullText<T>(
         this SelectQuery<T> query, string searchTerm, params string[] columns) where T : class, new()
     {
-        var cols = string.Join(", ", columns.Select(c => $"`{c}`"));
+        ArgumentNullException.ThrowIfNull(query);
+        ArgumentNullException.ThrowIfNull(columns);
+        if (columns.Length == 0)
+        {
+            throw new ArgumentException("At least one column must be specified for full-text search.", nameof(columns));
+        }
+
+        for (int i = 0; i < columns.Length; i++)
+        {
+            ValidateIdentifier(columns[i], nameof(columns));
+        }
+
+        var cols = string.Join(", ", columns.Select(FormatBacktickIdentifier));
         return query.Where(System.Runtime.CompilerServices.FormattableStringFactory.Create(
             $"MATCH({cols}) AGAINST ({{0}} IN BOOLEAN MODE)", searchTerm));
     }
-
-    // ─── ON DUPLICATE KEY UPDATE helpers ─────────────────────────────────────
 
     /// <summary>
     /// Generates the raw <c>ON DUPLICATE KEY UPDATE</c> assignment string for a set of columns.
@@ -109,10 +130,19 @@ public static class MariaDbExtensions
     /// </example>
     public static string BuildOnDuplicateKeyUpdate(params string[] columns)
     {
+        ArgumentNullException.ThrowIfNull(columns);
+        if (columns.Length == 0)
+        {
+            throw new ArgumentException("At least one column must be specified.", nameof(columns));
+        }
+
+        for (int i = 0; i < columns.Length; i++)
+        {
+            ValidateSimpleIdentifier(columns[i], nameof(columns));
+        }
+
         return string.Join(", ", columns.Select(c => $"`{c}` = VALUES(`{c}`)"));
     }
-
-    // ─── Pagination ───────────────────────────────────────────────────────────
 
     /// <summary>
     /// Appends <c>LIMIT / OFFSET</c> pagination for a given 1-based page number and page size.
@@ -125,6 +155,8 @@ public static class MariaDbExtensions
     public static SelectQuery<T> Page<T>(this SelectQuery<T> query, int pageNumber, int pageSize)
         where T : class, new()
     {
+        ArgumentNullException.ThrowIfNull(query);
+
         if (pageNumber <= 0)
         {
             pageNumber = 1;
@@ -135,6 +167,47 @@ public static class MariaDbExtensions
             pageSize = 10;
         }
 
-        return query.Limit(pageSize).Offset((pageNumber - 1) * pageSize);
+        long offset = (long)(pageNumber - 1) * pageSize;
+        if (offset > int.MaxValue)
+        {
+            throw new ArgumentOutOfRangeException(nameof(pageNumber), "Calculated pagination offset exceeds Int32.MaxValue.");
+        }
+
+        return query.Limit(pageSize).Offset((int)offset);
+    }
+
+    private static string FormatBacktickIdentifier(string identifier)
+    {
+        if (!identifier.Contains('.', StringComparison.Ordinal))
+        {
+            return $"`{identifier}`";
+        }
+
+        return string.Join(".", identifier.Split('.').Select(p => $"`{p}`"));
+    }
+
+    private static void ValidateSimpleIdentifier(string identifier, string paramName)
+    {
+        ValidateIdentifier(identifier, paramName);
+        if (identifier.Contains('.', StringComparison.Ordinal))
+        {
+            throw new ArgumentException($"SQL alias '{identifier}' must be an unqualified identifier.", paramName);
+        }
+    }
+
+    private static void ValidateIdentifier(string identifier, string paramName) =>
+        SqlNamingHelper.ValidateIdentifier(identifier, paramName);
+
+    private static void ValidateJsonPath(string path, string paramName)
+    {
+        if (string.IsNullOrWhiteSpace(path) ||
+            !System.Text.RegularExpressions.Regex.IsMatch(
+                path,
+                @"\A\$(?:\.(?:\*|[A-Za-z0-9_]+)|\[(?:\*|[0-9]+)\])+\z",
+                System.Text.RegularExpressions.RegexOptions.CultureInvariant,
+                TimeSpan.FromSeconds(1)))
+        {
+            throw new ArgumentException($"Invalid or unsafe JSON path '{path}'.", paramName);
+        }
     }
 }

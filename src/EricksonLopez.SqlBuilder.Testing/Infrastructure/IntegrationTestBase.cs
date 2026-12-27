@@ -23,7 +23,7 @@ public abstract class IntegrationTestBase
     protected IDbConnection Connection { get; private set; } = null!;
     /// <summary>Gets the SQL compiler associated with the target database dialect.</summary>
     protected abstract ISqlCompiler Compiler { get; }
-    
+
     /// <summary>
     /// Creates and returns an open database connection for the target database.
     /// </summary>
@@ -41,7 +41,7 @@ public abstract class IntegrationTestBase
     public async Task InitializeAsync()
     {
         Connection = await CreateConnectionAsync();
-        
+
         // Register the compiler globally for DapperExtensions if not already registered for this connection type
         var connType = Connection.GetType();
         // Uses reflection strictly for the test setup to register the compiler type

@@ -23,8 +23,7 @@ namespace EricksonLopez.SqlBuilder.Testing.Infrastructure;
 /// </remarks>
 public sealed class PostgreSqlFixture : DatabaseFixture
 {
-    private readonly PostgreSqlContainer _container = new PostgreSqlBuilder()
-        .WithImage("postgres:16-alpine")
+    private readonly PostgreSqlContainer _container = new PostgreSqlBuilder("postgres:16-alpine")
         .WithDatabase("sqlbuilder_test")
         .WithUsername("test")
         .WithPassword("Test@1234!")
@@ -269,11 +268,11 @@ public sealed class PostgreSqlFixture : DatabaseFixture
         await using var tx = await connection.BeginTransactionAsync();
 
         // Bulk insert customers using unnest (PostgreSQL-specific for performance)
-        var customerIds     = dataset.Customers.Select(c => c.Id).ToArray();
-        var customerNames   = dataset.Customers.Select(c => c.Name).ToArray();
-        var customerEmails  = dataset.Customers.Select(c => c.Email).ToArray();
-        var customerPhones  = dataset.Customers.Select(c => (object?)c.Phone).ToArray();
-        var customerActive  = dataset.Customers.Select(c => c.IsActive).ToArray();
+        var customerIds = dataset.Customers.Select(c => c.Id).ToArray();
+        var customerNames = dataset.Customers.Select(c => c.Name).ToArray();
+        var customerEmails = dataset.Customers.Select(c => c.Email).ToArray();
+        var customerPhones = dataset.Customers.Select(c => (object?)c.Phone).ToArray();
+        var customerActive = dataset.Customers.Select(c => c.IsActive).ToArray();
         var customerCreated = dataset.Customers.Select(c => c.CreatedAt).ToArray();
 
         // Use parameterized batch inserts (simple, portable approach)
@@ -313,13 +312,24 @@ public sealed class PostgreSqlFixture : DatabaseFixture
             await connection.ExecuteAsync(
                 @"INSERT INTO orders (customer_id, status, notes, total_amount, tax_amount, discount_amount, currency, created_at, is_deleted, deleted_at)
                   VALUES (@CustomerId, @Status, @Notes, @TotalAmount, @TaxAmount, @DiscountAmount, @Currency, @CreatedAt, @IsDeleted, @DeletedAt)",
-                new { CustomerId = actualCustomerId, o.Status, o.Notes, o.TotalAmount, o.TaxAmount,
-                      o.DiscountAmount, o.Currency, o.CreatedAt, o.IsDeleted, o.DeletedAt },
+                new
+                {
+                    CustomerId = actualCustomerId,
+                    o.Status,
+                    o.Notes,
+                    o.TotalAmount,
+                    o.TaxAmount,
+                    o.DiscountAmount,
+                    o.Currency,
+                    o.CreatedAt,
+                    o.IsDeleted,
+                    o.DeletedAt
+                },
                 tx);
         }
 
         // OrderItems — fetch actual order and product IDs
-        var actualOrderIds   = (await connection.QueryAsync<int>("SELECT id FROM orders ORDER BY id", transaction: tx)).ToArray();
+        var actualOrderIds = (await connection.QueryAsync<int>("SELECT id FROM orders ORDER BY id", transaction: tx)).ToArray();
         var actualProductIds = (await connection.QueryAsync<int>("SELECT id FROM products ORDER BY id", transaction: tx)).ToArray();
 
         if (actualOrderIds.Length > 0 && actualProductIds.Length > 0)
@@ -327,7 +337,7 @@ public sealed class PostgreSqlFixture : DatabaseFixture
             var rng = new Random(42);
             foreach (var oi in dataset.OrderItems.Take(1000)) // Limit to 1000 for CI speed
             {
-                var orderId   = actualOrderIds[rng.Next(actualOrderIds.Length)];
+                var orderId = actualOrderIds[rng.Next(actualOrderIds.Length)];
                 var productId = actualProductIds[rng.Next(actualProductIds.Length)];
                 await connection.ExecuteAsync(
                     @"INSERT INTO order_items (order_id, product_id, quantity, unit_price, discount_percent, total_price)

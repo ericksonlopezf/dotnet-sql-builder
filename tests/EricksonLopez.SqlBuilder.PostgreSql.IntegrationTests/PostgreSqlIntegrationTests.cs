@@ -25,7 +25,7 @@ public class PostgreSqlIntegrationTests : IAsyncLifetime
     public async Task InitializeAsync()
     {
         await _pgSqlContainer.StartAsync();
-        
+
         using var connection = new NpgsqlConnection(_pgSqlContainer.GetConnectionString());
         await connection.ExecuteAsync(@"
             CREATE TABLE users (
@@ -54,10 +54,10 @@ public class PostgreSqlIntegrationTests : IAsyncLifetime
     }
 
     [Fact]
-    public async Task ExhaustiveCrud_ShouldWorkPerfectly()
+    public async Task ExhaustiveCrud_AllOperations_ExecuteSuccessfully()
     {
         using var connection = new NpgsqlConnection(_pgSqlContainer.GetConnectionString());
-        
+
         // 1. INSERT (Single)
         var user1 = ObjectMother.CreateUser(id: 1, name: "Alice");
         user1.Id = 0; // let SERIAL handle it
@@ -67,7 +67,7 @@ public class PostgreSqlIntegrationTests : IAsyncLifetime
 
         var insertedUser = (await connection.QueryAsync<User>(Sql.From<User>().Select("*").Where(u => u.Username == "Alice"))).Single();
         insertedUser.Id.Should().BeGreaterThan(0);
-        
+
         // 2. INSERT BULK (Massive)
         var usersToInsert = new List<User>
         {
@@ -82,7 +82,7 @@ public class PostgreSqlIntegrationTests : IAsyncLifetime
 
         var bulkInsertCount = await connection.BulkInsertAsync(usersToInsert);
         // BulkInsertAsync might return exact counts depending on Npgsql/Dapper configuration
-        
+
         // 3. SELECT (Distinct, Limits, Filtering)
         var selectQuery = Sql.From<User>()
                              .Select("id", "username", "first_name", "last_name", "email", "password_hash", "is_active", "email_verified", "created_at", "failed_login_attempts")
@@ -101,7 +101,7 @@ public class PostgreSqlIntegrationTests : IAsyncLifetime
 
         var updatedUser = (await connection.QueryAsync<User>(Sql.From<User>().Select("*").Where(u => u.Id == insertedUser.Id))).Single();
         updatedUser.FirstName.Should().Be("AliceUpdated");
-        
+
         // 5. UPDATE BULK (Massive)
         var bulkUpdateQuery = Sql.Update<User>()
             .Set(u => u.IsActive, false)
@@ -118,7 +118,7 @@ public class PostgreSqlIntegrationTests : IAsyncLifetime
         var deleteBulkQuery = Sql.Delete<User>().Where(u => u.IsActive == false);
         var deleteBulkCount = await connection.ExecuteAsync(deleteBulkQuery);
         deleteBulkCount.Should().Be(2);
-        
+
         // Verify remaining
         var remaining = (await connection.QueryAsync<User>(Sql.From<User>().Select("*"))).ToList();
         remaining.Count.Should().Be(1); // Diana should be the only one left

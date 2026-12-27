@@ -12,7 +12,7 @@ namespace EricksonLopez.SqlBuilder.Analyzers.Tests
     public class DialectSpecificOverloadAnalyzerTests
     {
         [Fact]
-        public async Task MethodWithRequiresCapabilityAttribute_ReportsDiagnostic()
+        public async Task Analyze_MethodWithRequiresCapabilityAttribute_ReportsDiagnostic()
         {
             var code = @"
 
@@ -50,7 +50,7 @@ namespace TestNamespace
         }
 
         [Fact]
-        public async Task MethodWithoutAttribute_DoesNotReportDiagnostic()
+        public async Task Analyze_MethodWithoutAttribute_DoesNotReportDiagnostic()
         {
             var code = @"
 namespace TestNamespace
@@ -89,8 +89,8 @@ namespace TestNamespace
                 CompilerDiagnostics = CompilerDiagnostics.None,
             };
             test.TestState.Sources.Add("global using System;\nglobal using System.Collections.Generic;\nglobal using System.Linq;\nglobal using System.Linq.Expressions;\nglobal using System.Threading;\nglobal using System.Threading.Tasks;\n");
-            
-            
+
+
             test.ExpectedDiagnostics.AddRange(expected);
             return test.RunAsync();
         }

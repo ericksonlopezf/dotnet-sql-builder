@@ -7,7 +7,7 @@ using Xunit;
 
 namespace EricksonLopez.SqlBuilder.SourceGenerators.Tests
 {
-    
+
     public class MultiMapDescriptorGeneratorTests : GeneratorTestBase
     {
         [Fact]
@@ -66,7 +66,7 @@ namespace TestNamespace
 }";
             return VerifyGeneratedSourceAsync<MultiMapDescriptorGenerator>(source);
         }
-        
+
         [Fact]
         public Task Generator_Handles_NoReferences()
         {

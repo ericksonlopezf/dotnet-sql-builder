@@ -15,9 +15,6 @@ using Xunit;
 
 namespace EricksonLopez.SqlBuilder.UnitTests.Compilers;
 
-/// <summary>
-/// Edge-case and branch coverage tests for identifier escaping, expressions, select/from/where nodes and visitor AST traversal.
-/// </summary>
 public class IdentifierEscapingEdgeTests
 {
     private class UnannotatedDummy { }

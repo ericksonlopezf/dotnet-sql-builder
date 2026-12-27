@@ -17,7 +17,22 @@ public class SqliteCompiler : SqlCompilerBase
 {
     /// <inheritdoc />
     public override string EscapeIdentifier(string identifier) => $"\"{identifier.Replace("\"", "\"\"")}\"";
-    
+
+    /// <inheritdoc />
+    public override IParameterManager CreateParameterManager() => new ParameterManager("@", 32766);
+
+    /// <inheritdoc />
+    public override bool SupportsCapability(ProviderCapability capability)
+    {
+        if (capability == ProviderCapability.None)
+        {
+            return true;
+        }
+
+        const ProviderCapability supported = ProviderCapability.Returning | ProviderCapability.WindowFunctions | ProviderCapability.Cte;
+        return (capability & supported) == capability;
+    }
+
     /// <inheritdoc />
     public override void EscapeIdentifier(StringBuilder sb, ReadOnlySpan<char> identifier)
     {

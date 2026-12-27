@@ -14,7 +14,7 @@ namespace EricksonLopez.SqlBuilder.UnitTests;
 public class OpenTelemetryDialectTests
 {
     [Fact]
-    public void ResolveDbSystem_ReturnsStandardIdentifiers()
+    public void ResolveDbSystem_ValidInput_ReturnsStandardIdentifiers()
     {
         SqlBuilderInstrumentation.ResolveDbSystem(new SqlServerCompiler()).Should().Be("mssql");
         SqlBuilderInstrumentation.ResolveDbSystem(new PostgreSqlCompiler()).Should().Be("postgresql");

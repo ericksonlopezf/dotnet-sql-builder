@@ -4,6 +4,6 @@ using Xunit;
 namespace EricksonLopez.SqlBuilder.SqlServer.IntegrationTests;
 
 [CollectionDefinition("SqlServerCollection")]
-public class SqlServerCollection : ICollectionFixture<SqlServerFixture>
+public class SqlServerFixtureGroup : ICollectionFixture<SqlServerFixture>
 {
 }

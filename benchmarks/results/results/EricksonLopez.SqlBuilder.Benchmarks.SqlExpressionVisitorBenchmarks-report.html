@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8' />
+<title>EricksonLopez.SqlBuilder.Benchmarks.SqlExpressionVisitorBenchmarks-20261227-081527</title>
+
+<style type="text/css">
+	table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
+	td, th { padding: 6px 13px; border: 1px solid #ddd; text-align: right; }
+	tr { background-color: #fff; border-top: 1px solid #ccc; }
+	tr:nth-child(even) { background: #f8f8f8; }
+</style>
+</head>
+<body>
+<pre><code>
+BenchmarkDotNet v0.15.8, Linux Ubuntu 26.04.1 LTS (Resolute Raccoon)
+AMD EPYC 7763 2.56GHz, 1 CPU, 4 logical and 2 physical cores
+.NET SDK 10.0.405
+  [Host]    : .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3
+  .NET 10.0 : .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3
+</code></pre>
+<pre><code>Job=.NET 10.0  Runtime=.NET 10.0  Toolchain=net10.0  
+</code></pre>
+
+<table>
+<thead><tr><th>Method                    </th><th>Mean    </th><th>Error</th><th>StdDev</th><th>Ratio</th><th>RatioSD</th><th>Gen0</th><th>Allocated</th><th>Alloc Ratio</th>
+</tr>
+</thead><tbody><tr><td>ManualAstInstantiation</td><td>109.5106 ns</td><td>0.3926 ns</td><td>0.3480 ns</td><td>1.000</td><td>0.00</td><td>0.0110</td><td>184 B</td><td>1.00</td>
+</tr><tr><td>SqlExpressionVisitor</td><td>465.1271 ns</td><td>5.1378 ns</td><td>4.2903 ns</td><td>4.247</td><td>0.04</td><td>0.0372</td><td>624 B</td><td>3.39</td>
+</tr><tr><td>Expression_Compile_Cold</td><td>94,933.0708 ns</td><td>407.8007 ns</td><td>361.5047 ns</td><td>866.893</td><td>4.16</td><td>0.2441</td><td>5338 B</td><td>29.01</td>
+</tr><tr><td>Expression_Compiled_Warm</td><td>0.5048 ns</td><td>0.0103 ns</td><td>0.0097 ns</td><td>0.005</td><td>0.00</td><td>-</td><td>-</td><td>0.00</td>
+</tr><tr><td>Expression_AstVisitor_Evaluation</td><td>12.4610 ns</td><td>0.3146 ns</td><td>0.8558 ns</td><td>0.114</td><td>0.01</td><td>0.0019</td><td>32 B</td><td>0.17</td>
+</tr></tbody></table>
+</body>
+</html>

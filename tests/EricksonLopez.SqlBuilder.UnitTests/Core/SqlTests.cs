@@ -1,9 +1,9 @@
 // Copyright © Erickson Lopez. MIT License.
-using EricksonLopez.SqlBuilder.Abstractions.Nodes;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using AwesomeAssertions;
+using EricksonLopez.SqlBuilder.Abstractions.Nodes;
 using EricksonLopez.SqlBuilder.Testing;
 using Xunit;
 
@@ -20,7 +20,7 @@ public class SqlTests
         public static IReadOnlyDictionary<string, string> PropertyMap => throw new System.NotImplementedException();
         public static string[] IndexedColumns => throw new System.NotImplementedException();
         public static int ColumnCount => throw new System.NotImplementedException();
-        
+
         public static string GetColumnName(int index) => throw new System.NotImplementedException();
         public static System.ReadOnlySpan<EricksonLopez.SqlBuilder.Abstractions.Metadata.ColumnMetadata> GetColumns() => throw new System.NotImplementedException();
         public static bool IsNull(DummyBulkEntity entity, int index) => throw new System.NotImplementedException();
@@ -33,14 +33,14 @@ public class SqlTests
     }
 
     [Fact]
-    public void From_CreatesSelectQuery()
+    public void From_ValidInput_CreatesSelectQuery()
     {
         var query = Sql.From<DummyEntity>();
         query.Should().BeOfType<SelectQuery<DummyEntity>>();
     }
 
     [Fact]
-    public void Insert_CreatesInsertQuery()
+    public void Insert_ValidInput_CreatesInsertQuery()
     {
         var entity = new DummyEntity();
         var query = Sql.Insert(entity);
@@ -48,7 +48,7 @@ public class SqlTests
     }
 
     [Fact]
-    public void BulkInsert_CreatesInsertQuery()
+    public void BulkInsert_ValidInput_CreatesInsertQuery()
     {
         var entities = new[] { new DummyEntity(), new DummyEntity() };
         var query = Sql.BulkInsert(entities);
@@ -56,7 +56,7 @@ public class SqlTests
     }
 
     [Fact]
-    public void Bulk_CreatesBulkBuilder()
+    public void Bulk_ValidInput_CreatesBulkBuilder()
     {
         var entities = new[] { new DummyBulkEntity(), new DummyBulkEntity() };
         var builder = Sql.Bulk(entities);
@@ -64,7 +64,7 @@ public class SqlTests
     }
 
     [Fact]
-    public void Update_CreatesUpdateQuery()
+    public void Update_ValidInput_CreatesUpdateQuery()
     {
         var query = Sql.Update<DummyEntity>().WhereAll();
         query.Should().BeOfType<UpdateQuery<DummyEntity>>();
@@ -81,7 +81,7 @@ public class SqlTests
 
 
     [Fact]
-    public void Delete_CreatesDeleteQuery()
+    public void Delete_ValidInput_CreatesDeleteQuery()
     {
         var query = Sql.Delete<DummyEntity>().WhereAll();
         query.Should().BeOfType<DeleteQuery<DummyEntity>>();
@@ -92,7 +92,7 @@ public class SqlTests
 
 
     [Fact]
-    public void InsertFrom_CreatesInsertQuery()
+    public void InsertFrom_ValidInput_CreatesInsertQuery()
     {
         var selectQuery = Sql.From<DummyEntity>();
         var query = Sql.InsertFrom<DummyEntity>(selectQuery, "Id");
@@ -110,7 +110,7 @@ public class SqlTests
     }
 
     [Fact]
-    public void RegisterTypeHandler_AddsToDictionary()
+    public void RegisterTypeHandler_ValidInput_AddsToDictionary()
     {
         var handler = NSubstitute.Substitute.For<EricksonLopez.SqlBuilder.Abstractions.ITypeHandler>();
         Sql.RegisterTypeHandler<DummyEntity>(handler);
@@ -119,35 +119,35 @@ public class SqlTests
     }
 
     [Fact]
-    public void ILike_ThrowsInvalidOperationException()
+    public void ILike_ValidInput_ThrowsInvalidOperationException()
     {
         System.Action act = () => Sql.ILike("column", "pattern");
         act.Should().Throw<System.InvalidOperationException>().WithMessage("*is for SQL expression building only*");
     }
 
     [Fact]
-    public void Any_ThrowsInvalidOperationException()
+    public void Any_ValidInput_ThrowsInvalidOperationException()
     {
         System.Action act = () => Sql.Any(1, new[] { 1, 2, 3 });
         act.Should().Throw<System.InvalidOperationException>().WithMessage("*is for SQL expression building only*");
     }
 
     [Fact]
-    public void All_ThrowsInvalidOperationException()
+    public void All_ValidInput_ThrowsInvalidOperationException()
     {
         System.Action act = () => Sql.All(1, new[] { 1, 2, 3 });
         act.Should().Throw<System.InvalidOperationException>().WithMessage("*is for SQL expression building only*");
     }
 
     [Fact]
-    public void Between_ThrowsInvalidOperationException()
+    public void Between_ValidInput_ThrowsInvalidOperationException()
     {
         System.Action act = () => Sql.Between(5, 1, 10);
         act.Should().Throw<System.InvalidOperationException>().WithMessage("*is for SQL expression building only*");
     }
 
     [Fact]
-    public void Coalesce_ThrowsInvalidOperationException()
+    public void Coalesce_ValidInput_ThrowsInvalidOperationException()
     {
         int? val = null;
         System.Action act = () => Sql.Coalesce(val, 10);
@@ -161,7 +161,7 @@ public class SqlTests
         var query = Sql.Raw((System.FormattableString)$"SELECT {id}");
         query.Should().BeOfType<RawQuery>();
         query.RawSql.Should().Be("SELECT @p0");
-        
+
         var dict = query.Parameters as Dictionary<string, object?>;
         dict.Should().NotBeNull();
         dict!["@p0"].Should().Be(1);

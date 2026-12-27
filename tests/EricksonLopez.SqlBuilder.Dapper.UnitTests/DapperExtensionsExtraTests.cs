@@ -23,7 +23,7 @@ public class DapperExtensionsExtraTests
     {
         public int Id { get; set; }
         public string Name { get; set; } = string.Empty;
-        
+
         public string GetTableName() => "TestUsers";
         public string[] GetColumnNames() => new[] { "Id", "Name" };
         public object?[] GetValues() => new object?[] { Id, Name };
@@ -106,7 +106,7 @@ public class DapperExtensionsExtraTests
         var result = await connection.BulkInsertAsync(new List<TestUser>());
         result.Should().Be(0);
     }
-    
+
     [Fact]
     public void SyncMethods_ExecuteAndQuery_Success()
     {
@@ -121,7 +121,7 @@ public class DapperExtensionsExtraTests
 
         var resultQuery = connection.Query<TestUser>(query);
         resultQuery.Should().HaveCount(1);
-        
+
         var queryUpdate = Substitute.For<ISqlQuery>();
         queryUpdate.Build(Arg.Any<ISqlCompiler>()).Returns(new SqlResult("UPDATE test SET name = 'test' WHERE id = 1", new Dictionary<string, object?>()));
         var resultExecute = connection.Execute(queryUpdate);
@@ -248,7 +248,6 @@ public class DapperExtensionsExtraTests
         // Assert
         result.Should().Be(1);
 
-        // Cleanup
         SqlBuilderDiagnostics.LogParameters = true;
     }
 
@@ -309,7 +308,7 @@ public class DapperExtensionsExtraTests
             Sample = (ref System.Diagnostics.ActivityCreationOptions<System.Diagnostics.ActivityContext> _) => System.Diagnostics.ActivitySamplingResult.AllData,
             ActivityStopped = activity =>
             {
-                if (activity.OperationName.StartsWith("db."))
+                if (activity.OperationName.StartsWith("db.", StringComparison.Ordinal))
                 {
                     operations.Add(activity.OperationName);
                 }
@@ -349,7 +348,7 @@ public class DapperExtensionsExtraTests
             Sample = (ref System.Diagnostics.ActivityCreationOptions<System.Diagnostics.ActivityContext> _) => System.Diagnostics.ActivitySamplingResult.AllData,
             ActivityStopped = activity =>
             {
-                if (activity.OperationName.StartsWith("db."))
+                if (activity.OperationName.StartsWith("db.", StringComparison.Ordinal))
                 {
                     operations.Add(activity.OperationName);
                 }
@@ -436,9 +435,9 @@ public class DapperExtensionsExtraTests
 
         var connection = new SqliteConnection("Data Source=:memory:");
         await connection.OpenAsync();
-        
+
         var query = Sql.From<TestUser>().Where(u => u.Name == "throw");
-        
+
         // Inject an invalid SQL string to force an error
         var modifiedQuery = query.RawSelect($"INVALID SQL PARSE ERROR");
 
@@ -463,15 +462,15 @@ public class DapperExtensionsExtraTests
             }
         });
         meterListener.Start();
-        
+
         await act.Should().ThrowAsync<Exception>();
         meterListener.RecordObservableInstruments();
 
         errorCount.Should().BeGreaterThan(0);
     }
-    
+
     [Fact]
-    public void RegisterTypeHandler_RegistersWithSqlMapper()
+    public void RegisterTypeHandler_ValidInput_RegistersWithSqlMapper()
     {
         var handler = new DummyTypeHandler();
         DapperExtensions.RegisterTypeHandler<DummyType>(handler);
@@ -495,7 +494,7 @@ public class DapperExtensionsExtraTests
         await connection.OpenAsync();
         await connection.ExecuteAsync("CREATE TABLE TestUsers (Id INTEGER, Name TEXT)");
         await connection.ExecuteAsync("INSERT INTO TestUsers (Id, Name) VALUES (1, 'A')");
-        
+
         var query = Sql.From<TestUser>().Where(u => u.Id == 1);
 
         try
@@ -534,7 +533,7 @@ public class DapperExtensionsExtraTests
         var connection = new SqliteConnection("Data Source=:memory:");
         await connection.OpenAsync();
         await connection.ExecuteAsync("CREATE TABLE TestUsers (Id INTEGER, Name TEXT)");
-        
+
         var query = Sql.From<TestUser>().RawSelect($"INVALID SQL");
 
         try
@@ -557,7 +556,7 @@ public class DapperExtensionsExtraTests
             Arg.Any<Func<object, Exception?, string>>());
     }
 
-    private class DummyType {}
+    private class DummyType { }
     private class DummyTypeHandler : EricksonLopez.SqlBuilder.Abstractions.ITypeHandler
     {
         public void SetValue(System.Data.IDbDataParameter parameter, object? value) { }
@@ -577,13 +576,13 @@ public class DapperExtensionsExtraTests
         public IDbTransaction BeginTransaction(IsolationLevel il) => _inner.BeginTransaction(il);
         public void ChangeDatabase(string databaseName) => _inner.ChangeDatabase(databaseName);
         public void Close() => _inner.Close();
-        
-        public IDbCommand CreateCommand() 
+
+        public IDbCommand CreateCommand()
         {
             var cmd = _inner.CreateCommand();
             return new PlainDbCommand(cmd);
         }
-        
+
         public void Dispose() => _inner.Dispose();
         public void Open() => _inner.Open();
     }
@@ -597,7 +596,7 @@ public class DapperExtensionsExtraTests
         public int CommandTimeout { get => _inner.CommandTimeout; set => _inner.CommandTimeout = value; }
         public CommandType CommandType { get => _inner.CommandType; set => _inner.CommandType = value; }
         public IDbConnection? Connection { get => _inner.Connection; set => _inner.Connection = value; }
-        
+
         public IDataParameterCollection Parameters => _inner.Parameters;
         public IDbTransaction? Transaction { get => _inner.Transaction; set => _inner.Transaction = value; }
         public UpdateRowSource UpdatedRowSource { get => _inner.UpdatedRowSource; set => _inner.UpdatedRowSource = value; }
@@ -605,21 +604,21 @@ public class DapperExtensionsExtraTests
         public void Cancel() => _inner.Cancel();
         public IDbDataParameter CreateParameter() => _inner.CreateParameter();
         public void Dispose() => _inner.Dispose();
-        
+
         public int ExecuteNonQuery() => _inner.ExecuteNonQuery();
-        
-        public IDataReader ExecuteReader() 
+
+        public IDataReader ExecuteReader()
         {
             var reader = _inner.ExecuteReader();
             return new PlainDataReader(reader);
         }
-        
+
         public IDataReader ExecuteReader(CommandBehavior behavior)
         {
             var reader = _inner.ExecuteReader(behavior);
             return new PlainDataReader(reader);
         }
-        
+
         public object? ExecuteScalar() => _inner.ExecuteScalar();
         public void Prepare() => _inner.Prepare();
     }
@@ -673,7 +672,7 @@ public class DapperExtensionsExtraTests
         await sqliteConnection.OpenAsync();
         await sqliteConnection.ExecuteAsync("CREATE TABLE TestUsers (Id INTEGER, Name TEXT)");
         await sqliteConnection.ExecuteAsync("INSERT INTO TestUsers (Id, Name) VALUES (1, 'A')");
-        
+
         var connection = new PlainDbConnection(sqliteConnection);
         DapperExtensions.RegisterCompiler<PlainDbConnection>(() => new EricksonLopez.SqlBuilder.Sqlite.SqliteCompiler());
 
@@ -694,7 +693,7 @@ public class DapperExtensionsExtraTests
         await sqliteConnection.OpenAsync();
         await sqliteConnection.ExecuteAsync("CREATE TABLE TestUsers (Id INTEGER, Name TEXT)");
         await sqliteConnection.ExecuteAsync("INSERT INTO TestUsers (Id, Name) VALUES (1, 'A')");
-        
+
         var connection = new PlainDbConnection(sqliteConnection);
         DapperExtensions.RegisterCompiler<PlainDbConnection>(() => new EricksonLopez.SqlBuilder.Sqlite.SqliteCompiler());
 
@@ -715,7 +714,7 @@ public class DapperExtensionsExtraTests
         await sqliteConnection.OpenAsync();
         await sqliteConnection.ExecuteAsync("CREATE TABLE TestUsers (Id INTEGER, Name TEXT)");
         await sqliteConnection.ExecuteAsync("INSERT INTO TestUsers (Id, Name) VALUES (1, 'A')");
-        
+
         var connection = new PlainDbConnection(sqliteConnection);
         DapperExtensions.RegisterCompiler<PlainDbConnection>(() => new EricksonLopez.SqlBuilder.Sqlite.SqliteCompiler());
 
@@ -735,7 +734,7 @@ public class DapperExtensionsExtraTests
         var query = Sql.From<TestUser>();
         var connection = new DummyConnection();
         var bound = new BoundSelectQuery<TestUser>(query, connection);
-        
+
         bound.Where(u => u.Id == 1).Should().NotBeNull();
         bound.Where((FormattableString)$"Id = 1").Should().NotBeNull();
         bound.And(u => u.Id == 2).Should().NotBeNull();
@@ -818,10 +817,10 @@ public class DapperExtensionsExtraTests
         var query = Sql.From<TestUser>();
         var connection = new DummyConnection();
         var bound = new BoundSelectQuery<TestUser>(query, connection);
-        
+
         ((IAstQuery)bound).Nodes.Should().NotBeNull();
         bound.Build(new EricksonLopez.SqlBuilder.Sqlite.SqliteCompiler()).Should().NotBeNull();
-        
+
         bound.ToResultAsync().Should().NotBeNull();
         bound.ToPagedListAsync(1, 10).Should().NotBeNull();
     }
@@ -831,12 +830,33 @@ public class DapperExtensionsExtraTests
     {
         var connection = new DummyConnection();
         var context = new SqlBuilderConnectionContext(connection);
-        
+
         context.Select<TestUser>().Should().NotBeNull();
         context.Insert(new TestUser()).Should().NotBeNull();
         context.Update<TestUser>().Should().NotBeNull();
+        context.Update(new TestUser()).Should().NotBeNull();
         context.Delete<TestUser>().Should().NotBeNull();
         context.Connection.Should().BeSameAs(connection);
+    }
+
+    [Fact]
+    public void SqlBuilderConnectionContext_DefaultUninitialized_ThrowsInvalidOperationException()
+    {
+        SqlBuilderConnectionContext context = default;
+
+        Action actInsert = () => context.Insert(new TestUser());
+        Action actUpdate = () => context.Update<TestUser>();
+        Action actUpdateEntity = () => context.Update(new TestUser());
+        Action actDelete = () => context.Delete<TestUser>();
+
+        actInsert.Should().Throw<InvalidOperationException>()
+            .WithMessage("SqlBuilderConnectionContext is not initialized with an active IDbConnection.");
+        actUpdate.Should().Throw<InvalidOperationException>()
+            .WithMessage("SqlBuilderConnectionContext is not initialized with an active IDbConnection.");
+        actUpdateEntity.Should().Throw<InvalidOperationException>()
+            .WithMessage("SqlBuilderConnectionContext is not initialized with an active IDbConnection.");
+        actDelete.Should().Throw<InvalidOperationException>()
+            .WithMessage("SqlBuilderConnectionContext is not initialized with an active IDbConnection.");
     }
 
     [Fact]
@@ -873,7 +893,7 @@ public class DapperExtensionsExtraTests
 
         string? nullName = null;
         var query = Sql.From<TestUser>().Where((FormattableString)$"Name = {nullName} AND Id = {1}");
-        
+
         await sqliteConnection.QueryAotAsync(query, reader => new TestUser { Id = reader.GetInt32(0) });
         await sqliteConnection.QueryFirstOrDefaultAotAsync(query, reader => new TestUser { Id = reader.GetInt32(0) });
     }
@@ -883,11 +903,11 @@ public class DapperExtensionsExtraTests
         public string? Tag => null;
         private readonly string _sql;
         public MockQuery(string sql) => _sql = sql;
-        public EricksonLopez.SqlBuilder.Abstractions.SqlResult Build(EricksonLopez.SqlBuilder.Abstractions.ISqlCompiler compiler) => new EricksonLopez.SqlBuilder.Abstractions.SqlResult(_sql, new Dictionary<string, object>());
+        public EricksonLopez.SqlBuilder.Abstractions.SqlResult Build(EricksonLopez.SqlBuilder.Abstractions.ISqlCompiler compiler) => new EricksonLopez.SqlBuilder.Abstractions.SqlResult(_sql, new Dictionary<string, object?>());
     }
 
     [Fact]
-    public async Task BulkUpdateAsync_ExecutesSuccessfully()
+    public async Task BulkUpdateAsync_ValidInput_ExecutesSuccessfully()
     {
         var connection = new SqliteConnection("Data Source=:memory:");
         await connection.OpenAsync();
@@ -902,7 +922,7 @@ public class DapperExtensionsExtraTests
     }
 
     [Fact]
-    public async Task BulkDeleteAsync_ExecutesSuccessfully()
+    public async Task BulkDeleteAsync_ValidInput_ExecutesSuccessfully()
     {
         var connection = new SqliteConnection("Data Source=:memory:");
         await connection.OpenAsync();

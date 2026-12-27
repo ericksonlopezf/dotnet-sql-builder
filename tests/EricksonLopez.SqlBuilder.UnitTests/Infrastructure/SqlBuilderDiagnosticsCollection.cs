@@ -6,18 +6,11 @@ using Xunit;
 
 namespace EricksonLopez.SqlBuilder.UnitTests.Infrastructure;
 
-/// <summary>
-/// Definition for tests that inspect or modify process-wide OpenTelemetry diagnostics and <see cref="ActivityListener"/>.
-/// Disables parallelization for this collection to prevent race conditions in CI.
-/// </summary>
 [CollectionDefinition("SqlBuilderDiagnosticsCollection", DisableParallelization = true)]
 public class SqlBuilderDiagnosticsCollectionDefinition : ICollectionFixture<SqlBuilderDiagnosticsFixture>
 {
 }
 
-/// <summary>
-/// Fixture providing safe setup and teardown for diagnostic activities and listeners.
-/// </summary>
 public sealed class SqlBuilderDiagnosticsFixture : IDisposable
 {
     private readonly object _lock = new();

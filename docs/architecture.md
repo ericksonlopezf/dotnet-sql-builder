@@ -1,60 +1,38 @@
 # Architecture & Functional Map — EricksonLopez.SqlBuilder
 
-Comprehensive architectural specification and functional map of **EricksonLopez.SqlBuilder**, detailing component interactions, layer transitions, lifecycle invariants, and structural diagrams.
+> **Architectural Layer**: Infrastructure / Data Access (`Tier L3`)
+> **Target Frameworks**: `.NET 10.0 LTS` (`net10.0`) & `.NET Standard 2.0` (`netstandard2.0` for Roslyn Analyzers & Source Generators)
+> **Core Invariants**: Absolute AST Immutability, Zero-Reflection Native AOT, Strict Dialect Isolation, Compile-Time Safety Diagnostics, Result Pattern Integration.
 
 ---
 
-## Table of Contents
+## 1. Architectural Mission & Objectives
 
-- [Architectural Mission & Objectives](#architectural-mission--objectives)
-- [Functional Map: System Flow from Input to Output](#functional-map-system-flow-from-input-to-output)
-  - [1. Application Entry Point](#1-application-entry-point)
-  - [2. Processing Layer & AST](#2-processing-layer--ast)
-  - [3. Dialect Compilation Layer](#3-dialect-compilation-layer)
-  - [4. Dispatch Layer](#4-dispatch-layer)
-  - [5. Persistence Layer](#5-persistence-layer)
-  - [6. Domain Consumers](#6-domain-consumers)
-  - [7. Confirmation & Observability](#7-confirmation--observability)
-  - [8. Cleanup & Resource Disposal](#8-cleanup--resource-disposal)
-- [Mermaid Architectural & Lifecycle Diagrams](#mermaid-architectural--lifecycle-diagrams)
-  - [Diagram 1: General Architecture](#diagram-1-general-architecture)
-  - [Diagram 2: Primary End-to-End Flow](#diagram-2-primary-end-to-end-flow)
-  - [Diagram 3: Compilation & Execution Sequence](#diagram-3-compilation--execution-sequence)
-  - [Diagram 4: Query Lifecycle State Machine](#diagram-4-query-lifecycle-state-machine)
-  - [Diagram 5: Component Dependency Map](#diagram-5-component-dependency-map)
-  - [Diagram 6: Bulk Ingestion & Streaming Pipeline](#diagram-6-bulk-ingestion--streaming-pipeline)
-  - [Diagram 7: Error Handling & Optimistic Concurrency](#diagram-7-error-handling--optimistic-concurrency)
-  - [Diagram 8: Pagination Mechanics: Offset vs Keyset Seek](#diagram-8-pagination-mechanics-offset-vs-keyset-seek)
-
----
-
-## Architectural Mission & Objectives
-
-**EricksonLopez.SqlBuilder** bridges the gap between heavy, high-allocation Object-Relational Mappers (ORMs) and fragile, error-prone raw SQL strings.
+`EricksonLopez.SqlBuilder` bridges the gap between heavy, high-allocation Object-Relational Mappers (ORMs) and fragile, error-prone raw SQL strings.
 
 ### Core Architectural Invariants
-1. **Absolute AST Immutability**: All query structures (`SelectQuery<T>`, `InsertQuery<T>`, `UpdateQuery<T>`, `DeleteQuery<T>`) are implemented as immutable C# records using non-destructive mutations (`with` expressions). Query instances can be shared across threads and reused as base templates without race conditions or memory side effects.
-2. **Zero-Reflection Native AOT Guarantees**: Entity metadata, column maps, and reader parsers are generated at compile time via C# Roslyn Source Generators (`[SqlEntity]`). Runtime execution is completely free of `System.Reflection.Emit`, `DynamicMethod`, or JIT compilation.
-3. **Strict Dialect Isolation**: Core query composition is engine-agnostic. Concrete dialect differences (identifier quoting, pagination, upsert semantics, parameter prefixes) are isolated inside standalone compiler packages (`ISqlCompiler`).
-4. **Compile-Time Safety Enforcement**: Built-in Roslyn Diagnostic Analyzers (`ESQL001`–`ESQL026`) detect unsafe patterns (such as unconstrained `DELETE`/`UPDATE` operations or invalid retry scopes) directly inside the developer's IDE and CI build gates.
+1. **Absolute AST Immutability**: All query structures (`SelectQuery<T>`, `InsertQuery<T>`, `UpdateQuery<T>`, `DeleteQuery<T>`) are implemented as immutable C# records holding `ImmutableArray<ISqlNode>`. Query instances can be shared across threads and reused as base templates without race conditions or side effects.
+2. **Zero-Reflection Native AOT Guarantees**: Entity metadata (`IStaticEntityMetadata<T>`), column maps, and `IDataReader` parsers are generated at compile time via Roslyn Source Generators (`[SqlEntity]`). Runtime execution via `AotQueryExecutor`, `AotConnectionExtensions`, and `AotDapperExtensions` is free of `System.Reflection.Emit` or `DynamicMethod`.
+3. **Strict Dialect Isolation**: Core query composition is engine-agnostic. Concrete dialect differences (identifier quoting, pagination, upsert semantics, parameter prefixes, `UNNEST` / bulk strategies) are isolated inside standalone compiler packages (`ISqlCompiler` and `AotSqlRendererBase`).
+4. **Compile-Time Safety Enforcement**: Built-in Roslyn Diagnostic Analyzers (`ESQL001`–`ESQL026`, `ELSB004`, `ELSB006`, `SQL0003`–`SQL0009`) detect unsafe patterns (unbounded `DELETE`/`UPDATE`, `Sql.Raw(string)` overloads, dynamic identifiers, missing `[Indexed]` columns) during IDE editing and CI builds.
 
 ---
 
-## Functional Map: System Flow from Input to Output
+## 2. Functional Map: End-to-End Flow
 
 ```mermaid
-graph TD
-    subgraph "1. Entry Point"
-        EP["Sql.From&lt;T&gt;() / Sql.Insert / Sql.Update / Sql.Delete / Sql.BulkInsert / Sql.Raw"]
+flowchart TD
+    subgraph Entry["1. Entry Point"]
+        EP["Sql.From&lt;T&gt;() / Sql.Insert / Sql.Update / Sql.Delete / Sql.Bulk / Sql.Raw"]
     end
 
-    subgraph "2. Processing Layer (AST)"
-        AST["Immutable Abstract Syntax Tree (AST)<br/>Nodos: Select, Where, Join, LimitOffset, Set"]
-        EXP["SqlExpressionVisitor & ParameterManager<br/>Expression Parsing + TypeHandler Param Extraction"]
-        EP --> AST --> EXP
+    subgraph AST["2. Immutable AST & Parameterization"]
+        Nodes["Immutable AST (SelectNode, ExpressionWhereNode, JoinNode, LimitOffsetNode)"]
+        EXP["SqlExpressionVisitor & IParameterManager"]
+        EP --> Nodes --> EXP
     end
 
-    subgraph "3. Dialect Compilation"
+    subgraph Dialects["3. Dialect Compilation (ISqlCompiler)"]
         COMP["ISqlCompiler"]
         PG["PostgreSqlCompiler"]
         SS["SqlServerCompiler"]
@@ -65,263 +43,264 @@ graph TD
         COMP --> PG & SS & SL & MY & ORA
     end
 
-    subgraph "4. Dispatch Layer"
+    subgraph Execution["4. Execution & Dispatch Layer"]
         RES["SqlResult { Sql, Parameters }"]
         PG & SS & SL & MY & ORA --> RES
-        DISP["ConnectionSqlExtensions / AotQueryExecutor / DapperMultiMapping"]
-        RES --> DISP
+        DAP["DapperExtensions"]
+        AOT["AotQueryExecutor / AotDapperExtensions"]
+        RES --> DAP & AOT
     end
 
-    subgraph "5. Persistence Layer"
-        DB[("Database Engine<br/>PostgreSQL / SQL Server / SQLite / MySQL / MariaDB / Oracle")]
-        DISP -->|"ADO.NET DbCommand + DbParameters"| DB
-    end
-
-    subgraph "6. Consumers & Confirmation"
-        MAT["Materialized Entities (IEnumerable&lt;T&gt;, IPagedList&lt;T&gt;, Result&lt;T&gt;)"]
-        DIAG["SqlBuilderDiagnostics & OpenTelemetry ActivitySource"]
-        DB --> MAT
-        DISP --> DIAG
-    end
-
-    subgraph "7. Cleanup"
-        CLEAN["Disposal of DbDataReader, DbCommand, Connections & GC of AST Nodes"]
-        MAT --> CLEAN
+    subgraph Storage["5. Relational Storage"]
+        DB[("Relational Database")]
+        DAP & AOT --> DB
     end
 ```
 
-### 1. Application Entry Point
-- **Components**: Static `Sql` entrypoint (`Sql.From<T>()`, `Sql.Insert<T>()`, `Sql.Update<T>()`, `Sql.Delete<T>()`, `Sql.BulkInsert<T>()`, `Sql.Raw()`).
-- **Function**: Provides strongly-typed API surface for domain consumers to initialize queries without coupling to any specific database engine.
-- **Transition**: Transfers domain models into immutable query builder records.
-
-### 2. Processing Layer & AST
-- **Components**: Immutable AST nodes (`SelectNode`, `WhereNode`, `JoinNode`, `LimitOffsetNode`, `SetNode`, `ReturningNode`, `OnConflictNode`), `SqlExpressionVisitor`, `SqlEntityCache<T>`, and `IParameterManager`.
-- **Function**: Evaluates C# lambda expressions (`x => x.IsActive`), resolves column names via static metadata (`IStaticEntityMetadata<T>`), and maps literal values into parameterized tokens (`@p0`, `@p1`).
-- **Transition**: Transforms high-level expressions into a normalized Abstract Syntax Tree.
-
-### 3. Dialect Compilation Layer
-- **Components**: `ISqlCompiler` and concrete implementations: `PostgreSqlCompiler`, `SqlServerCompiler`, `SqliteCompiler`, `MySqlCompiler`, `MariaDbCompiler`, `OracleCompiler`.
-- **Function**: Traverses the AST via the Visitor pattern (`SqlCompilerVisitor`), applying dialect-specific grammatical rules (quoting styles `[...]`, `"..."`, or `` `...` ``; pagination `LIMIT/OFFSET` vs `OFFSET...FETCH` vs `ROWNUM`; identity returns `RETURNING` vs `OUTPUT`).
-- **Transition**: Emits an immutable `SqlResult` containing the final SQL string and indexed parameters dictionary.
-
-### 4. Dispatch Layer
-- **Components**: `ConnectionSqlExtensions`, `AotQueryExecutor`, `DapperMultiMappingExtensions`, and `CursorPaginationExtensions`.
-- **Function**: Binds the `SqlResult` to an open `DbConnection`, constructing a parameterized `DbCommand` or delegating to the optimized materialization pipeline.
-- **Transition**: Transmits the SQL command to the underlying ADO.NET provider over the network socket.
-
-### 5. Persistence Layer
-- **Components**: Target database instance (PostgreSQL, SQL Server, SQLite, MySQL, MariaDB, Oracle).
-- **Function**: Executes the compiled query plan against database indexes and tables, streaming result sets (`DbDataReader`).
-- **Transition**: Returns binary data streams back to the consuming client.
-
-### 6. Domain Consumers
-- **Components**: Data repositories, CQRS query handlers (MediatR), Minimal API endpoints, or background processing services.
-- **Function**: Hydrates and consumes structured results (`IEnumerable<T>`, `IPagedList<T>`, `Result<T>`) to execute business logic.
-
-### 7. Confirmation & Observability
-- **Components**: `SqlBuilderDiagnostics`, `ActivitySource`, `Meter`, and `.WithTag()` query metadata.
-- **Function**: Records compiled query metrics, tracks execution latencies, and emits distributed traces correlated with query tags via OpenTelemetry.
-
-### 8. Cleanup & Resource Disposal
-- **Components**: C# `using` declarations, `IAsyncDisposable` on data readers and connections, and GC recycling of immutable AST records.
-- **Function**: Closes database cursors, releases connection socket handles, and returns buffer pools.
-
 ---
 
-## Mermaid Architectural & Lifecycle Diagrams
+## 3. Standardized Architecture Diagram Suite
 
-### Diagram 1: General Architecture
+### 3.1 System & Package Architecture (`flowchart TD`)
 
 ```mermaid
-graph TB
-    subgraph "Public API — Core"
-        SQL["Sql.From&lt;T&gt;() / Sql.Insert / Sql.Update / Sql.Delete"]
-        SQ["SelectQuery&lt;T&gt;"]
-        IQ["InsertQuery&lt;T&gt;"]
-        UQ["UpdateQuery&lt;T&gt;"]
-        DQ["DeleteQuery&lt;T&gt;"]
-        SQL --> SQ & IQ & UQ & DQ
+flowchart TD
+    subgraph QueryAPI["Fluent Query Construction API"]
+        Sql["Static Entry Point: Sql"]
+        SelectQ["SelectQuery&lt;T&gt;"]
+        InsertQ["InsertQuery&lt;T&gt;"]
+        UpdateQ["UpdateQuery&lt;T&gt;"]
+        DeleteQ["DeleteQuery&lt;T&gt;"]
+        BulkB["BulkBuilder&lt;T&gt;"]
     end
 
-    subgraph "Dialect Compilation"
-        COMP["ISqlCompiler"]
-        SQLITE["SqliteCompiler"]
-        PG["PostgreSqlCompiler"]
-        SS["SqlServerCompiler"]
-        ORA["OracleCompiler"]
-        MY["MySqlCompiler / MariaDbCompiler"]
-        COMP --> SQLITE & PG & SS & ORA & MY
+    subgraph AstEngine["Immutable AST & Visitor Engine"]
+        AstNode["ISqlNode Records"]
+        Visitor["SqlVisitorBase / ISqlVisitor"]
+        ParamMgr["IParameterManager (@p0, :p0)"]
     end
 
-    subgraph "Execution Engines"
-        EXT["ConnectionSqlExtensions (Dapper)"]
-        AOT["AotQueryExecutor (Zero Reflection)"]
-        STREAM["ToStreamAsync (IAsyncEnumerable)"]
-        PAGE["ToPagedListAsync (Pagination)"]
+    subgraph Compilers["Dialect Compilers (ISqlCompiler)"]
+        Postgres["EricksonLopez.SqlBuilder.PostgreSql"]
+        SqlServer["EricksonLopez.SqlBuilder.SqlServer"]
+        Sqlite["EricksonLopez.SqlBuilder.Sqlite"]
+        MySql["EricksonLopez.SqlBuilder.MySql / MariaDb"]
+        Oracle["EricksonLopez.SqlBuilder.Oracle"]
     end
 
-    subgraph "Compile-Time Metaprogramming"
-        SG["SqlEntityGenerator (Source Generator)"]
-        AZ["SqlSafetyAnalyzers (Roslyn Analyzers)"]
+    subgraph ExecutionLayer["Execution, Pagination & Telemetry"]
+        AotExec["EricksonLopez.SqlBuilder.Aot"]
+        DapperAot["EricksonLopez.SqlBuilder.Dapper.Aot"]
+        DapperExt["EricksonLopez.SqlBuilder.Dapper"]
+        Pagination["EricksonLopez.SqlBuilder.Pagination"]
+        OTel["EricksonLopez.SqlBuilder.OpenTelemetry"]
     end
 
-    SQ & IQ & UQ & DQ --> COMP
-    COMP --> EXT & AOT & STREAM & PAGE
-    SG -.->|"Static Metadata"| SQ
-    AZ -.->|"Safety Rules"| DQ & UQ
+    subgraph RoslynTooling["Compile-Time Generators & Analyzers"]
+        EntityGen["SqlEntityGenerator / FilterGenerator / MultiMapDescriptorGenerator"]
+        Analyzers["EricksonLopez.SqlBuilder.Analyzers"]
+    end
+
+    Sql --> SelectQ & InsertQ & UpdateQ & DeleteQ & BulkB
+    SelectQ & InsertQ & UpdateQ & DeleteQ --> AstNode
+    AstNode --> Visitor
+    Visitor --> ParamMgr
+    Visitor --> Postgres & SqlServer & Sqlite & MySql & Oracle
+    Postgres & SqlServer & Sqlite & MySql & Oracle --> SqlResult["SqlResult { Sql, Parameters }"]
+    SqlResult --> AotExec & DapperAot & DapperExt & Pagination & OTel
+    EntityGen -.->|"Static Metadata & Parsers"| SelectQ
+    Analyzers -.->|"Safety Verification"| DeleteQ & UpdateQ & SelectQ
 ```
 
----
+### 3.2 Primary Query & Materialization Flow (`flowchart TD`)
 
-### Diagram 2: Primary End-to-End Flow
+```mermaid
+flowchart TD
+    A["Sql.From&lt;User&gt;().Where(u => u.IsActive).Limit(50)"] --> B["Construct Immutable SelectQuery&lt;User&gt;"]
+    B --> C["Invoke query.Build(new PostgreSqlCompiler())"]
+    C --> D["Traverse Nodes via ISqlVisitor"]
+    D --> E["Bind Literals via IParameterManager (@p0 = true)"]
+    E --> F["Emit Dialect Pagination (LIMIT 50)"]
+    F --> G["Return SqlResult { Sql, Parameters }"]
+    G --> H["AotQueryExecutor.QueryAsync / DapperExtensions.QueryAsync"]
+    H --> I["Hydrate via Generated Parser (IDataReader -> T)"]
+    I --> J["Return IReadOnlyList&lt;User&gt;"]
+```
+
+### 3.3 Runtime Component Interaction (`sequenceDiagram`)
 
 ```mermaid
 sequenceDiagram
     autonumber
-    participant App as Domain / Service
-    participant Builder as Query Builder (SelectQuery&lt;T&gt;)
-    participant Compiler as ISqlCompiler (e.g. PostgreSql)
-    participant Exec as Execution Engine (Dapper / AOT)
-    participant DB as Database Engine
+    participant App as "Application Service"
+    participant Builder as "SelectQuery<T>"
+    participant Compiler as "PostgreSqlCompiler"
+    participant ParamMgr as "IParameterManager"
+    participant Connection as "IDbConnection (AOT / Dapper)"
+    participant Database as "PostgreSQL"
 
-    App->>Builder: Sql.From&lt;User&gt;().Where(u => u.IsActive).Limit(10)
-    Note over Builder: Builds immutable AST Nodes<br/>without network or DB I/O
-    App->>Exec: connection.QueryAsync&lt;User&gt;(query)
-    Exec->>Compiler: query.Build(compiler)
-    Compiler->>Compiler: Visit AST Nodes & Extract @p0
-    Compiler-->>Exec: SqlResult { Sql, Parameters }
-    Exec->>DB: Execute DbCommand with Parameters
-    DB-->>Exec: DbDataReader Stream
-    Exec-->>App: IReadOnlyList&lt;User&gt;
+    App->>Builder: "Sql.From<Customer>().Where(c => c.IsActive)"
+    Note over Builder: "Immutable AST composition (zero DB or network I/O)"
+    App->>Connection: "AotQueryAsync(conn, result, Customer.GetReaderParser())"
+    Builder->>Compiler: "Build(Compiler)"
+    Compiler->>ParamMgr: "Add(true)"
+    ParamMgr-->>Compiler: "@p0"
+    Compiler-->>Builder: "SqlResult { Sql, Parameters }"
+    Connection->>Database: "ExecuteReaderAsync(DbCommand)"
+    Database-->>Connection: "Stream Rows"
+    Connection-->>App: "IReadOnlyList<Customer>"
 ```
 
----
-
-### Diagram 3: Compilation & Execution Sequence
+### 3.4 Structural Contracts (`classDiagram`)
 
 ```mermaid
-sequenceDiagram
-    participant Caller as Caller Code
-    participant Visitor as SqlCompilerVisitor
-    participant ParamMgr as IParameterManager
-    participant Dialect as Dialect Rules
+classDiagram
+    class ISqlQuery {
+        <<interface>>
+        +Tag : string
+        +Build(ISqlCompiler compiler) SqlResult
+    }
 
-    Caller->>Visitor: Visit(SelectNode)
-    Visitor->>Dialect: QuoteIdentifier("users")
-    Visitor->>Visitor: Visit(WhereNode)
-    Visitor->>ParamMgr: AddParameter(value: true)
-    ParamMgr-->>Visitor: "@p0"
-    Visitor->>Dialect: RenderLimitOffset(limit: 10, offset: 0)
-    Visitor-->>Caller: SqlResult ("SELECT * FROM ...", {@p0: true})
+    class SelectQuery~T~ {
+        +Nodes : ImmutableArray~ISqlNode~
+        +Where(Expression predicate) SelectQuery~T~
+        +OrderBy(Expression keySelector) SelectQuery~T~
+        +Limit(int limit) SelectQuery~T~
+        +Build(ISqlCompiler compiler) SqlResult
+    }
+
+    class SqlResult {
+        +Sql : string
+        +Parameters : IReadOnlyDictionary~string, object~
+    }
+
+    class ISqlCompiler {
+        <<interface>>
+        +EscapeIdentifier(string identifier) string
+        +SupportsCapability(ProviderCapability capability) bool
+        +CreateParameterManager() IParameterManager
+        +Compile(ISqlQuery query) SqlResult
+    }
+
+    class PostgreSqlCompiler {
+        +EscapeIdentifier(string identifier) string
+        +SupportsCapability(ProviderCapability capability) bool
+        +CreateParameterManager() IParameterManager
+    }
+
+    class IStaticEntityMetadata~TEntity~ {
+        <<interface>>
+        +TableName : string
+        +ColumnCount : int
+        +GetColumns() ReadOnlySpan~ColumnMetadata~
+    }
+
+    ISqlQuery <|.. SelectQuery~T~
+    SelectQuery~T~ ..> ISqlCompiler : "compiles with"
+    SelectQuery~T~ --> SqlResult : "produces"
+    ISqlCompiler <|.. PostgreSqlCompiler
+    SelectQuery~T~ ..> IStaticEntityMetadata~TEntity~ : "resolves columns"
 ```
 
----
+### 3.5 Clean Architecture Layer Boundaries (`flowchart TD`)
 
-### Diagram 4: Query Lifecycle State Machine
+```mermaid
+flowchart TD
+    subgraph Presentation["Presentation / API Host"]
+        MinimalEndpoints["Minimal API Endpoints"]
+    end
+
+    subgraph Application["Application Layer"]
+        QueryHandlers["CQRS Query Handlers"]
+        Specs["ISqlFilter&lt;T&gt; Specifications"]
+    end
+
+    subgraph Infrastructure["Infrastructure Data Access"]
+        SqlBuilderCore["EricksonLopez.SqlBuilder (Core AST)"]
+        DialectCompiler["EricksonLopez.SqlBuilder.PostgreSql"]
+        AotExec["EricksonLopez.SqlBuilder.Aot / Dapper"]
+        DbDriver["ADO.NET IDbConnection"]
+    end
+
+    subgraph DatabaseEngine["Relational Storage"]
+        PostgresInstance[("PostgreSQL Database")]
+    end
+
+    MinimalEndpoints --> QueryHandlers
+    QueryHandlers --> Specs
+    QueryHandlers --> SqlBuilderCore
+    SqlBuilderCore --> DialectCompiler
+    AotExec --> SqlBuilderCore
+    AotExec --> DbDriver
+    DbDriver --> PostgresInstance
+```
+
+### 3.6 Error Handling & Result Pipeline (`flowchart TD`)
+
+```mermaid
+flowchart TD
+    QueryExecution["ToResultAsync / AotQueryAsync(SqlResult)"] --> TryExec{"Execute ADO.NET Command"}
+    TryExec -- "Success" --> StreamRows["Stream IDataReader -> Hydrate Entities"]
+    StreamRows --> ReturnSuccess["Return Result&lt;IReadOnlyList&lt;T&gt;&gt;.Success()"]
+
+    TryExec -- "Concurrency Conflict" --> ConcurrencyHandler["Detect 0 Rows Affected with ConcurrencyToken"]
+    ConcurrencyHandler --> ReturnConflict["Throw DbConcurrencyException"]
+
+    TryExec -- "Transient Error" --> RetryGate{"Bounded Retry Budget"}
+    RetryGate -- "Attempts Remaining" --> ExponentialWait["Exponential Backoff & Jitter"] --> TryExec
+    RetryGate -- "Max Retries Exceeded" --> ReturnUnavailable["Return Result.Failure(Error)"]
+
+    TryExec -- "Validation / Safety Error" --> FatalTrap["SqlSafetyException / SqlValidationException"]
+    FatalTrap --> ReturnFatal["Fail Fast or Return Result.Failure(Error)"]
+```
+
+### 3.7 Optimistic Concurrency State Lifecycle (`stateDiagram-v2`)
 
 ```mermaid
 stateDiagram-v2
-    [*] --> Construction: Sql.From&lt;T&gt;()
-    Construction --> Composition: .Where() / .OrderBy() / .Join()
-    Composition --> Composition: Non-destructive fork (returns new instance)
-    Composition --> ReadyToBuild: Fully composed AST
-    ReadyToBuild --> Compilation: .Build(compiler)
-    Compilation --> ParameterExtraction: IParameterManager resolves @p0, @p1
-    ParameterExtraction --> Execution: DbConnection.QueryAsync(SqlResult)
-    Execution --> Materialization: DataReader maps to entity
-    Materialization --> [*]: Disposed & Returned to caller
+    [*] --> Standby: "UpdateQuery with WithConcurrencyToken()"
+    Standby --> Executing: "ExecuteWithConcurrencyCheckAsync()"
+    Executing --> Evaluated: "RowsAffected Checked"
+    Evaluated --> Committed: "RowsAffected > 0"
+    Committed --> [*]: "Version Token Incremented"
+    Evaluated --> ConflictDetected: "RowsAffected == 0"
+    ConflictDetected --> [*]: "Throw DbConcurrencyException"
 ```
 
----
-
-### Diagram 5: Component Dependency Map
+### 3.8 Package Dependency Graph (`flowchart LR`)
 
 ```mermaid
-graph LR
-    ABST["SqlBuilder.Abstractions"]
-    CORE["SqlBuilder (Core)"]
-    PAG["SqlBuilder.Pagination"]
-    AOT["SqlBuilder.Aot"]
-    DAP["SqlBuilder.Dapper"]
-    DAOT["SqlBuilder.Dapper.Aot"]
-    OTEL["SqlBuilder.OpenTelemetry"]
-    TEST["SqlBuilder.Testing"]
+flowchart LR
+    Core["EricksonLopez.SqlBuilder (net10.0)"]
+    Abst["EricksonLopez.SqlBuilder.Abstractions (net10.0)"]
+    Aot["EricksonLopez.SqlBuilder.Aot (net10.0)"]
+    Dap["EricksonLopez.SqlBuilder.Dapper (net10.0)"]
+    DapAot["EricksonLopez.SqlBuilder.Dapper.Aot (net10.0)"]
+    Page["EricksonLopez.SqlBuilder.Pagination (net10.0)"]
+    OTel["EricksonLopez.SqlBuilder.OpenTelemetry (net10.0)"]
+    PG["EricksonLopez.SqlBuilder.PostgreSql (net10.0)"]
+    SS["EricksonLopez.SqlBuilder.SqlServer (net10.0)"]
+    MY["EricksonLopez.SqlBuilder.MySql (net10.0)"]
+    MA["EricksonLopez.SqlBuilder.MariaDb (net10.0)"]
+    ORA["EricksonLopez.SqlBuilder.Oracle (net10.0)"]
+    Lite["EricksonLopez.SqlBuilder.Sqlite (net10.0)"]
+    Test["EricksonLopez.SqlBuilder.Testing (net10.0)"]
+    SourceGen["EricksonLopez.SqlBuilder.SourceGenerators (netstandard2.0)"]
+    Analyzers["EricksonLopez.SqlBuilder.Analyzers (netstandard2.0)"]
 
-    DIALECTS["Dialects<br/>PostgreSQL / SqlServer / Sqlite / MySql / MariaDb / Oracle"]
-
-    CORE --> ABST
-    PAG --> CORE
-    AOT --> CORE
-    DAP --> CORE
-    DAOT --> AOT
-    DAOT --> DAP
-    OTEL --> CORE
-    DIALECTS --> CORE
-    TEST --> CORE
-    TEST --> DAP
-    TEST --> DIALECTS
-```
-
----
-
-### Diagram 6: Bulk Ingestion & Streaming Pipeline
-
-```mermaid
-graph LR
-    DATA["IEnumerable&lt;T&gt; (5,000 entities)"]
-    BULK["Sql.BulkInsert&lt;T&gt;()"]
-    BATCH["Batch Partitioner<br/>(BatchSize = 1,000)"]
-    TRANSPORT["Transport Driver<br/>(Binary COPY / SqlBulkCopy)"]
-    DB[("Database Engine")]
-
-    DATA --> BULK --> BATCH --> TRANSPORT --> DB
-
-    subgraph "Streaming Alternative (Zero Buffering)"
-        STREAM["SelectQuery&lt;T&gt;.ToStreamAsync()"]
-        AE["IAsyncEnumerable&lt;T&gt;"]
-        PROC["Process item-by-item on arrival"]
-        STREAM --> AE --> PROC
-    end
-```
-
----
-
-### Diagram 7: Error Handling & Optimistic Concurrency
-
-```mermaid
-graph TD
-    UPDATE["UpdateQuery&lt;T&gt;<br/>.WithConcurrencyToken(v => v.Version, currentVal)"]
-    EXEC["ExecuteWithConcurrencyCheckAsync(connection)"]
-    CHECK{"RowsAffected > 0?"}
-    OK["Success (Committed)"]
-    FAIL["Throw DbConcurrencyException"]
-    RETRY["Resilience Policy<br/>Exponential Backoff"]
-    ABORT["Dead Letter / Log Diagnostic Error"]
-
-    UPDATE --> EXEC --> CHECK
-    CHECK -->|"Yes"| OK
-    CHECK -->|"No"| FAIL
-    FAIL --> RETRY
-    RETRY -->|"Attempts &lt; Max"| UPDATE
-    RETRY -->|"Attempts &gt;= Max"| ABORT
-```
-
----
-
-### Diagram 8: Pagination Mechanics: Offset vs Keyset Seek
-
-```mermaid
-graph LR
-    subgraph "Offset Pagination (O(N) Complexity)"
-        OP["LIMIT 50 OFFSET 100,000"]
-        OSCAN["Engine scans and discards 100,000 rows"]
-        OP --> OSCAN
-    end
-
-    subgraph "Keyset / Cursor Pagination (O(1) Complexity)"
-        KP["WHERE (created_at > @p0 OR (created_at = @p0 AND id > @p1)) LIMIT 50"]
-        KSEEK["Direct B-Tree Index Seek to target record"]
-        KP --> KSEEK
-    end
+    Core --> Abst
+    Aot --> Core
+    Dap --> Core
+    DapAot --> Aot
+    Page --> Core
+    OTel --> Core
+    PG --> Core
+    SS --> Core
+    MY --> Core
+    MA --> MY
+    ORA --> Core
+    Lite --> Core
+    Test --> Core
+    Core -.->|"Source Generator"| SourceGen
+    Core -.->|"Roslyn Analyzers"| Analyzers
 ```

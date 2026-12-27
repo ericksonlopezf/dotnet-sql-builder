@@ -9,15 +9,8 @@ using Xunit;
 
 namespace EricksonLopez.SqlBuilder.Analyzers.Tests
 {
-    /// <summary>
-    /// Tests for ELSB006 — BatchSizeExceedsMaxAnalyzer.
-    /// Verifies that <c>.WithBatchSize(n)</c> with n &gt; 420 triggers a Performance warning.
-    /// The threshold of 420 is derived from SQL Server's 2100-parameter limit divided by
-    /// a conservative 5 columns per row.
-    /// </summary>
     public class BatchSizeExceedsMaxAnalyzerTests
     {
-        // ─── Positive cases (should warn) ────────────────────────────────────
 
         [Fact]
         public async Task WithBatchSize_AboveThreshold_ReportsDiagnostic()
@@ -51,8 +44,8 @@ namespace TestNamespace
                 CompilerDiagnostics = CompilerDiagnostics.None,
             };
             test.TestState.Sources.Add("global using System;\nglobal using System.Collections.Generic;\nglobal using System.Linq;\nglobal using System.Linq.Expressions;\nglobal using System.Threading;\nglobal using System.Threading.Tasks;\n");
-            
-            
+
+
             test.ExpectedDiagnostics.Add(
                 new DiagnosticResult(BatchSizeExceedsMaxAnalyzer.DiagnosticId, Microsoft.CodeAnalysis.DiagnosticSeverity.Warning)
                     .WithLocation(0));
@@ -92,8 +85,8 @@ namespace TestNamespace
                 CompilerDiagnostics = CompilerDiagnostics.None,
             };
             test.TestState.Sources.Add("global using System;\nglobal using System.Collections.Generic;\nglobal using System.Linq;\nglobal using System.Linq.Expressions;\nglobal using System.Threading;\nglobal using System.Threading.Tasks;\n");
-            
-            
+
+
             test.ExpectedDiagnostics.Add(
                 new DiagnosticResult(BatchSizeExceedsMaxAnalyzer.DiagnosticId, Microsoft.CodeAnalysis.DiagnosticSeverity.Warning)
                     .WithLocation(0));
@@ -132,15 +125,13 @@ namespace TestNamespace
                 CompilerDiagnostics = CompilerDiagnostics.None,
             };
             test.TestState.Sources.Add("global using System;\nglobal using System.Collections.Generic;\nglobal using System.Linq;\nglobal using System.Linq.Expressions;\nglobal using System.Threading;\nglobal using System.Threading.Tasks;\n");
-            
-            
+
+
             test.ExpectedDiagnostics.Add(
                 new DiagnosticResult(BatchSizeExceedsMaxAnalyzer.DiagnosticId, Microsoft.CodeAnalysis.DiagnosticSeverity.Warning)
                     .WithLocation(0));
             await test.RunAsync();
         }
-
-        // ─── Negative cases (should NOT warn) ────────────────────────────────
 
         [Fact]
         public async Task WithBatchSize_BelowThreshold_DoesNotReportDiagnostic()
@@ -174,8 +165,8 @@ namespace TestNamespace
                 CompilerDiagnostics = CompilerDiagnostics.None,
             };
             test.TestState.Sources.Add("global using System;\nglobal using System.Collections.Generic;\nglobal using System.Linq;\nglobal using System.Linq.Expressions;\nglobal using System.Threading;\nglobal using System.Threading.Tasks;\n");
-            
-            
+
+
             await test.RunAsync(); // no diagnostics
         }
 
@@ -212,8 +203,8 @@ namespace TestNamespace
                 CompilerDiagnostics = CompilerDiagnostics.None,
             };
             test.TestState.Sources.Add("global using System;\nglobal using System.Collections.Generic;\nglobal using System.Linq;\nglobal using System.Linq.Expressions;\nglobal using System.Threading;\nglobal using System.Threading.Tasks;\n");
-            
-            
+
+
             await test.RunAsync(); // no diagnostics at boundary
         }
 
@@ -250,8 +241,8 @@ namespace TestNamespace
                 CompilerDiagnostics = CompilerDiagnostics.None,
             };
             test.TestState.Sources.Add("global using System;\nglobal using System.Collections.Generic;\nglobal using System.Linq;\nglobal using System.Linq.Expressions;\nglobal using System.Threading;\nglobal using System.Threading.Tasks;\n");
-            
-            
+
+
             await test.RunAsync(); // no diagnostics — not a compile-time constant
         }
 
@@ -289,8 +280,8 @@ namespace TestNamespace
                 CompilerDiagnostics = CompilerDiagnostics.None,
             };
             test.TestState.Sources.Add("global using System;\nglobal using System.Collections.Generic;\nglobal using System.Linq;\nglobal using System.Linq.Expressions;\nglobal using System.Threading;\nglobal using System.Threading.Tasks;\n");
-            
-            
+
+
             await test.RunAsync(); // no diagnostics
         }
 
@@ -306,11 +297,11 @@ namespace TestNamespace
             AwesomeAssertions.AssertionExtensions.Should(rule.DefaultSeverity).Be(Microsoft.CodeAnalysis.DiagnosticSeverity.Warning);
             AwesomeAssertions.AssertionExtensions.Should(rule.IsEnabledByDefault).BeTrue();
             AwesomeAssertions.AssertionExtensions.Should(rule.Description.ToString()).Contain("SQL providers have a maximum number of parameters");
-            AwesomeAssertions.AssertionExtensions.Should(rule.HelpLinkUri).Be("https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/analyzers/ELSB006.md");
+            AwesomeAssertions.AssertionExtensions.Should(rule.HelpLinkUri).Be("https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/analyzers.md#elsb006--batch-size-exceeds-parameter-ceiling");
         }
 
         [Fact]
-        public async Task DirectInvocation_DoesNotReportDiagnostic()
+        public async Task Analyze_DirectInvocation_DoesNotReportDiagnostic()
         {
             var code = @"
 public class TestClass
@@ -328,13 +319,13 @@ public class TestClass
                 CompilerDiagnostics = CompilerDiagnostics.None,
             };
             test.TestState.Sources.Add("global using System;\nglobal using System.Collections.Generic;\nglobal using System.Linq;\nglobal using System.Linq.Expressions;\nglobal using System.Threading;\nglobal using System.Threading.Tasks;\n");
-            
-            
+
+
             await test.RunAsync();
         }
 
         [Fact]
-        public async Task ZeroArguments_DoesNotReportDiagnostic()
+        public async Task Analyze_ZeroArguments_DoesNotReportDiagnostic()
         {
             var code = @"
 namespace EricksonLopez.SqlBuilder.Builders
@@ -363,13 +354,13 @@ namespace TestNamespace
                 CompilerDiagnostics = CompilerDiagnostics.None,
             };
             test.TestState.Sources.Add("global using System;\nglobal using System.Collections.Generic;\nglobal using System.Linq;\nglobal using System.Linq.Expressions;\nglobal using System.Threading;\nglobal using System.Threading.Tasks;\n");
-            
-            
+
+
             await test.RunAsync();
         }
 
         [Fact]
-        public async Task NonIntConstant_DoesNotReportDiagnostic()
+        public async Task Analyze_NonIntConstant_DoesNotReportDiagnostic()
         {
             var code = @"
 namespace EricksonLopez.SqlBuilder.Builders
@@ -398,13 +389,13 @@ namespace TestNamespace
                 CompilerDiagnostics = CompilerDiagnostics.None,
             };
             test.TestState.Sources.Add("global using System;\nglobal using System.Collections.Generic;\nglobal using System.Linq;\nglobal using System.Linq.Expressions;\nglobal using System.Threading;\nglobal using System.Threading.Tasks;\n");
-            
-            
+
+
             await test.RunAsync();
         }
 
         [Fact]
-        public async Task OtherMethod_DoesNotReportDiagnostic()
+        public async Task Analyze_OtherMethod_DoesNotReportDiagnostic()
         {
             var code = @"
 namespace EricksonLopez.SqlBuilder.Builders
@@ -433,12 +424,12 @@ namespace TestNamespace
                 CompilerDiagnostics = CompilerDiagnostics.None,
             };
             test.TestState.Sources.Add("global using System;\nglobal using System.Collections.Generic;\nglobal using System.Linq;\nglobal using System.Linq.Expressions;\nglobal using System.Threading;\nglobal using System.Threading.Tasks;\n");
-            
-            
+
+
             await test.RunAsync();
         }
         [Fact]
-        public async Task OtherBuilderInSameNamespace_DoesNotReportDiagnostic()
+        public async Task Analyze_OtherBuilderInSameNamespace_DoesNotReportDiagnostic()
         {
             var code = @"
 namespace EricksonLopez.SqlBuilder.Builders
@@ -467,13 +458,13 @@ namespace TestNamespace
                 CompilerDiagnostics = CompilerDiagnostics.None,
             };
             test.TestState.Sources.Add("global using System;\nglobal using System.Collections.Generic;\nglobal using System.Linq;\nglobal using System.Linq.Expressions;\nglobal using System.Threading;\nglobal using System.Threading.Tasks;\n");
-            
-            
+
+
             await test.RunAsync();
         }
 
         [Fact]
-        public async Task BulkBuilderInOtherNamespace_DoesNotReportDiagnostic()
+        public async Task Analyze_BulkBuilderInOtherNamespace_DoesNotReportDiagnostic()
         {
             var code = @"
 namespace OtherNamespace.Builders
@@ -503,13 +494,13 @@ namespace TestNamespace
                 CompilerDiagnostics = CompilerDiagnostics.None,
             };
             test.TestState.Sources.Add("global using System;\nglobal using System.Collections.Generic;\nglobal using System.Linq;\nglobal using System.Linq.Expressions;\nglobal using System.Threading;\nglobal using System.Threading.Tasks;\n");
-            
-            
+
+
             await test.RunAsync();
         }
 
         [Fact]
-        public async Task DoubleConstant_DoesNotReportDiagnostic()
+        public async Task Analyze_DoubleConstant_DoesNotReportDiagnostic()
         {
             var code = @"
 namespace EricksonLopez.SqlBuilder.Builders
@@ -538,8 +529,8 @@ namespace TestNamespace
                 CompilerDiagnostics = CompilerDiagnostics.None,
             };
             test.TestState.Sources.Add("global using System;\nglobal using System.Collections.Generic;\nglobal using System.Linq;\nglobal using System.Linq.Expressions;\nglobal using System.Threading;\nglobal using System.Threading.Tasks;\n");
-            
-            
+
+
             await test.RunAsync();
         }
     }

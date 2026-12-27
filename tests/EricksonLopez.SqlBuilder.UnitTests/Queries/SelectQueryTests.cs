@@ -44,7 +44,7 @@ public class SelectQueryTests
     }
 
     [Fact]
-    public void LateralLeftJoin_SetsIsLateralToTrue()
+    public void LateralLeftJoin_ValidInput_SetsIsLateralToTrue()
     {
         var subquery = Sql.From<User>();
         var query = new SelectQuery<User>().LateralLeftJoin(subquery, "alias");
@@ -52,7 +52,7 @@ public class SelectQueryTests
     }
 
     [Fact]
-    public void LeftJoinSubquery_SetsIsLateralToFalse()
+    public void LeftJoinSubquery_ValidInput_SetsIsLateralToFalse()
     {
         var subquery = Sql.From<User>();
         var query = new SelectQuery<User>().LeftJoinSubquery(subquery, "alias");
@@ -60,7 +60,7 @@ public class SelectQueryTests
     }
 
     [Fact]
-    public void CrossApply_SetsIsLateralToFalse()
+    public void CrossApply_ValidInput_SetsIsLateralToFalse()
     {
         var subquery = Sql.From<User>();
         var query = new SelectQuery<User>().CrossApply(subquery, "alias");
@@ -68,7 +68,7 @@ public class SelectQueryTests
     }
 
     [Fact]
-    public void OuterApply_SetsIsLateralToFalse()
+    public void OuterApply_ValidInput_SetsIsLateralToFalse()
     {
         var subquery = Sql.From<User>();
         var query = new SelectQuery<User>().OuterApply(subquery, "alias");
@@ -116,14 +116,14 @@ public class SelectQueryTests
     {
         var query = new SelectQuery<User>();
         var act = () => query.WindowPage(1, 0, "Id");
-        
+
         act.Should().Throw<ArgumentOutOfRangeException>()
             .WithMessage("*Page size must be greater than zero.*")
             .And.ParamName.Should().Be("pageSize");
     }
 
     [Fact]
-    public void SelectCase_ConfiguresAndAddsNode()
+    public void SelectCase_ValidInput_ConfiguresAndAddsNode()
     {
         var query = new SelectQuery<User>().SelectCase(c => c.When("id = 1", 1).Then("1"));
         var node = query.Nodes.OfType<CaseNode>().Single();
@@ -131,14 +131,14 @@ public class SelectQueryTests
     }
 
     [Fact]
-    public void SeekAfter_SetsIsAfterToTrue()
+    public void SeekAfter_ValidInput_SetsIsAfterToTrue()
     {
         var query = new SelectQuery<User>().SeekAfter(new CursorKey("Id", 1, true));
         query.Nodes.OfType<CompositeCursorNode>().Single().IsAfter.Should().BeTrue();
     }
 
     [Fact]
-    public void SeekBefore_SetsIsAfterToFalse()
+    public void SeekBefore_ValidInput_SetsIsAfterToFalse()
     {
         var query = new SelectQuery<User>().SeekBefore(new CursorKey("Id", 1, true));
         query.Nodes.OfType<CompositeCursorNode>().Single().IsAfter.Should().BeFalse();
@@ -172,7 +172,7 @@ public class SelectQueryTests
     }
 
     [Fact]
-    public void WhereColumns_AppendsRawWhereNodeWithColumnComparison()
+    public void WhereColumns_ValidInput_AppendsRawWhereNodeWithColumnComparison()
     {
         var query = Sql.From<User>().WhereColumns("t1.category_id", "=", "t2.category_id");
         query.Nodes.Should().ContainSingle(n => n is RawWhereNode);
@@ -186,7 +186,7 @@ public class SelectQueryTests
     }
 
     [Fact]
-    public void WhereColumns_ThrowsOnNullOrEmpty()
+    public void WhereColumns_ValidInput_ThrowsOnNullOrEmpty()
     {
         var query = Sql.From<User>();
         var act = () => query.WhereColumns("", "=", "col2");

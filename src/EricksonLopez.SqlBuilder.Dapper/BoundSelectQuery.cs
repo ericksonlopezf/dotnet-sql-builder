@@ -1,10 +1,10 @@
 // Copyright © Erickson Lopez. MIT License.
-using EricksonLopez.Pagination.Abstractions;
 using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Threading;
 using System.Threading.Tasks;
+using EricksonLopez.Pagination.Abstractions;
 using EricksonLopez.Result;
 using EricksonLopez.SqlBuilder.Abstractions;
 using EricksonLopez.SqlBuilder.Abstractions.Nodes;
@@ -14,6 +14,10 @@ namespace EricksonLopez.SqlBuilder.Dapper;
 /// <summary>
 /// Represents a select query bound to an open database connection.
 /// </summary>
+/// <remarks>
+/// Do not use an uninitialized <see langword="default"/> instance; always construct via
+/// <see cref="BoundSelectQuery{T}(SelectQuery{T}, IDbConnection)"/> or <see cref="SqlBuilderConnectionContext.Select{T}"/>.
+/// </remarks>
 /// <typeparam name="T">The entity type.</typeparam>
 public readonly struct BoundSelectQuery<T> : IAstQuery where T : class, new()
 {
@@ -23,17 +27,18 @@ public readonly struct BoundSelectQuery<T> : IAstQuery where T : class, new()
     public IDbConnection Connection { get; }
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="BoundSelectQuery{T}"/> class.
+    /// Initializes a new instance of the <see cref="BoundSelectQuery{T}"/> struct.
     /// </summary>
     /// <param name="query">The underlying select query.</param>
     /// <param name="connection">The bound database connection.</param>
-    /// <exception cref="ArgumentNullException"><paramref name="query"/> or <paramref name="connection"/> is <see langword="null"/></exception>
+    /// <exception cref="ArgumentNullException"><paramref name="query"/> or <paramref name="connection"/> is <see langword="null"/>.</exception>
     public BoundSelectQuery(SelectQuery<T> query, IDbConnection connection)
     {
         Query = query ?? throw new ArgumentNullException(nameof(query));
         Connection = connection ?? throw new ArgumentNullException(nameof(connection));
     }
 
+    /// <inheritdoc/>
     IReadOnlyList<ISqlNode> IAstQuery.Nodes => ((IAstQuery)Query).Nodes;
 
     /// <inheritdoc />

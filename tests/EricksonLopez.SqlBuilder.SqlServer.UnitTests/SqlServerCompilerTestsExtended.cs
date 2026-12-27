@@ -17,7 +17,7 @@ namespace EricksonLopez.SqlBuilder.SqlServer.Tests;
 public class SqlServerCompilerTestsExtended
 {
     private readonly SqlServerCompiler _compiler = new();
-    
+
     [Fact]
     public void Compile_SelectNodes_AllTypes()
     {
@@ -32,7 +32,7 @@ public class SqlServerCompilerTestsExtended
         var result = _compiler.Compile((ISqlQuery)query);
         result.Sql.Trim().Should().Be("SELECT DISTINCT [col1], id, name, MAX(col2)");
     }
-    
+
     [Fact]
     public void Compile_JoinNodes_AllTypes()
     {
@@ -78,11 +78,11 @@ public class SqlServerCompilerTestsExtended
     }
 
     [Fact]
-    public void Compile_SubqueryAndCte()
+    public void Compile_SubqueryAndCte_GeneratesValidSql()
     {
         var subQuery = Substitute.For<IAstQuery>();
         subQuery.Nodes.Returns(new ISqlNode[] { new RawSelectNode("1", null, false) }.ToImmutableList());
-        
+
         var query = Substitute.For<IAstQuery>();
         query.Nodes.Returns(new ISqlNode[]
         {
@@ -94,13 +94,13 @@ public class SqlServerCompilerTestsExtended
         var result = _compiler.Compile((ISqlQuery)query);
         result.Sql.Trim().Should().Be("WITH [cte1] AS (SELECT 1) SELECT * FROM (SELECT 1) AS [sub] WINDOW [win1] AS (PARTITION BY [col] ORDER BY [col] DESC)");
     }
-    
+
     [Fact]
-    public void Compile_SetOperation()
+    public void Compile_SetOperation_GeneratesValidSql()
     {
         var subQuery = Substitute.For<IAstQuery>();
         subQuery.Nodes.Returns(new ISqlNode[] { new RawSelectNode("2", null, false) }.ToImmutableList());
-        
+
         var query = Substitute.For<IAstQuery>();
         query.Nodes.Returns(new ISqlNode[]
         {
@@ -110,9 +110,9 @@ public class SqlServerCompilerTestsExtended
         var result = _compiler.Compile((ISqlQuery)query);
         result.Sql.Trim().Should().Be("SELECT * UNION SELECT 2");
     }
-    
+
     [Fact]
-    public void Compile_UpdateSetNodes()
+    public void Compile_UpdateSetNodes_GeneratesValidSql()
     {
         var query = Substitute.For<IAstQuery>();
         query.Nodes.Returns(new ISqlNode[]
@@ -124,16 +124,16 @@ public class SqlServerCompilerTestsExtended
         var result = _compiler.Compile((ISqlQuery)query);
         result.Sql.Trim().Should().Be("UPDATE [users] SET [status] = @p0, count = count + 1");
     }
-    
+
     [Fact]
-    public void Compile_RawQuery()
+    public void Compile_RawQuery_GeneratesValidSql()
     {
         var query = new RawQuery("SELECT 1", new Dictionary<string, object?> { { "p0", 1 } });
         var result = _compiler.Compile(query);
         result.Sql.Trim().Should().Be("SELECT 1");
         result.Parameters.Should().ContainKey("p0");
     }
-        [Fact]
+    [Fact]
     public void Compile_LimitAndOffset_Various()
     {
         var query1 = Substitute.For<IAstQuery>();
@@ -145,8 +145,8 @@ public class SqlServerCompilerTestsExtended
         _compiler.Compile((ISqlQuery)query2).Sql.Should().Contain("OFFSET 20");
     }
 
-        [Fact]
-    public void Compile_InsertWithReturningColumns()
+    [Fact]
+    public void Compile_InsertWithReturningColumns_GeneratesValidSql()
     {
         var query = Substitute.For<IAstQuery>();
         query.Nodes.Returns(new ISqlNode[] { new InsertNode("Users", new[] { "Name" }), new ValuesNode(new[] { new object[] { "A" } }), new ReturningNode(new[] { "Id", "Name" }) }.ToImmutableList());
@@ -158,7 +158,7 @@ public class SqlServerCompilerTestsExtended
     }
 
     [Fact]
-    public void Compile_UpdateWithReturningColumns()
+    public void Compile_UpdateWithReturningColumns_GeneratesValidSql()
     {
         var query = Substitute.For<IAstQuery>();
         query.Nodes.Returns(new ISqlNode[] { new UpdateNode("Users"), new SetNode("Name", "A"), new ReturningNode(new[] { "Id", "Name" }), new RawJoinNode("JOIN table ON 1=1") }.ToImmutableList());
@@ -170,7 +170,7 @@ public class SqlServerCompilerTestsExtended
     }
 
     [Fact]
-    public void Compile_DeleteWithReturningColumns()
+    public void Compile_DeleteWithReturningColumns_GeneratesValidSql()
     {
         var query = Substitute.For<IAstQuery>();
         query.Nodes.Returns(new ISqlNode[] { new DeleteNode("Users"), new ReturningNode(new[] { "Id", "Name" }) }.ToImmutableList());
@@ -182,7 +182,7 @@ public class SqlServerCompilerTestsExtended
     }
 
     [Fact]
-    public void Compile_UpdateWithFromNode()
+    public void Compile_UpdateWithFromNode_GeneratesValidSql()
     {
         var query = Substitute.For<IAstQuery>();
         query.Nodes.Returns(new ISqlNode[]
@@ -196,7 +196,7 @@ public class SqlServerCompilerTestsExtended
     }
 
     [Fact]
-    public void Compile_DeleteWithFromAndJoinNodes()
+    public void Compile_DeleteWithFromAndJoinNodes_GeneratesValidSql()
     {
         var query = Substitute.For<IAstQuery>();
         query.Nodes.Returns(new ISqlNode[]
@@ -233,7 +233,7 @@ public class SqlServerCompilerTestsExtended
         var query = Substitute.For<IAstQuery>();
         var subq = Substitute.For<IAstQuery>();
         subq.Nodes.Returns(new ISqlNode[] { new RawSelectNode("1", null, false) }.ToImmutableList());
-        subq.Build(Arg.Any<EricksonLopez.SqlBuilder.Abstractions.ISqlCompiler>()).Returns(new EricksonLopez.SqlBuilder.Abstractions.SqlResult("SELECT 1", null));
+        subq.Build(Arg.Any<EricksonLopez.SqlBuilder.Abstractions.ISqlCompiler>()).Returns(new EricksonLopez.SqlBuilder.Abstractions.SqlResult("SELECT 1", new Dictionary<string, object?>()));
         query.Nodes.Returns(new ISqlNode[] {
             new UpdateNode("Users"),
             new SetNode("Age", "30", null),
@@ -259,9 +259,9 @@ public class SqlServerCompilerTestsExtended
         var entity = new EricksonLopez.SqlBuilder.Testing.ThreeColumnEntity { Id = "1", Name = "Test", Status = "A" };
         var setMask = new[] { false, false, false }.AsSpan();
         var whereMask = new[] { false, true, true }.AsSpan();
-        
+
         var result = _compiler.RenderUpdate(entity, setMask, whereMask);
-        
+
         result.Sql.Should().Be("UPDATE [TestEntity] SET  OUTPUT INSERTED.* WHERE [Name] = @p0 AND [Status] = @p1");
         result.Parameters.Should().ContainKey("p0");
         result.Parameters.Should().ContainKey("p1");
@@ -279,7 +279,7 @@ public class SqlServerCompilerTestsExtended
         var res = _compiler.Compile((ISqlQuery)query);
         res.Sql.Should().Be("INSERT INTO [Users] ([Name]) OUTPUT INSERTED.[Id], INSERTED.[Name] DEFAULT VALUES");
     }
-    
+
     [Fact]
     public void Compile_Insert_WithValuesNode_ExactMatch()
     {
@@ -307,7 +307,7 @@ public class SqlServerCompilerTestsExtended
         var res = _compiler.Compile((ISqlQuery)query);
         res.Sql.Should().Be("UPDATE [Users] SET [Age] = @p0 OUTPUT INSERTED.[Id] FROM [Users] AS [U] JOIN A ON B WHERE Id = 1");
     }
-    
+
     [Fact]
     public void Compile_Delete_WithAllNodes_ExactMatch()
     {

@@ -11,14 +11,6 @@ using Xunit;
 
 namespace EricksonLopez.SqlBuilder.MariaDb.IntegrationTests;
 
-/// <summary>
-/// Test fixture that spins up a MariaDB container via Testcontainers.
-/// </summary>
-/// <remarks>
-/// Uses the <c>Testcontainers.MySql</c> package with a <c>mariadb:10.11</c> image.
-/// <c>MySqlConnector</c> is wire-protocol-compatible with MariaDB, so no separate
-/// driver is required.
-/// </remarks>
 public class MariaDbFixture : IAsyncLifetime
 {
     private readonly MySqlContainer _mariaDbContainer;

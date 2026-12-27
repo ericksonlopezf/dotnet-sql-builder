@@ -1,26 +1,51 @@
 # EricksonLopez.SqlBuilder.PostgreSql
 
-PostgreSQL dialect compiler and native extensions for the `EricksonLopez.SqlBuilder` ecosystem.
+PostgreSQL dialect compiler and native extensions (`DISTINCT ON`, `ILIKE`, `JSONB`, `LATERAL`, `UNNEST`, `FILTER`, `RETURNING`, `ON CONFLICT`, and `COPY FROM STDIN` binary bulk ingestion via `NpgsqlCopyStrategy`) on `.NET 10 LTS` (`net10.0`), compiled with `<IsAotCompatible>true</IsAotCompatible>`. Core compilation and `NpgsqlCopyStrategy` are Native AOT compatible; `PostgreSqlDapperExtensions.BulkInsertUnnestAsync<T>` carries `[RequiresDynamicCode]` / `[RequiresUnreferencedCode]`.
 
-## Purpose
+> **Full Ecosystem Documentation:** [Repository README](https://github.com/ericksonlopezf/dotnet-sql-builder#readme) | [Official Docs](https://github.com/ericksonlopezf/dotnet-sql-builder/tree/main/docs) | [Web Portal](https://ericksonlopez.dev/sql-builder)
 
-PostgreSQL provides unique capabilities (such as `JSONB`, `COPY`, `ON CONFLICT DO UPDATE`, `LATERAL JOIN`, `DISTINCT ON`, and `UNNEST`) that generic SQL builders often struggle to express. This package provides a dedicated AST visitor and compiler designed specifically to harness PostgreSQL features while preserving strong type safety and high performance.
+## Installation
 
-## Core Features
+```bash
+dotnet add package EricksonLopez.SqlBuilder.PostgreSql
+```
 
-- **Native Compiler:** `PostgreSqlCompiler` translates immutable ASTs into standard PostgreSQL SQL.
-- **High-Throughput Bulk Operations:** Native `COPY FROM STDIN` streaming binary support via `NpgsqlCopyStrategy`.
-- **Advanced PostgreSQL Functions:** First-class support for `DISTINCT ON`, `FILTER (WHERE ...)`, and array operators.
-
-## Quick Example
+## Quick Start
 
 ```csharp
+using System;
 using EricksonLopez.SqlBuilder;
+using EricksonLopez.SqlBuilder.Abstractions;
+using EricksonLopez.SqlBuilder.Annotations;
 using EricksonLopez.SqlBuilder.PostgreSql;
 
-var query = Sql.Insert(user)
-    .OnConflict("email")
-    .DoUpdate(u => new { u.LastLogin });
+var compiler = new PostgreSqlCompiler();
 
-var result = query.Build(new PostgreSqlCompiler());
+var query = Sql.From<AuditEvent>()
+    .WhereILike("category", "auth.%")
+    .WhereJsonbContains("metadata", "{\"severity\":\"high\"}")
+    .DistinctOn("tenant_id")
+    .Limit(50);
+
+SqlResult compiled = compiler.Compile(query);
+Console.WriteLine(compiled.Sql);
+
+[SqlEntity("audit_events")]
+public sealed partial class AuditEvent
+{
+    [DatabaseGenerated]
+    public long Id { get; set; }
+    public string Category { get; set; } = string.Empty;
+}
 ```
+
+## Key Types & Capabilities
+
+| Type / Extension | Responsibility | Native AOT |
+|---|---|---|
+| `PostgreSqlCompiler` | Double-quote dialect compiler supporting `RETURNING`, `ON CONFLICT`, and CTEs | ✅ (`Raw` / `AotRenderer` trim-safe; LINQ AST uses `[RequiresDynamicCode]`) |
+| `PostgreSqlExtensions` | Strict identifier-validated `DistinctOn`, `WhereILike`, `WhereJsonbContains`, `JoinLateral`, `FromUnnest`, `SelectFilter` | ✅ |
+| `NpgsqlCopyStrategy` | High-throughput PostgreSQL binary `COPY FROM STDIN` bulk ingestion | ✅ |
+| `NpgsqlBulkMergeStrategy` | Bulk upsert/merge orchestration over `NpgsqlConnection` | ✅ |
+| `PostgreSqlRenderer` | Zero-reflection bulk `INSERT`, `UPDATE`, `MERGE`, `UPSERT`, and `INSERT IGNORE` renderer | ✅ |
+| `PgSql` | Strongly typed LINQ expression markers (`ILike`, `Any`, `All`) | ✅ |

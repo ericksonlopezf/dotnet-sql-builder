@@ -26,7 +26,7 @@ public abstract class CrudTestsBase<TFixture> where TFixture : DatabaseFixture
     /// <summary>
     /// Gets the database fixture providing connections and compiler for these tests.
     /// </summary>
-    protected readonly TFixture Fixture;
+    protected TFixture Fixture { get; }
 
     /// <summary>
     /// Initializes a new instance of the <see cref="CrudTestsBase{TFixture}"/> class with the specified fixture.
@@ -36,8 +36,6 @@ public abstract class CrudTestsBase<TFixture> where TFixture : DatabaseFixture
     {
         Fixture = fixture;
     }
-
-    // ─── Helper: execute a query and return results ────────────────────────────
 
     private static async Task<IEnumerable<T>> QueryAsync<T>(
         IDbConnection conn, ISqlQuery query, ISqlCompiler compiler, IDbTransaction? tx = null)
@@ -53,7 +51,8 @@ public abstract class CrudTestsBase<TFixture> where TFixture : DatabaseFixture
     }
 
     private static async Task<T?> QuerySingleOrDefaultAsync<T>(
-        IDbConnection conn, ISqlQuery query, ISqlCompiler compiler, IDbTransaction? tx = null)
+        IDbConnection conn, SelectQuery<T> query, ISqlCompiler compiler, IDbTransaction? tx = null)
+        where T : class, new()
     {
         var result = query.Build(compiler);
         var dp = new DynamicParameters();
@@ -90,8 +89,6 @@ public abstract class CrudTestsBase<TFixture> where TFixture : DatabaseFixture
 
         return await conn.ExecuteAsync(result.Sql, dp, tx);
     }
-
-    // ─── SELECT tests ─────────────────────────────────────────────────────────
 
     /// <summary>Verifies that selecting all customers returns all seeded customer records.</summary>
     /// <returns>A task representing the asynchronous unit test.</returns>
@@ -130,7 +127,7 @@ public abstract class CrudTestsBase<TFixture> where TFixture : DatabaseFixture
         using var conn = Fixture.CreateConnection();
         var compiler = Fixture.CreateCompiler();
 
-        var expectedId = Fixture.Data.Customers.First().Id;
+        var expectedId = Fixture.Data.Customers[0].Id;
         var query = Sql.From<Customer>().Where(c => c.Id == expectedId);
         var customer = await QuerySingleOrDefaultAsync<Customer>(conn, query, compiler);
 
@@ -161,7 +158,7 @@ public abstract class CrudTestsBase<TFixture> where TFixture : DatabaseFixture
         var compiler = Fixture.CreateCompiler();
 
         const int pageSize = 10;
-        const int page     = 2;
+        const int page = 2;
 
         var query = Sql.From<Customer>()
             .OrderBy(c => c.Id)
@@ -249,7 +246,7 @@ public abstract class CrudTestsBase<TFixture> where TFixture : DatabaseFixture
         using var conn = Fixture.CreateConnection();
         var compiler = Fixture.CreateCompiler();
 
-        var customer = Fixture.Data.Customers.First();
+        var customer = Fixture.Data.Customers[0];
         var expectedCount = Fixture.Data.Orders.Count(o => o.CustomerId == customer.Id && !o.IsDeleted);
 
         var query = Sql.From<Order>()
@@ -347,8 +344,6 @@ public abstract class CrudTestsBase<TFixture> where TFixture : DatabaseFixture
         Assert.Equal(10, result.Count());
     }
 
-    // ─── INSERT tests ─────────────────────────────────────────────────────────
-
     /// <summary>Verifies that inserting a new customer persists the record into the database.</summary>
     /// <returns>A task representing the asynchronous unit test.</returns>
     [Fact]
@@ -399,8 +394,6 @@ public abstract class CrudTestsBase<TFixture> where TFixture : DatabaseFixture
         Assert.Equal(5, inserted.Count());
     }
 
-    // ─── UPDATE tests ─────────────────────────────────────────────────────────
-
     /// <summary>Verifies that updating a customer name persists the modified value in the database.</summary>
     /// <returns>A task representing the asynchronous unit test.</returns>
     [Fact]
@@ -450,8 +443,6 @@ public abstract class CrudTestsBase<TFixture> where TFixture : DatabaseFixture
         Assert.False(updated.IsActive);
     }
 
-    // ─── DELETE tests ─────────────────────────────────────────────────────────
-
     /// <summary>Verifies that deleting a customer removes the record from the database.</summary>
     /// <returns>A task representing the asynchronous unit test.</returns>
     [Fact]
@@ -500,11 +491,9 @@ public abstract class CrudTestsBase<TFixture> where TFixture : DatabaseFixture
             compiler);
     }
 
-    // ─── TRANSACTION tests ────────────────────────────────────────────────────
-
     /// <summary>Verifies that committed database transactions persist inserted changes.</summary>
     /// <returns>A task representing the asynchronous unit test.</returns>
-    /// <exception cref="InvalidOperationException">The connection provided by the fixture is not a <see cref="System.Data.Common.DbConnection"/></exception>
+    /// <exception cref="InvalidOperationException">The connection provided by the fixture is not a <see cref="System.Data.Common.DbConnection"/>.</exception>
     [Fact]
     public async Task Transaction_Commit_ShouldPersistChanges()
     {
@@ -538,7 +527,7 @@ public abstract class CrudTestsBase<TFixture> where TFixture : DatabaseFixture
 
     /// <summary>Verifies that rolled back database transactions discard pending changes.</summary>
     /// <returns>A task representing the asynchronous unit test.</returns>
-    /// <exception cref="InvalidOperationException">The connection provided by the fixture is not a <see cref="System.Data.Common.DbConnection"/></exception>
+    /// <exception cref="InvalidOperationException">The connection provided by the fixture is not a <see cref="System.Data.Common.DbConnection"/>.</exception>
     [Fact]
     public async Task Transaction_Rollback_ShouldDiscardChanges()
     {
@@ -569,8 +558,6 @@ public abstract class CrudTestsBase<TFixture> where TFixture : DatabaseFixture
 
         Assert.Null(notFound);
     }
-
-    // ─── EDGE CASES ───────────────────────────────────────────────────────────
 
     /// <summary>Verifies that querying with a non-matching predicate returns an empty collection.</summary>
     /// <returns>A task representing the asynchronous unit test.</returns>
@@ -707,8 +694,6 @@ public abstract class CrudTestsBase<TFixture> where TFixture : DatabaseFixture
         Assert.True(cnt > 0);
     }
 
-    // ─── PERFORMANCE ─────────────────────────────────────────────────────────
-
     /// <summary>Verifies that retrieving one thousand order records completes within acceptable time limits.</summary>
     /// <returns>A task representing the asynchronous unit test.</returns>
     [Fact]
@@ -726,8 +711,6 @@ public abstract class CrudTestsBase<TFixture> where TFixture : DatabaseFixture
         Assert.True(sw.ElapsedMilliseconds < 5000,
             $"Query took {sw.ElapsedMilliseconds}ms — expected < 5000ms");
     }
-
-    // ─── Dynamic column name helpers (Oracle uses UPPERCASE) ──────────────────
 
     private static long TryGetLong(dynamic row, params string[] keys)
     {

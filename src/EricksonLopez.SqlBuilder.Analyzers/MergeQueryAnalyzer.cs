@@ -37,7 +37,7 @@ namespace EricksonLopez.SqlBuilder.Analyzers
             DiagnosticSeverity.Error,
             isEnabledByDefault: true,
             description: Description,
-            helpLinkUri: "https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/analyzers/ESQL026.md");
+            helpLinkUri: "https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/analyzers.md#esql026--deprecated-generic-sqlmerget");
 
         /// <inheritdoc />
         public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics =>
@@ -69,11 +69,22 @@ namespace EricksonLopez.SqlBuilder.Analyzers
 
             if (methodSymbol == null)
             {
+                if (memberAccess != null)
+                {
+                    var receiverSymbol = context.SemanticModel.GetSymbolInfo(memberAccess.Expression, context.CancellationToken).Symbol
+                        ?? context.SemanticModel.GetTypeInfo(memberAccess.Expression, context.CancellationToken).Type;
+                    var receiverName = receiverSymbol?.ToDisplayString();
+                    if (receiverName == "EricksonLopez.SqlBuilder.Sql" || receiverName?.StartsWith("EricksonLopez.SqlBuilder.MergeQuery", StringComparison.Ordinal) == true)
+                    {
+                        context.ReportDiagnostic(Diagnostic.Create(Rule, invocation.GetLocation()));
+                    }
+                }
+
                 return;
             }
 
             var fullName = methodSymbol.ContainingType?.ToDisplayString();
-            if (fullName == "EricksonLopez.SqlBuilder.Sql" || fullName?.StartsWith("EricksonLopez.SqlBuilder.MergeQuery") == true)
+            if (fullName == "EricksonLopez.SqlBuilder.Sql" || fullName?.StartsWith("EricksonLopez.SqlBuilder.MergeQuery", StringComparison.Ordinal) == true)
             {
                 var diagnostic = Diagnostic.Create(Rule, invocation.GetLocation());
                 context.ReportDiagnostic(diagnostic);

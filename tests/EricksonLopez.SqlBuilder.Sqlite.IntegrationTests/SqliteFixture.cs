@@ -13,7 +13,7 @@ namespace EricksonLopez.SqlBuilder.Sqlite.IntegrationTests;
 public class SqliteFixture : IAsyncLifetime
 {
     private string _dbFile;
-    private SqliteConnection _keepAliveConnection;
+    private SqliteConnection? _keepAliveConnection;
 
     public SqliteFixture()
     {

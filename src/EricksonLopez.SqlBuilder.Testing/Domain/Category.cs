@@ -24,6 +24,6 @@ public partial class Category
     public bool IsActive { get; set; } = true;
 
     /// <summary>Gets or sets the sequential display ordering index for the category.</summary>
-    public int SortOrder { get; set; } = 0;
+    public int SortOrder { get; set; }
 }
 

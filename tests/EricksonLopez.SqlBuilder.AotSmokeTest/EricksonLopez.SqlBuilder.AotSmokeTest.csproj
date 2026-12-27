@@ -16,9 +16,16 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="Microsoft.Data.Sqlite" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\..\src\EricksonLopez.SqlBuilder.Abstractions\EricksonLopez.SqlBuilder.Abstractions.csproj" />
     <ProjectReference Include="..\..\src\EricksonLopez.SqlBuilder\EricksonLopez.SqlBuilder.csproj" />
     <ProjectReference Include="..\..\src\EricksonLopez.SqlBuilder.Aot\EricksonLopez.SqlBuilder.Aot.csproj" />
+    <ProjectReference Include="..\..\src\EricksonLopez.SqlBuilder.Dapper.Aot\EricksonLopez.SqlBuilder.Dapper.Aot.csproj" />
+    <ProjectReference Include="..\..\src\EricksonLopez.SqlBuilder.OpenTelemetry\EricksonLopez.SqlBuilder.OpenTelemetry.csproj" />
+    <ProjectReference Include="..\..\src\EricksonLopez.SqlBuilder.SourceGenerators\EricksonLopez.SqlBuilder.SourceGenerators.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
   </ItemGroup>
 
 </Project>

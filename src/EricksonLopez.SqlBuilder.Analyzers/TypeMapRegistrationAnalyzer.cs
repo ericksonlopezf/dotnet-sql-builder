@@ -27,7 +27,9 @@ namespace EricksonLopez.SqlBuilder.Analyzers
         private static readonly LocalizableString Description = "Missing Type Maps can lead to runtime mapping errors.";
         private const string Category = "Usage";
 
-        private static readonly DiagnosticDescriptor Rule = new DiagnosticDescriptor(DiagnosticId, Title, MessageFormat, Category, DiagnosticSeverity.Info, isEnabledByDefault: true, description: Description);
+        private static readonly DiagnosticDescriptor Rule = new DiagnosticDescriptor(
+            DiagnosticId, Title, MessageFormat, Category, DiagnosticSeverity.Info, isEnabledByDefault: true, description: Description,
+            helpLinkUri: "https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/analyzers.md#esql022--type-mapping-registration");
 
         /// <inheritdoc/>
         public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics => ImmutableArray.Create(Rule);
@@ -45,7 +47,7 @@ namespace EricksonLopez.SqlBuilder.Analyzers
             var invocation = (InvocationExpressionSyntax)context.Node;
             var methodSymbol = context.SemanticModel.GetSymbolInfo(invocation, context.CancellationToken).Symbol as IMethodSymbol;
             if (methodSymbol == null) return;
-            
+
             // Dummy logic: Warn if they use SqlMapper.AddTypeMap but missing standard ones
             // As an info diagnostic, this could trigger on startup initialization methods.
             if (methodSymbol.ContainingType.Name == "SqlMapper" && methodSymbol.Name == "AddTypeMap")

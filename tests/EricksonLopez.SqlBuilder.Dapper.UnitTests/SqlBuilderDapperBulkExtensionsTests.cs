@@ -16,7 +16,7 @@ namespace EricksonLopez.SqlBuilder.Dapper.UnitTests;
 public class SqlBuilderDapperBulkExtensionsTests
 {
     [Fact]
-    public async Task ExecuteBulkAsync_ShouldExecuteAllBatches()
+    public async Task ExecuteBulkAsync_ValidInput_ShouldExecuteAllBatches()
     {
         using var connection = new SqliteConnection("DataSource=:memory:");
         await connection.OpenAsync();
@@ -47,7 +47,7 @@ public class SqlBuilderDapperBulkExtensionsTests
             count.Should().Be(2);
         }
     }
-    
+
     [Fact]
     public async Task ExecuteBulkAsync_NullParameters_ExecutesSuccessfully()
     {

@@ -99,7 +99,7 @@ public class EntityDataReaderTests
     }
 
     [Fact]
-    public void ReadAndAccessAllTypedFields_Succeeds()
+    public void Read_AllTypedFields_ReturnsExpectedValues()
     {
         var now = DateTime.UtcNow;
         var guid = Guid.NewGuid();
@@ -185,7 +185,7 @@ public class EntityDataReaderTests
     }
 
     [Fact]
-    public void UnsupportedMethods_ThrowNotSupportedException()
+    public void DataReader_UnsupportedMethods_ThrowNotSupportedException()
     {
         var entities = new List<DummyEntity> { new DummyEntity() };
         using var reader = new EntityDataReader<DummyEntity>(entities);

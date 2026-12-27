@@ -1,7 +1,7 @@
 // Copyright © Erickson Lopez. MIT License.
-using EricksonLopez.SqlBuilder.Abstractions.Nodes;
 using System;
 using AwesomeAssertions;
+using EricksonLopez.SqlBuilder.Abstractions.Nodes;
 using EricksonLopez.SqlBuilder.Builders;
 using Xunit;
 
@@ -63,9 +63,9 @@ public class CaseExpressionBuilderTests
         var builder = new CaseExpressionBuilder()
             .When("1=1").Then("1")
             .Else("0");
-        
+
         var node = builder.Build();
-        
+
         node.Branches[0].WhenParameters.Should().BeNull();
         node.Branches[0].ThenParameters.Should().BeNull();
         node.ElseParameters.Should().BeNull();

@@ -8,16 +8,8 @@ using Xunit;
 
 namespace EricksonLopez.SqlBuilder.UnitTests.Queries;
 
-/// <summary>
-/// Unit tests for upsert (INSERT ... ON CONFLICT) functionality per SQL dialect.
-/// Verifies each dialect emits the correct SQL syntax.
-/// </summary>
 public class UpsertDialectTests
 {
-
-    // ─────────────────────────────────────────────────────────────────────────
-    // PostgreSQL — INSERT ... ON CONFLICT DO UPDATE SET ...
-    // ─────────────────────────────────────────────────────────────────────────
 
     [Fact]
     public void PostgreSql_OnConflict_DoUpdateSet_EmitsCorrectSyntax()
@@ -30,6 +22,20 @@ public class UpsertDialectTests
 
         result.Sql.Should().Contain("ON CONFLICT (\"email\")");
         result.Sql.Should().Contain("DO UPDATE SET");
+    }
+
+    [Fact]
+    public void PostgreSql_OnConflict_DoUpdateAnonymousObject_EmitsExcludedAssignments()
+    {
+        var compiler = new EricksonLopez.SqlBuilder.PostgreSql.PostgreSqlCompiler();
+        var query = new InsertQuery<User>()
+            .Into("users")
+            .OnConflict(u => u.Email)
+            .DoUpdate(u => new { u.Username, u.Email });
+
+        var result = compiler.Compile(query);
+
+        result.Sql.Should().Contain("ON CONFLICT (\"email\") DO UPDATE SET \"username\" = EXCLUDED.\"username\", \"email\" = EXCLUDED.\"email\"");
     }
 
     [Fact]
@@ -59,10 +65,6 @@ public class UpsertDialectTests
         result.Sql.Should().Contain("DO NOTHING");
     }
 
-    // ─────────────────────────────────────────────────────────────────────────
-    // MySQL — INSERT ... ON DUPLICATE KEY UPDATE
-    // ─────────────────────────────────────────────────────────────────────────
-
     [Fact]
     public void MySql_OnConflict_DoUpdateSet_EmitsOnDuplicateKeyUpdate()
     {
@@ -87,10 +89,6 @@ public class UpsertDialectTests
         // MySQL DO NOTHING emits: ON DUPLICATE KEY UPDATE `id` = `id`
         result.Sql.Should().Contain("ON DUPLICATE KEY UPDATE");
     }
-
-    // ─────────────────────────────────────────────────────────────────────────
-    // SQLite — INSERT OR REPLACE / INSERT OR IGNORE
-    // ─────────────────────────────────────────────────────────────────────────
 
     [Fact]
     public void Sqlite_OnConflict_DoUpdateSet_EmitsOnConflictDoUpdateSet()
@@ -120,10 +118,6 @@ public class UpsertDialectTests
         result.Sql.Should().Contain("DO NOTHING");
     }
 
-    // ─────────────────────────────────────────────────────────────────────────
-    // SQL Server — MERGE or OUTPUT-based upsert
-    // ─────────────────────────────────────────────────────────────────────────
-
     [Fact]
     public void SqlServer_OnConflict_ThrowsNotSupported_UseMergeInstead()
     {
@@ -135,10 +129,6 @@ public class UpsertDialectTests
         act.Should().Throw<NotSupportedException>()
             .WithMessage("*SQL Server*MERGE*");
     }
-
-    // ─────────────────────────────────────────────────────────────────────────
-    // Oracle — MERGE INTO
-    // ─────────────────────────────────────────────────────────────────────────
 
     [Fact]
     public void Oracle_OnConflict_ThrowsNotSupported_UseMergeInstead()

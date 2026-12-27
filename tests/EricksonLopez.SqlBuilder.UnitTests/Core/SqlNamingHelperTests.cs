@@ -19,7 +19,7 @@ public class SqlNamingHelperTests
     {
         string input = "lowercase";
         var result = SqlNamingHelper.ToSnakeCase(input);
-        
+
         Assert.Same(input, result);
         result.Should().Be("lowercase");
     }
@@ -233,5 +233,35 @@ public class SqlNamingHelperTests
         var ex = Assert.Throws<ArgumentException>(() => SqlNamingHelper.ValidateIdentifier(id, "param1"));
         ex.ParamName.Should().Be("param1");
         ex.Message.Should().Contain($"Identifier '{id}' contains invalid characters.");
+    }
+
+    [Fact]
+    public void IsReservedKeyword_SpanOverload_MatchesReservedAndNonReservedSpans()
+    {
+        SqlNamingHelper.IsReservedKeyword("select".AsSpan()).Should().BeTrue();
+        SqlNamingHelper.IsReservedKeyword("WHERE".AsSpan()).Should().BeTrue();
+        SqlNamingHelper.IsReservedKeyword("custom_col".AsSpan()).Should().BeFalse();
+        SqlNamingHelper.IsReservedKeyword(ReadOnlySpan<char>.Empty).Should().BeFalse();
+    }
+
+    [Fact]
+    public void ValidateIdentifier_SpanOverload_ValidatesSlicedIdentifiersWithoutAllocation()
+    {
+        var validAct = () => SqlNamingHelper.ValidateIdentifier("@user_id".AsSpan(1), "paramSpan");
+        validAct.Should().NotThrow();
+
+        var invalidEx = Assert.Throws<ArgumentException>(() => SqlNamingHelper.ValidateIdentifier("bad-col".AsSpan(), "paramSpan"));
+        invalidEx.ParamName.Should().Be("paramSpan");
+        invalidEx.Message.Should().Contain("Identifier 'bad-col' contains invalid characters.");
+    }
+
+    [Theory]
+    [InlineData(" LIKE ")]
+    [InlineData("  NOT ILIKE  ")]
+    [InlineData("\t>=\t")]
+    public void ValidateOperator_WhitespacePaddedAllowedOperator_DoesNotThrow(string paddedOp)
+    {
+        var act = () => SqlNamingHelper.ValidateOperator(paddedOp, "opParam");
+        act.Should().NotThrow();
     }
 }

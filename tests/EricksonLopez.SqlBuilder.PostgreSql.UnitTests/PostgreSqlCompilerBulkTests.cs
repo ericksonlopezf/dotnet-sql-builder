@@ -23,7 +23,7 @@ public class PostgreSqlCompilerBulkTests
         };
 
         public static ReadOnlySpan<EricksonLopez.SqlBuilder.Abstractions.Metadata.ColumnMetadata> GetColumns() => new EricksonLopez.SqlBuilder.Abstractions.Metadata.ColumnMetadata[0];
-        
+
         public static string BindParameter(MockBulkEntity entity, int columnIndex, EricksonLopez.SqlBuilder.Abstractions.IParameterManager parameters) => throw new NotImplementedException();
         public static bool IsNull(MockBulkEntity entity, int columnIndex) => false;
         public static bool IsDefault(MockBulkEntity entity, int columnIndex) => false;
@@ -49,12 +49,12 @@ public class PostgreSqlCompilerBulkTests
     }
 
     [Fact]
-    public void RenderBulkInsert_ShouldGenerateUnnestSql()
+    public void RenderBulkInsert_ValidInput_ShouldGenerateUnnestSql()
     {
         // Arrange
         var compiler = new PostgreSqlCompiler();
-        var entities = new List<MockBulkEntity> 
-        { 
+        var entities = new List<MockBulkEntity>
+        {
             new() { Id = 1, Name = "A" },
             new() { Id = 2, Name = "B" }
         };
@@ -66,10 +66,10 @@ public class PostgreSqlCompilerBulkTests
         // Assert
         result.Should().NotBeNull();
         result.Batches.Should().HaveCount(1);
-        
+
         var batch = result.Batches[0];
         batch.Sql.Should().Be("INSERT INTO \"mock_bulk_table\" (\"id\", \"name\") SELECT * FROM UNNEST(@C0, @C1)");
-        
+
         batch.Parameters.Should().ContainKey("C0");
         batch.Parameters.Should().ContainKey("C1");
     }
@@ -80,9 +80,9 @@ public class PostgreSqlCompilerBulkTests
         var compiler = new PostgreSqlCompiler();
         var entities = new List<MockBulkEntity>();
         var rules = new List<IColumnSelectionRule<MockBulkEntity>>();
-        
+
         Action act = () => compiler.RenderBulkInsert(entities, rules, 100);
-        
+
         act.Should().Throw<InvalidOperationException>().WithMessage("Collection is empty.");
     }
 }

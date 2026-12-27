@@ -8,7 +8,7 @@ namespace EricksonLopez.SqlBuilder.ColumnSelection.Rules;
 /// Represents a column selection rule that automatically excludes primary key columns from the SQL operation.
 /// </summary>
 /// <typeparam name="TEntity">The type of the entity being processed.</typeparam>
-public readonly struct ExcludePrimaryKeysRule<TEntity> : IColumnSelectionRule<TEntity> 
+public readonly struct ExcludePrimaryKeysRule<TEntity> : IColumnSelectionRule<TEntity>
     where TEntity : IStaticEntityMetadata<TEntity>
 {
     /// <inheritdoc />

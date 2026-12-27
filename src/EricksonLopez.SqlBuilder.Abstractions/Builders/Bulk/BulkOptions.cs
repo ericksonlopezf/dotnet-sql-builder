@@ -7,38 +7,42 @@ namespace EricksonLopez.SqlBuilder.Builders.Bulk;
 /// <summary>
 /// Represents configuration options for native bulk insert operations.
 /// </summary>
+/// <remarks>
+/// Because properties on this class are mutable, avoid modifying the shared <see cref="Default"/> instance;
+/// instantiate a new <see cref="BulkOptions"/> object when customizing per-operation settings.
+/// </remarks>
 public sealed class BulkOptions
 {
     /// <summary>
-    /// Gets or sets a value indicating whether the database-generated identity values
+    /// Gets or sets a value indicating whether database-generated identity values
     /// should be read back and populated on the inserted entities.
     /// </summary>
-    /// <remarks>
-    /// When <see langword="true"/>, the operation will execute an additional query to
-    /// retrieve the generated identity values and fill them into the returned entities.
-    /// Default is <see langword="false"/>.
-    /// </remarks>
-    public bool ReturnIdentities { get; set; } = false;
+    /// <value>
+    /// <see langword="true"/> to execute an additional retrieval step and populate generated identities;
+    /// otherwise, <see langword="false"/>. The default value is <see langword="false"/>.
+    /// </value>
+    public bool ReturnIdentities { get; set; }
 
     /// <summary>
     /// Gets or sets the maximum number of rows to process in a single batch.
     /// </summary>
-    /// <remarks>
-    /// A value of <c>0</c> means process all rows in a single server round-trip.
-    /// Default is <c>0</c> (single batch).
-    /// </remarks>
-    public int BatchSize { get; set; } = 0;
+    /// <value>
+    /// The batch size in rows, or <c>0</c> to process all rows in a single server round-trip.
+    /// The default value is <c>0</c>.
+    /// </value>
+    public int BatchSize { get; set; }
 
     /// <summary>
-    /// Gets or sets the number of seconds for the operation to complete before it times out.
+    /// Gets or sets the command timeout duration in seconds for the bulk operation.
     /// </summary>
-    /// <remarks>
-    /// A value of <c>0</c> means no timeout. Default is <c>30</c> seconds.
-    /// </remarks>
+    /// <value>
+    /// The timeout duration in seconds, or <c>0</c> to disable the command timeout.
+    /// The default value is <c>30</c>.
+    /// </value>
     public int TimeoutSeconds { get; set; } = 30;
 
     /// <summary>
-    /// Gets the default <see cref="BulkOptions"/> instance with all default values.
+    /// Gets the shared <see cref="BulkOptions"/> instance initialized with default option values.
     /// </summary>
     public static BulkOptions Default { get; } = new BulkOptions();
 }

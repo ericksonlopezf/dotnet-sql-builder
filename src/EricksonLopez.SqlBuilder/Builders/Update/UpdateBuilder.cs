@@ -46,7 +46,7 @@ public class UpdateBuilder<T> where T : IStaticEntityMetadata<T>
     {
         _rules.Add(rule);
     }
-    
+
     /// <summary>
     /// Configures the update operation to exclude properties that have <see langword="null"/> values.
     /// </summary>
@@ -84,11 +84,11 @@ public class UpdateBuilder<T> where T : IStaticEntityMetadata<T>
     /// </summary>
     /// <param name="dialect">The SQL renderer specific to the target database provider.</param>
     /// <returns>The compiled SQL query string and its parameters.</returns>
-    /// <exception cref="InvalidOperationException">No columns are selected for the SET clause, or no primary keys could be identified for the WHERE clause</exception>
+    /// <exception cref="InvalidOperationException">No columns are selected for the SET clause, or no primary keys could be identified for the WHERE clause.</exception>
     public SqlResult Build(ISqlRenderer dialect)
     {
         int colCount = T.ColumnCount;
-        
+
         bool[] setMaskArray = ArrayPool<bool>.Shared.Rent(colCount);
         bool[] whereMaskArray = ArrayPool<bool>.Shared.Rent(colCount);
         try
@@ -97,7 +97,7 @@ public class UpdateBuilder<T> where T : IStaticEntityMetadata<T>
             Span<bool> whereMask = whereMaskArray.AsSpan(0, colCount);
             // Stryker disable once Statement : ArrayPool rented buffer zero-initialization safety
             whereMask.Clear();
-            
+
             for (int i = 0; i < colCount; i++)
             {
                 var flags = T.GetColumns()[i].Flags;
@@ -114,7 +114,7 @@ public class UpdateBuilder<T> where T : IStaticEntityMetadata<T>
             {
                 throw new InvalidOperationException("No columns selected for SET clause.");
             }
-            
+
             if (!whereMask.Contains(true))
             {
                 throw new InvalidOperationException("No columns selected for WHERE clause. Unconditional updates must use the AST query builder.");

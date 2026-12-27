@@ -1,10 +1,10 @@
 // Copyright © Erickson Lopez. MIT License.
-using EricksonLopez.SqlBuilder.Abstractions.Nodes;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
+using EricksonLopez.SqlBuilder.Abstractions.Nodes;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CodeActions;
 using Microsoft.CodeAnalysis.CodeFixes;
@@ -61,7 +61,7 @@ namespace TestNamespace
             var tree = await document.GetSyntaxTreeAsync();
             var literal = tree!.GetRoot().DescendantNodes().OfType<LiteralExpressionSyntax>().First();
             var diagnostic = Diagnostic.Create(new SelectStarAnalyzer().SupportedDiagnostics[0], literal.GetLocation());
-            
+
             var actions = new List<CodeAction>();
             var context = new CodeFixContext(document, diagnostic, (action, diag) => actions.Add(action), CancellationToken.None);
             await provider.RegisterCodeFixesAsync(context);
@@ -199,8 +199,8 @@ namespace TestNamespace
                 CompilerDiagnostics = CompilerDiagnostics.None,
             };
             test.TestState.Sources.Add("global using System;\nglobal using System.Collections.Generic;\nglobal using System.Linq;\nglobal using System.Linq.Expressions;\nglobal using System.Threading;\nglobal using System.Threading.Tasks;\n");
-            
-            
+
+
             test.ExpectedDiagnostics.AddRange(expected);
             return test.RunAsync();
         }
@@ -216,10 +216,10 @@ namespace TestNamespace
             };
             test.TestState.Sources.Add("global using System;\nglobal using System.Collections.Generic;\nglobal using System.Linq;\nglobal using System.Linq.Expressions;\nglobal using System.Threading;\nglobal using System.Threading.Tasks;\n");
             test.FixedState.Sources.Add("global using System;\nglobal using System.Collections.Generic;\nglobal using System.Linq;\nglobal using System.Linq.Expressions;\nglobal using System.Threading;\nglobal using System.Threading.Tasks;\n");
-            
-            
-            
-            
+
+
+
+
             test.ExpectedDiagnostics.AddRange(expected);
             return test.RunAsync();
         }

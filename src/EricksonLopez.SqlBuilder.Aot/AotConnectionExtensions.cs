@@ -30,11 +30,10 @@ namespace EricksonLopez.SqlBuilder.Aot;
 /// primitives, making it safe for NativeAOT, Blazor WASM, and other trim-unfriendly runtimes.
 /// </para>
 /// </remarks>
-[RequiresDynamicCode("Compiling ISqlQuery uses dynamic code generation when evaluating typed LINQ expressions. Use pre-compiled SqlResult overloads for strict NativeAOT paths.")]
-[RequiresUnreferencedCode("Compiling ISqlQuery accesses member metadata that may be trimmed. Use pre-compiled SqlResult overloads for strict NativeAOT paths.")]
 public static class AotConnectionExtensions
 {
-    // ─── Compile + Query ──────────────────────────────────────────────────────
+    private const string DynamicCodeMessage = "Compiling ISqlQuery uses dynamic code generation when evaluating typed LINQ expressions. Use pre-compiled SqlResult overloads for strict NativeAOT paths.";
+    private const string UnreferencedCodeMessage = "Compiling ISqlQuery accesses member metadata that may be trimmed. Use pre-compiled SqlResult overloads for strict NativeAOT paths.";
 
     /// <summary>
     /// Compiles and executes the query, automatically resolving the source-generated <c>IDataReader</c> parser
@@ -50,6 +49,8 @@ public static class AotConnectionExtensions
     /// <returns>
     /// A task representing the asynchronous operation. The task result contains all matched entities mapped via the source-generated parser.
     /// </returns>
+    [RequiresDynamicCode(DynamicCodeMessage)]
+    [RequiresUnreferencedCode(UnreferencedCodeMessage)]
     public static Task<IReadOnlyList<T>> AotQueryAsync<T>(
         this IDbConnection connection,
         ISqlQuery query,
@@ -80,6 +81,8 @@ public static class AotConnectionExtensions
     /// <returns>
     /// A task representing the asynchronous operation. The task result contains all matched entities.
     /// </returns>
+    [RequiresDynamicCode(DynamicCodeMessage)]
+    [RequiresUnreferencedCode(UnreferencedCodeMessage)]
     public static Task<IReadOnlyList<T>> AotQueryAsync<T>(
         this IDbConnection connection,
         ISqlQuery query,
@@ -110,6 +113,8 @@ public static class AotConnectionExtensions
     /// <returns>
     /// A task representing the asynchronous operation. The task result contains the first matched entity, or <see langword="null"/> if empty.
     /// </returns>
+    [RequiresDynamicCode(DynamicCodeMessage)]
+    [RequiresUnreferencedCode(UnreferencedCodeMessage)]
     public static Task<T?> AotQueryFirstOrDefaultAsync<T>(
         this IDbConnection connection,
         ISqlQuery query,
@@ -134,6 +139,8 @@ public static class AotConnectionExtensions
     /// <param name="commandTimeout">Command timeout in seconds.</param>
     /// <param name="cancellationToken">A token that can be used to cancel the asynchronous operation.</param>
     /// <returns>A task representing the asynchronous operation. The task result contains the first matched entity, or <see langword="null"/> if empty.</returns>
+    [RequiresDynamicCode(DynamicCodeMessage)]
+    [RequiresUnreferencedCode(UnreferencedCodeMessage)]
     public static Task<T?> AotQueryFirstOrDefaultAsync<T>(
         this IDbConnection connection,
         ISqlQuery query,
@@ -163,6 +170,8 @@ public static class AotConnectionExtensions
     /// <param name="commandTimeout">Command timeout in seconds.</param>
     /// <param name="cancellationToken">A token that can be used to cancel the asynchronous operation.</param>
     /// <returns>A task representing the asynchronous operation. The task result contains the single matched entity.</returns>
+    [RequiresDynamicCode(DynamicCodeMessage)]
+    [RequiresUnreferencedCode(UnreferencedCodeMessage)]
     public static Task<T> AotQuerySingleAsync<T>(
         this IDbConnection connection,
         ISqlQuery query,
@@ -187,6 +196,8 @@ public static class AotConnectionExtensions
     /// <param name="commandTimeout">Command timeout in seconds.</param>
     /// <param name="cancellationToken">A token that can be used to cancel the asynchronous operation.</param>
     /// <returns>A task representing the asynchronous operation. The task result contains the single matched entity.</returns>
+    [RequiresDynamicCode(DynamicCodeMessage)]
+    [RequiresUnreferencedCode(UnreferencedCodeMessage)]
     public static Task<T> AotQuerySingleAsync<T>(
         this IDbConnection connection,
         ISqlQuery query,
@@ -203,8 +214,6 @@ public static class AotConnectionExtensions
         return AotQueryExecutor.QuerySingleAsync(connection, result, mapper, transaction, commandTimeout, cancellationToken);
     }
 
-    // ─── Compile + Execute (non-query) ────────────────────────────────────────
-
     /// <summary>
     /// Compiles and executes a non-query statement (INSERT, UPDATE, DELETE), returning rows affected.
     /// </summary>
@@ -215,6 +224,8 @@ public static class AotConnectionExtensions
     /// <param name="commandTimeout">Command timeout in seconds.</param>
     /// <param name="cancellationToken">A token that can be used to cancel the asynchronous operation.</param>
     /// <returns>A task representing the asynchronous operation. The task result contains the number of rows affected.</returns>
+    [RequiresDynamicCode(DynamicCodeMessage)]
+    [RequiresUnreferencedCode(UnreferencedCodeMessage)]
     public static Task<int> AotExecuteAsync(
         this IDbConnection connection,
         ISqlQuery query,
@@ -230,8 +241,6 @@ public static class AotConnectionExtensions
         return AotQueryExecutor.ExecuteAsync(connection, result, transaction, commandTimeout, cancellationToken);
     }
 
-    // ─── Compile + Scalar ─────────────────────────────────────────────────────
-
     /// <summary>
     /// Compiles the query and returns a scalar value (first column, first row).
     /// </summary>
@@ -243,6 +252,8 @@ public static class AotConnectionExtensions
     /// <param name="commandTimeout">Command timeout in seconds.</param>
     /// <param name="cancellationToken">A token that can be used to cancel the asynchronous operation.</param>
     /// <returns>A task representing the asynchronous operation. The task result contains the scalar result value, or <see langword="default"/> if empty.</returns>
+    [RequiresDynamicCode(DynamicCodeMessage)]
+    [RequiresUnreferencedCode(UnreferencedCodeMessage)]
     public static Task<TScalar?> AotQueryScalarAsync<TScalar>(
         this IDbConnection connection,
         ISqlQuery query,
@@ -257,8 +268,6 @@ public static class AotConnectionExtensions
         var result = compiler.Compile(query);
         return AotQueryExecutor.QueryScalarAsync<TScalar>(connection, result, transaction, commandTimeout, cancellationToken);
     }
-
-    // ─── Pre-compiled (SqlResult) overloads ───────────────────────────────────
 
     /// <summary>
     /// Executes a pre-compiled <see cref="SqlResult"/> without re-compiling, automatically resolving the source-generated parser.

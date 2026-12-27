@@ -22,18 +22,18 @@ public class DapperExtensionsTests
         DapperExtensions.RegisterCompiler<SqliteConnection>(() => new EricksonLopez.SqlBuilder.Sqlite.SqliteCompiler());
     }
     [Fact]
-    public async Task QueryAsync_PassesSqlAndParametersToDapper()
+    public async Task QueryAsync_ValidInput_PassesSqlAndParametersToDapper()
     {
         using var connection = new SqliteConnection("Data Source=:memory:");
         connection.Open();
-        
+
         // Create table
         using (var cmd = connection.CreateCommand())
         {
             cmd.CommandText = "CREATE TABLE test (id INTEGER, name TEXT)";
             cmd.ExecuteNonQuery();
         }
-        
+
         using (var cmd = connection.CreateCommand())
         {
             cmd.CommandText = "INSERT INTO test (id, name) VALUES (1, 'erick')";
@@ -44,7 +44,7 @@ public class DapperExtensionsTests
         query.Build(Arg.Any<ISqlCompiler>()).Returns(new SqlResult("SELECT id, name FROM test WHERE id = @p0", new Dictionary<string, object?> { { "@p0", 1 } }));
 
         var result = await connection.QueryAsync<TestUser>(query);
-        
+
         var list = new List<TestUser>(result);
         list.Should().ContainSingle();
         list[0].Id.Should().Be(1);
@@ -52,11 +52,11 @@ public class DapperExtensionsTests
     }
 
     [Fact]
-    public async Task ExecuteAsync_PassesSqlAndParametersToDapper()
+    public async Task ExecuteAsync_ValidInput_PassesSqlAndParametersToDapper()
     {
         using var connection = new SqliteConnection("Data Source=:memory:");
         connection.Open();
-        
+
         using (var cmd = connection.CreateCommand())
         {
             cmd.CommandText = "CREATE TABLE test (id INTEGER, name TEXT)";
@@ -75,13 +75,13 @@ public class DapperExtensionsTests
     {
         using var connection = new SqliteConnection("Data Source=:memory:");
         connection.Open();
-        
+
         using (var cmd = connection.CreateCommand())
         {
             cmd.CommandText = "CREATE TABLE test (id INTEGER, name TEXT)";
             cmd.ExecuteNonQuery();
         }
-        
+
         using (var cmd = connection.CreateCommand())
         {
             cmd.CommandText = "INSERT INTO test (id, name) VALUES (1, 'erick')";
@@ -92,17 +92,17 @@ public class DapperExtensionsTests
         query.Build(Arg.Any<ISqlCompiler>()).Returns(new SqlResult("SELECT id, name FROM test", new Dictionary<string, object?>()));
 
         var result = await connection.QueryAsync<TestUser>(query);
-        
+
         var list = new List<TestUser>(result);
         list.Should().ContainSingle();
     }
-    
+
     [Fact]
     public async Task ExecuteAsync_NoParameters_PassesSqlToDapper()
     {
         using var connection = new SqliteConnection("Data Source=:memory:");
         connection.Open();
-        
+
         using (var cmd = connection.CreateCommand())
         {
             cmd.CommandText = "CREATE TABLE test (id INTEGER, name TEXT)";
@@ -121,13 +121,13 @@ public class DapperExtensionsTests
     {
         using var connection = new SqliteConnection("Data Source=:memory:");
         connection.Open();
-        
+
         using (var cmd = connection.CreateCommand())
         {
             cmd.CommandText = "CREATE TABLE test (id INTEGER, name TEXT)";
             cmd.ExecuteNonQuery();
         }
-        
+
         using (var cmd = connection.CreateCommand())
         {
             cmd.CommandText = "INSERT INTO test (id, name) VALUES (1, NULL)";
@@ -147,7 +147,7 @@ public class DapperExtensionsTests
     {
         using var connection = new SqliteConnection("Data Source=:memory:");
         connection.Open();
-        
+
         using (var cmd = connection.CreateCommand())
         {
             cmd.CommandText = "CREATE TABLE test (id INTEGER, name TEXT)";
@@ -190,7 +190,7 @@ public class DapperExtensionsTests
     {
         using var connection = new SqliteConnection("Data Source=:memory:");
         connection.Open();
-        
+
         using (var cmd = connection.CreateCommand())
         {
             cmd.CommandText = "CREATE TABLE testaot (id INTEGER, name TEXT)";
@@ -202,12 +202,12 @@ public class DapperExtensionsTests
         var query = Substitute.For<ISqlQuery>();
         query.Build(Arg.Any<ISqlCompiler>()).Returns(new SqlResult("SELECT id, name FROM testaot WHERE id = @p0", new Dictionary<string, object?> { { "@p0", 1 } }));
 
-        var result = await connection.QueryAotAsync<TestUser>(query, reader => new TestUser 
-        { 
-            Id = reader.GetInt32(0), 
-            Name = reader.GetString(1) 
+        var result = await connection.QueryAotAsync<TestUser>(query, reader => new TestUser
+        {
+            Id = reader.GetInt32(0),
+            Name = reader.GetString(1)
         });
-        
+
         var list = new List<TestUser>(result);
         list.Should().ContainSingle();
         list[0].Id.Should().Be(1);
@@ -223,30 +223,30 @@ public class DapperExtensionsTests
             .GetMethod("RegisterCompiler")!
             .MakeGenericMethod(connection.GetType())
             .Invoke(null, new object[] { (Func<ISqlCompiler>)(() => Substitute.For<ISqlCompiler>()) });
-            
+
         var command = Substitute.For<IDbCommand>();
         var parameters = Substitute.For<IDataParameterCollection>();
         var reader = Substitute.For<IDataReader>();
-        
+
         connection.CreateCommand().Returns(command);
         command.Parameters.Returns(parameters);
-        
+
         // Setup reader to return one row
         reader.Read().Returns(true, false);
         reader.GetInt32(0).Returns(99);
         reader.GetString(1).Returns("mocked");
         command.ExecuteReader().Returns(reader);
-        
+
         var paramMock = Substitute.For<IDbDataParameter>();
         command.CreateParameter().Returns(paramMock);
 
         var query = Substitute.For<ISqlQuery>();
         query.Build(Arg.Any<ISqlCompiler>()).Returns(new SqlResult("SELECT id, name FROM testaot", new Dictionary<string, object?>()));
 
-        var result = await connection.QueryAotAsync<TestUser>(query, r => new TestUser 
-        { 
-            Id = r.GetInt32(0), 
-            Name = r.GetString(1) 
+        var result = await connection.QueryAotAsync<TestUser>(query, r => new TestUser
+        {
+            Id = r.GetInt32(0),
+            Name = r.GetString(1)
         });
 
         var list = new List<TestUser>(result);
@@ -272,7 +272,7 @@ public class DapperExtensionsTests
     {
         using var connection = new SqliteConnection("Data Source=:memory:");
         connection.Open();
-        
+
         using (var cmd = connection.CreateCommand())
         {
             cmd.CommandText = "CREATE TABLE testseq (id INTEGER, name TEXT)";
@@ -287,16 +287,16 @@ public class DapperExtensionsTests
         query.Build(Arg.Any<ISqlCompiler>()).Returns(new SqlResult("SELECT id, name FROM testseq ORDER BY id", new Dictionary<string, object?>()));
 
         var list = new List<TestUser>();
-        var results = await connection.QuerySequentialAsync<TestUser>(query, reader => new TestUser 
-        { 
-            Id = reader.GetInt32(0), 
-            Name = reader.GetString(1) 
+        var results = await connection.QuerySequentialAsync<TestUser>(query, reader => new TestUser
+        {
+            Id = reader.GetInt32(0),
+            Name = reader.GetString(1)
         });
         foreach (var user in results)
         {
             list.Add(user);
         }
-        
+
         list.Should().HaveCount(2);
         list[0].Id.Should().Be(1);
         list[1].Id.Should().Be(2);
@@ -311,20 +311,20 @@ public class DapperExtensionsTests
             .GetMethod("RegisterCompiler")!
             .MakeGenericMethod(connection.GetType())
             .Invoke(null, new object[] { (Func<ISqlCompiler>)(() => Substitute.For<ISqlCompiler>()) });
-            
+
         var command = Substitute.For<IDbCommand>();
         var parameters = Substitute.For<IDataParameterCollection>();
         var reader = Substitute.For<IDataReader>();
-        
+
         connection.CreateCommand().Returns(command);
         command.Parameters.Returns(parameters);
-        
+
         // Setup reader to return one row
         reader.Read().Returns(true, false);
         reader.GetInt32(0).Returns(99);
         reader.GetString(1).Returns("mocked");
         command.ExecuteReader(CommandBehavior.SequentialAccess).Returns(reader);
-        
+
         var paramMock = Substitute.For<IDbDataParameter>();
         command.CreateParameter().Returns(paramMock);
 
@@ -332,10 +332,10 @@ public class DapperExtensionsTests
         query.Build(Arg.Any<ISqlCompiler>()).Returns(new SqlResult("SELECT id, name FROM testaot", new Dictionary<string, object?>()));
 
         var list = new List<TestUser>();
-        var results = await connection.QuerySequentialAsync<TestUser>(query, r => new TestUser 
-        { 
-            Id = r.GetInt32(0), 
-            Name = r.GetString(1) 
+        var results = await connection.QuerySequentialAsync<TestUser>(query, r => new TestUser
+        {
+            Id = r.GetInt32(0),
+            Name = r.GetString(1)
         });
         foreach (var user in results)
         {
@@ -370,7 +370,7 @@ public class DapperExtensionsTests
     }
 
     [Fact]
-    public void RegisterTypeHandler_AdapterDelegatesToCustomHandler()
+    public void RegisterTypeHandler_ValidInput_AdapterDelegatesToCustomHandler()
     {
         // This test ensures the DapperTypeHandlerAdapter works by verifying that
         // DapperExtensions.RegisterTypeHandler correctly registers it with Dapper.

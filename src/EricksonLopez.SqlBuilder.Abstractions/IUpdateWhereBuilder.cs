@@ -16,21 +16,21 @@ public interface IUpdateWhereBuilder<T> : IAstQuery where T : class, new()
     /// <param name="predicate">The expression defining the condition.</param>
     /// <returns>The current builder instance.</returns>
     IUpdateWhereBuilder<T> And(Expression<Func<T, bool>> predicate);
-    
+
     /// <summary>
     /// Appends an OR condition to the existing WHERE clause.
     /// </summary>
     /// <param name="predicate">The expression defining the condition.</param>
     /// <returns>The current builder instance.</returns>
     IUpdateWhereBuilder<T> Or(Expression<Func<T, bool>> predicate);
-    
+
     /// <summary>
     /// Specifies columns to return after the update operation completes.
     /// </summary>
     /// <param name="columns">The names of the columns to return.</param>
     /// <returns>The current builder instance.</returns>
     IUpdateWhereBuilder<T> Returning(params string[] columns);
-    
+
     /// <summary>
     /// Specifies properties to return after the update operation completes, using a strongly-typed selector.
     /// </summary>

@@ -30,23 +30,23 @@ public class SqlCompilerVisitorCoverageTests
         var sql = context.Sql.ToString();
         Assert.Contains("CASE WHEN Status = 1 THEN 'Active' ELSE 'Unknown' END AS StatusDesc", sql);
     }
-    
+
     [Fact]
     public void Visit_CompositeCursorNode_MultipleKeys_Coverage()
     {
         var compiler = new TestCompiler();
         var context = new CompilationContext(new ParameterManager());
         var visitor = new SqlCompilerVisitor(compiler, context);
-        
-        var keys = new[] 
+
+        var keys = new[]
         {
             new CursorKey("A", 1, false), // desc = false
             new CursorKey("B", 2, true)  // desc = true
         };
         var node = new CompositeCursorNode(keys, IsAfter: true); // isAfter = true
-        
+
         visitor.Visit(node);
-        
+
         var sql = context.Sql.ToString();
         Assert.Contains("(A > @p0 OR (A = @p0 AND B < @p1))", sql);
     }
@@ -57,19 +57,19 @@ public class SqlCompilerVisitorCoverageTests
         var compiler = new TestCompiler();
         var context = new CompilationContext(new ParameterManager());
         var visitor = new SqlCompilerVisitor(compiler, context);
-        
-        var keys = new[] 
+
+        var keys = new[]
         {
             new CursorKey("A", 1, false) // desc = false
         };
         var node = new CompositeCursorNode(keys, IsAfter: false);
-        
+
         visitor.Visit(node);
-        
+
         var sql = context.Sql.ToString();
         Assert.Contains("(A < @p0)", sql);
     }
-    
+
     private class DummyQuery : ISqlQuery
     {
         public string? Tag => null;
@@ -80,11 +80,11 @@ public class SqlCompilerVisitorCoverageTests
     private class TestCompiler : SqlCompilerBase
     {
         protected override ISqlRenderer AotRenderer => throw new NotImplementedException();
-        
+
         public override string EscapeIdentifier(string identifier) => $"{identifier}";
         public new SqlVisitorBase CreateVisitor(CompilationContext context) => base.CreateVisitor(context);
     }
-    
+
     private (SqlCompilerVisitor, CompilationContext) CreateVisitor()
     {
         var context = new CompilationContext(new ParameterManager());
@@ -103,7 +103,7 @@ public class SqlCompilerVisitorCoverageTests
         // We use Assert.ThrowsAny to ensure it hits AppendNullsPosition without silencing errors.
         node.Accept(visitor);
     }
-    
+
     [Fact]
     public void Visit_OrderByNode_NullsLast()
     {
@@ -121,7 +121,7 @@ public class SqlCompilerVisitorCoverageTests
         node.Accept(visitor);
         Assert.Contains("NTILE(4) OVER () AS NtileAlias", context.Sql.ToString());
     }
-    
+
     [Fact]
     public void Visit_WindowFunctionNode_OffsetAndDefault()
     {
@@ -138,24 +138,24 @@ public class SqlCompilerVisitorCoverageTests
         Expression<Func<bool>> expr = () => true;
         var nodeAnd = new ExpressionHavingNode(expr, false);
         var nodeOr = new ExpressionHavingNode(expr, true);
-        
+
         nodeAnd.Accept(visitor);
         nodeOr.Accept(visitor);
     }
-    
+
     [Fact]
     public void Visit_RawHavingNode_And_Or()
     {
         var (visitor, context) = CreateVisitor();
         var nodeAnd = new RawHavingNode("Count(Id) > 0", IsOr: false);
         var nodeOr = new RawHavingNode("Count(Id) > 0", IsOr: true);
-        
+
         nodeAnd.Accept(visitor);
         nodeOr.Accept(visitor);
-        
+
         Assert.Contains("Count(Id) > 0", context.Sql.ToString());
     }
-    
+
     [Fact]
     public void Visit_ExpressionWhereNode_Or()
     {
@@ -164,24 +164,24 @@ public class SqlCompilerVisitorCoverageTests
         var node = new ExpressionWhereNode(expr, true);
         node.Accept(visitor);
     }
-    
+
     [Fact]
-    public void Visit_SetOperationNodes()
+    public void Visit_SetOperationNodes_EmitsSetOperators()
     {
         var (visitor, context) = CreateVisitor();
-        
+
         var q = new DummyQuery();
-        
+
         var exceptNode = new EricksonLopez.SqlBuilder.Abstractions.Nodes.SetOperationNode("EXCEPT", q);
         var exceptAllNode = new EricksonLopez.SqlBuilder.Abstractions.Nodes.SetOperationNode("EXCEPT ALL", q);
         var intersectNode = new EricksonLopez.SqlBuilder.Abstractions.Nodes.SetOperationNode("INTERSECT", q);
         var intersectAllNode = new EricksonLopez.SqlBuilder.Abstractions.Nodes.SetOperationNode("INTERSECT ALL", q);
-        
+
         exceptNode.Accept(visitor);
         exceptAllNode.Accept(visitor);
         intersectNode.Accept(visitor);
         intersectAllNode.Accept(visitor);
-        
+
         var sql = context.Sql.ToString();
         Assert.Contains("EXCEPT", sql);
         Assert.Contains("EXCEPT ALL", sql);
@@ -279,7 +279,7 @@ public class SqlCompilerVisitorCoverageTests
         node.Accept(visitor);
 
         var sql = context.Sql.ToString();
-        Assert.Contains("(col1 > @p0 OR (col1 = @p0 AND col2 < @p1 OR (col2 = @p1 AND col3 > @p2)))", sql);
+        Assert.Contains("(col1 > @p0 OR (col1 = @p0 AND (col2 < @p1 OR (col2 = @p1 AND col3 > @p2))))", sql);
     }
 
     [Fact]

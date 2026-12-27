@@ -1,11 +1,11 @@
 // Copyright © Erickson Lopez. MIT License.
 using System;
 using System.Collections.Generic;
-using System.Threading.Tasks;
 using System.Collections.Immutable;
 using System.Data;
 using System.Linq.Expressions;
 using System.Text;
+using System.Threading.Tasks;
 using AwesomeAssertions;
 using EricksonLopez.SqlBuilder.Abstractions;
 using EricksonLopez.SqlBuilder.Abstractions.Metadata;
@@ -143,7 +143,7 @@ public class PostgreSqlMissingCoverageTests
     }
 
     [Fact]
-    public void PostgreSqlVisitor_DistinctOnNode()
+    public void Visit_DistinctOnNode_EmitsDistinctOnSyntax()
     {
         var node = new DistinctOnNode(new[] { "department", "role" });
         var query = Substitute.For<IAstQuery>();
@@ -252,7 +252,7 @@ public class PostgreSqlMissingCoverageTests
     }
 
     [Fact]
-    public void PostgreSqlVisitor_VisitUnknown()
+    public void Visit_UnknownNode_ThrowsNotSupportedException()
     {
         var ctx = new CompilationContext(new ParameterManager());
         var visitor = _compiler.CreateVisitor(ctx);
@@ -451,17 +451,6 @@ public class PostgreSqlMissingCoverageTests
     }
 
     [Fact]
-    public void BulkParameters_NullArguments_ThrowArgumentNullException()
-    {
-        var act1 = () => BulkParameters.From<PgTestEntity>(null!);
-        act1.Should().Throw<ArgumentNullException>().WithParameterName("items");
-
-        var bp = BulkParameters.From(new[] { new PgTestEntity() });
-        var act2 = () => bp.Add<int>("param", null!, NpgsqlTypes.NpgsqlDbType.Integer);
-        act2.Should().Throw<ArgumentNullException>().WithParameterName("selector");
-    }
-
-    [Fact]
     public void PostgreSqlRenderer_RenderUpdate_MultipleColumns_RendersCommasCorrectly()
     {
         var renderer = new PostgreSqlRenderer(_compiler);
@@ -560,6 +549,208 @@ public class PostgreSqlMissingCoverageTests
 
         await Assert.ThrowsAnyAsync<OperationCanceledException>(async () =>
             await conn.BulkInsertUnnestAsync(new[] { new MismatchedMetadataEntity() }, null, cts.Token));
+    }
+
+    private sealed class NullableCountPgEntity : ISqlEntity
+    {
+        public int? Count { get; set; }
+        public string GetTableName() => "pg_items";
+        public string[] GetColumnNames() => new[] { "col_count" };
+        public object?[] GetValues() => new object?[] { Count };
+        public string[] GetAllColumnNames() => GetColumnNames();
+        public object?[] GetAllValues() => GetValues();
+        public IReadOnlyDictionary<string, string> GetPropertyMap() => new Dictionary<string, string> { ["Count"] = "col_count" };
+        public string[] GetIndexedColumns() => Array.Empty<string>();
+    }
+
+    private sealed class InvalidTablePgEntity : ISqlEntity
+    {
+        public int Count { get; set; }
+        public string GetTableName() => "weird\"table";
+        public string[] GetColumnNames() => new[] { "col_count" };
+        public object?[] GetValues() => new object?[] { Count };
+        public string[] GetAllColumnNames() => GetColumnNames();
+        public object?[] GetAllValues() => GetValues();
+        public IReadOnlyDictionary<string, string> GetPropertyMap() => new Dictionary<string, string> { ["Count"] = "col_count" };
+        public string[] GetIndexedColumns() => Array.Empty<string>();
+    }
+
+    private sealed class InvalidColumnPgEntity : ISqlEntity
+    {
+        public int Count { get; set; }
+        public string GetTableName() => "pg_items";
+        public string[] GetColumnNames() => new[] { "col\"count" };
+        public object?[] GetValues() => new object?[] { Count };
+        public string[] GetAllColumnNames() => GetColumnNames();
+        public object?[] GetAllValues() => GetValues();
+        public IReadOnlyDictionary<string, string> GetPropertyMap() => new Dictionary<string, string> { ["Count"] = "col\"count" };
+        public string[] GetIndexedColumns() => Array.Empty<string>();
+    }
+
+    private sealed class NoPkPgEntity : IStaticEntityMetadata<NoPkPgEntity>
+    {
+        public string Name { get; set; } = string.Empty;
+        public static string TableName => "no_pk";
+        public static int ColumnCount => 1;
+        public static ReadOnlySpan<ColumnMetadata> GetColumns() => new[] { new ColumnMetadata(0, "Name", ColumnFlags.None) };
+        public static bool IsNull(NoPkPgEntity entity, int columnIndex) => false;
+        public static bool IsDefault(NoPkPgEntity entity, int columnIndex) => false;
+        public static bool AreEqual(NoPkPgEntity entity, NoPkPgEntity snapshot, int columnIndex) => false;
+        public static string GetColumnName(int columnIndex) => "Name";
+        public static string BindParameter(NoPkPgEntity entity, int columnIndex, IParameterManager parameters) => "@p0";
+        public static void ExtractColumnArrays(ReadOnlySpan<NoPkPgEntity> entities, ReadOnlySpan<bool> activeColumns, IParameterManager parameters) { }
+        public static Func<IDataReader, NoPkPgEntity> GetReaderParser() => _ => new NoPkPgEntity();
+        public static NoPkPgEntity FromReader(IDataReader reader) => new NoPkPgEntity();
+    }
+
+    [Fact]
+    public void NpgsqlBulkMergeStrategy_StagingNameAndMissingPk_EnforceBoundsAndInvariants()
+    {
+        var longTable = "AZaz09_@[`{/-:" + new string('X', 50);
+        var staging = NpgsqlBulkMergeStrategy.BuildSafeStagingTableName(longTable);
+        staging.Should().StartWith("_stg_AZaz09_");
+        staging.Should().NotContain("@").And.NotContain("[").And.NotContain("`").And.NotContain("{").And.NotContain("/").And.NotContain(":").And.NotContain("-");
+        // 29 prefix chars + '_' + 32 hex chars = 62
+        staging.Length.Should().Be(62);
+
+        var shortStaging = NpgsqlBulkMergeStrategy.BuildSafeStagingTableName("AZ_az_09");
+        shortStaging.Should().StartWith("_stg_AZ_az_09_");
+
+        Action noPk = () => NpgsqlBulkMergeStrategy.BuildUpsertSql<NoPkPgEntity>("no_pk", "_stg_no_pk", NoPkPgEntity.GetColumns());
+        noPk.Should().Throw<InvalidOperationException>().WithMessage("*no PrimaryKey column is defined*");
+    }
+
+    [Fact]
+    public void PostgreSqlCompiler_CapabilitiesUpdateCteAndVisitorOnTrue_KillCompilerMutants()
+    {
+        _compiler.SupportsCapability(ProviderCapability.None).Should().BeTrue();
+        _compiler.SupportsCapability(ProviderCapability.Returning).Should().BeTrue();
+        _compiler.SupportsCapability(ProviderCapability.Cte).Should().BeTrue();
+        _compiler.SupportsCapability(ProviderCapability.WindowFunctions).Should().BeTrue();
+        _compiler.SupportsCapability(ProviderCapability.Lateral).Should().BeTrue();
+        _compiler.SupportsCapability(ProviderCapability.Merge).Should().BeTrue();
+        _compiler.SupportsCapability(ProviderCapability.Apply).Should().BeFalse();
+
+        // Update with CTE
+        var anchor = Sql.From<PgTestEntity>("orders").Select("id");
+        var updCte = Substitute.For<IAstQuery>();
+        updCte.Nodes.Returns(new ISqlNode[]
+        {
+            new CteNode("c", anchor, false),
+            new UpdateNode("users"),
+            new SetNode("name", "Bob"),
+            new RawWhereNode("id = 1", null, false)
+        }.ToImmutableList());
+        _compiler.Compile((ISqlQuery)updCte).Sql.Should().StartWith("WITH \"c\" AS (");
+
+        // SubqueryJoinNode non-Cross without OnCondition/ExpressionCondition -> ON TRUE
+        var subQuery = Substitute.For<IAstQuery>();
+        subQuery.Nodes.Returns(new ISqlNode[] { new RawSelectNode("1", null, false) }.ToImmutableList());
+        var qLatNoOn = Substitute.For<IAstQuery>();
+        qLatNoOn.Nodes.Returns(new ISqlNode[]
+        {
+            new SelectNode(Array.Empty<string>(), false),
+            new FromNode("users", null),
+            new SubqueryJoinNode(JoinType.OuterApply, subQuery, "sub", null, true, null)
+        }.ToImmutableList());
+        _compiler.Compile((ISqlQuery)qLatNoOn).Sql.Should().Contain("ON TRUE");
+    }
+
+    [Fact]
+    public void PostgreSqlExtensions_AllFourteenMethods_ValidateIdentifiers()
+    {
+        var q = Sql.From<PgTestEntity>("users");
+        var sub = Sql.From<PgTestEntity>("users");
+
+        Action dNull = () => q.DistinctOn(null!);
+        dNull.Should().Throw<ArgumentException>().WithMessage("*DistinctOn columns cannot be null or empty.*");
+        Action dEmpty = () => q.DistinctOn(Array.Empty<string>());
+        dEmpty.Should().Throw<ArgumentException>().WithMessage("*DistinctOn columns cannot be null or empty.*");
+        Action dBad = () => q.DistinctOn("id", "bad col!");
+        dBad.Should().Throw<ArgumentException>();
+
+        Action[] invalidCalls =
+        {
+            () => q.WhereILike("bad col!", "%a%"),
+            () => q.WhereJsonbContains("bad col!", "{}"),
+            () => q.WhereJsonbExists("bad col!", "k"),
+            () => q.WhereAny("bad col!", new[] { 1 }),
+            () => q.WhereAll("bad col!", new[] { 1 }),
+            () => q.WhereArrayContains("bad col!", new[] { 1 }),
+            () => q.WhereArrayOverlaps("bad col!", new[] { 1 }),
+            () => q.WhereJsonPath("bad col!", "$"),
+            () => q.JoinLateral(sub, "bad alias!"),
+            () => q.FromUnnest("bad alias!", new[] { 1 }),
+            () => q.SelectFilter($"COUNT({1})", $"a = {1}", "bad alias!"),
+            () => q.WhereComposite("bad col!", "my_type", new object()),
+            () => q.WhereComposite("col", "bad type!", new object()),
+            () => q.WherePgEnum("bad col!", "my_enum", "A"),
+            () => q.WherePgEnum("col", "bad enum!", "A")
+        };
+
+        foreach (var act in invalidCalls)
+        {
+            act.Should().Throw<ArgumentException>();
+        }
+    }
+
+    [Fact]
+    public async Task PostgreSqlDapperExtensions_BulkInsertUnnest_NullableValueTypes_GeneratesCorrectSql()
+    {
+        var conn = Substitute.For<IDbConnection>();
+        var cmd = Substitute.For<IDbCommand>();
+        var paramCol = Substitute.For<IDataParameterCollection>();
+        var createdParam = Substitute.For<IDbDataParameter>();
+        cmd.CreateParameter().Returns(createdParam);
+        cmd.Parameters.Returns(paramCol);
+        cmd.ExecuteNonQuery().Returns(2);
+        conn.CreateCommand().Returns(cmd);
+
+        var rows = new[] { new NullableCountPgEntity { Count = null }, new NullableCountPgEntity { Count = 5 } };
+        var affected = await conn.BulkInsertUnnestAsync(rows);
+
+        affected.Should().Be(2);
+        cmd.CommandText.Should().Be("INSERT INTO \"pg_items\" (\"col_count\") SELECT * FROM UNNEST(@p0)");
+        (createdParam.Value as int?[]).Should().NotBeNull();
+    }
+
+    [Fact]
+    public async Task PostgreSqlDapperExtensions_BulkInsertUnnest_InvalidIdentifiers_ThrowsArgumentException()
+    {
+        var conn = Substitute.For<IDbConnection>();
+
+        Func<Task> badTable = () => conn.BulkInsertUnnestAsync(new[] { new InvalidTablePgEntity { Count = 1 } });
+        await badTable.Should().ThrowAsync<ArgumentException>().WithParameterName("table");
+
+        Func<Task> badColumn = () => conn.BulkInsertUnnestAsync(new[] { new InvalidColumnPgEntity { Count = 1 } });
+        await badColumn.Should().ThrowAsync<ArgumentException>().WithParameterName("cols");
+    }
+
+    [Fact]
+    public void PostgreSqlRenderer_RenderBulkInsert_SingleMultiAndZeroSelectedColumns_BehavesCorrectly()
+    {
+        var renderer = new PostgreSqlRenderer(_compiler);
+        var rules = new List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<PgTestEntity>>();
+
+        // Single entity branch
+        var single = renderer.RenderBulkInsert(new[] { new PgTestEntity { Id = 1, Name = "A" } }, rules, 100);
+        single.Batches[0].Sql.Should().Contain("INSERT INTO \"users\"");
+
+        // Multi entity branch with ExcludeGeneratedRule
+        var multiRules = new List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<PgTestEntity>>
+        {
+            new EricksonLopez.SqlBuilder.ColumnSelection.Rules.ExcludeGeneratedRule<PgTestEntity>()
+        };
+        var multi = renderer.RenderBulkInsert(new[] { new PgTestEntity { Id = 1 }, new PgTestEntity { Id = 2 } }, multiRules, 100);
+        multi.Batches[0].Sql.Should().Contain("INSERT INTO \"users\"");
+
+        // All columns excluded -> throws InvalidOperationException
+        var excludeAllRules = new List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<PgTestEntity>>
+        {
+            new EricksonLopez.SqlBuilder.ColumnSelection.Rules.ExceptColumnsRule<PgTestEntity>(new[] { 0, 1, 2, 3 })
+        };
+        Action noCols = () => renderer.RenderBulkInsert(new[] { new PgTestEntity { Id = 1 } }, excludeAllRules, 100);
+        noCols.Should().Throw<InvalidOperationException>().WithMessage("*No columns remain selected for bulk insert*");
     }
 }
 

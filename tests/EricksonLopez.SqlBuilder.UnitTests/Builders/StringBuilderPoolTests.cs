@@ -18,7 +18,6 @@ public class StringBuilderPoolTests
         // Kills mutation: "Object initializer mutation" on InitialCapacity = 512
         sb.Capacity.Should().BeGreaterThanOrEqualTo(512);
 
-        // Cleanup
         StringBuilderPool.Return(sb);
     }
 
@@ -27,7 +26,7 @@ public class StringBuilderPoolTests
     {
         // Act
         var sb = StringBuilderPool.Get();
-        
+
         // Append string larger than MaximumRetainedCapacity (4096)
         sb.Append(new string('a', 5000));
         StringBuilderPool.Return(sb);
@@ -42,7 +41,6 @@ public class StringBuilderPoolTests
         // Kills mutation: "Object initializer mutation" on MaximumRetainedCapacity = 4096
         nextSb.Capacity.Should().BeLessThan(5000);
 
-        // Cleanup
         StringBuilderPool.Return(nextSb);
     }
 }

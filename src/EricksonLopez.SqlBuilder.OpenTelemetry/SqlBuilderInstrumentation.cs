@@ -65,6 +65,11 @@ namespace EricksonLopez.SqlBuilder.OpenTelemetry
                 return "postgresql";
             }
 
+            if (typeName.Contains("MariaDb", StringComparison.OrdinalIgnoreCase))
+            {
+                return "mariadb";
+            }
+
             if (typeName.Contains("MySql", StringComparison.OrdinalIgnoreCase))
             {
                 return "mysql";

@@ -1,7 +1,7 @@
 # ADR-010: Bulk Insert API Architecture
 
 ## Status
-Accepted (IBulkStrategy implemented; native strategies deferred to v1.2)
+Accepted (IBulkStrategy and provider-native bulk strategies implemented; see [ADR-050](./adr-050-oracle-bulk-copy-deferral.md))
 
 ## Date
 2026-08-12
@@ -36,7 +36,7 @@ The fallback (batched parameterized INSERT) achieves ~5K-50K rows/sec depending 
 - **Chosen (Extensibility SPI)**: Maintained in `EricksonLopez.SqlBuilder.Dapper` for pluggable third-party strategies and fallbacks.
 
 ### Option D: Provider-specific static strategies (SqlBulkCopyStrategy, etc.)
-- **Chosen (Performance Hot-Path)**: Implemented in each dialect package (`SqlServer`, `PostgreSql`, `MySql`, `Oracle`) to expose full engine capabilities without boxing overhead or intermediate shims.
+- **Chosen (Performance Hot-Path)**: Implemented in dialect packages (`SqlServer`, `PostgreSql`, `MySql`, `Oracle`) to expose full engine capabilities without boxing overhead or intermediate shims.
 
 ## Decision
 
@@ -46,8 +46,8 @@ The fallback (batched parameterized INSERT) achieves ~5K-50K rows/sec depending 
    Each dialect package ships a dedicated static class offering direct-path streaming using Source-Generated readers:
    - `EricksonLopez.SqlBuilder.SqlServer`: `SqlBulkCopyStrategy.BulkInsertAsync(...)` via `Microsoft.Data.SqlClient.SqlBulkCopy`.
    - `EricksonLopez.SqlBuilder.PostgreSql`: `NpgsqlCopyStrategy.BulkInsertAsync(...)` via binary `NpgsqlBinaryImporter COPY`.
-   - `EricksonLopez.SqlBuilder.MySql`: `MySqlBatchStrategy.BulkInsertAsync(...)` via `MySqlBatch`.
-   - `EricksonLopez.SqlBuilder.Oracle`: `OracleBulkCopyStrategy.BulkInsertAsync(...)` via `OracleBulkCopy`.
+   - `EricksonLopez.SqlBuilder.MySql`: `MySqlBatchStrategy.BulkInsertAsync(...)` via `MySqlBulkCopy`.
+   - `EricksonLopez.SqlBuilder.Oracle`: `OracleBulkCopyStrategy.BulkInsertAsync(...)`, `BulkInsert(...)`, and `ExecuteBulkCopy(...)` via `Oracle.ManagedDataAccess.Client.OracleBulkCopy` and `OracleEntityDataReader<T>` (see [ADR-050](./adr-050-oracle-bulk-copy-deferral.md)).
 
 2. **Extensible Fallback Strategy SPI (`IBulkStrategy`):**
    `EricksonLopez.SqlBuilder.Dapper` maintains:
@@ -55,7 +55,7 @@ The fallback (batched parameterized INSERT) achieves ~5K-50K rows/sec depending 
    public interface IBulkStrategy
    {
        bool CanHandle(IDbConnection connection);
-       Task<int> ExecuteAsync<T>(IDbConnection connection, IEnumerable<T> entities, ...);
+       Task<int> ExecuteAsync<T>(IDbConnection connection, IEnumerable<T> entities, int batchSize = 1000, CancellationToken cancellationToken = default);
    }
    ```
    Custom bulk providers can register via `DapperExtensions.RegisterBulkStrategy(strategy)`.
@@ -66,26 +66,28 @@ The fallback (batched parameterized INSERT) achieves ~5K-50K rows/sec depending 
 ## Consequences
 
 ### Positive
-- âœ… Transparent to callers â€” same `BulkInsertAsync` regardless of dialect
-- âœ… Extensible â€” user can register custom strategies (e.g., for a custom DB driver)
-- âœ… AOT-compatible â€” strategy implementations use Source Generator metadata
-- âœ… Fallback guarantees correctness when no native strategy is registered
+- [x] Transparent to callers — same `BulkInsertAsync` regardless of dialect
+- [x] Extensible — user can register custom strategies (e.g., for a custom DB driver)
+- [x] AOT-compatible — strategy implementations use Source Generator metadata
+- [x] Fallback guarantees correctness when no native strategy is registered
 
 ### Negative
-- âŒ Native strategies require the corresponding provider package (e.g., `Npgsql`)
-- âŒ Strategy registration must happen at startup â€” easy to forget
-- âŒ Integration testing requires real database instances for each dialect
+- [ ] Native strategies require the corresponding provider package (e.g., `Npgsql`)
+- [ ] Strategy registration must happen at startup — easy to forget
+- [ ] Integration testing requires real database instances for each dialect
 
 ## Performance Impact
 - Batched INSERT (current): ~5-50K rows/sec
-- `SqlBulkCopy` (planned): ~500K rows/sec
-- `COPY FROM STDIN` (planned): ~800K rows/sec
+- `SqlBulkCopy` (implemented): ~500K rows/sec
+- `COPY FROM STDIN` (implemented): ~800K rows/sec
+- `OracleBulkCopy` (implemented): ~300K rows/sec
 
 ## Reconsideration Criteria
 If EF Core 10+ ships a performant bulk insert API usable without a full DbContext, evaluate wrapping it as a strategy.
 
 ## References
-- [FEATURE_MATRIX.md Â§10 â€” Bulk Operations Analysis](../master-feature-matrix.md)
+- [FEATURE_MATRIX.md §10 — Bulk Operations Analysis](../master-feature-matrix.md)
 - `src/EricksonLopez.SqlBuilder/BulkBuilder.cs`
 - `src/EricksonLopez.SqlBuilder/Abstractions/IBulkStrategy.cs`
 - [ADR-006: Source Generator Strategy](./adr-006-source-generator-strategy.md)
+- [ADR-050: Native Oracle Bulk Copy Strategy Implementation](./adr-050-oracle-bulk-copy-deferral.md)

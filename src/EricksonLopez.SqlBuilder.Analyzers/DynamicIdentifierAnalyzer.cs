@@ -16,8 +16,8 @@ namespace EricksonLopez.SqlBuilder.Analyzers
     /// <remarks>
     /// Safe alternatives:
     /// <list type="bullet">
-    ///   <item>Use strongly-typed entity models: <c>Sql.From&lt;T&gt;()</c></item>
-    ///   <item>Validate against an explicit allowlist before passing to <c>RawJoin</c>, <c>OrderBy(FormattableString)</c>, etc.</item>
+    ///   <item><description>Use strongly-typed entity models: <c>Sql.From&lt;T&gt;()</c>.</description></item>
+    ///   <item><description>Validate against an explicit allowlist before passing to <c>RawJoin</c>, <c>OrderBy(FormattableString)</c>, or similar APIs.</description></item>
     /// </list>
     /// </remarks>
     [DiagnosticAnalyzer(LanguageNames.CSharp)]
@@ -46,7 +46,7 @@ namespace EricksonLopez.SqlBuilder.Analyzers
             DiagnosticSeverity.Warning,
             isEnabledByDefault: true,
             description: Description,
-            helpLinkUri: "https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/analyzers/ELSB004.md");
+            helpLinkUri: "https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/analyzers.md#elsb004--dynamic-sql-identifier-without-allowlist");
 
         /// <inheritdoc />
         public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics =>

@@ -8,7 +8,7 @@ namespace EricksonLopez.SqlBuilder;
 /// Represents a parameterized value used in SQL queries with optional type metadata.
 /// </summary>
 /// <remarks>
-/// This struct allows passing explicitly typed parameters (such as JSON or array types) 
+/// Allows passing explicitly typed parameters (such as JSON or array types) 
 /// to the underlying database driver (like Dapper or ADO.NET) without requiring reflection.
 /// </remarks>
 public readonly struct SqlParameter
@@ -17,12 +17,12 @@ public readonly struct SqlParameter
     /// Gets the raw value of the parameter.
     /// </summary>
     public object? Value { get; }
-    
+
     /// <summary>
     /// Gets the optional database type to explicitly map the parameter.
     /// </summary>
     public DbType? DbType { get; }
-    
+
     /// <summary>
     /// Gets the optional provider-specific database type name (e.g., "jsonb").
     /// </summary>

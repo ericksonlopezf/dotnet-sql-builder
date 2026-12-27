@@ -112,7 +112,7 @@ public class DeleteQueryTests
     }
 
     [Fact]
-    public void And_AddsExpressionWhereNode()
+    public void And_ValidInput_AddsExpressionWhereNode()
     {
         var query = new DeleteQuery<DummyEntity>();
         var result = query.And(x => x.Id == 1);
@@ -122,7 +122,7 @@ public class DeleteQueryTests
     }
 
     [Fact]
-    public void Or_AddsExpressionWhereNode()
+    public void Or_ValidInput_AddsExpressionWhereNode()
     {
         var query = new DeleteQuery<DummyEntity>();
         var result = query.Or(x => x.Id == 1);
@@ -161,7 +161,7 @@ public class DeleteQueryTests
         node.Columns.Should().BeEquivalentTo(new[] { "id" });
     }
     [Fact]
-    public void WhereExists_SetsIsNotAndIsOrToFalse()
+    public void WhereExists_ValidInput_SetsIsNotAndIsOrToFalse()
     {
         var subquery = Sql.From<DummyEntity>();
         var query = new DeleteQuery<DummyEntity>().WhereExists(subquery);
@@ -172,7 +172,7 @@ public class DeleteQueryTests
     }
 
     [Fact]
-    public void WhereNotExists_SetsIsNotToTrueAndIsOrToFalse()
+    public void WhereNotExists_ValidInput_SetsIsNotToTrueAndIsOrToFalse()
     {
         var subquery = Sql.From<DummyEntity>();
         var query = new DeleteQuery<DummyEntity>().WhereNotExists(subquery);

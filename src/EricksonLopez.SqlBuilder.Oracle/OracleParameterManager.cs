@@ -19,7 +19,12 @@ public class OracleParameterManager : IParameterManager
     /// <param name="prefix">The parameter name prefix.</param>
     public OracleParameterManager(string prefix = ":")
     {
-        _inner = new ParameterManager(prefix);
+        _inner = new ParameterManager(prefix, 65535);
+    }
+
+    internal OracleParameterManager(string prefix, int maxParameters)
+    {
+        _inner = new ParameterManager(prefix, maxParameters);
     }
 
     /// <inheritdoc />
@@ -34,7 +39,7 @@ public class OracleParameterManager : IParameterManager
     /// <inheritdoc />
     public IReadOnlyDictionary<string, object?> GetParameters() => _inner.GetParameters();
 
-    private object? Process(object? value)
+    private static object? Process(object? value)
     {
         if (value is bool b)
         {

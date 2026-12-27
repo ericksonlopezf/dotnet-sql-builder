@@ -1,14 +1,14 @@
 # Testing Strategy & Quality Assurance Guide — EricksonLopez.SqlBuilder
 
-> **Document Version**: 2.0.0  
-> **Target Frameworks**: .NET 8.0, .NET 9.0, .NET 10.0  
+> **Document Version**: 3.0.0  
+> **Target Frameworks**: .NET 10.0 LTS (`net10.0`)  
 > **Quality Gate Thresholds**: Stryker Mutation Score ≥ 95%, Line Coverage ≥ 95%, Zero Flaky Tests.
 
 ---
 
 ## 1. Executive Summary & Philosophy
 
-`EricksonLopez.SqlBuilder` is an enterprise-grade, high-performance SQL query construction and execution engine with NativeAOT compatibility. Testing in this repository is governed by three non-negotiable principles:
+`EricksonLopez.SqlBuilder` is an immutable SQL query construction and execution engine with Native AOT compatibility. Testing in this repository is governed by three non-negotiable principles:
 
 1. **Pragmatism > Pure Dogma**: Tests verify observable behavior, mathematical invariants, and generated SQL syntax rather than implementation details.
 2. **Zero False Positives / Zero False Negatives**: Flaky tests, swallowed exceptions (`catch (NotSupportedException) { }`), and overly permissive assertions (`MatchRegex(@"(MERGE|INSERT)")` or `NotBeEmpty()`) are strictly prohibited.
@@ -45,7 +45,7 @@ tests/
 │   └── EricksonLopez.SqlBuilder.Oracle.IntegrationTests/    # Real Oracle Free instance in container
 │
 ├── Architecture & Governance Layer
-│   └── EricksonLopez.SqlBuilder.ArchitectureTests/     # ArchUnitNET & NetArchTest rules (clean architecture, zero reflection)
+│   └── EricksonLopez.SqlBuilder.ArchitectureTests/     # ArchUnitNET & BCL System.Reflection rules (clean architecture, zero reflection)
 │
 └── Shared Testing Infrastructure
     └── EricksonLopez.SqlBuilder.Testing/                # ObjectMother, Fluent Builders, Mock Compilers, Domain Entities
@@ -57,7 +57,7 @@ tests/
 
 ```
           / \
-         /   \       Architecture Tests (ArchUnitNET) -> Enforce layer boundaries, zero reflection
+         /   \       Architecture Tests (ArchUnitNET & BCL System.Reflection) -> Enforce layer boundaries, zero reflection
         /     \      Integration Tests (Testcontainers) -> Real engine query execution, transaction integrity
        /       \     Property-Based Tests (FsCheck) -> Invariant & algebraic testing across random inputs
       /         \    Snapshot Tests (Verify.Xunit) -> Complex AST compilation & Roslyn generator output
@@ -101,7 +101,7 @@ Never catch exceptions in tests unless explicitly asserting expected failure:
 // ❌ ANTI-PATTERN: Swallowing exceptions hides compiler defects
 try { compiler.Compile(insert); } catch (NotSupportedException) { }
 
-// ✅ ENTERPRISE-GRADE: Declarative dialect capability testing
+// Preferred: Declarative dialect capability testing
 if (compiler is OracleCompiler)
 {
     Action act = () => compiler.Compile(insert);
@@ -120,7 +120,7 @@ Avoid weak `.Nodes.Should().NotBeEmpty()` assertions. Assert concrete AST node t
 // ❌ ANTI-PATTERN: Weak assertion
 ((IAstQuery)q.Where(x => x.Id == 1)).Nodes.Should().NotBeEmpty();
 
-// ✅ ENTERPRISE-GRADE: Semantic node assertion
+// Preferred: Semantic node assertion
 ((IAstQuery)new DeleteQuery<User>().Where(x => x.Id == 1))
     .Nodes.Should().ContainSingle()
     .Which.Should().BeOfType<ExpressionWhereNode>()
@@ -133,7 +133,7 @@ When verifying complex SQL clauses (e.g., SQL Server `MERGE` or Postgres `LATERA
 // ❌ ANTI-PATTERN: Permissive regex
 result.Sql.Should().MatchRegex(@"(MERGE|INSERT)");
 
-// ✅ ENTERPRISE-GRADE: Complete structural assertions
+// Preferred: Complete structural assertions
 sql.Should().Contain("MERGE INTO [customers] AS target");
 sql.Should().Contain("USING #staging_customers AS source");
 sql.Should().Contain("ON (target.[Id] = source.[Id])");
@@ -213,9 +213,9 @@ var customOrder = OrderBuilder.Create()
 
 ---
 
-## 8. Mutation Testing with Stryker.NET (Deferred Quality Gate)
+## 8. Mutation Testing with Stryker.NET (Asynchronous CI & Release Quality Gate)
 
-Mutation testing validates that tests fail when code mutations (faults) are introduced. In `EricksonLopez.SqlBuilder`, mutation testing is architected as an **asynchronous deferred quality gate for `main` and releases**, rather than a blocking Pull Request gate.
+Mutation testing validates that tests fail when code mutations (faults) are introduced. In `EricksonLopez.SqlBuilder`, mutation testing is architected as an **asynchronous CI and release quality gate for `main` and releases**, rather than a blocking Pull Request gate.
 
 ### Architecture & Execution Strategy:
 1. **Pull Requests (Fast Path)**: PR CI runs restore, build, fast unit/property/snapshot tests, AOT validation, and code coverage (< 3 minutes). Stryker is **NOT executed on PRs** to eliminate merge bottlenecks.

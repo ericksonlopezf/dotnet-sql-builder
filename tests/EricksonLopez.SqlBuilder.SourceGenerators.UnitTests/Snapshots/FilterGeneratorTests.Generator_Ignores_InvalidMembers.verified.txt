@@ -6,26 +6,50 @@ using EricksonLopez.SqlBuilder;
 
 namespace TestNamespace
 {
+    /// <summary>Provides strongly-typed query filter extension methods for <see cref="InvalidEntity"/>.</summary>
     [global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]
     public static partial class InvalidEntityFilters
     {
+        /// <summary>Filters rows where Id equals the specified value.</summary>
+        /// <param name="query">The query to apply the equality predicate to.</param>
+        /// <param name="value">The value to compare against Id.</param>
+        /// <returns>A new <see cref="SelectQuery{InvalidEntity}"/> with the equality predicate applied.</returns>
         public static SelectQuery<InvalidEntity> WhereIdEq(this SelectQuery<InvalidEntity> query, int value)
             => query.Where((System.FormattableString)$"id = {value}");
+        /// <summary>Filters rows where Id does not equal the specified value.</summary>
+        /// <param name="query">The query to apply the inequality predicate to.</param>
+        /// <param name="value">The value to compare against Id.</param>
+        /// <returns>A new <see cref="SelectQuery{InvalidEntity}"/> with the inequality predicate applied.</returns>
         public static SelectQuery<InvalidEntity> WhereIdNotEq(this SelectQuery<InvalidEntity> query, int value)
             => query.Where((System.FormattableString)$"id != {value}");
+        /// <summary>Filters rows where Id is greater than the specified value.</summary>
+        /// <param name="query">The query to apply the greater-than predicate to.</param>
+        /// <param name="value">The lower-bound value (exclusive).</param>
+        /// <returns>A new <see cref="SelectQuery{InvalidEntity}"/> with the greater-than predicate applied.</returns>
         public static SelectQuery<InvalidEntity> WhereIdGt(this SelectQuery<InvalidEntity> query, int value)
             => query.Where((System.FormattableString)$"id > {value}");
+        /// <summary>Filters rows where Id is less than the specified value.</summary>
+        /// <param name="query">The query to apply the less-than predicate to.</param>
+        /// <param name="value">The upper-bound value (exclusive).</param>
+        /// <returns>A new <see cref="SelectQuery{InvalidEntity}"/> with the less-than predicate applied.</returns>
         public static SelectQuery<InvalidEntity> WhereIdLt(this SelectQuery<InvalidEntity> query, int value)
             => query.Where((System.FormattableString)$"id < {value}");
     }
 
+    /// <summary>Represents a strongly-typed filter DTO for <see cref="InvalidEntity"/>.</summary>
     [global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]
     public class InvalidEntityFilter : EricksonLopez.SqlBuilder.Filters.ISqlFilter<InvalidEntity>
     {
+        /// <summary>Gets or sets the equality filter for Id.</summary>
         public int? IdEq { get; set; }
+        /// <summary>Gets or sets the greater-than filter for Id.</summary>
         public int? IdGt { get; set; }
+        /// <summary>Gets or sets the less-than filter for Id.</summary>
         public int? IdLt { get; set; }
 
+        /// <summary>Applies all configured filters to the query.</summary>
+        /// <param name="query">The target query to apply configured filters to.</param>
+        /// <returns>A new <see cref="SelectQuery{InvalidEntity}"/> with all non-null filter criteria applied.</returns>
         public SelectQuery<InvalidEntity> Apply(SelectQuery<InvalidEntity> query)
         {
             if (IdEq != null) query = query.WhereIdEq(IdEq.Value);

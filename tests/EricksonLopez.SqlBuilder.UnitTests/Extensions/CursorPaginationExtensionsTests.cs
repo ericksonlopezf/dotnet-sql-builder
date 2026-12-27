@@ -13,7 +13,9 @@ public class CursorPaginationExtensionsTests
 {
 
     [Fact]
-    public void Seek_MemberExpressionDirectly() { var query = new SelectQuery<DummyEntity>(); query.Seek(x => x.Name, "test", ascending: true, limit: 20); } [Fact] public void Seek_AddsWhereOrderAndLimit()
+    public void Seek_MemberExpression_AppliesCursorCondition() { var query = new SelectQuery<DummyEntity>(); query.Seek(x => x.Name, "test", ascending: true, limit: 20); }
+    [Fact]
+    public void Seek_AddsWhereOrderAndLimit()
     {
         // Arrange
         var query = new SelectQuery<DummyEntity>();
@@ -82,6 +84,18 @@ public class CursorPaginationExtensionsTests
         var where = result.Nodes.OfType<RawWhereNode>().Single();
         where.Condition.Should().Be("custom_db_col_id > {0}");
         where.Parameters.Should().BeEquivalentTo(new object?[] { 42 });
+    }
+
+    [Fact]
+    public void Seek_InvalidArguments_ThrowExpectedExceptions()
+    {
+        SelectQuery<DummyEntity>? nullQuery = null;
+        var validQuery = new SelectQuery<DummyEntity>();
+
+        ((System.Action)(() => nullQuery!.Seek(x => x.Id, 1))).Should().Throw<ArgumentNullException>().WithParameterName("query");
+        ((System.Action)(() => validQuery.Seek(null!, 1))).Should().Throw<ArgumentNullException>().WithParameterName("column");
+        ((System.Action)(() => validQuery.Seek(x => x.Id, null!))).Should().Throw<ArgumentNullException>().WithParameterName("lastValue");
+        ((System.Action)(() => validQuery.Seek(x => x.Id, 1, limit: 0))).Should().Throw<ArgumentOutOfRangeException>().WithParameterName("limit");
     }
 }
 

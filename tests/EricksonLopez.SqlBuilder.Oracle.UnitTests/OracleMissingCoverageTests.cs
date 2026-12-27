@@ -315,7 +315,7 @@ public class OracleMissingCoverageTests
         var expr = Expression.Lambda<Func<OracleTestEntity, bool>>(
             Expression.Constant(true),
             Expression.Parameter(typeof(OracleTestEntity), "x"));
-        var node = new WindowFunctionNode("SUM", "Amount", null, null, null, null, null, "sum_val", FilterExpression: expr);
+        var node = new WindowFunctionNode("SUM", "Amount", null, null, Array.Empty<string>(), Array.Empty<string>(), Array.Empty<bool>(), "sum_val", FilterExpression: expr);
         var q = Substitute.For<IAstQuery>();
         q.Nodes.Returns(new ISqlNode[] { node }.ToImmutableList());
 
@@ -328,7 +328,7 @@ public class OracleMissingCoverageTests
     {
         var subQuery = Substitute.For<IAstQuery>();
         subQuery.Nodes.Returns(new ISqlNode[] { new SelectNode(new[] { "id", "name" }, false), new FromNode("source_users") }.ToImmutableList());
-        
+
         var q = Substitute.For<IAstQuery>();
         q.Nodes.Returns(new ISqlNode[] { new InsertSelectNode("dest_users", new[] { "id", "name" }, subQuery) }.ToImmutableList());
 

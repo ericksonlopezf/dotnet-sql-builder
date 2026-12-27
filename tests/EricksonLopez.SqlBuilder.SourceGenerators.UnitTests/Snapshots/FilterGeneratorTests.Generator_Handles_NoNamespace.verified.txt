@@ -4,29 +4,60 @@
 using System;
 using EricksonLopez.SqlBuilder;
 
-namespace <global namespace>
-{
+    /// <summary>Provides strongly-typed query filter extension methods for <see cref="GlobalConfig"/>.</summary>
     [global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]
     public static partial class GlobalConfigFilters
     {
+        /// <summary>Filters rows where Key equals the specified value.</summary>
+        /// <param name="query">The query to apply the equality predicate to.</param>
+        /// <param name="value">The value to compare against Key.</param>
+        /// <returns>A new <see cref="SelectQuery{GlobalConfig}"/> with the equality predicate applied.</returns>
         public static SelectQuery<GlobalConfig> WhereKeyEq(this SelectQuery<GlobalConfig> query, int value)
             => query.Where((System.FormattableString)$"key = {value}");
+        /// <summary>Filters rows where Key does not equal the specified value.</summary>
+        /// <param name="query">The query to apply the inequality predicate to.</param>
+        /// <param name="value">The value to compare against Key.</param>
+        /// <returns>A new <see cref="SelectQuery{GlobalConfig}"/> with the inequality predicate applied.</returns>
         public static SelectQuery<GlobalConfig> WhereKeyNotEq(this SelectQuery<GlobalConfig> query, int value)
             => query.Where((System.FormattableString)$"key != {value}");
+        /// <summary>Filters rows where Key is greater than the specified value.</summary>
+        /// <param name="query">The query to apply the greater-than predicate to.</param>
+        /// <param name="value">The lower-bound value (exclusive).</param>
+        /// <returns>A new <see cref="SelectQuery{GlobalConfig}"/> with the greater-than predicate applied.</returns>
         public static SelectQuery<GlobalConfig> WhereKeyGt(this SelectQuery<GlobalConfig> query, int value)
             => query.Where((System.FormattableString)$"key > {value}");
+        /// <summary>Filters rows where Key is less than the specified value.</summary>
+        /// <param name="query">The query to apply the less-than predicate to.</param>
+        /// <param name="value">The upper-bound value (exclusive).</param>
+        /// <returns>A new <see cref="SelectQuery{GlobalConfig}"/> with the less-than predicate applied.</returns>
         public static SelectQuery<GlobalConfig> WhereKeyLt(this SelectQuery<GlobalConfig> query, int value)
             => query.Where((System.FormattableString)$"key < {value}");
+        /// <summary>Filters rows where Value equals the specified value.</summary>
+        /// <param name="query">The query to apply the equality predicate to.</param>
+        /// <param name="value">The value to compare against Value.</param>
+        /// <returns>A new <see cref="SelectQuery{GlobalConfig}"/> with the equality predicate applied.</returns>
         public static SelectQuery<GlobalConfig> WhereValueEq(this SelectQuery<GlobalConfig> query, string value)
             => query.Where((System.FormattableString)$"value = {value}");
+        /// <summary>Filters rows where Value does not equal the specified value.</summary>
+        /// <param name="query">The query to apply the inequality predicate to.</param>
+        /// <param name="value">The value to compare against Value.</param>
+        /// <returns>A new <see cref="SelectQuery{GlobalConfig}"/> with the inequality predicate applied.</returns>
         public static SelectQuery<GlobalConfig> WhereValueNotEq(this SelectQuery<GlobalConfig> query, string value)
             => query.Where((System.FormattableString)$"value != {value}");
+        /// <summary>Filters rows where Value contains the specified substring.</summary>
+        /// <param name="query">The query to apply the substring predicate to.</param>
+        /// <param name="value">The substring to match within Value.</param>
+        /// <returns>A new <see cref="SelectQuery{GlobalConfig}"/> with the escaped LIKE predicate applied.</returns>
         public static SelectQuery<GlobalConfig> WhereValueContains(this SelectQuery<GlobalConfig> query, string value)
         {
             var escaped = value.Replace("\\", "\\\\").Replace("%", "\\%").Replace("_", "\\_");
             var pattern = "%" + escaped + "%";
             return query.Where((System.FormattableString)$"value LIKE {pattern} ESCAPE '\\' ");
         }
+        /// <summary>Filters rows where Value starts with the specified prefix.</summary>
+        /// <param name="query">The query to apply the prefix predicate to.</param>
+        /// <param name="value">The prefix to match on Value.</param>
+        /// <returns>A new <see cref="SelectQuery{GlobalConfig}"/> with the escaped prefix LIKE predicate applied.</returns>
         public static SelectQuery<GlobalConfig> WhereValueStartsWith(this SelectQuery<GlobalConfig> query, string value)
         {
             var escaped = value.Replace("\\", "\\\\").Replace("%", "\\%").Replace("_", "\\_");
@@ -35,16 +66,26 @@ namespace <global namespace>
         }
     }
 
+    /// <summary>Represents a strongly-typed filter DTO for <see cref="GlobalConfig"/>.</summary>
     [global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]
     public class GlobalConfigFilter : EricksonLopez.SqlBuilder.Filters.ISqlFilter<GlobalConfig>
     {
+        /// <summary>Gets or sets the equality filter for Key.</summary>
         public int? KeyEq { get; set; }
+        /// <summary>Gets or sets the greater-than filter for Key.</summary>
         public int? KeyGt { get; set; }
+        /// <summary>Gets or sets the less-than filter for Key.</summary>
         public int? KeyLt { get; set; }
+        /// <summary>Gets or sets the equality filter for Value.</summary>
         public string? ValueEq { get; set; }
+        /// <summary>Gets or sets the substring filter for Value.</summary>
         public string? ValueContains { get; set; }
+        /// <summary>Gets or sets the prefix filter for Value.</summary>
         public string? ValueStartsWith { get; set; }
 
+        /// <summary>Applies all configured filters to the query.</summary>
+        /// <param name="query">The target query to apply configured filters to.</param>
+        /// <returns>A new <see cref="SelectQuery{GlobalConfig}"/> with all non-null filter criteria applied.</returns>
         public SelectQuery<GlobalConfig> Apply(SelectQuery<GlobalConfig> query)
         {
             if (KeyEq != null) query = query.WhereKeyEq(KeyEq.Value);
@@ -56,7 +97,6 @@ namespace <global namespace>
             return query;
         }
     }
-}
 
   ]
 }

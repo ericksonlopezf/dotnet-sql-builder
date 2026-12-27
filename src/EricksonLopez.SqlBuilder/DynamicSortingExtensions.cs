@@ -1,6 +1,6 @@
 // Copyright © Erickson Lopez. MIT License.
-using EricksonLopez.SqlBuilder.Abstractions.Nodes;
 using System;
+using EricksonLopez.SqlBuilder.Abstractions.Nodes;
 
 namespace EricksonLopez.SqlBuilder;
 
@@ -18,7 +18,7 @@ public static class DynamicSortingExtensions
     /// <param name="sortBy">The name of the property or column to sort by. Can include an alias prefix (e.g., "u.Name").</param>
     /// <param name="descending">If <see langword="true"/>, sorts in descending order; otherwise, ascending.</param>
     /// <returns>A new <see cref="SelectQuery{T}"/> instance with the sorting rule applied.</returns>
-    /// <exception cref="ArgumentException"><paramref name="sortBy"/> contains invalid characters and cannot be safely resolved</exception>
+    /// <exception cref="ArgumentException"><paramref name="sortBy"/> contains invalid characters and cannot be safely resolved.</exception>
     public static SelectQuery<T> OrderByDynamic<T>(this SelectQuery<T> query, string sortBy, bool descending = false) where T : class, new()
     {
         if (string.IsNullOrWhiteSpace(sortBy))
@@ -26,7 +26,6 @@ public static class DynamicSortingExtensions
             return query;
         }
 
-        // Support aliases (e.g., "u.Name")
         var parts = sortBy.Split('.');
         if (parts.Length > 2)
         {
@@ -38,7 +37,7 @@ public static class DynamicSortingExtensions
         if (parts.Length == 2)
         {
             var alias = parts[0];
-            if (!System.Text.RegularExpressions.Regex.IsMatch(alias, @"^[a-zA-Z0-9_]+$", System.Text.RegularExpressions.RegexOptions.None, TimeSpan.FromSeconds(2)))
+            if (!IsValidAsciiIdentifierSegment(alias))
             {
                 throw new ArgumentException("Invalid table alias in sort expression.", nameof(sortBy));
             }
@@ -50,7 +49,7 @@ public static class DynamicSortingExtensions
             propertyName = parts[0];
         }
 
-        if (!System.Text.RegularExpressions.Regex.IsMatch(propertyName, @"^[a-zA-Z0-9_]+$", System.Text.RegularExpressions.RegexOptions.None, TimeSpan.FromSeconds(2)))
+        if (!IsValidAsciiIdentifierSegment(propertyName))
         {
             throw new ArgumentException("Invalid sort column name", nameof(sortBy));
         }
@@ -65,6 +64,31 @@ public static class DynamicSortingExtensions
             columnName = SqlNamingHelper.ToSnakeCase(propertyName);
         }
         return query.AddNode(new RawOrderByNode(prefix + columnName, descending));
+    }
+
+    private static bool IsValidAsciiIdentifierSegment(string segment)
+    {
+        if (string.IsNullOrEmpty(segment))
+        {
+            return false;
+        }
+
+        char first = segment[0];
+        if (!((first >= 'A' && first <= 'Z') || (first >= 'a' && first <= 'z') || first == '_'))
+        {
+            return false;
+        }
+
+        for (int i = 1; i < segment.Length; i++)
+        {
+            char c = segment[i];
+            if (!((c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') || c == '_'))
+            {
+                return false;
+            }
+        }
+
+        return true;
     }
 }
 

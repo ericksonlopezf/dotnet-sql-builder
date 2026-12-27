@@ -47,23 +47,23 @@ namespace EricksonLopez.SqlBuilder.Analyzers
                 diagnostic);
         }
 
-        private async Task<Document> ConvertToInterpolatedStringAsync(Document document, BinaryExpressionSyntax addExpr, CancellationToken cancellationToken)
+        private static async Task<Document> ConvertToInterpolatedStringAsync(Document document, BinaryExpressionSyntax addExpr, CancellationToken cancellationToken)
         {
             var content = new List<InterpolatedStringContentSyntax>();
-            
+
             AddInterpolatedContent(addExpr, content);
-            
+
             var interpolatedString = SyntaxFactory.InterpolatedStringExpression(
                 SyntaxFactory.Token(SyntaxKind.InterpolatedStringStartToken),
                 SyntaxFactory.List(content)
             );
-            
+
             var root = (await document.GetSyntaxRootAsync(cancellationToken))!;
             var newRoot = root.ReplaceNode((SyntaxNode)addExpr, (SyntaxNode)interpolatedString);
             return document.WithSyntaxRoot(newRoot);
         }
-        
-        private void AddInterpolatedContent(ExpressionSyntax expr, List<InterpolatedStringContentSyntax> content)
+
+        private static void AddInterpolatedContent(ExpressionSyntax expr, List<InterpolatedStringContentSyntax> content)
         {
             if (expr is BinaryExpressionSyntax binary && binary.IsKind(SyntaxKind.AddExpression))
             {
@@ -72,17 +72,27 @@ namespace EricksonLopez.SqlBuilder.Analyzers
             }
             else if (expr is LiteralExpressionSyntax literal && literal.IsKind(SyntaxKind.StringLiteralExpression))
             {
-                content.Add(SyntaxFactory.InterpolatedStringText(
-                    SyntaxFactory.Token(
-                        SyntaxTriviaList.Empty,
-                        SyntaxKind.InterpolatedStringTextToken,
-                        literal.Token.ValueText,
-                        literal.Token.ValueText,
-                        SyntaxTriviaList.Empty)));
+                var quotedLiteral = SymbolDisplay.FormatLiteral(literal.Token.ValueText, quote: true);
+                var innerLiteral = quotedLiteral.Length >= 2
+                    ? quotedLiteral.Substring(1, quotedLiteral.Length - 2)
+                    : string.Empty;
+                var formattedText = innerLiteral
+                    .Replace("{", "{{")
+                    .Replace("}", "}}");
+
+                if (SyntaxFactory.ParseExpression($"$\"{formattedText}\"") is InterpolatedStringExpressionSyntax parsedInterpolated
+                    && parsedInterpolated.Contents.Count > 0)
+                {
+                    content.AddRange(parsedInterpolated.Contents);
+                }
+            }
+            else if (expr is ConditionalExpressionSyntax conditional)
+            {
+                content.Add(SyntaxFactory.Interpolation(SyntaxFactory.ParenthesizedExpression(conditional.WithoutTrivia())));
             }
             else
             {
-                content.Add(SyntaxFactory.Interpolation(expr));
+                content.Add(SyntaxFactory.Interpolation(expr.WithoutTrivia()));
             }
         }
     }

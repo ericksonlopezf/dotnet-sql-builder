@@ -19,10 +19,10 @@ Monitoring dashboards (Grafana, Datadog, Honeycomb) could not categorize databas
 
 ## Decision
 
-1. Multi-target `EricksonLopez.SqlBuilder.OpenTelemetry` across `net8.0`, `net9.0`, and `net10.0`.
+1. Target `EricksonLopez.SqlBuilder.OpenTelemetry` on `net10.0` (`.NET 10 LTS`).
 2. Update `SqlBuilderInstrumentation.StartQueryActivity` to accept an optional `ISqlCompiler` and map compiler types to standard OpenTelemetry `db.system` tags.
 
 ## Decision Drivers
 
 - **Observability Parity:** Standards-compliant OTel trace attributes.
-- **Modern TFMs:** First-class support for .NET 8, .NET 9, and .NET 10 runtimes.
+- **Modern TFM:** First-class support for the .NET 10 LTS runtime.

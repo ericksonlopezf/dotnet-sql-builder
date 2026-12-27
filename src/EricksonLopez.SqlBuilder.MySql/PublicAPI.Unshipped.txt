@@ -1,0 +1,29 @@
+#nullable enable
+EricksonLopez.SqlBuilder.MySql.MySqlBatchStrategy
+EricksonLopez.SqlBuilder.MySql.MySqlBulkMergeStrategy
+EricksonLopez.SqlBuilder.MySql.MySqlCompiler
+EricksonLopez.SqlBuilder.MySql.MySqlCompiler.MySqlCompiler() -> void
+EricksonLopez.SqlBuilder.MySql.MySqlExtensions
+EricksonLopez.SqlBuilder.MySql.MySqlRenderer
+EricksonLopez.SqlBuilder.MySql.MySqlRenderer.MySqlRenderer(EricksonLopez.SqlBuilder.Abstractions.ISqlCompiler! compiler) -> void
+override EricksonLopez.SqlBuilder.MySql.MySqlCompiler.AotRenderer.get -> EricksonLopez.SqlBuilder.Builders.ISqlRenderer!
+override EricksonLopez.SqlBuilder.MySql.MySqlCompiler.CreateParameterManager() -> EricksonLopez.SqlBuilder.Abstractions.IParameterManager!
+override EricksonLopez.SqlBuilder.MySql.MySqlCompiler.EscapeIdentifier(string! identifier) -> string!
+override EricksonLopez.SqlBuilder.MySql.MySqlCompiler.EscapeIdentifier(System.Text.StringBuilder! sb, System.ReadOnlySpan<char> identifier) -> void
+override EricksonLopez.SqlBuilder.MySql.MySqlCompiler.SupportsCapability(EricksonLopez.SqlBuilder.Abstractions.ProviderCapability capability) -> bool
+override EricksonLopez.SqlBuilder.MySql.MySqlRenderer.RenderBulkInsert<T>(System.Collections.Generic.IEnumerable<T>! entities, System.Collections.Generic.List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>!>! rules, int batchSize) -> EricksonLopez.SqlBuilder.Builders.Bulk.Operations.BulkSqlResult!
+override EricksonLopez.SqlBuilder.MySql.MySqlRenderer.RenderBulkInsertIgnore<T>(System.Collections.Generic.IEnumerable<T>! entities, System.Collections.Generic.List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>!>! rules, int batchSize) -> EricksonLopez.SqlBuilder.Builders.Bulk.Operations.BulkSqlResult!
+override EricksonLopez.SqlBuilder.MySql.MySqlRenderer.RenderBulkMerge<T>(System.Collections.Generic.IEnumerable<T>! entities, System.Collections.Generic.List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>!>! rules, int batchSize) -> EricksonLopez.SqlBuilder.Builders.Bulk.Operations.BulkSqlResult!
+override EricksonLopez.SqlBuilder.MySql.MySqlRenderer.RenderBulkUpdate<T>(System.Collections.Generic.IEnumerable<T>! entities, System.Collections.Generic.List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>!>! rules, int batchSize) -> EricksonLopez.SqlBuilder.Builders.Bulk.Operations.BulkSqlResult!
+override EricksonLopez.SqlBuilder.MySql.MySqlRenderer.RenderBulkUpsert<T>(System.Collections.Generic.IEnumerable<T>! entities, System.Collections.Generic.List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>!>! rules, int batchSize) -> EricksonLopez.SqlBuilder.Builders.Bulk.Operations.BulkSqlResult!
+static EricksonLopez.SqlBuilder.MySql.MySqlBatchStrategy.BulkInsertAsync<T>(MySqlConnector.MySqlConnection! connection, System.Collections.Generic.IEnumerable<T>! entities, EricksonLopez.SqlBuilder.Builders.Bulk.BulkOptions? options = null, MySqlConnector.MySqlTransaction? transaction = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<EricksonLopez.SqlBuilder.Builders.Bulk.BulkInsertResult<T>!>!
+static EricksonLopez.SqlBuilder.MySql.MySqlBatchStrategy.BulkInsertAsync<T>(System.Data.IDbConnection! connection, System.Collections.Generic.IEnumerable<T>! entities, EricksonLopez.SqlBuilder.Builders.Bulk.BulkOptions? options = null, System.Data.IDbTransaction? transaction = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<EricksonLopez.SqlBuilder.Builders.Bulk.BulkInsertResult<T>!>!
+static EricksonLopez.SqlBuilder.MySql.MySqlBulkMergeStrategy.BulkMergeAsync<T>(MySqlConnector.MySqlConnection! connection, System.Collections.Generic.IEnumerable<T>! entities, EricksonLopez.SqlBuilder.Builders.Bulk.BulkOptions? options = null, MySqlConnector.MySqlTransaction? transaction = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<EricksonLopez.SqlBuilder.Builders.Bulk.BulkInsertResult<T>!>!
+static EricksonLopez.SqlBuilder.MySql.MySqlBulkMergeStrategy.BulkMergeAsync<T>(System.Data.IDbConnection! connection, System.Collections.Generic.IEnumerable<T>! entities, EricksonLopez.SqlBuilder.Builders.Bulk.BulkOptions? options = null, System.Data.IDbTransaction? transaction = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<EricksonLopez.SqlBuilder.Builders.Bulk.BulkInsertResult<T>!>!
+static EricksonLopez.SqlBuilder.MySql.MySqlExtensions.BuildOnDuplicateKeyUpdate(params string![]! columns) -> string!
+static EricksonLopez.SqlBuilder.MySql.MySqlExtensions.Page<T>(this EricksonLopez.SqlBuilder.SelectQuery<T!>! query, int pageNumber, int pageSize) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+static EricksonLopez.SqlBuilder.MySql.MySqlExtensions.SelectJsonArrayAgg<T>(this EricksonLopez.SqlBuilder.SelectQuery<T!>! query, string! column, string! alias) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+static EricksonLopez.SqlBuilder.MySql.MySqlExtensions.SelectJsonObjectAgg<T>(this EricksonLopez.SqlBuilder.SelectQuery<T!>! query, string! keyColumn, string! valueColumn, string! alias) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+static EricksonLopez.SqlBuilder.MySql.MySqlExtensions.WhereFullText<T>(this EricksonLopez.SqlBuilder.SelectQuery<T!>! query, string! searchTerm, params string![]! columns) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+static EricksonLopez.SqlBuilder.MySql.MySqlExtensions.WhereJsonExtract<T>(this EricksonLopez.SqlBuilder.SelectQuery<T!>! query, string! column, string! path, object! value) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+virtual EricksonLopez.SqlBuilder.MySql.MySqlCompiler.CreateAotRenderer() -> EricksonLopez.SqlBuilder.Builders.ISqlRenderer!

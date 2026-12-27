@@ -24,7 +24,7 @@ public sealed record LimitOffsetNode : ISqlNode
     /// </summary>
     /// <param name="limit">The maximum number of rows to return.</param>
     /// <param name="offset">The number of rows to skip.</param>
-    /// <exception cref="ArgumentOutOfRangeException"><paramref name="limit"/> or <paramref name="offset"/> is negative</exception>
+    /// <exception cref="ArgumentOutOfRangeException"><paramref name="limit"/> or <paramref name="offset"/> is negative.</exception>
     public LimitOffsetNode(int? limit, int? offset)
     {
         if (limit.HasValue && limit.Value < 0)

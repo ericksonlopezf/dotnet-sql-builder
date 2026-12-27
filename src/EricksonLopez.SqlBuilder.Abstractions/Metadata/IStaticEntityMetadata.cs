@@ -26,7 +26,7 @@ public interface IStaticEntityMetadata<TEntity>
     /// </summary>
     /// <returns>A read-only span of <see cref="ColumnMetadata"/>.</returns>
     static abstract ReadOnlySpan<ColumnMetadata> GetColumns();
-    
+
     /// <summary>
     /// Determines whether the value of the specified column is null for the given entity.
     /// </summary>
@@ -51,7 +51,7 @@ public interface IStaticEntityMetadata<TEntity>
     /// <param name="columnIndex">The zero-based index of the column to compare.</param>
     /// <returns><see langword="true"/> if the values are equal; otherwise, <see langword="false"/>.</returns>
     static abstract bool AreEqual(TEntity entity, TEntity snapshot, int columnIndex);
-    
+
     /// <summary>
     /// Retrieves the database column name for the specified column index.
     /// </summary>

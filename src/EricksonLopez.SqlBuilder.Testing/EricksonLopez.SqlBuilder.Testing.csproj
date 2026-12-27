@@ -1,15 +1,18 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFrameworks>net8.0;net9.0;net10.0</TargetFrameworks>
+    <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <IsTestProject>false</IsTestProject>
+    <!-- EX-AOT-PARTIAL: Test harness wrapping xUnit, Verify, Bogus, Testcontainers, and reflection-based ADO.NET drivers. -->
     <IsAotCompatible>false</IsAotCompatible>
     <EnableTrimAnalyzer>false</EnableTrimAnalyzer>
     <PackageId>EricksonLopez.SqlBuilder.Testing</PackageId>
     <AssemblyName>EricksonLopez.SqlBuilder.Testing</AssemblyName>
+    <Deterministic Condition="'$(ContinuousIntegrationBuild)' == 'true'">true</Deterministic>
+    <DeterministicSourcePaths Condition="'$(ContinuousIntegrationBuild)' == 'true'">true</DeterministicSourcePaths>
+    <Description>SQL query assertions, snapshot testing helpers, mock compilers, and Testcontainers database fixtures for EricksonLopez.SqlBuilder.</Description>
     <PackageTags>$(CommonPackageTags);sql;sql-builder;testing;test-harness;testcontainers;integration-testing;unit-testing</PackageTags>
-    <NoWarn>$(NoWarn);RS0016;IL2026;IL3050</NoWarn>
   </PropertyGroup>
 
   <!-- DDL scripts as embedded resources -->

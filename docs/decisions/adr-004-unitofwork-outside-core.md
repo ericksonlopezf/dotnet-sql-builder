@@ -1,7 +1,7 @@
 # ADR-004: UnitOfWork Belongs Outside Core
 
 ## Status
-Deferred (Planned for v1.2+) — In v1.0, transaction management is performed directly via `IDbTransaction` overloads in `EricksonLopez.SqlBuilder.Dapper` and `DapperConcurrencyExtensions`.
+Accepted (Unit of Work belongs outside `EricksonLopez.SqlBuilder` Core; transaction orchestration is provided by `EricksonLopez.Transaction` and explicit `IDbTransaction` overloads in `EricksonLopez.SqlBuilder.Dapper`)
 
 ## Date
 2026-09-04

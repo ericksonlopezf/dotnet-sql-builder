@@ -6,36 +6,78 @@ using EricksonLopez.SqlBuilder;
 
 namespace TestNamespace
 {
+    /// <summary>Provides strongly-typed query filter extension methods for <see cref="Order"/>.</summary>
     [global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]
     public static partial class OrderFilters
     {
+        /// <summary>Filters rows where Id equals the specified value.</summary>
+        /// <param name="query">The query to apply the equality predicate to.</param>
+        /// <param name="value">The value to compare against Id.</param>
+        /// <returns>A new <see cref="SelectQuery{Order}"/> with the equality predicate applied.</returns>
         public static SelectQuery<Order> WhereIdEq(this SelectQuery<Order> query, int value)
             => query.Where((System.FormattableString)$"id = {value}");
+        /// <summary>Filters rows where Id does not equal the specified value.</summary>
+        /// <param name="query">The query to apply the inequality predicate to.</param>
+        /// <param name="value">The value to compare against Id.</param>
+        /// <returns>A new <see cref="SelectQuery{Order}"/> with the inequality predicate applied.</returns>
         public static SelectQuery<Order> WhereIdNotEq(this SelectQuery<Order> query, int value)
             => query.Where((System.FormattableString)$"id != {value}");
+        /// <summary>Filters rows where Id is greater than the specified value.</summary>
+        /// <param name="query">The query to apply the greater-than predicate to.</param>
+        /// <param name="value">The lower-bound value (exclusive).</param>
+        /// <returns>A new <see cref="SelectQuery{Order}"/> with the greater-than predicate applied.</returns>
         public static SelectQuery<Order> WhereIdGt(this SelectQuery<Order> query, int value)
             => query.Where((System.FormattableString)$"id > {value}");
+        /// <summary>Filters rows where Id is less than the specified value.</summary>
+        /// <param name="query">The query to apply the less-than predicate to.</param>
+        /// <param name="value">The upper-bound value (exclusive).</param>
+        /// <returns>A new <see cref="SelectQuery{Order}"/> with the less-than predicate applied.</returns>
         public static SelectQuery<Order> WhereIdLt(this SelectQuery<Order> query, int value)
             => query.Where((System.FormattableString)$"id < {value}");
+        /// <summary>Filters rows where CustomerId equals the specified value.</summary>
+        /// <param name="query">The query to apply the equality predicate to.</param>
+        /// <param name="value">The value to compare against CustomerId.</param>
+        /// <returns>A new <see cref="SelectQuery{Order}"/> with the equality predicate applied.</returns>
         public static SelectQuery<Order> WhereCustomerIdEq(this SelectQuery<Order> query, int? value)
             => query.Where((System.FormattableString)$"customer_id = {value}");
+        /// <summary>Filters rows where CustomerId does not equal the specified value.</summary>
+        /// <param name="query">The query to apply the inequality predicate to.</param>
+        /// <param name="value">The value to compare against CustomerId.</param>
+        /// <returns>A new <see cref="SelectQuery{Order}"/> with the inequality predicate applied.</returns>
         public static SelectQuery<Order> WhereCustomerIdNotEq(this SelectQuery<Order> query, int? value)
             => query.Where((System.FormattableString)$"customer_id != {value}");
+        /// <summary>Filters rows where Notes equals the specified value.</summary>
+        /// <param name="query">The query to apply the equality predicate to.</param>
+        /// <param name="value">The value to compare against Notes.</param>
+        /// <returns>A new <see cref="SelectQuery{Order}"/> with the equality predicate applied.</returns>
         public static SelectQuery<Order> WhereNotesEq(this SelectQuery<Order> query, string? value)
             => query.Where((System.FormattableString)$"notes = {value}");
+        /// <summary>Filters rows where Notes does not equal the specified value.</summary>
+        /// <param name="query">The query to apply the inequality predicate to.</param>
+        /// <param name="value">The value to compare against Notes.</param>
+        /// <returns>A new <see cref="SelectQuery{Order}"/> with the inequality predicate applied.</returns>
         public static SelectQuery<Order> WhereNotesNotEq(this SelectQuery<Order> query, string? value)
             => query.Where((System.FormattableString)$"notes != {value}");
     }
 
+    /// <summary>Represents a strongly-typed filter DTO for <see cref="Order"/>.</summary>
     [global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]
     public class OrderFilter : EricksonLopez.SqlBuilder.Filters.ISqlFilter<Order>
     {
+        /// <summary>Gets or sets the equality filter for Id.</summary>
         public int? IdEq { get; set; }
+        /// <summary>Gets or sets the greater-than filter for Id.</summary>
         public int? IdGt { get; set; }
+        /// <summary>Gets or sets the less-than filter for Id.</summary>
         public int? IdLt { get; set; }
+        /// <summary>Gets or sets the equality filter for CustomerId.</summary>
         public int? CustomerIdEq { get; set; }
+        /// <summary>Gets or sets the equality filter for Notes.</summary>
         public string? NotesEq { get; set; }
 
+        /// <summary>Applies all configured filters to the query.</summary>
+        /// <param name="query">The target query to apply configured filters to.</param>
+        /// <returns>A new <see cref="SelectQuery{Order}"/> with all non-null filter criteria applied.</returns>
         public SelectQuery<Order> Apply(SelectQuery<Order> query)
         {
             if (IdEq != null) query = query.WhereIdEq(IdEq.Value);

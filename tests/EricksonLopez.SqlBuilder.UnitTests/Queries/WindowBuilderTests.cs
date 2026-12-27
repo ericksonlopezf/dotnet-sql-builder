@@ -88,7 +88,7 @@ public class WindowBuilderTests
     }
 
     [Fact]
-    public void Sum_GeneratesCorrectAggregateNode()
+    public void Sum_ValidInput_GeneratesCorrectAggregateNode()
     {
         var node = Window.Sum<Employee, decimal>(e => e.Salary)
             .PartitionBy(e => e.Department)
@@ -100,7 +100,7 @@ public class WindowBuilderTests
     }
 
     [Fact]
-    public void Count_GeneratesCountStarNode()
+    public void Count_ValidInput_GeneratesCountStarNode()
     {
         var node = Window.Count<Employee>()
             .PartitionBy(e => e.Department)
@@ -167,7 +167,7 @@ public class WindowBuilderTests
     }
 
     [Fact]
-    public void LateralJoin_GeneratesJoinLateralSql()
+    public void LateralJoin_ValidInput_GeneratesJoinLateralSql()
     {
         var sub = Sql.From<Employee>().Where(e => e.Department == "Engineering");
         var query = Sql.From<Employee>()

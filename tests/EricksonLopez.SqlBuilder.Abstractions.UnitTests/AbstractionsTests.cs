@@ -11,7 +11,7 @@ namespace EricksonLopez.SqlBuilder.Abstractions.UnitTests;
 public class AbstractionsTests
 {
     [Fact]
-    public void SqlResult_StoresPropertiesCorrectly()
+    public void SqlResult_ValidInput_StoresPropertiesCorrectly()
     {
         // Arrange
         var sql = "SELECT * FROM users";
@@ -26,7 +26,7 @@ public class AbstractionsTests
     }
 
     [Fact]
-    public void SqlEntityAttribute_StoresTableNameCorrectly()
+    public void SqlEntityAttribute_ValidInput_StoresTableNameCorrectly()
     {
         // Arrange
         var tableName = "users";
@@ -39,7 +39,7 @@ public class AbstractionsTests
     }
 
     [Fact]
-    public void PostgreSqlCompositeTypeAttribute_StoresTypeNameCorrectly()
+    public void PostgreSqlCompositeTypeAttribute_ValidInput_StoresTypeNameCorrectly()
     {
         // Arrange
         var typeName = "address";
@@ -52,7 +52,7 @@ public class AbstractionsTests
     }
 
     [Fact]
-    public void PostgreSqlEnumAttribute_StoresTypeNameCorrectly()
+    public void PostgreSqlEnumAttribute_ValidInput_StoresTypeNameCorrectly()
     {
         // Arrange
         var typeName = "user_status";

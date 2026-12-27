@@ -4,6 +4,6 @@ using Xunit;
 namespace EricksonLopez.SqlBuilder.PostgreSql.IntegrationTests;
 
 [CollectionDefinition("PostgreSqlCollection")]
-public class PostgreSqlCollection : ICollectionFixture<PostgreSqlFixture>
+public class PostgreSqlFixtureGroup : ICollectionFixture<PostgreSqlFixture>
 {
 }

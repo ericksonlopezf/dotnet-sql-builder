@@ -111,21 +111,29 @@ public class PostgreSqlRenderer : AotSqlRendererBase
                 firstWhere = false;
             }
         }
-        
+
         context.Sql.Append(" RETURNING *");
 
         var sqlStr = context.Sql.ToString();
         return new SqlResult(sqlStr, context.Parameters.GetParameters());
     }
 
-    /// <inheritdoc />
+    /// <summary>
+    /// Renders a batch of bulk INSERT statements for PostgreSQL using <c>INSERT INTO ... SELECT * FROM UNNEST(...)</c>.
+    /// </summary>
+    /// <typeparam name="T">The type of the entities.</typeparam>
+    /// <param name="entities">The collection of entities to insert.</param>
+    /// <param name="rules">The column selection rules applied to the operation.</param>
+    /// <param name="batchSize">The maximum number of entities to process per batch.</param>
+    /// <returns>A <see cref="BulkSqlResult"/> containing a single parameterized <c>UNNEST</c> batch.</returns>
+    /// <exception cref="InvalidOperationException"><paramref name="entities"/> is empty, or no columns remain selected after applying <paramref name="rules"/>.</exception>
     public override BulkSqlResult RenderBulkInsert<T>(
-        IEnumerable<T> entities, 
-        List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>> rules, 
-        int batchSize) 
+        IEnumerable<T> entities,
+        List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>> rules,
+        int batchSize)
     {
         using var activity = SqlBuilderDiagnostics.ActivitySource.StartActivity("SqlRenderer.RenderBulkInsert_Postgres_Unnest");
-        
+
         var entitiesArray = entities switch
         {
             T[] arr => arr,
@@ -138,17 +146,53 @@ public class PostgreSqlRenderer : AotSqlRendererBase
 
         int colCount = T.ColumnCount;
         bool[] insertMaskArray = System.Buffers.ArrayPool<bool>.Shared.Rent(colCount);
+        bool[]? entityMaskArray = entitiesArray.Length > 1 ? System.Buffers.ArrayPool<bool>.Shared.Rent(colCount) : null;
         try
         {
             Span<bool> insertMask = new Span<bool>(insertMaskArray, 0, colCount);
+            var rulesSpan = System.Runtime.InteropServices.CollectionsMarshal.AsSpan(rules);
 
-            EricksonLopez.SqlBuilder.ColumnSelection.ColumnSelectionEngine<T>.SelectColumns(entitiesArray[0], SqlOperation.Insert, System.Runtime.InteropServices.CollectionsMarshal.AsSpan(rules), insertMask);
+            if (entitiesArray.Length == 1)
+            {
+                EricksonLopez.SqlBuilder.ColumnSelection.ColumnSelectionEngine<T>.SelectColumns(entitiesArray[0], SqlOperation.Insert, rulesSpan, insertMask);
+            }
+            else
+            {
+                insertMask.Clear();
+                Span<bool> entityMask = new Span<bool>(entityMaskArray!, 0, colCount);
+                for (int e = 0; e < entitiesArray.Length; e++)
+                {
+                    EricksonLopez.SqlBuilder.ColumnSelection.ColumnSelectionEngine<T>.SelectColumns(entitiesArray[e], SqlOperation.Insert, rulesSpan, entityMask);
+                    for (int c = 0; c < colCount; c++)
+                    {
+                        if (entityMask[c])
+                        {
+                            insertMask[c] = true;
+                        }
+                    }
+                }
+            }
+
+            bool anySelected = false;
+            for (int c = 0; c < colCount; c++)
+            {
+                if (insertMask[c])
+                {
+                    anySelected = true;
+                    break;
+                }
+            }
+
+            if (!anySelected)
+            {
+                throw new InvalidOperationException("No columns remain selected for bulk insert after applying column selection rules.");
+            }
 
             var paramManager = Compiler.CreateParameterManager();
             T.ExtractColumnArrays(entitiesArray, insertMask, paramManager);
 
             using var context = new CompilationContext(paramManager);
-            
+
             context.Sql.Append(System.Globalization.CultureInfo.InvariantCulture, $"INSERT INTO {Escape(T.TableName)} (");
 
             bool firstCol = true;
@@ -178,12 +222,12 @@ public class PostgreSqlRenderer : AotSqlRendererBase
                         context.Sql.Append(", ");
                     }
 
-                    context.Sql.Append(System.Globalization.CultureInfo.InvariantCulture, $"@C{i}"); 
+                    context.Sql.Append(System.Globalization.CultureInfo.InvariantCulture, $"@C{i}");
                     firstVal = false;
                 }
             }
 
-            context.Sql.Append(")");
+            context.Sql.Append(')');
 
             var sqlResult = new SqlResult(context.Sql.ToString(), paramManager.GetParameters());
             return new BulkSqlResult(new[] { sqlResult });
@@ -191,26 +235,62 @@ public class PostgreSqlRenderer : AotSqlRendererBase
         // Stryker disable once all : ArrayPool buffer return optimization
         finally
         {
+            if (entityMaskArray != null)
+            {
+                System.Buffers.ArrayPool<bool>.Shared.Return(entityMaskArray);
+            }
             System.Buffers.ArrayPool<bool>.Shared.Return(insertMaskArray);
         }
     }
 
-    /// <inheritdoc />
+    /// <summary>
+    /// Throws <see cref="NotSupportedException"/> because AOT bulk update is not natively implemented for PostgreSQL.
+    /// </summary>
+    /// <typeparam name="T">The type of the entities.</typeparam>
+    /// <param name="entities">The collection of entities to update.</param>
+    /// <param name="rules">The column selection rules applied to the operation.</param>
+    /// <param name="batchSize">The maximum number of entities to process per batch.</param>
+    /// <returns>Does not return normally; always throws <see cref="NotSupportedException"/>.</returns>
+    /// <exception cref="NotSupportedException">Always thrown because AOT bulk update is not implemented for PostgreSQL.</exception>
     public override BulkSqlResult RenderBulkUpdate<T>(
         IEnumerable<T> entities, List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>> rules, int batchSize)
         => throw new NotSupportedException("AOT Bulk Update is not natively implemented for PostgreSQL.");
 
-    /// <inheritdoc />
+    /// <summary>
+    /// Throws <see cref="NotSupportedException"/> because AOT bulk merge is not supported via this renderer for PostgreSQL.
+    /// </summary>
+    /// <typeparam name="T">The type of the entities.</typeparam>
+    /// <param name="entities">The collection of entities to merge.</param>
+    /// <param name="rules">The column selection rules applied to the operation.</param>
+    /// <param name="batchSize">The maximum number of entities to process per batch.</param>
+    /// <returns>Does not return normally; always throws <see cref="NotSupportedException"/>.</returns>
+    /// <exception cref="NotSupportedException">Always thrown because AOT bulk merge is not supported via this renderer; use <c>OnConflict</c> or <see cref="NpgsqlBulkMergeStrategy"/> instead.</exception>
     public override BulkSqlResult RenderBulkMerge<T>(
         IEnumerable<T> entities, List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>> rules, int batchSize)
         => throw new NotSupportedException("AOT Bulk Merge is not supported for PostgreSQL (use OnConflict).");
 
-    /// <inheritdoc />
+    /// <summary>
+    /// Throws <see cref="NotSupportedException"/> because AOT bulk upsert is not yet implemented for PostgreSQL.
+    /// </summary>
+    /// <typeparam name="T">The type of the entities.</typeparam>
+    /// <param name="entities">The collection of entities to upsert.</param>
+    /// <param name="rules">The column selection rules applied to the operation.</param>
+    /// <param name="batchSize">The maximum number of entities to process per batch.</param>
+    /// <returns>Does not return normally; always throws <see cref="NotSupportedException"/>.</returns>
+    /// <exception cref="NotSupportedException">Always thrown because AOT bulk upsert is not implemented for PostgreSQL.</exception>
     public override BulkSqlResult RenderBulkUpsert<T>(
         IEnumerable<T> entities, List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>> rules, int batchSize)
         => throw new NotSupportedException("AOT Bulk Upsert is not yet implemented for PostgreSQL.");
 
-    /// <inheritdoc />
+    /// <summary>
+    /// Throws <see cref="NotSupportedException"/> because AOT bulk insert-ignore is not yet implemented for PostgreSQL.
+    /// </summary>
+    /// <typeparam name="T">The type of the entities.</typeparam>
+    /// <param name="entities">The collection of entities to insert.</param>
+    /// <param name="rules">The column selection rules applied to the operation.</param>
+    /// <param name="batchSize">The maximum number of entities to process per batch.</param>
+    /// <returns>Does not return normally; always throws <see cref="NotSupportedException"/>.</returns>
+    /// <exception cref="NotSupportedException">Always thrown because AOT bulk insert-ignore is not implemented for PostgreSQL.</exception>
     public override BulkSqlResult RenderBulkInsertIgnore<T>(
         IEnumerable<T> entities, List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>> rules, int batchSize)
         => throw new NotSupportedException("AOT Bulk Insert Ignore is not yet implemented for PostgreSQL.");

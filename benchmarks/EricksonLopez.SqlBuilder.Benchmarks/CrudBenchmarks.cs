@@ -7,9 +7,6 @@ using EricksonLopez.SqlBuilder.SqlServer;
 
 namespace EricksonLopez.SqlBuilder.Benchmarks
 {
-    /// <summary>
-    /// Benchmarks for basic CRUD operations.
-    /// </summary>
     [MemoryDiagnoser]
     public class CrudBenchmarks
     {
@@ -23,7 +20,6 @@ namespace EricksonLopez.SqlBuilder.Benchmarks
             IsActive = true
         };
 
-        /// <summary>Benchmarks the insert query generation.</summary>
         [Benchmark]
         public string SqlBuilder_Insert()
         {
@@ -31,7 +27,6 @@ namespace EricksonLopez.SqlBuilder.Benchmarks
             return query.Build(Compiler).Sql;
         }
 
-        /// <summary>Benchmarks the update query generation.</summary>
         [Benchmark]
         public string SqlBuilder_Update()
         {
@@ -43,7 +38,6 @@ namespace EricksonLopez.SqlBuilder.Benchmarks
             return query.Build(Compiler).Sql;
         }
 
-        /// <summary>Benchmarks the delete query generation.</summary>
         [Benchmark]
         public string SqlBuilder_Delete()
         {

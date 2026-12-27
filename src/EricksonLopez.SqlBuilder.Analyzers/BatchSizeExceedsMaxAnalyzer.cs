@@ -16,13 +16,13 @@ namespace EricksonLopez.SqlBuilder.Analyzers
     /// <remarks>
     /// <para>
     /// SQL Server limits the total number of parameters to 2100 per statement.
-    /// For a table with <em>N</em> columns, the safe maximum batch size is floor(2100 / N).
+    /// For a table with <c>N</c> columns, the safe maximum batch size is floor(2100 / N).
     /// Other providers have different limits:
     /// <list type="bullet">
-    ///   <item>SQL Server: 2100 parameters total</item>
-    ///   <item>MySQL/MariaDB: 65535 parameters total</item>
-    ///   <item>PostgreSQL: 65535 parameters total</item>
-    ///   <item>SQLite: 999 parameters total (default, configurable)</item>
+    ///   <item><description>SQL Server: 2100 parameters total.</description></item>
+    ///   <item><description>MySQL/MariaDB: 65535 parameters total.</description></item>
+    ///   <item><description>PostgreSQL: 65535 parameters total.</description></item>
+    ///   <item><description>SQLite: 999 parameters total (default, configurable).</description></item>
     /// </list>
     /// </para>
     /// <para>
@@ -60,7 +60,7 @@ namespace EricksonLopez.SqlBuilder.Analyzers
             DiagnosticSeverity.Warning,
             isEnabledByDefault: true,
             description: Description,
-            helpLinkUri: "https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/analyzers/ELSB006.md");
+            helpLinkUri: "https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/analyzers.md#elsb006--batch-size-exceeds-parameter-ceiling");
 
         /// <inheritdoc />
         public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics =>
@@ -80,13 +80,11 @@ namespace EricksonLopez.SqlBuilder.Analyzers
         {
             var invocation = (InvocationExpressionSyntax)context.Node;
 
-            // Only interested in .WithBatchSize(n)
             var memberAccess = invocation.Expression as MemberAccessExpressionSyntax;
             if (memberAccess == null) return;
 
             if (memberAccess.Name.Identifier.Text != "WithBatchSize") return;
 
-            // Confirm the method belongs to our BulkBuilder<T>
             if (context.SemanticModel.GetSymbolInfo(invocation, context.CancellationToken).Symbol is not IMethodSymbol symbol) return;
 
             // Stryker disable once string : Justification: Fallback string.Empty ensures subsequent Contains check

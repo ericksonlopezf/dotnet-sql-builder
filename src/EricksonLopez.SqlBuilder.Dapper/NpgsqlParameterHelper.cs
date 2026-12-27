@@ -1,6 +1,7 @@
 // Copyright © Erickson Lopez. MIT License.
 using System.Data;
 using System.Reflection;
+using System.Threading;
 
 namespace EricksonLopez.SqlBuilder.Dapper;
 
@@ -13,10 +14,11 @@ internal static class NpgsqlParameterHelper
     {
         if (parameter.GetType().Name != "NpgsqlParameter") return;
 
-        if (!_initialized)
+        if (!Volatile.Read(ref _initialized))
         {
-            _initialized = true;
-            _npgsqlDbTypeProperty = parameter.GetType().GetProperty("NpgsqlDbType");
+            var prop = parameter.GetType().GetProperty("NpgsqlDbType");
+            _npgsqlDbTypeProperty = prop;
+            Volatile.Write(ref _initialized, true);
         }
 
         // NpgsqlDbType.Jsonb is 36

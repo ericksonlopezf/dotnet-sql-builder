@@ -28,6 +28,13 @@ namespace EricksonLopez.SqlBuilder.MariaDb;
 public class MariaDbCompiler : MySqlCompiler
 {
     /// <inheritdoc />
+    public override bool SupportsCapability(ProviderCapability capability)
+    {
+        const ProviderCapability supported = ProviderCapability.Returning | ProviderCapability.WindowFunctions | ProviderCapability.Cte;
+        return (capability & supported) == capability;
+    }
+
+    /// <inheritdoc />
     /// <remarks>
     /// Returns a <see cref="MariaDbRenderer"/> configured for this compiler instance.
     /// </remarks>

@@ -10,13 +10,14 @@ using Microsoft.CodeAnalysis.Diagnostics;
 namespace EricksonLopez.SqlBuilder.Analyzers
 {
     /// <summary>
-    /// ESQL021 — Warns when a type is annotated with [SqlEntity] but the Source Generator
-    /// package (EricksonLopez.SqlBuilder.SourceGenerators) is not referenced.
-    /// Without the generator, the library falls back to reflection-based metadata which:
-    /// 1. Breaks NativeAOT publishing.
-    /// 2. Degrades startup performance.
-    /// 3. May silently produce incorrect column names in trimmed builds.
+    /// Analyzes types decorated with <c>[SqlEntity]</c> to verify that <c>EricksonLopez.SqlBuilder.SourceGenerators</c>
+    /// is referenced and generating <c>IStaticEntityMetadata&lt;T&gt;</c> (ESQL021).
     /// </summary>
+    /// <remarks>
+    /// Without the source generator, the library falls back to reflection-based metadata which
+    /// breaks NativeAOT publishing, degrades startup performance, and may produce incorrect column
+    /// names in trimmed builds.
+    /// </remarks>
     [DiagnosticAnalyzer(LanguageNames.CSharp)]
     public class MissingSourceGeneratorAnalyzer : DiagnosticAnalyzer
     {
@@ -44,7 +45,7 @@ namespace EricksonLopez.SqlBuilder.Analyzers
             DiagnosticSeverity.Warning,
             isEnabledByDefault: true,
             description: Description,
-            helpLinkUri: "https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/analyzers.md#ESQL021");
+            helpLinkUri: "https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/analyzers.md#esql021--sqlentity-without-source-generator");
 
         /// <inheritdoc/>
         public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics =>

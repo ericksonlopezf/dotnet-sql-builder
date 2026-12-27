@@ -1,4 +1,5 @@
 // Copyright © Erickson Lopez. MIT License.
+using System;
 using System.Collections.Generic;
 using EricksonLopez.SqlBuilder.Abstractions;
 using EricksonLopez.SqlBuilder.PostgreSql;
@@ -39,7 +40,7 @@ public class QueryComparerTests
         // When normalizeWhitespace is false, exact string comparison is used
         var rawResult = QueryComparer.Compare(qWithSpaces, qClean, compiler, normalizeWhitespace: false);
         Assert.False(rawResult.AreEqual);
-        Assert.Contains(rawResult.Differences, d => d.StartsWith("SQL mismatch:\nExpected: SELECT   *   FROM   t\nActual:   SELECT * FROM t"));
+        Assert.Contains(rawResult.Differences, d => d.StartsWith("SQL mismatch:\nExpected: SELECT   *   FROM   t\nActual:   SELECT * FROM t", StringComparison.Ordinal));
     }
 
     [Fact]
@@ -155,7 +156,7 @@ public class QueryComparerTests
     }
 
     [Fact]
-    public void QueryComparerResult_ConstructsCorrectly()
+    public void QueryComparerResult_ValidInput_ConstructsCorrectly()
     {
         var diffs = new List<string> { "diff1", "diff2" };
         var res = new QueryComparerResult(false, diffs);

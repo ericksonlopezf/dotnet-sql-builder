@@ -13,17 +13,17 @@ internal static class SqlEntityCache<T> where T : new()
     /// Gets the resolved table name for the entity.
     /// </summary>
     public static readonly string TableName;
-    
+
     /// <summary>
     /// Gets the ordered array of column names associated with the entity.
     /// </summary>
     public static readonly string[] ColumnNames;
-    
+
     /// <summary>
     /// Gets a dictionary mapping property names to their corresponding database column names.
     /// </summary>
     public static readonly IReadOnlyDictionary<string, string> PropertyMap;
-    
+
     /// <summary>
     /// Gets a set of column names that are indexed for fast lookup.
     /// </summary>
@@ -51,7 +51,7 @@ internal static class SqlEntityCache<T> where T : new()
         }
         else
         {
-            // STAB-003: Throw exception for unannotated POCOs to prevent silent NativeAOT violations
+            // Throw exception for unannotated POCOs to prevent silent NativeAOT violations
             throw new InvalidOperationException(
                 $"Type {type.Name} does not implement ISqlEntity. " +
                 "NativeAOT paths require the [SqlEntity] attribute on all models. " +

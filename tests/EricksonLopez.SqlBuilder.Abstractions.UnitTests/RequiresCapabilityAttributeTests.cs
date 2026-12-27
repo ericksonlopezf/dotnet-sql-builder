@@ -9,7 +9,7 @@ namespace EricksonLopez.SqlBuilder.Abstractions.UnitTests;
 public class RequiresCapabilityAttributeTests
 {
     [Fact]
-    public void Constructor_SetsCapability()
+    public void Constructor_ValidCapability_SetsProperty()
     {
         // Arrange
         var capability = ProviderCapability.Returning;

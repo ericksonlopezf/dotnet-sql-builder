@@ -18,7 +18,7 @@ The repository uses 10 modular GitHub Actions workflows located in [`.github/wor
 | **Repo Compliance** | [`repo-compliance.yml`](../.github/workflows/repo-compliance.yml) | `push` / `PR` (`main`), `dispatch` | Enforces architecture invariants, licensing, kebab-case docs, and packaging rules |
 | **Mutation Testing** | [`mutation-testing.yml`](../.github/workflows/mutation-testing.yml) | Schedule (Mon 04:00 UTC), `dispatch`, `call` | Stryker.NET mutation testing matrix across packages with strict 95% break threshold |
 | **Benchmarks** | [`benchmarks.yml`](../.github/workflows/benchmarks.yml) | `workflow_call`, `workflow_dispatch` | On-demand BenchmarkDotNet suite execution |
-| **Weekly Benchmarks** | [`weekly-benchmarks.yml`](../.github/workflows/weekly-benchmarks.yml) | Schedule (Sun 02:00 UTC), `dispatch` | Deep benchmark profiling across .NET 8, 9, and 10 |
+| **Weekly Benchmarks** | [`weekly-benchmarks.yml`](../.github/workflows/weekly-benchmarks.yml) | Schedule (Sun 02:00 UTC), `dispatch` | Deep benchmark profiling on .NET 10 LTS |
 | **Benchmark Regression Gate** | [`benchmark-regression-gate.yml`](../.github/workflows/benchmark-regression-gate.yml) | `PR` (`src/**`, `benchmarks/**`), `dispatch` | PR gate: asserts 0 B allocation on hot paths and ≤5% latency regression vs baseline |
 
 ---
@@ -58,7 +58,7 @@ flowchart TD
 
     subgraph RELEASE["Release & Publishing (publish.yml)"]
         MERGE --> RP["release-please.yml"]
-        RP -->|Creates Release PR / Git Tag vX.Y.Z| PUB["publish.yml"]
+        RP -->|"Creates Release PR / Git Tag vX.Y.Z"| PUB["publish.yml"]
         PUB --> MUT_CHECK["Verify Mutation Quality Gate on main"]
         MUT_CHECK --> TEST_PUB["Full Test Suite Before Publish"]
         TEST_PUB --> PACK["dotnet pack (All 16 Packages)"]
@@ -100,7 +100,7 @@ flowchart TD
 - **Timeout**: 20 minutes.
 - **Environment**: Ubuntu Latest with native tools `clang`, `lld`, `zlib1g-dev`.
 - **Steps**:
-  1. Sets up .NET 8.0, 9.0, and 10.0 SDKs.
+  1. Sets up .NET 10.0 SDK.
   2. Publishes `tests/EricksonLopez.SqlBuilder.AotSmokeTest` with `--runtime linux-x64 --self-contained -p:TreatWarningsAsErrors=true` and `DOTNET_EnableAotCompilationWarningsAsErrors=true`.
   3. Executes the resulting native ELF binary directly (`./aot-output/EricksonLopez.SqlBuilder.AotSmokeTest`) and validates exit code `0`.
 
@@ -133,7 +133,7 @@ flowchart TD
 
 ### 9. Weekly Benchmarks (`weekly-benchmarks.yml`)
 - **Triggers**: Scheduled weekly (Sunday at 02:00 UTC) and manual `workflow_dispatch`.
-- **Environment**: Multi-TFM runtime evaluation across .NET 8, 9, and 10 to detect compiler performance drifts across framework versions.
+- **Environment**: Automated BenchmarkDotNet runtime evaluation on .NET 10 LTS to detect compiler performance drifts.
 
 ### 10. Benchmark Regression Gate (`benchmark-regression-gate.yml`)
 - **Triggers**: Pull requests modifying `src/**` or `benchmarks/**`, and manual `workflow_dispatch`.

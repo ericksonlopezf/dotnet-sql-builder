@@ -42,7 +42,7 @@ public static class NpgsqlBulkMergeStrategy
     /// <returns>
     /// A task representing the asynchronous operation. The task result contains a <see cref="BulkInsertResult{T}"/> with total rows affected.
     /// </returns>
-    /// <exception cref="ArgumentNullException"><paramref name="connection"/> or <paramref name="entities"/> is <see langword="null"/></exception>
+    /// <exception cref="ArgumentNullException"><paramref name="connection"/> or <paramref name="entities"/> is <see langword="null"/>.</exception>
     [ExcludeFromCodeCoverage(Justification = "Requires live PostgreSQL; covered by integration tests.")]
     public static async Task<BulkInsertResult<T>> BulkMergeAsync<T>(
         NpgsqlConnection connection,
@@ -61,24 +61,38 @@ public static class NpgsqlBulkMergeStrategy
 
         var columns = T.GetColumns().ToArray(); // materialize before first await (CS4007)
         var tableName = T.TableName;
-        var stagingTable = $"_staging_{tableName}_{Guid.NewGuid():N}";
+        var stagingTable = BuildSafeStagingTableName(tableName);
+        var escapedTable = EscapeDoubleQuote(tableName);
 
-        // Step 1: Create temp staging table
-        var createStagingSql = $"CREATE TEMP TABLE \"{stagingTable}\" (LIKE \"{tableName}\" INCLUDING ALL)";
+        // Step 1: Create temp staging table without copying target PK/FK/unique indexes or IDENTITY regeneration
+        var createStagingSql = transaction is not null
+            ? $"CREATE TEMP TABLE \"{stagingTable}\" (LIKE \"{escapedTable}\" INCLUDING DEFAULTS) ON COMMIT DROP"
+            : $"CREATE TEMP TABLE \"{stagingTable}\" (LIKE \"{escapedTable}\" INCLUDING DEFAULTS)";
         await ExecuteAsync(connection, createStagingSql, transaction, cancellationToken).ConfigureAwait(false);
 
-        // Step 2: COPY entities into staging table
-        await NpgsqlCopyStrategy.BulkInsertAsync<T>(connection, list, options, transaction, cancellationToken)
-            .ConfigureAwait(false);
+        try
+        {
+            // Step 2: COPY entities into staging table preserving primary key columns
+            var stagingCopyOptions = new BulkOptions
+            {
+                BatchSize = options.BatchSize,
+                TimeoutSeconds = options.TimeoutSeconds,
+                ReturnIdentities = true
+            };
+            await NpgsqlCopyStrategy.BulkInsertAsync<T>(connection, list, stagingCopyOptions, transaction, stagingTable, cancellationToken)
+                .ConfigureAwait(false);
 
-        // Step 3: INSERT ... ON CONFLICT (pk) DO UPDATE SET ...
-        var upsertSql = BuildUpsertSql<T>(tableName, stagingTable, columns);
-        int rowsAffected = await ExecuteNonQueryAsync(connection, upsertSql, transaction, cancellationToken).ConfigureAwait(false);
+            // Step 3: INSERT ... ON CONFLICT (pk) DO UPDATE SET ...
+            var upsertSql = BuildUpsertSql<T>(tableName, stagingTable, columns);
+            int rowsAffected = await ExecuteNonQueryAsync(connection, upsertSql, transaction, cancellationToken).ConfigureAwait(false);
 
-        // Step 4: Drop staging table
-        await ExecuteAsync(connection, $"DROP TABLE IF EXISTS \"{stagingTable}\"", transaction, cancellationToken).ConfigureAwait(false);
-
-        return BulkInsertResult<T>.WithoutIdentities(rowsAffected);
+            return BulkInsertResult<T>.WithoutIdentities(rowsAffected);
+        }
+        finally
+        {
+            // Step 4: Drop staging table reliably even on error or non-transactional execution
+            await ExecuteAsync(connection, $"DROP TABLE IF EXISTS \"{stagingTable}\"", transaction, CancellationToken.None).ConfigureAwait(false);
+        }
     }
 
     /// <summary>
@@ -93,7 +107,7 @@ public static class NpgsqlBulkMergeStrategy
     /// <returns>
     /// A task representing the asynchronous operation. The task result contains a <see cref="BulkInsertResult{T}"/> with total rows affected.
     /// </returns>
-    /// <exception cref="InvalidOperationException"><paramref name="connection"/> is not an instance of <see cref="NpgsqlConnection"/></exception>
+    /// <exception cref="InvalidOperationException"><paramref name="connection"/> is not an instance of <see cref="NpgsqlConnection"/>.</exception>
     [ExcludeFromCodeCoverage(Justification = "Requires live PostgreSQL; covered by integration tests.")]
     public static Task<BulkInsertResult<T>> BulkMergeAsync<T>(
         IDbConnection connection,
@@ -108,7 +122,24 @@ public static class NpgsqlBulkMergeStrategy
         return BulkMergeAsync<T>(npgConn, entities, options, transaction as NpgsqlTransaction, cancellationToken);
     }
 
-    // ─── Helpers ──────────────────────────────────────────────────────────────
+    private static string EscapeDoubleQuote(string identifier) => identifier.Replace("\"", "\"\"");
+
+    internal static string BuildSafeStagingTableName(string tableName)
+    {
+        // PostgreSQL NAMEDATALEN defaults to 64 (max 63 bytes): "_stg_" (5) + up to 24 ASCII chars + "_" (1) + 32 hex = 62 bytes.
+        var sb = new StringBuilder(62);
+        sb.Append("_stg_");
+        for (int i = 0; i < tableName.Length && sb.Length < 29; i++)
+        {
+            char c = tableName[i];
+            if ((c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') || c == '_')
+            {
+                sb.Append(c);
+            }
+        }
+        sb.Append('_').Append(Guid.NewGuid().ToString("N"));
+        return sb.ToString();
+    }
 
     internal static string BuildUpsertSql<T>(
         string targetTable,
@@ -117,8 +148,8 @@ public static class NpgsqlBulkMergeStrategy
         where T : IStaticEntityMetadata<T>
     {
         var sb = new StringBuilder(512);
-        sb.Append("INSERT INTO \"").Append(targetTable).AppendLine("\"");
-        sb.Append("SELECT * FROM \"").Append(stagingTable).AppendLine("\"");
+        sb.Append("INSERT INTO \"").Append(EscapeDoubleQuote(targetTable)).AppendLine("\"");
+        sb.Append("SELECT * FROM \"").Append(EscapeDoubleQuote(stagingTable)).AppendLine("\"");
         sb.AppendLine("ON CONFLICT (");
 
         bool firstKey = true;
@@ -127,9 +158,14 @@ public static class NpgsqlBulkMergeStrategy
             if (columns[i].HasFlag(ColumnFlags.PrimaryKey))
             {
                 if (!firstKey) sb.Append(", ");
-                sb.Append('"').Append(columns[i].Name).Append('"');
+                sb.Append('"').Append(EscapeDoubleQuote(columns[i].Name)).Append('"');
                 firstKey = false;
             }
+        }
+
+        if (firstKey)
+        {
+            throw new InvalidOperationException($"Cannot build PostgreSQL ON CONFLICT upsert for '{targetTable}' because no PrimaryKey column is defined.");
         }
 
         sb.AppendLine(") DO UPDATE SET");
@@ -140,7 +176,8 @@ public static class NpgsqlBulkMergeStrategy
             if (!col.HasFlag(ColumnFlags.PrimaryKey) && !col.HasFlag(ColumnFlags.Identity))
             {
                 if (!firstSet) sb.Append(',');
-                sb.Append("    \"").Append(col.Name).Append("\" = EXCLUDED.\"").Append(col.Name).AppendLine("\"");
+                var escapedCol = EscapeDoubleQuote(col.Name);
+                sb.Append("    \"").Append(escapedCol).Append("\" = EXCLUDED.\"").Append(escapedCol).AppendLine("\"");
                 firstSet = false;
             }
         }

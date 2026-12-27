@@ -31,6 +31,6 @@ Ensures all concrete dialect renderers (`PostgreSqlRenderer`, `SqlServerRenderer
 
 ## 3. Verification Evidence
 
-- Build compiles cleanly across `net8.0`, `net9.0`, and `net10.0` target frameworks.
+- Build compiles cleanly on the `net10.0` target framework.
 - 0 compilation errors across all renderer implementations and test suites.
 - PublicAPI unshipped baseline updated and validated.

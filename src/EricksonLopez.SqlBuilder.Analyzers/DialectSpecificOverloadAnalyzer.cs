@@ -27,7 +27,9 @@ namespace EricksonLopez.SqlBuilder.Analyzers
         private static readonly LocalizableString Description = "Checks if methods decorated with [RequiresCapability] are used safely.";
         private const string Category = "Correctness";
 
-        private static readonly DiagnosticDescriptor Rule = new DiagnosticDescriptor(DiagnosticId, Title, MessageFormat, Category, DiagnosticSeverity.Warning, isEnabledByDefault: true, description: Description);
+        private static readonly DiagnosticDescriptor Rule = new DiagnosticDescriptor(
+            DiagnosticId, Title, MessageFormat, Category, DiagnosticSeverity.Warning, isEnabledByDefault: true, description: Description,
+            helpLinkUri: "https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/analyzers.md#esql020--dialect-specific-api--incompatible-compiler");
 
         /// <inheritdoc/>
         public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics => ImmutableArray.Create(Rule);
@@ -45,7 +47,7 @@ namespace EricksonLopez.SqlBuilder.Analyzers
             var invocation = (InvocationExpressionSyntax)context.Node;
             var methodSymbol = context.SemanticModel.GetSymbolInfo(invocation, context.CancellationToken).Symbol as IMethodSymbol;
             if (methodSymbol == null) return;
-            
+
             var attr = methodSymbol.GetAttributes().FirstOrDefault(a => a.AttributeClass?.Name == "RequiresCapabilityAttribute");
             if (attr != null && attr.ConstructorArguments.Length > 0)
             {

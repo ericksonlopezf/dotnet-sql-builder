@@ -41,16 +41,17 @@ public class DapperExtensionsTelemetryTests
         var factory = Substitute.For<ILoggerFactory>();
         var logger = Substitute.For<ILogger>();
         factory.CreateLogger("EricksonLopez.SqlBuilder.Dapper").Returns(logger);
+        logger.IsEnabled(Arg.Any<LogLevel>()).Returns(true);
         SqlBuilderDiagnostics.LoggerFactory = factory;
-        
+
         // Use an in-memory db with NO tables to force exceptions
         using var connection = new SqliteConnection("Data Source=:memory:");
         await connection.OpenAsync();
-        
+
         DapperExtensions.RegisterCompiler<SqliteConnection>(() => new EricksonLopez.SqlBuilder.Sqlite.SqliteCompiler());
 
         var query = Sql.From<TestUser>().Where(u => u.Id == 1);
-        
+
         Func<Task> action = methodName switch
         {
             "QueryAsync" => async () => await connection.QueryAsync<TestUser>(query),
@@ -63,8 +64,13 @@ public class DapperExtensionsTelemetryTests
 
         await action.Should().ThrowAsync<SqliteException>();
 
-        // Assert metrics.SetError was called, which calls LogError
-        logger.ReceivedWithAnyArgs().Log(LogLevel.Error, default, default, default, default!);
+        // Assert metrics.SetError was called, which calls LogSqlExecutionError
+        logger.Received().Log(
+            LogLevel.Error,
+            Arg.Any<EventId>(),
+            Arg.Any<object>(),
+            Arg.Any<Exception>(),
+            Arg.Any<Func<object, Exception?, string>>());
     }
 
     [Theory]
@@ -75,15 +81,16 @@ public class DapperExtensionsTelemetryTests
         var factory = Substitute.For<ILoggerFactory>();
         var logger = Substitute.For<ILogger>();
         factory.CreateLogger("EricksonLopez.SqlBuilder.Dapper").Returns(logger);
+        logger.IsEnabled(Arg.Any<LogLevel>()).Returns(true);
         SqlBuilderDiagnostics.LoggerFactory = factory;
-        
+
         using var connection = new SqliteConnection("Data Source=:memory:");
         connection.Open();
-        
+
         DapperExtensions.RegisterCompiler<SqliteConnection>(() => new EricksonLopez.SqlBuilder.Sqlite.SqliteCompiler());
 
         var query = Sql.From<TestUser>().Where(u => u.Id == 1);
-        
+
         Action action = methodName switch
         {
             "Query" => () => connection.Query<TestUser>(query),
@@ -93,7 +100,12 @@ public class DapperExtensionsTelemetryTests
 
         action.Should().Throw<SqliteException>();
 
-        logger.ReceivedWithAnyArgs().Log(LogLevel.Error, default, default, default, default!);
+        logger.Received().Log(
+            LogLevel.Error,
+            Arg.Any<EventId>(),
+            Arg.Any<object>(),
+            Arg.Any<Exception>(),
+            Arg.Any<Func<object, Exception?, string>>());
     }
 }
 

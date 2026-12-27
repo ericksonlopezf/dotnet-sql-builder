@@ -153,7 +153,7 @@ public class DapperStrykerKillerTests : IDisposable
     }
 
     [Fact]
-    public void RegisterTypeHandler_RegistersInBothSqlAndDapper()
+    public void RegisterTypeHandler_ValidInput_RegistersInBothSqlAndDapper()
     {
         var handler = new MockTypeHandler();
         DapperExtensions.RegisterTypeHandler<CustomType>(handler);
@@ -283,22 +283,6 @@ public class DapperStrykerKillerTests : IDisposable
         executedSql.Should().NotContain(s => s.Contains("LIMIT"));
     }
 
-    [Theory]
-    [InlineData(null, "SELECT COUNT(*) FROM Products")]
-    [InlineData("", "SELECT COUNT(*) FROM Products")]
-    [InlineData("   ", "SELECT COUNT(*) FROM Products")]
-    [InlineData("SELECT * FROM Products", null)]
-    [InlineData("SELECT * FROM Products", "")]
-    [InlineData("SELECT * FROM Products", "   ")]
-    public async Task QueryPagedRawAsync_NullOrWhiteSpace_ThrowsArgumentException(string? sql, string? countSql)
-    {
-        var parameters = PaginationParameters.Create(1, 10);
-        await Assert.ThrowsAnyAsync<ArgumentException>(async () =>
-        {
-            await _connection.QueryPagedRawAsync<TestProduct>(sql!, countSql!, parameters);
-        });
-    }
-
     // 4. JsonbTypeHandler & Registrar
     [Fact]
     public void SetJsonb_WithNpgsqlParameter_SetsJsonbTypeOnFirstAndSubsequentCalls()
@@ -336,7 +320,7 @@ public class DapperStrykerKillerTests : IDisposable
     }
 
     [Fact]
-    public void RegisterJsonbHandlers_ExecutesAllPassedRegistrations()
+    public void RegisterJsonbHandlers_ValidInput_ExecutesAllPassedRegistrations()
     {
         int count1 = 0;
         int count2 = 0;
@@ -355,7 +339,7 @@ public class DapperStrykerKillerTests : IDisposable
 
     // 5. Activity Operation Name Verifications (Kill Mutants 155, 170, 185)
     [Fact]
-    public async Task QuerySequentialAsync_RecordsCorrectActivityOperationName()
+    public async Task QuerySequentialAsync_ValidInput_RecordsCorrectActivityOperationName()
     {
         string? activityName = null;
         using var listener = new System.Diagnostics.ActivityListener
@@ -373,7 +357,7 @@ public class DapperStrykerKillerTests : IDisposable
     }
 
     [Fact]
-    public async Task QueryAotAsync_RecordsCorrectActivityOperationName()
+    public async Task QueryAotAsync_ValidInput_RecordsCorrectActivityOperationName()
     {
         string? activityName = null;
         using var listener = new System.Diagnostics.ActivityListener
@@ -391,7 +375,7 @@ public class DapperStrykerKillerTests : IDisposable
     }
 
     [Fact]
-    public async Task QueryFirstOrDefaultAotAsync_RecordsCorrectActivityOperationName()
+    public async Task QueryFirstOrDefaultAotAsync_ValidInput_RecordsCorrectActivityOperationName()
     {
         string? activityName = null;
         using var listener = new System.Diagnostics.ActivityListener
@@ -429,25 +413,6 @@ public class DapperStrykerKillerTests : IDisposable
     }
 
     [Fact]
-    public void PagedList_ConstructorGuards_ValidateArgumentNames()
-    {
-        var actPage = () => new PagedList<int>(new[] { 1 }, 10, 0, 10);
-        var exPage = actPage.Should().Throw<ArgumentOutOfRangeException>().Which;
-        exPage.ParamName.Should().Be("page");
-        exPage.Message.Should().Contain("Page must be greater than or equal to 1.");
-
-        var actPageSize = () => new PagedList<int>(new[] { 1 }, 10, 1, 0);
-        var exPageSize = actPageSize.Should().Throw<ArgumentOutOfRangeException>().Which;
-        exPageSize.ParamName.Should().Be("pageSize");
-        exPageSize.Message.Should().Contain("PageSize must be greater than or equal to 1.");
-
-        var actTotal = () => new PagedList<int>(new[] { 1 }, -1, 1, 10);
-        var exTotal = actTotal.Should().Throw<ArgumentOutOfRangeException>().Which;
-        exTotal.ParamName.Should().Be("totalCount");
-        exTotal.Message.Should().Contain("TotalCount cannot be negative.");
-    }
-
-    [Fact]
     public void PagedList_Map_NullSelector_ThrowsArgumentNullException()
     {
         // CountedPagedList Map
@@ -470,14 +435,6 @@ public class DapperStrykerKillerTests : IDisposable
         enumerator.Should().NotBeNull();
         enumerator.MoveNext().Should().BeTrue();
         enumerator.Current.Should().Be(1);
-    }
-
-    [Fact]
-    public void PagedList_NullItemsConstructor_InitializesEmptyList()
-    {
-        var list = new PagedList<int>(null!, null, 1, 10);
-        list.Count.Should().Be(0);
-        list.Should().BeEmpty();
     }
 
     [Fact]

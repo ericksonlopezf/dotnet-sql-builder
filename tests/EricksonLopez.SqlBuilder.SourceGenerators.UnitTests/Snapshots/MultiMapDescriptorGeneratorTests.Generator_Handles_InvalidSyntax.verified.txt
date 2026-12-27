@@ -3,7 +3,7 @@
 #nullable enable
 namespace TestNamespace
 {
-    /// <summary>NativeAOT multi-map support for this entity (generated).</summary>
+    // NativeAOT multi-map support for this entity (generated).
     partial class 
     {
         /// <summary>
@@ -11,6 +11,7 @@ namespace TestNamespace
         /// row to a boxed <see cref=""/> instance, with no reflection.
         /// Suitable for NativeAOT and custom multi-entity reader pipelines without reflection.
         /// </summary>
+        /// <returns>A delegate that hydrates a boxed entity instance from an <see cref="System.Data.IDataReader"/> row.</returns>
         [global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]
         public static System.Func<System.Data.IDataReader, object> GetMultiMapReaderFactory()
         {
@@ -19,6 +20,7 @@ namespace TestNamespace
         }
 
         /// <summary>Returns a typed reader factory for mapping rows without reflection.</summary>
+        /// <returns>A delegate that hydrates a <see cref=""/> instance from an <see cref="System.Data.IDataReader"/> row.</returns>
         [global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]
         public static System.Func<System.Data.IDataReader, > GetTypedReaderFactory()
         {

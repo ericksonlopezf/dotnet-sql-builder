@@ -1,0 +1,81 @@
+#nullable enable
+EricksonLopez.SqlBuilder.PostgreSql.CopyNode
+EricksonLopez.SqlBuilder.PostgreSql.CopyNode.Columns.get -> string![]!
+EricksonLopez.SqlBuilder.PostgreSql.CopyNode.Columns.init -> void
+EricksonLopez.SqlBuilder.PostgreSql.CopyNode.CopyNode(string! TableName, string![]! Columns, string! FromSource, string! Format) -> void
+EricksonLopez.SqlBuilder.PostgreSql.CopyNode.Deconstruct(out string! TableName, out string![]! Columns, out string! FromSource, out string! Format) -> void
+EricksonLopez.SqlBuilder.PostgreSql.CopyNode.Equals(EricksonLopez.SqlBuilder.PostgreSql.CopyNode? other) -> bool
+EricksonLopez.SqlBuilder.PostgreSql.CopyNode.Format.get -> string!
+EricksonLopez.SqlBuilder.PostgreSql.CopyNode.Format.init -> void
+EricksonLopez.SqlBuilder.PostgreSql.CopyNode.FromSource.get -> string!
+EricksonLopez.SqlBuilder.PostgreSql.CopyNode.FromSource.init -> void
+EricksonLopez.SqlBuilder.PostgreSql.CopyNode.TableName.get -> string!
+EricksonLopez.SqlBuilder.PostgreSql.CopyNode.TableName.init -> void
+EricksonLopez.SqlBuilder.PostgreSql.CopyQuery<T>
+EricksonLopez.SqlBuilder.PostgreSql.CopyQuery<T>.Build(EricksonLopez.SqlBuilder.Abstractions.ISqlCompiler! compiler) -> EricksonLopez.SqlBuilder.Abstractions.SqlResult!
+EricksonLopez.SqlBuilder.PostgreSql.CopyQuery<T>.CopyQuery() -> void
+EricksonLopez.SqlBuilder.PostgreSql.CopyQuery<T>.CopyQuery(System.Collections.Generic.IEnumerable<string!>! columns) -> void
+EricksonLopez.SqlBuilder.PostgreSql.CopyQuery<T>.Nodes.get -> System.Collections.Immutable.ImmutableList<EricksonLopez.SqlBuilder.Abstractions.ISqlNode!>!
+EricksonLopez.SqlBuilder.PostgreSql.CopyQuery<T>.Nodes.init -> void
+EricksonLopez.SqlBuilder.PostgreSql.CopyQuery<T>.Tag.get -> string?
+EricksonLopez.SqlBuilder.PostgreSql.NpgsqlBulkMergeStrategy
+EricksonLopez.SqlBuilder.PostgreSql.NpgsqlCopyStrategy
+EricksonLopez.SqlBuilder.PostgreSql.PgSql
+EricksonLopez.SqlBuilder.PostgreSql.PostgreSqlCompiler
+EricksonLopez.SqlBuilder.PostgreSql.PostgreSqlCompiler.PostgreSqlCompiler() -> void
+EricksonLopez.SqlBuilder.PostgreSql.PostgreSqlDapperExtensions
+EricksonLopez.SqlBuilder.PostgreSql.PostgreSqlExtensions
+EricksonLopez.SqlBuilder.PostgreSql.PostgreSqlRenderer
+EricksonLopez.SqlBuilder.PostgreSql.PostgreSqlRenderer.PostgreSqlRenderer(EricksonLopez.SqlBuilder.Abstractions.ISqlCompiler! compiler) -> void
+override EricksonLopez.SqlBuilder.PostgreSql.CopyNode.<Clone>$() -> EricksonLopez.SqlBuilder.PostgreSql.CopyNode!
+override EricksonLopez.SqlBuilder.PostgreSql.CopyNode.Accept(EricksonLopez.SqlBuilder.Abstractions.ISqlVisitor! visitor) -> void
+override EricksonLopez.SqlBuilder.PostgreSql.CopyNode.Equals(object? obj) -> bool
+override EricksonLopez.SqlBuilder.PostgreSql.CopyNode.GetHashCode() -> int
+override EricksonLopez.SqlBuilder.PostgreSql.CopyNode.ToString() -> string!
+override EricksonLopez.SqlBuilder.PostgreSql.CopyQuery<T>.Equals(object? obj) -> bool
+override EricksonLopez.SqlBuilder.PostgreSql.CopyQuery<T>.GetHashCode() -> int
+override EricksonLopez.SqlBuilder.PostgreSql.CopyQuery<T>.ToString() -> string!
+override EricksonLopez.SqlBuilder.PostgreSql.PostgreSqlCompiler.AotRenderer.get -> EricksonLopez.SqlBuilder.Builders.ISqlRenderer!
+override EricksonLopez.SqlBuilder.PostgreSql.PostgreSqlCompiler.CreateParameterManager() -> EricksonLopez.SqlBuilder.Abstractions.IParameterManager!
+override EricksonLopez.SqlBuilder.PostgreSql.PostgreSqlCompiler.EscapeIdentifier(string! identifier) -> string!
+override EricksonLopez.SqlBuilder.PostgreSql.PostgreSqlCompiler.EscapeIdentifier(System.Text.StringBuilder! sb, System.ReadOnlySpan<char> identifier) -> void
+override EricksonLopez.SqlBuilder.PostgreSql.PostgreSqlCompiler.SupportsCapability(EricksonLopez.SqlBuilder.Abstractions.ProviderCapability capability) -> bool
+override EricksonLopez.SqlBuilder.PostgreSql.PostgreSqlRenderer.RenderBulkInsert<T>(System.Collections.Generic.IEnumerable<T>! entities, System.Collections.Generic.List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>!>! rules, int batchSize) -> EricksonLopez.SqlBuilder.Builders.Bulk.Operations.BulkSqlResult!
+override EricksonLopez.SqlBuilder.PostgreSql.PostgreSqlRenderer.RenderBulkInsertIgnore<T>(System.Collections.Generic.IEnumerable<T>! entities, System.Collections.Generic.List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>!>! rules, int batchSize) -> EricksonLopez.SqlBuilder.Builders.Bulk.Operations.BulkSqlResult!
+override EricksonLopez.SqlBuilder.PostgreSql.PostgreSqlRenderer.RenderBulkMerge<T>(System.Collections.Generic.IEnumerable<T>! entities, System.Collections.Generic.List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>!>! rules, int batchSize) -> EricksonLopez.SqlBuilder.Builders.Bulk.Operations.BulkSqlResult!
+override EricksonLopez.SqlBuilder.PostgreSql.PostgreSqlRenderer.RenderBulkUpdate<T>(System.Collections.Generic.IEnumerable<T>! entities, System.Collections.Generic.List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>!>! rules, int batchSize) -> EricksonLopez.SqlBuilder.Builders.Bulk.Operations.BulkSqlResult!
+override EricksonLopez.SqlBuilder.PostgreSql.PostgreSqlRenderer.RenderBulkUpsert<T>(System.Collections.Generic.IEnumerable<T>! entities, System.Collections.Generic.List<EricksonLopez.SqlBuilder.ColumnSelection.IColumnSelectionRule<T>!>! rules, int batchSize) -> EricksonLopez.SqlBuilder.Builders.Bulk.Operations.BulkSqlResult!
+override EricksonLopez.SqlBuilder.PostgreSql.PostgreSqlRenderer.RenderInsert<T>(T entity, System.Span<bool> insertMask) -> EricksonLopez.SqlBuilder.Abstractions.SqlResult!
+override EricksonLopez.SqlBuilder.PostgreSql.PostgreSqlRenderer.RenderUpdate<T>(T entity, System.Span<bool> setMask, System.Span<bool> whereMask) -> EricksonLopez.SqlBuilder.Abstractions.SqlResult!
+override sealed EricksonLopez.SqlBuilder.PostgreSql.CopyNode.Equals(EricksonLopez.SqlBuilder.Abstractions.Nodes.SqlExtensionNode? other) -> bool
+static EricksonLopez.SqlBuilder.PostgreSql.CopyNode.operator !=(EricksonLopez.SqlBuilder.PostgreSql.CopyNode? left, EricksonLopez.SqlBuilder.PostgreSql.CopyNode? right) -> bool
+static EricksonLopez.SqlBuilder.PostgreSql.CopyNode.operator ==(EricksonLopez.SqlBuilder.PostgreSql.CopyNode? left, EricksonLopez.SqlBuilder.PostgreSql.CopyNode? right) -> bool
+static EricksonLopez.SqlBuilder.PostgreSql.NpgsqlBulkMergeStrategy.BulkMergeAsync<T>(Npgsql.NpgsqlConnection! connection, System.Collections.Generic.IEnumerable<T>! entities, EricksonLopez.SqlBuilder.Builders.Bulk.BulkOptions? options = null, Npgsql.NpgsqlTransaction? transaction = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<EricksonLopez.SqlBuilder.Builders.Bulk.BulkInsertResult<T>!>!
+static EricksonLopez.SqlBuilder.PostgreSql.NpgsqlBulkMergeStrategy.BulkMergeAsync<T>(System.Data.IDbConnection! connection, System.Collections.Generic.IEnumerable<T>! entities, EricksonLopez.SqlBuilder.Builders.Bulk.BulkOptions? options = null, System.Data.IDbTransaction? transaction = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<EricksonLopez.SqlBuilder.Builders.Bulk.BulkInsertResult<T>!>!
+static EricksonLopez.SqlBuilder.PostgreSql.NpgsqlCopyStrategy.BulkInsertAsync<T>(Npgsql.NpgsqlConnection! connection, System.Collections.Generic.IEnumerable<T>! entities, EricksonLopez.SqlBuilder.Builders.Bulk.BulkOptions? options = null, Npgsql.NpgsqlTransaction? transaction = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<EricksonLopez.SqlBuilder.Builders.Bulk.BulkInsertResult<T>!>!
+static EricksonLopez.SqlBuilder.PostgreSql.NpgsqlCopyStrategy.BulkInsertAsync<T>(Npgsql.NpgsqlConnection! connection, System.Collections.Generic.IEnumerable<T>! entities, EricksonLopez.SqlBuilder.Builders.Bulk.BulkOptions? options, Npgsql.NpgsqlTransaction? transaction, string? targetTableOverride, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<EricksonLopez.SqlBuilder.Builders.Bulk.BulkInsertResult<T>!>!
+static EricksonLopez.SqlBuilder.PostgreSql.NpgsqlCopyStrategy.BulkInsertAsync<T>(System.Data.IDbConnection! connection, System.Collections.Generic.IEnumerable<T>! entities, EricksonLopez.SqlBuilder.Builders.Bulk.BulkOptions? options = null, System.Data.IDbTransaction? transaction = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<EricksonLopez.SqlBuilder.Builders.Bulk.BulkInsertResult<T>!>!
+static EricksonLopez.SqlBuilder.PostgreSql.PgSql.All<TItem>(TItem value, System.Collections.Generic.IEnumerable<TItem>! collection) -> bool
+static EricksonLopez.SqlBuilder.PostgreSql.PgSql.Any<TItem>(TItem value, System.Collections.Generic.IEnumerable<TItem>! collection) -> bool
+static EricksonLopez.SqlBuilder.PostgreSql.PgSql.ILike(string! column, string! pattern) -> bool
+static EricksonLopez.SqlBuilder.PostgreSql.PostgreSqlDapperExtensions.BulkCopyAsync<T>(this Npgsql.NpgsqlConnection! connection, System.Collections.Generic.IEnumerable<T!>! entities, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+static EricksonLopez.SqlBuilder.PostgreSql.PostgreSqlDapperExtensions.BulkCopyAsync<T>(this System.Data.IDbConnection! connection, System.Collections.Generic.IEnumerable<T!>! entities, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+static EricksonLopez.SqlBuilder.PostgreSql.PostgreSqlDapperExtensions.BulkInsertUnnestAsync<T>(this System.Data.IDbConnection! connection, System.Collections.Generic.IEnumerable<T>! entities, System.Data.Common.DbTransaction? transaction = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<int>!
+static EricksonLopez.SqlBuilder.PostgreSql.PostgreSqlExtensions.DistinctOn<T>(this EricksonLopez.SqlBuilder.SelectQuery<T!>! query, params string![]! columns) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+static EricksonLopez.SqlBuilder.PostgreSql.PostgreSqlExtensions.FromUnnest<T>(this EricksonLopez.SqlBuilder.SelectQuery<T!>! query, string! alias, params object![]! arrays) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+static EricksonLopez.SqlBuilder.PostgreSql.PostgreSqlExtensions.JoinLateral<T>(this EricksonLopez.SqlBuilder.SelectQuery<T!>! query, EricksonLopez.SqlBuilder.Abstractions.ISqlQuery! subquery, string! alias) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+static EricksonLopez.SqlBuilder.PostgreSql.PostgreSqlExtensions.SelectFilter<T>(this EricksonLopez.SqlBuilder.SelectQuery<T!>! query, System.FormattableString! aggregate, System.FormattableString! filter, string! alias) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+static EricksonLopez.SqlBuilder.PostgreSql.PostgreSqlExtensions.WhereAll<T>(this EricksonLopez.SqlBuilder.SelectQuery<T!>! query, string! column, object! array) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+static EricksonLopez.SqlBuilder.PostgreSql.PostgreSqlExtensions.WhereAny<T>(this EricksonLopez.SqlBuilder.SelectQuery<T!>! query, string! column, object! array) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+static EricksonLopez.SqlBuilder.PostgreSql.PostgreSqlExtensions.WhereArrayContains<T>(this EricksonLopez.SqlBuilder.SelectQuery<T!>! query, string! column, object! array) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+static EricksonLopez.SqlBuilder.PostgreSql.PostgreSqlExtensions.WhereArrayOverlaps<T>(this EricksonLopez.SqlBuilder.SelectQuery<T!>! query, string! column, object! array) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+static EricksonLopez.SqlBuilder.PostgreSql.PostgreSqlExtensions.WhereComposite<T>(this EricksonLopez.SqlBuilder.SelectQuery<T!>! query, string! column, string! compositeTypeName, params object![]! properties) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+static EricksonLopez.SqlBuilder.PostgreSql.PostgreSqlExtensions.WhereILike<T>(this EricksonLopez.SqlBuilder.SelectQuery<T!>! query, string! column, string! pattern) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+static EricksonLopez.SqlBuilder.PostgreSql.PostgreSqlExtensions.WhereJsonbContains<T>(this EricksonLopez.SqlBuilder.SelectQuery<T!>! query, string! column, string! json) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+static EricksonLopez.SqlBuilder.PostgreSql.PostgreSqlExtensions.WhereJsonbExists<T>(this EricksonLopez.SqlBuilder.SelectQuery<T!>! query, string! column, string! key) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+static EricksonLopez.SqlBuilder.PostgreSql.PostgreSqlExtensions.WhereJsonPath<T>(this EricksonLopez.SqlBuilder.SelectQuery<T!>! query, string! column, string! path) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+static EricksonLopez.SqlBuilder.PostgreSql.PostgreSqlExtensions.WherePgEnum<T>(this EricksonLopez.SqlBuilder.SelectQuery<T!>! query, string! column, string! enumTypeName, object! enumValue) -> EricksonLopez.SqlBuilder.SelectQuery<T!>!
+~EricksonLopez.SqlBuilder.PostgreSql.CopyQuery<T>.<Clone>$() -> EricksonLopez.SqlBuilder.PostgreSql.CopyQuery<T>!
+~EricksonLopez.SqlBuilder.PostgreSql.CopyQuery<T>.Equals(EricksonLopez.SqlBuilder.PostgreSql.CopyQuery<T>? other) -> bool
+~static EricksonLopez.SqlBuilder.PostgreSql.CopyQuery<T>.operator !=(EricksonLopez.SqlBuilder.PostgreSql.CopyQuery<T>? left, EricksonLopez.SqlBuilder.PostgreSql.CopyQuery<T>? right) -> bool
+~static EricksonLopez.SqlBuilder.PostgreSql.CopyQuery<T>.operator ==(EricksonLopez.SqlBuilder.PostgreSql.CopyQuery<T>? left, EricksonLopez.SqlBuilder.PostgreSql.CopyQuery<T>? right) -> bool

@@ -29,13 +29,13 @@ public class TestingUser : ISqlEntity
 public class StubQuery : IAstQuery
 {
     private readonly string _sql;
-    private readonly IReadOnlyDictionary<string, object> _parameters;
+    private readonly IReadOnlyDictionary<string, object?> _parameters;
     private readonly IReadOnlyList<ISqlNode> _nodes;
 
-    public StubQuery(string sql, IReadOnlyDictionary<string, object>? parameters = null, IReadOnlyList<ISqlNode>? nodes = null)
+    public StubQuery(string sql, IReadOnlyDictionary<string, object?>? parameters = null, IReadOnlyList<ISqlNode>? nodes = null)
     {
         _sql = sql;
-        _parameters = parameters ?? new Dictionary<string, object>();
+        _parameters = parameters ?? new Dictionary<string, object?>();
         _nodes = nodes ?? Array.Empty<ISqlNode>();
     }
 

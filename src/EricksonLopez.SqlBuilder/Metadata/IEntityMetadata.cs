@@ -13,7 +13,7 @@ public interface IEntityMetadata<T>
     /// Gets the name of the database table associated with the entity.
     /// </summary>
     string TableName { get; }
-    
+
     /// <summary>
     /// Gets a read-only span of metadata for all columns mapped to the entity.
     /// </summary>
@@ -26,7 +26,7 @@ public interface IEntityMetadata<T>
     /// <param name="columnIndex">The index of the column within the <see cref="Columns"/> span.</param>
     /// <returns><see langword="true"/> if the property value is null; otherwise, <see langword="false"/>.</returns>
     bool IsNull(T entity, int columnIndex);
-    
+
     /// <summary>
     /// Determines whether the value of the specified column for the given entity instance is its default value.
     /// </summary>
@@ -34,7 +34,7 @@ public interface IEntityMetadata<T>
     /// <param name="columnIndex">The index of the column within the <see cref="Columns"/> span.</param>
     /// <returns><see langword="true"/> if the property value equals the default for its type; otherwise, <see langword="false"/>.</returns>
     bool IsDefault(T entity, int columnIndex);
-    
+
     /// <summary>
     /// Retrieves the value of the specified column from the given entity instance, boxed as an object.
     /// </summary>

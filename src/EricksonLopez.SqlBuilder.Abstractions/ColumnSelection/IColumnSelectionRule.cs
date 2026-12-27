@@ -14,7 +14,7 @@ public interface IColumnSelectionRule<TEntity> where TEntity : IStaticEntityMeta
     /// Gets the execution phase indicating when this rule should be evaluated by the engine.
     /// </summary>
     RulePhase Phase { get; }
-    
+
     /// <summary>
     /// Applies the selection logic to the given execution context.
     /// </summary>

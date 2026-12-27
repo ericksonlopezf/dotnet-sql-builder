@@ -1,9 +1,9 @@
 // Copyright © Erickson Lopez. MIT License.
-using EricksonLopez.SqlBuilder.Abstractions.Nodes;
 using System;
 using System.Collections.Generic;
 using AwesomeAssertions;
 using EricksonLopez.SqlBuilder.Abstractions;
+using EricksonLopez.SqlBuilder.Abstractions.Nodes;
 using EricksonLopez.SqlBuilder.Testing;
 using Xunit;
 
@@ -20,11 +20,11 @@ public class AstQueryTests
         public string Escape(string identifier) => identifier;
         public string EscapeIdentifier(string identifier) => identifier;
         public IParameterManager CreateParameterManager() => new ParameterManager();
-        public void CompileSelect(IReadOnlyList<ISqlNode> nodes, ISqlVisitor visitor) {}
-        public void CompileInsert(IReadOnlyList<ISqlNode> nodes, ISqlVisitor visitor) {}
-        public void CompileUpdate(IReadOnlyList<ISqlNode> nodes, ISqlVisitor visitor) {}
-        public void CompileDelete(IReadOnlyList<ISqlNode> nodes, ISqlVisitor visitor) {}
-        public void CompileMerge(IReadOnlyList<ISqlNode> nodes, ISqlVisitor visitor) {}
+        public void CompileSelect(IReadOnlyList<ISqlNode> nodes, ISqlVisitor visitor) { }
+        public void CompileInsert(IReadOnlyList<ISqlNode> nodes, ISqlVisitor visitor) { }
+        public void CompileUpdate(IReadOnlyList<ISqlNode> nodes, ISqlVisitor visitor) { }
+        public void CompileDelete(IReadOnlyList<ISqlNode> nodes, ISqlVisitor visitor) { }
+        public void CompileMerge(IReadOnlyList<ISqlNode> nodes, ISqlVisitor visitor) { }
     }
 
     [Fact]
@@ -42,10 +42,10 @@ public class AstQueryTests
     }
 
     [Fact]
-    public void Build_CallsCompilerCompile()
+    public void Build_ValidInput_CallsCompilerCompile()
     {
         var compiler = new DummyCompiler();
-        
+
         var select = new SelectQuery<DummyEntity>();
         var insert = new InsertQuery<DummyEntity>();
         var update = new UpdateQuery<DummyEntity>();

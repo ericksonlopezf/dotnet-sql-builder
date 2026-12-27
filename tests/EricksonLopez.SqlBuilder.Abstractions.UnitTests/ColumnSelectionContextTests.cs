@@ -26,7 +26,7 @@ public class ColumnSelectionContextTests
     }
 
     [Fact]
-    public void Exclude_SetsBitToFalse()
+    public void Exclude_ByIndex_SetsBitToFalse()
     {
         // Arrange
         var entity = new TestEntity();
@@ -42,7 +42,7 @@ public class ColumnSelectionContextTests
     }
 
     [Fact]
-    public void Include_SetsBitToTrue()
+    public void Include_ByIndex_SetsBitToTrue()
     {
         // Arrange
         var entity = new TestEntity();

@@ -87,7 +87,7 @@ public class AdversarialSecurityAuditTests
     }
 
     [Fact]
-    public void SeekPagination_GeneratesValidWhereAndOrderByClauses()
+    public void SeekPagination_ValidInput_GeneratesValidWhereAndOrderByClauses()
     {
         var query = new SelectQuery<User>();
 
@@ -109,7 +109,7 @@ public class AdversarialSecurityAuditTests
     }
 
     [Fact]
-    public void ParameterManager_IdempotentOnSameNameSameValue()
+    public void ParameterManager_ValidInput_IdempotentOnSameNameSameValue()
     {
         var pm = new ParameterManager();
         var p1 = pm.AddNamed("userId", 42);

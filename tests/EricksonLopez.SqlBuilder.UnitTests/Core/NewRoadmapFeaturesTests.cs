@@ -38,7 +38,7 @@ public class NewRoadmapFeaturesTests
     }
 
     [Fact]
-    public void IntersectAll_EmitsCorrectSetOperationNode()
+    public void IntersectAll_ValidInput_EmitsCorrectSetOperationNode()
     {
         var q1 = new SelectQuery<TestUser>().From("users").Select("id");
         var q2 = new SelectQuery<TestUser>().From("archive_users").Select("id");
@@ -54,7 +54,7 @@ public class NewRoadmapFeaturesTests
     }
 
     [Fact]
-    public void ExceptAll_EmitsCorrectSetOperationNode()
+    public void ExceptAll_ValidInput_EmitsCorrectSetOperationNode()
     {
         var q1 = new SelectQuery<TestUser>().From("users").Select("id");
         var q2 = new SelectQuery<TestUser>().From("banned_users").Select("id");
@@ -70,7 +70,7 @@ public class NewRoadmapFeaturesTests
     }
 
     [Fact]
-    public void GroupByRollup_EmitsRollupSyntax()
+    public void GroupByRollup_ValidInput_EmitsRollupSyntax()
     {
         var query = new SelectQuery<TestUser>().From("users").Select("status").GroupByRollup("status", "name");
 
@@ -81,7 +81,7 @@ public class NewRoadmapFeaturesTests
     }
 
     [Fact]
-    public void GroupByCube_EmitsCubeSyntax()
+    public void GroupByCube_ValidInput_EmitsCubeSyntax()
     {
         var query = new SelectQuery<TestUser>().From("users").Select("status").GroupByCube("status", "name");
 
@@ -92,7 +92,7 @@ public class NewRoadmapFeaturesTests
     }
 
     [Fact]
-    public void GroupingSets_EmitsGroupingSetsSyntax()
+    public void GroupingSets_ValidInput_EmitsGroupingSetsSyntax()
     {
         var query = new SelectQuery<TestUser>().From("users")
             .Select("status")

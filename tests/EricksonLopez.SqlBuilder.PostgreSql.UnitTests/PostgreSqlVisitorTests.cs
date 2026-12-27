@@ -13,7 +13,7 @@ namespace EricksonLopez.SqlBuilder.PostgreSql.UnitTests;
 public class PostgreSqlVisitorTests
 {
     [Fact]
-    public void VisitUnknown_CallsBaseAndThrows()
+    public void VisitUnknown_UnsupportedNode_CallsBaseAndThrows()
     {
         var compiler = new PostgreSqlCompiler();
         var context = new CompilationContext(new ParameterManager());
@@ -26,7 +26,7 @@ public class PostgreSqlVisitorTests
     }
 
     [Fact]
-    public void VisitDistinctOnNode_ShouldAppendDistinctOn()
+    public void VisitDistinctOnNode_ValidColumns_AppendsDistinctOn()
     {
         var compiler = new PostgreSqlCompiler();
         var context = new CompilationContext(new ParameterManager());

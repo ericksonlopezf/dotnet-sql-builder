@@ -26,13 +26,13 @@ public class SqlServerCompilerMissingCoverageTests
     [InlineData(ProviderCapability.Merge, true)]
     [InlineData(ProviderCapability.Apply | ProviderCapability.Cte, true)]
     [InlineData(ProviderCapability.Returning, false)]
-    public void SupportsCapability_ValidatesDialectCapabilities(ProviderCapability capability, bool expected)
+    public void SupportsCapability_ValidInput_ValidatesDialectCapabilities(ProviderCapability capability, bool expected)
     {
         _compiler.SupportsCapability(capability).Should().Be(expected);
     }
 
     [Fact]
-    public void EscapeIdentifier_FormatsSquareBrackets()
+    public void EscapeIdentifier_ValidInput_FormatsSquareBrackets()
     {
         _compiler.EscapeIdentifier("users").Should().Be("[users]");
         _compiler.EscapeIdentifier("col]name").Should().Be("[col]]name]");
@@ -47,7 +47,7 @@ public class SqlServerCompilerMissingCoverageTests
     }
 
     [Fact]
-    public void CreateParameterManager_ReturnsSqlServerDefaults()
+    public void CreateParameterManager_ValidInput_ReturnsSqlServerDefaults()
     {
         var pm = _compiler.CreateParameterManager();
         pm.Add("test").Should().Be("@p0");
@@ -113,7 +113,7 @@ public class SqlServerCompilerMissingCoverageTests
     public void Visit_OrderByNode_DirectMemberAndNonMember_CompilesCorrectly()
     {
         // Direct member expression (string -> no boxing UnaryExpression)
-        Expression<Func<User, string>> directExpr = u => u.FirstName;
+        Expression<Func<User, string?>> directExpr = u => u.FirstName;
         var q1 = Substitute.For<IAstQuery>();
         q1.Nodes.Returns(new ISqlNode[]
         {
@@ -153,7 +153,7 @@ public class SqlServerCompilerMissingCoverageTests
     }
 
     [Fact]
-    public void CompileLimitOffset_Variants()
+    public void CompileLimitOffset_AllVariants_GeneratesValidSql()
     {
         // Limit only -> OFFSET 0 ROWS FETCH NEXT 5 ROWS ONLY
         var q1 = Substitute.For<IAstQuery>();
@@ -184,7 +184,7 @@ public class SqlServerCompilerMissingCoverageTests
     }
 
     [Fact]
-    public void CompileInsert_Variants()
+    public void CompileInsert_AllVariants_GeneratesValidSql()
     {
         // InsertSelect priority over any trailing values nodes (kills Mutant 312)
         var subQuery = Substitute.For<IAstQuery>();
@@ -238,7 +238,7 @@ public class SqlServerCompilerMissingCoverageTests
     }
 
     [Fact]
-    public void CompileUpdate_Variants()
+    public void CompileUpdate_AllVariants_GeneratesValidSql()
     {
         // Update with Set + ConcurrencyToken (AutoIncrement with null NewValue) + Returning (empty columns)
         var q1 = Substitute.For<IAstQuery>();
@@ -292,7 +292,7 @@ public class SqlServerCompilerMissingCoverageTests
     }
 
     [Fact]
-    public void CompileDelete_Variants()
+    public void CompileDelete_AllVariants_GeneratesValidSql()
     {
         // Delete with Returning (empty columns DELETED.*)
         var q1 = Substitute.For<IAstQuery>();

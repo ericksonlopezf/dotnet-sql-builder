@@ -4,6 +4,7 @@ using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
+using System.Threading.Tasks;
 using AwesomeAssertions;
 using EricksonLopez.SqlBuilder;
 using EricksonLopez.SqlBuilder.Abstractions;
@@ -14,7 +15,6 @@ using EricksonLopez.SqlBuilder.Sqlite;
 using EricksonLopez.SqlBuilder.SqlServer;
 using EricksonLopez.SqlBuilder.Testing;
 using EricksonLopez.SqlBuilder.Testing.Domain;
-using System.Threading.Tasks;
 using Xunit;
 
 namespace EricksonLopez.SqlBuilder.UnitTests.Core;

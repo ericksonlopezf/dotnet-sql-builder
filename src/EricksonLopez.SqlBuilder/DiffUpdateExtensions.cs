@@ -1,7 +1,7 @@
 // Copyright © Erickson Lopez. MIT License.
-using EricksonLopez.SqlBuilder.Abstractions.Nodes;
 using System;
 using EricksonLopez.SqlBuilder.Abstractions;
+using EricksonLopez.SqlBuilder.Abstractions.Nodes;
 
 namespace EricksonLopez.SqlBuilder;
 
@@ -24,13 +24,13 @@ public static class DiffUpdateExtensions
     /// <param name="currentEntity">The current state of the entity containing the modifications.</param>
     /// <returns>An <see cref="IUpdateWhereBuilder{T}"/> instance configured with the detected changes.</returns>
     /// <exception cref="InvalidOperationException">
-    /// No changes are detected between the original and current entity, 
-    /// the builder is not of type <see cref="UpdateQuery{T}"/>, 
-    /// or <typeparamref name="T"/> does not implement <see cref="EricksonLopez.SqlBuilder.Annotations.ISqlEntity"/>
+    /// No changes are detected between the original and current entity,
+    /// the builder is not of type <see cref="UpdateQuery{T}"/>,
+    /// or <typeparamref name="T"/> does not implement <see cref="EricksonLopez.SqlBuilder.Annotations.ISqlEntity"/>.
     /// </exception>
     public static IUpdateWhereBuilder<T> ApplyDiff<T>(
-        this IUpdateSetBuilder<T> builder, 
-        T originalEntity, 
+        this IUpdateSetBuilder<T> builder,
+        T originalEntity,
         T currentEntity) where T : class, new()
     {
         var query = builder as UpdateQuery<T>;
@@ -43,36 +43,57 @@ public static class DiffUpdateExtensions
                 var columns = currSqlEntity.GetColumnNames();
                 var origValues = origSqlEntity.GetValues();
                 var currValues = currSqlEntity.GetValues();
-                
+
                 if (columns.Length != origValues.Length || columns.Length != currValues.Length)
                 {
                     throw new InvalidOperationException($"Entity {typeof(T).Name} metadata mismatch: GetColumnNames() returned {columns.Length} items, but GetValues() returned {origValues.Length} and {currValues.Length}. They must match.");
                 }
-                
+
+                string? pkColumn = UpdateQuery<T>.ResolvePrimaryKeyColumn(currSqlEntity, columns);
                 bool hasChanges = false;
                 for (int i = 0; i < columns.Length; i++)
                 {
+                    if (pkColumn != null && columns.Length > 1 && string.Equals(columns[i], pkColumn, StringComparison.OrdinalIgnoreCase))
+                    {
+                        continue;
+                    }
+
                     var origVal = origValues[i];
                     var currVal = currValues[i];
-                    
-                    if (!object.Equals(origVal, currVal))
+
+                    if (!AreColumnValuesEqual(origVal, currVal))
                     {
                         query = query.AddNode(new SetNode(columns[i], currVal));
                         hasChanges = true;
                     }
                 }
-                
+
                 if (!hasChanges)
                 {
                     throw new InvalidOperationException("No changes detected between original and current entity.");
                 }
-                
+
                 return query;
             }
             throw new InvalidOperationException($"Entity {typeof(T).Name} does not implement ISqlEntity. Please ensure EricksonLopez.SqlBuilder.SourceGenerators is added and the entity is marked with [SqlEntity].");
         }
-        
+
         throw new InvalidOperationException("Builder is not of type UpdateQuery<T>.");
+    }
+
+    private static bool AreColumnValuesEqual(object? left, object? right)
+    {
+        if (object.Equals(left, right))
+        {
+            return true;
+        }
+
+        if (left is byte[] leftBytes && right is byte[] rightBytes)
+        {
+            return leftBytes.AsSpan().SequenceEqual(rightBytes.AsSpan());
+        }
+
+        return false;
     }
 }
 

@@ -10,13 +10,10 @@ using EricksonLopez.SqlBuilder.Abstractions.Nodes;
 
 namespace EricksonLopez.SqlBuilder.Benchmarks;
 
-/// <summary>
-/// Benchmarks for AST creation.
-/// </summary>
 [MemoryDiagnoser]
 public class SqlExpressionVisitorBenchmarks
 {
-    private class User 
+    private class User
     {
         public int Id { get; set; }
         public string Name { get; set; } = "";
@@ -24,7 +21,6 @@ public class SqlExpressionVisitorBenchmarks
 
     }
 
-    /// <summary>Benchmarks manual AST instantiation.</summary>
     [Benchmark(Baseline = true)]
     public ISqlNode ManualAstInstantiation()
     {
@@ -44,7 +40,6 @@ public class SqlExpressionVisitorBenchmarks
     private static readonly Func<User, bool> CompiledDelegate = PrecompiledExpr.Compile();
     private static readonly User SampleUser = new() { Id = 1, IsActive = true, Name = "Test" };
 
-    /// <summary>Benchmarks AST generation using expression trees.</summary>
     [Benchmark]
     public ISqlNode SqlExpressionVisitor()
     {
@@ -52,9 +47,6 @@ public class SqlExpressionVisitorBenchmarks
         return new ExpressionWhereNode(expr.Body, IsOr: false);
     }
 
-    /// <summary>
-    /// PERF-002: Measures dynamic Expression.Compile() cost (cold runtime compilation).
-    /// </summary>
     [Benchmark]
     public bool Expression_Compile_Cold()
     {
@@ -63,18 +55,12 @@ public class SqlExpressionVisitorBenchmarks
         return compiled(SampleUser);
     }
 
-    /// <summary>
-    /// PERF-002: Measures pre-compiled delegate invocation (warm execution).
-    /// </summary>
     [Benchmark]
     public bool Expression_Compiled_Warm()
     {
         return CompiledDelegate(SampleUser);
     }
 
-    /// <summary>
-    /// PERF-002: Measures zero-reflection AST visitor node creation.
-    /// </summary>
     [Benchmark]
     public ISqlNode Expression_AstVisitor_Evaluation()
     {

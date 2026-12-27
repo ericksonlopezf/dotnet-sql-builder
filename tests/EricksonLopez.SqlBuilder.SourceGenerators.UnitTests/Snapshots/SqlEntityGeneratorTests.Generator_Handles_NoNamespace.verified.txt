@@ -1,44 +1,71 @@
 ﻿{
   GeneratedCode: [    
 #nullable enable
-namespace <global namespace>
-{
     [global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]
     partial class GlobalConfig : EricksonLopez.SqlBuilder.Annotations.ISqlEntity, EricksonLopez.SqlBuilder.Metadata.IEntityMetadataProvider<GlobalConfig>, EricksonLopez.SqlBuilder.Abstractions.IBulkSerializer<GlobalConfig>, EricksonLopez.SqlBuilder.Abstractions.Metadata.IStaticEntityMetadata<GlobalConfig>
     {
+        /// <summary>Specifies the database table name.</summary>
         public const string TableName = "globals";
+        /// <summary>Provides database column name constants.</summary>
         [global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]
         public static class Columns
         {
+            /// <summary>Specifies the database column name for Key.</summary>
             public const string Key = "key";
+            /// <summary>Specifies the database column name for Value.</summary>
             public const string Value = "value";
         }
+        /// <summary>Gets the default SELECT SQL template for all columns.</summary>
         public static readonly string SelectAllTemplate = $"SELECT {Columns.Key}, {Columns.Value} FROM {TableName}";
+        /// <summary>Gets the mapping from CLR property names to database column names.</summary>
         public static readonly System.Collections.Generic.IReadOnlyDictionary<string, string> PropertyMap = new System.Collections.Generic.Dictionary<string, string>
         {
             { nameof(Key), Columns.Key },
             { nameof(Value), Columns.Value },
         };
+        /// <summary>Returns the database table name.</summary>
+        /// <returns>The mapped database table name.</returns>
         public string GetTableName() => TableName;
+        /// <summary>Returns the insertable database column names.</summary>
+        /// <returns>An array of non-generated database column names.</returns>
         public string[] GetColumnNames() => new[] { Columns.Key, Columns.Value };
+        /// <summary>Returns the insertable property values.</summary>
+        /// <returns>An array of property values aligned with <see cref="GetColumnNames"/>.</returns>
         public object?[] GetValues() => new object?[] { this.Key, this.Value };
+        /// <summary>Returns all database column names.</summary>
+        /// <returns>An array of all mapped database column names, including generated columns.</returns>
         public string[] GetAllColumnNames() => new[] { Columns.Key, Columns.Value };
+        /// <summary>Returns all property values.</summary>
+        /// <returns>An array of all property values aligned with <see cref="GetAllColumnNames"/>.</returns>
         public object?[] GetAllValues() => new object?[] { this.Key, this.Value };
+        /// <summary>Returns the property-to-column name mapping.</summary>
+        /// <returns>A read-only dictionary mapping property names to column names.</returns>
         public System.Collections.Generic.IReadOnlyDictionary<string, string> GetPropertyMap() => PropertyMap;
+        /// <summary>Returns the indexed database column names.</summary>
+        /// <returns>An empty array when no properties are marked as indexed.</returns>
         public string[] GetIndexedColumns() => System.Array.Empty<string>();
+        /// <summary>Provides table-aliased column references.</summary>
         [global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]
         public class SqlAlias
         {
+            /// <summary>Gets the table alias.</summary>
             public string TableAlias { get; }
+            /// <summary>Initializes a new instance of the <see cref="SqlAlias"/> class.</summary>
+            /// <param name="alias">The SQL table alias prefix.</param>
             public SqlAlias(string alias) { TableAlias = alias; }
+            /// <summary>Gets the aliased column name for Key.</summary>
             public string Key => $"{TableAlias}.{Columns.Key}";
+            /// <summary>Gets the aliased column name for Value.</summary>
             public string Value => $"{TableAlias}.{Columns.Value}";
         }
+        /// <summary>Hydrates entity instances from a data reader.</summary>
         public class Parser
         {
             private bool _initialized;
             private int _ordinal_Key;
             private int _ordinal_Value;
+            /// <summary>Initializes column ordinals from the data reader.</summary>
+            /// <param name="reader">The data reader whose schema provides column ordinals.</param>
             public void Initialize(System.Data.IDataReader reader)
             {
                 if (_initialized) return;
@@ -46,6 +73,9 @@ namespace <global namespace>
                 _ordinal_Value = reader.GetOrdinal(Columns.Value);
                 _initialized = true;
             }
+            /// <summary>Parses a single entity instance from the current data reader row.</summary>
+            /// <param name="reader">The data reader positioned at a valid row.</param>
+            /// <returns>A populated <see cref="GlobalConfig"/> instance.</returns>
             public GlobalConfig Parse(System.Data.IDataReader reader)
             {
                 Initialize(reader);
@@ -57,11 +87,16 @@ namespace <global namespace>
                 return entity;
             }
         }
+        /// <summary>Creates a row parser delegate for hydrating entity instances.</summary>
+        /// <returns>A delegate that hydrates a <see cref="GlobalConfig"/> instance from an <see cref="System.Data.IDataReader"/> row.</returns>
         public static System.Func<System.Data.IDataReader, GlobalConfig> GetReaderParser()
         {
             var parser = new Parser();
             return parser.Parse;
         }
+        /// <summary>Hydrates an entity instance from the specified data reader.</summary>
+        /// <param name="reader">The data reader positioned at a valid row.</param>
+        /// <returns>A populated <see cref="GlobalConfig"/> instance.</returns>
         public static GlobalConfig FromReader(System.Data.IDataReader reader)
         {
             var parser = new Parser();
@@ -102,6 +137,7 @@ namespace <global namespace>
         static void EricksonLopez.SqlBuilder.Abstractions.Metadata.IStaticEntityMetadata<GlobalConfig>.ExtractColumnArrays(System.ReadOnlySpan<GlobalConfig> entities, System.ReadOnlySpan<bool> activeColumns, EricksonLopez.SqlBuilder.Abstractions.IParameterManager parameters) => AotMetadata.Instance.ExtractColumnArrays(entities, activeColumns, parameters);
         static System.Func<System.Data.IDataReader, GlobalConfig> EricksonLopez.SqlBuilder.Abstractions.Metadata.IStaticEntityMetadata<GlobalConfig>.GetReaderParser() => GetReaderParser();
         static GlobalConfig EricksonLopez.SqlBuilder.Abstractions.Metadata.IStaticEntityMetadata<GlobalConfig>.FromReader(System.Data.IDataReader reader) => FromReader(reader);
+        /// <summary>Gets the compile-time entity metadata instance.</summary>
         public static EricksonLopez.SqlBuilder.Metadata.IEntityMetadata<GlobalConfig> Metadata => AotMetadata.Instance;
         private sealed class AotMetadata : EricksonLopez.SqlBuilder.Metadata.IEntityMetadata<GlobalConfig>
         {
@@ -166,13 +202,15 @@ namespace <global namespace>
                 if (activeColumns[1]) parameters.AddNamed("C1", array_1);
             }
         }
+        /// <summary>Serializes entity property values into the target array.</summary>
+        /// <param name="entity">The entity instance to serialize.</param>
+        /// <param name="values">The pre-allocated destination array receiving the serialized property values.</param>
         public void Serialize(GlobalConfig entity, object?[] values)
         {
             values[0] = entity.Key;
             values[1] = entity.Value;
         }
     }
-}
 
   ]
 }

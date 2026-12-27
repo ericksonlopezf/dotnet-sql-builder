@@ -13,6 +13,10 @@ namespace EricksonLopez.SqlBuilder.Dapper;
 /// <summary>
 /// Encapsulates a database connection with its default SQL compiler.
 /// </summary>
+/// <remarks>
+/// Do not use an uninitialized <see langword="default"/> instance; calling query builder methods on an
+/// uninitialized context throws <see cref="InvalidOperationException"/> or <see cref="ArgumentNullException"/>.
+/// </remarks>
 public readonly struct SqlBuilderConnectionContext
 {
     private readonly IDbConnection _connection;
@@ -39,14 +43,22 @@ public readonly struct SqlBuilderConnectionContext
     /// <typeparam name="T">The entity type.</typeparam>
     /// <param name="entity">The entity to insert.</param>
     /// <returns>A new <see cref="InsertQuery{T}"/> instance.</returns>
-    public InsertQuery<T> Insert<T>(T entity) where T : class, new() => EricksonLopez.SqlBuilder.Sql.Insert(entity);
+    public InsertQuery<T> Insert<T>(T entity) where T : class, new()
+    {
+        EnsureInitialized();
+        return EricksonLopez.SqlBuilder.Sql.Insert(entity);
+    }
 
     /// <summary>
     /// Creates an UPDATE query builder for the specified entity type.
     /// </summary>
     /// <typeparam name="T">The entity type.</typeparam>
     /// <returns>An update builder instance.</returns>
-    public EricksonLopez.SqlBuilder.Abstractions.IUpdateSetBuilder<T> Update<T>() where T : class, new() => EricksonLopez.SqlBuilder.Sql.Update<T>();
+    public EricksonLopez.SqlBuilder.Abstractions.IUpdateSetBuilder<T> Update<T>() where T : class, new()
+    {
+        EnsureInitialized();
+        return EricksonLopez.SqlBuilder.Sql.Update<T>();
+    }
 
     /// <summary>
     /// Creates an UPDATE query builder initialized with the values of the specified entity.
@@ -54,17 +66,33 @@ public readonly struct SqlBuilderConnectionContext
     /// <typeparam name="T">The entity type.</typeparam>
     /// <param name="entity">The entity containing modified values.</param>
     /// <returns>An update builder instance.</returns>
-    public EricksonLopez.SqlBuilder.Abstractions.IUpdateSetBuilder<T> Update<T>(T entity) where T : class, new() => EricksonLopez.SqlBuilder.Sql.Update<T>(entity);
+    public EricksonLopez.SqlBuilder.Abstractions.IUpdateSetBuilder<T> Update<T>(T entity) where T : class, new()
+    {
+        EnsureInitialized();
+        return EricksonLopez.SqlBuilder.Sql.Update<T>(entity);
+    }
 
     /// <summary>
     /// Creates a DELETE query builder for the specified entity type.
     /// </summary>
     /// <typeparam name="T">The entity type.</typeparam>
     /// <returns>A delete builder instance.</returns>
-    public EricksonLopez.SqlBuilder.Abstractions.IDeleteFromBuilder<T> Delete<T>() where T : class, new() => EricksonLopez.SqlBuilder.Sql.Delete<T>();
+    public EricksonLopez.SqlBuilder.Abstractions.IDeleteFromBuilder<T> Delete<T>() where T : class, new()
+    {
+        EnsureInitialized();
+        return EricksonLopez.SqlBuilder.Sql.Delete<T>();
+    }
 
     /// <summary>
     /// Gets the underlying database connection.
     /// </summary>
     public IDbConnection Connection => _connection;
+
+    private void EnsureInitialized()
+    {
+        if (_connection is null)
+        {
+            throw new InvalidOperationException("SqlBuilderConnectionContext is not initialized with an active IDbConnection.");
+        }
+    }
 }

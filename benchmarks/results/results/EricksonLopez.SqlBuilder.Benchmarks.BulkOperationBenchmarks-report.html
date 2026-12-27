@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='utf-8' />
+<title>EricksonLopez.SqlBuilder.Benchmarks.BulkOperationBenchmarks-20261227-080502</title>
+
+<style type="text/css">
+	table { border-collapse: collapse; display: block; width: 100%; overflow: auto; }
+	td, th { padding: 6px 13px; border: 1px solid #ddd; text-align: right; }
+	tr { background-color: #fff; border-top: 1px solid #ccc; }
+	tr:nth-child(even) { background: #f8f8f8; }
+</style>
+</head>
+<body>
+<pre><code>
+BenchmarkDotNet v0.15.8, Linux Ubuntu 26.04.1 LTS (Resolute Raccoon)
+AMD EPYC 7763 2.56GHz, 1 CPU, 4 logical and 2 physical cores
+.NET SDK 10.0.405
+  [Host]    : .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3
+  .NET 10.0 : .NET 10.0.16 (10.0.16, 10.0.1626.57010), X64 RyuJIT x86-64-v3
+</code></pre>
+<pre><code>Job=.NET 10.0  Runtime=.NET 10.0  Toolchain=net10.0  
+</code></pre>
+
+<table>
+<thead><tr><th>Method         </th><th>BatchSize</th><th>Mean</th><th>Error</th><th>StdDev</th><th>Gen0</th><th>Gen1</th><th>Allocated</th>
+</tr>
+</thead><tbody><tr><td>SqlBuilder_BulkInsert</td><td>10</td><td>6.183 &mu;s</td><td>0.0334 &mu;s</td><td>0.0312 &mu;s</td><td>0.7858</td><td>0.0153</td><td>12.86 KB</td>
+</tr><tr><td>SqlBuilder_BulkUpdate</td><td>10</td><td>3.822 &mu;s</td><td>0.0713 &mu;s</td><td>0.0667 &mu;s</td><td>0.3357</td><td>-</td><td>5.67 KB</td>
+</tr><tr><td>SqlBuilder_BulkDelete</td><td>10</td><td>2.711 &mu;s</td><td>0.0269 &mu;s</td><td>0.0238 &mu;s</td><td>0.2594</td><td>-</td><td>4.45 KB</td>
+</tr><tr><td>SqlBuilder_BulkInsert</td><td>100</td><td>55.411 &mu;s</td><td>0.3944 &mu;s</td><td>0.3496 &mu;s</td><td>7.2021</td><td>1.4038</td><td>118.38 KB</td>
+</tr><tr><td>SqlBuilder_BulkUpdate</td><td>100</td><td>13.513 &mu;s</td><td>0.0896 &mu;s</td><td>0.0700 &mu;s</td><td>1.5869</td><td>0.0610</td><td>26.68 KB</td>
+</tr><tr><td>SqlBuilder_BulkDelete</td><td>100</td><td>12.237 &mu;s</td><td>0.1155 &mu;s</td><td>0.0965 &mu;s</td><td>1.5259</td><td>0.0610</td><td>25.45 KB</td>
+</tr><tr><td>SqlBuilder_BulkInsert</td><td>1000</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td><td>NA</td>
+</tr><tr><td>SqlBuilder_BulkUpdate</td><td>1000</td><td>109.048 &mu;s</td><td>1.6273 &mu;s</td><td>1.5222 &mu;s</td><td>16.1133</td><td>7.3242</td><td>263.43 KB</td>
+</tr><tr><td>SqlBuilder_BulkDelete</td><td>1000</td><td>110.380 &mu;s</td><td>1.7661 &mu;s</td><td>1.5656 &mu;s</td><td>15.6250</td><td>5.3711</td><td>262.11 KB</td>
+</tr></tbody></table>
+</body>
+</html>

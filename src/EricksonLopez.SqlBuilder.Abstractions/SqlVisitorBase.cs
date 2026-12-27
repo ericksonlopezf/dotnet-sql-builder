@@ -88,11 +88,15 @@ public abstract class SqlVisitorBase : ISqlVisitor
     public virtual void Visit(InsertSelectNode node) { }
     /// <inheritdoc/>
     public virtual void Visit(CompositeCursorNode node) { }
-    
+
     /// <inheritdoc />
     public virtual void VisitExtension(SqlExtensionNode node) => VisitUnknown(node);
-    
-    /// <inheritdoc />
+
+    /// <summary>
+    /// Handles a node type that is not recognized by this visitor by throwing <see cref="NotSupportedException"/>.
+    /// </summary>
+    /// <param name="node">The unrecognized node.</param>
+    /// <exception cref="NotSupportedException">Always thrown by the base implementation when an unrecognized node is encountered.</exception>
     public virtual void VisitUnknown(ISqlNode node) => throw new System.NotSupportedException($"Node type {node?.GetType().Name ?? "null"} is not supported by {GetType().Name}.");
 }
 

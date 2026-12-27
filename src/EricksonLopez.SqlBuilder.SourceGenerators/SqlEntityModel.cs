@@ -6,11 +6,11 @@ namespace EricksonLopez.SqlBuilder.SourceGenerators;
 
 [System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]
 internal sealed record SqlEntityModel(
-    string ClassName, 
-    string TableName, 
-    string NamespaceName, 
-    bool IsRecord, 
-    bool IsStruct, 
+    string ClassName,
+    string TableName,
+    string NamespaceName,
+    bool IsRecord,
+    bool IsStruct,
     bool IsPartial,
     List<SqlEntityPropertyModel> Properties) : IEquatable<SqlEntityModel>
 {
@@ -58,7 +58,7 @@ internal sealed record SqlEntityModel(
         {
             return false;
         }
-        
+
         for (int i = 0; i < Properties.Count; i++)
         {
             if (Properties[i] != other.Properties[i])
@@ -66,7 +66,7 @@ internal sealed record SqlEntityModel(
                 return false;
             }
         }
-        
+
         return true;
     }
 

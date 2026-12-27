@@ -1,5 +1,4 @@
 // Copyright © Erickson Lopez. MIT License.
-using EricksonLopez.SqlBuilder.Abstractions;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -8,6 +7,7 @@ using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
+using EricksonLopez.SqlBuilder.Abstractions;
 using EricksonLopez.SqlBuilder.Annotations;
 using Npgsql;
 
@@ -29,7 +29,7 @@ public static class PostgreSqlDapperExtensions
     /// <param name="entities">The entities to copy.</param>
     /// <param name="cancellationToken">An optional token to cancel the asynchronous operation.</param>
     /// <returns>A task representing the asynchronous operation.</returns>
-    /// <exception cref="InvalidOperationException">Entity metadata column count does not match value count</exception>
+    /// <exception cref="InvalidOperationException">Entity metadata column count does not match value count.</exception>
     [ExcludeFromCodeCoverage]
     public static async Task BulkCopyAsync<T>(this NpgsqlConnection connection, IEnumerable<T> entities, CancellationToken cancellationToken = default) where T : class, ISqlEntity, new()
     {
@@ -37,9 +37,9 @@ public static class PostgreSqlDapperExtensions
         var query = new CopyQuery<T>();
         var compiler = new PostgreSqlCompiler();
         var sqlResult = query.Build(compiler);
-        
-        using var writer = await connection.BeginBinaryImportAsync(sqlResult.Sql, cancellationToken);
-        
+
+        using var writer = await connection.BeginBinaryImportAsync(sqlResult.Sql, cancellationToken).ConfigureAwait(false);
+
         var firstEntity = entities.FirstOrDefault();
         if (firstEntity != null)
         {
@@ -50,24 +50,24 @@ public static class PostgreSqlDapperExtensions
                 throw new InvalidOperationException($"Entity metadata mismatch: GetColumnNames() returned {cols.Length} items, but GetValues() returned {vals.Length}. They must match.");
             }
         }
-        
+
         foreach (var entity in entities)
         {
             var values = entity.GetValues();
-            await writer.StartRowAsync(cancellationToken);
+            await writer.StartRowAsync(cancellationToken).ConfigureAwait(false);
             foreach (var val in values)
             {
                 if (val == null)
                 {
-                    await writer.WriteNullAsync(cancellationToken);
+                    await writer.WriteNullAsync(cancellationToken).ConfigureAwait(false);
                 }
                 else
                 {
-                    await writer.WriteAsync(val, cancellationToken);
+                    await writer.WriteAsync(val, cancellationToken).ConfigureAwait(false);
                 }
             }
         }
-        await writer.CompleteAsync(cancellationToken);
+        await writer.CompleteAsync(cancellationToken).ConfigureAwait(false);
     }
 
     /// <summary>
@@ -78,7 +78,7 @@ public static class PostgreSqlDapperExtensions
     /// <param name="entities">The entities to copy.</param>
     /// <param name="cancellationToken">An optional token to cancel the asynchronous operation.</param>
     /// <returns>A task representing the asynchronous operation.</returns>
-    /// <exception cref="InvalidOperationException"><paramref name="connection"/> is not an active <see cref="NpgsqlConnection"/></exception>
+    /// <exception cref="InvalidOperationException"><paramref name="connection"/> is not an active <see cref="NpgsqlConnection"/>.</exception>
     public static Task BulkCopyAsync<T>(this System.Data.IDbConnection connection, IEnumerable<T> entities, CancellationToken cancellationToken = default) where T : class, ISqlEntity, new()
     {
         cancellationToken.ThrowIfCancellationRequested();
@@ -102,13 +102,13 @@ public static class PostgreSqlDapperExtensions
     /// <returns>
     /// A task representing the asynchronous operation. The task result contains the number of rows affected.
     /// </returns>
-    /// <exception cref="InvalidOperationException">Entity metadata column count does not match value count</exception>
-    [System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage("AOT", "IL3050", Justification = "Npgsql UNNEST bulk insert constructs dynamic typed arrays.")]
-    [System.Diagnostics.CodeAnalysis.SuppressMessage("csharpsquid", "S2077:Formatting queries is susceptible to SQL injection", Justification = "Table and columns are validated identifiers, values are parameterized")]
-    [System.Diagnostics.CodeAnalysis.SuppressMessage("Security", "CA2100:Review SQL queries for security vulnerabilities", Justification = "Table and columns are validated identifiers, values are parameterized")]
+    /// <exception cref="InvalidOperationException">Entity metadata column count does not match value count.</exception>
+    [RequiresDynamicCode("Npgsql UNNEST bulk insert constructs dynamic typed arrays.")]
+    [RequiresUnreferencedCode("Npgsql UNNEST bulk insert accesses runtime entity types.")]
+    [SuppressMessage("csharpsquid", "S2077:Formatting queries is susceptible to SQL injection", Justification = "Table and columns are validated identifiers, values are parameterized")]
     public static async Task<int> BulkInsertUnnestAsync<T>(
-        this IDbConnection connection, 
-        IEnumerable<T> entities, 
+        this IDbConnection connection,
+        IEnumerable<T> entities,
         DbTransaction? transaction = null,
         CancellationToken cancellationToken = default) where T : ISqlEntity, new()
     {
@@ -126,34 +126,58 @@ public static class PostgreSqlDapperExtensions
         var first = list[0];
         var table = first.GetTableName();
         var cols = first.GetColumnNames();
-        var firstVals = first.GetValues();
-        
-        if (cols.Length != firstVals.Length)
+        var allRowValues = new object?[list.Count][];
+        for (int r = 0; r < list.Count; r++)
         {
-            throw new InvalidOperationException($"Entity metadata mismatch: GetColumnNames() returned {cols.Length} items, but GetValues() returned {firstVals.Length}. They must match.");
+            var rowVals = list[r].GetValues();
+            if (cols.Length != rowVals.Length)
+            {
+                throw new InvalidOperationException($"Entity metadata mismatch: GetColumnNames() returned {cols.Length} items, but GetValues() returned {rowVals.Length}. They must match.");
+            }
+            allRowValues[r] = rowVals;
         }
 
         var arrays = new List<Array>(cols.Length);
         for (int i = 0; i < cols.Length; i++)
         {
-            var sampleVal = first.GetValues()[i];
-            var colType = sampleVal != null ? sampleVal.GetType() : typeof(object);
-            var arr = Array.CreateInstance(colType, list.Count);
+            Type? nonNullType = null;
+            bool hasNull = false;
             for (int r = 0; r < list.Count; r++)
             {
-                arr.SetValue(list[r].GetValues()[i], r);
+                var val = allRowValues[r][i];
+                if (val == null)
+                {
+                    hasNull = true;
+                }
+                else if (nonNullType == null)
+                {
+                    nonNullType = val.GetType();
+                }
+            }
+
+            Type elementType;
+            if (nonNullType == null)
+            {
+                elementType = typeof(object);
+            }
+            else if (hasNull && nonNullType.IsValueType)
+            {
+                elementType = typeof(Nullable<>).MakeGenericType(nonNullType);
+            }
+            else
+            {
+                elementType = nonNullType;
+            }
+
+            var arr = Array.CreateInstance(elementType, list.Count);
+            for (int r = 0; r < list.Count; r++)
+            {
+                arr.SetValue(allRowValues[r][i], r);
             }
             arrays.Add(arr);
         }
 
-        var colList = string.Join(", ", cols.Select(c => $"\"{c}\""));
-        var paramNames = new string[cols.Length];
-        for (int i = 0; i < cols.Length; i++)
-        {
-            paramNames[i] = $"@p{i}";
-        }
-
-        var sql = $"INSERT INTO \"{table}\" ({colList}) SELECT * FROM UNNEST({string.Join(", ", paramNames)})";
+        var sql = BuildUnnestInsertSql(table, cols);
 
         using var cmd = connection.CreateCommand();
         if (transaction != null)
@@ -178,113 +202,21 @@ public static class PostgreSqlDapperExtensions
         return cmd.ExecuteNonQuery();
     }
 
-    /// <summary>
-    /// Executes a bulk INSERT using the PostgreSQL UNNEST strategy with explicit typed array parameters.
-    /// Suitable for inserting large collections in a single round-trip when precise NpgsqlDbType
-    /// control is required (e.g. <c>Uuid</c>, <c>TimestampTz</c>, <c>Jsonb</c>).
-    /// </summary>
-    /// <remarks>
-    /// Build parameters with <see cref="BulkParameters"/>:
-    /// <code>
-    /// var p = BulkParameters.From(products)
-    ///     .Add("Ids",    x => x.Id,    NpgsqlDbType.Uuid)
-    ///     .Add("Names",  x => x.Name,  NpgsqlDbType.Text)
-    ///     .Build();
-    ///
-    /// await connection.BulkInsertAsync(
-    ///     "INSERT INTO products (id, name) SELECT * FROM UNNEST(@Ids, @Names)", p);
-    /// </code>
-    ///
-    /// Performance vs. alternatives:
-    /// <list type="bullet">
-    ///   <item>Row-by-row INSERT: O(n) round-trips.</item>
-    ///   <item>Multi-value INSERT (...),(...): limited to ~65,535 parameters.</item>
-    ///   <item>UNNEST: 1 round-trip, no parameter limit.</item>
-    /// </list>
-    /// Operates atomically within an optional transaction.
-    /// </remarks>
-    /// <param name="connection">Must be (or wrap) an <see cref="NpgsqlConnection"/>.</param>
-    /// <param name="sql">The <c>INSERT … SELECT * FROM UNNEST(…)</c> statement.</param>
-    /// <param name="parameters">Array parameters produced by <see cref="BulkParameters{T}.Build"/>.</param>
-    /// <param name="transaction">Optional transaction.</param>
-    /// <param name="commandTimeout">Optional command timeout in seconds (default 30).</param>
-    /// <param name="cancellationToken">An optional token to cancel the asynchronous operation.</param>
-    /// <returns>
-    /// A task representing the asynchronous operation. The task result contains the number of rows affected.
-    /// </returns>
-    /// <exception cref="ArgumentNullException"><paramref name="connection"/> or <paramref name="parameters"/> is <see langword="null"/></exception>
-    /// <exception cref="ArgumentException"><paramref name="sql"/> is null or whitespace, or <paramref name="connection"/> is not an <see cref="NpgsqlConnection"/></exception>
-    [ExcludeFromCodeCoverage(Justification = "Requires live PostgreSQL; covered by integration tests.")]
-    public static async Task<int> BulkInsertAsync(
-        this IDbConnection connection,
-        string sql,
-        NpgsqlParameter[] parameters,
-        IDbTransaction? transaction = null,
-        int? commandTimeout = null,
-        CancellationToken cancellationToken = default)
+    private static string BuildUnnestInsertSql(string table, string[] cols)
     {
-        cancellationToken.ThrowIfCancellationRequested();
-        ArgumentNullException.ThrowIfNull(connection);
-        ArgumentException.ThrowIfNullOrWhiteSpace(sql);
-        ArgumentNullException.ThrowIfNull(parameters);
-
-        if (parameters.Length == 0)
+        SqlNamingHelper.ValidateIdentifier(table, nameof(table));
+        var escapedTable = table.Replace("\"", "\"\"");
+        var escapedCols = new string[cols.Length];
+        var paramNames = new string[cols.Length];
+        for (int i = 0; i < cols.Length; i++)
         {
-            return 0;
+            SqlNamingHelper.ValidateIdentifier(cols[i], nameof(cols));
+            escapedCols[i] = $"\"{cols[i].Replace("\"", "\"\"")}\"";
+            paramNames[i] = $"@p{i}";
         }
 
-        var npgsqlConnection = connection as NpgsqlConnection
-            ?? throw new ArgumentException(
-                $"BulkInsertAsync requires an NpgsqlConnection. " +
-                $"Received: {connection.GetType().Name}", nameof(connection));
-
-        await using var command = npgsqlConnection.CreateCommand();
-        command.CommandText = sql;
-        command.CommandTimeout = commandTimeout ?? 30;
-
-        if (transaction is not null)
-        {
-            command.Transaction = (NpgsqlTransaction)transaction;
-        }
-
-        command.Parameters.AddRange(parameters);
-
-        if (npgsqlConnection.State != ConnectionState.Open)
-        {
-            await npgsqlConnection.OpenAsync(cancellationToken).ConfigureAwait(false);
-        }
-
-        return await command.ExecuteNonQueryAsync(cancellationToken).ConfigureAwait(false);
-    }
-
-    /// <summary>
-    /// Executes a bulk INSERT … ON CONFLICT DO UPDATE (upsert) using UNNEST.
-    /// </summary>
-    /// <remarks>
-    /// Convenience alias of <see cref="BulkInsertAsync"/> — conflict handling is expressed in the SQL.
-    /// </remarks>
-    /// <param name="connection">Must be (or wrap) an <see cref="NpgsqlConnection"/>.</param>
-    /// <param name="sql">The upsert statement including <c>ON CONFLICT … DO UPDATE</c>.</param>
-    /// <param name="parameters">Array parameters produced by <see cref="BulkParameters{T}.Build"/>.</param>
-    /// <param name="transaction">Optional transaction.</param>
-    /// <param name="commandTimeout">Optional command timeout in seconds (default 30).</param>
-    /// <param name="cancellationToken">An optional token to cancel the asynchronous operation.</param>
-    /// <returns>
-    /// A task representing the asynchronous operation. The task result contains the number of rows affected.
-    /// </returns>
-    /// <exception cref="ArgumentNullException"><paramref name="connection"/> or <paramref name="parameters"/> is <see langword="null"/></exception>
-    /// <exception cref="ArgumentException"><paramref name="sql"/> is null or whitespace, or <paramref name="connection"/> is not an <see cref="NpgsqlConnection"/></exception>
-    [ExcludeFromCodeCoverage(Justification = "Requires live PostgreSQL; covered by integration tests.")]
-    public static Task<int> BulkUpsertAsync(
-        this IDbConnection connection,
-        string sql,
-        NpgsqlParameter[] parameters,
-        IDbTransaction? transaction = null,
-        int? commandTimeout = null,
-        CancellationToken cancellationToken = default)
-    {
-        cancellationToken.ThrowIfCancellationRequested();
-        return connection.BulkInsertAsync(sql, parameters, transaction, commandTimeout, cancellationToken);
+        var colList = string.Join(", ", escapedCols);
+        return $"INSERT INTO \"{escapedTable}\" ({colList}) SELECT * FROM UNNEST({string.Join(", ", paramNames)})";
     }
 }
 

@@ -1,5 +1,4 @@
 // Copyright © Erickson Lopez. MIT License.
-using EricksonLopez.SqlBuilder.Abstractions.Nodes;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -11,6 +10,7 @@ using EricksonLopez.Pagination;
 using EricksonLopez.Pagination.Abstractions;
 using EricksonLopez.Result;
 using EricksonLopez.SqlBuilder.Abstractions;
+using EricksonLopez.SqlBuilder.Abstractions.Nodes;
 using static EricksonLopez.Result.Result;
 
 namespace EricksonLopez.SqlBuilder.Dapper;
@@ -133,7 +133,7 @@ public static class ConnectionSqlExtensions
             // Build count query from base query nodes (excluding order by, limit, offset, pagination)
             var ast = (IAstQuery)query;
             var countNodes = ast.Nodes.Where(n => n is not (LimitOffsetNode or OrderByNode or ThenByNode or RawOrderByNode)).ToList();
-            
+
             var countQuery = new SelectQuery<T>();
             foreach (var n in countNodes)
             {

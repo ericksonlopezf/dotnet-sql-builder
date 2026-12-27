@@ -24,7 +24,7 @@ public abstract class DatabaseFixture : IAsyncLifetime
     /// <summary>
     /// Gets the standard dataset shared across all tests in the fixture.
     /// </summary>
-    public StandardDataset Data => _sharedDataset;
+    public virtual StandardDataset Data => _sharedDataset;
 
     /// <summary>
     /// Creates a new open database connection for a test.
@@ -52,7 +52,7 @@ public abstract class DatabaseFixture : IAsyncLifetime
     /// Starts the container if applicable, initializes the schema, and seeds test data.
     /// </summary>
     /// <returns>A task representing the asynchronous initialization operation.</returns>
-    /// <exception cref="InvalidOperationException">The connection created by <see cref="CreateConnection"/> is not a <see cref="System.Data.Common.DbConnection"/></exception>
+    /// <exception cref="InvalidOperationException">The connection created by <see cref="CreateConnection"/> is not a <see cref="System.Data.Common.DbConnection"/>.</exception>
     public async Task InitializeAsync()
     {
         await StartContainerAsync();
@@ -76,8 +76,6 @@ public abstract class DatabaseFixture : IAsyncLifetime
     {
         await StopContainerAsync();
     }
-
-    // ─── Override Points ──────────────────────────────────────────────────────
 
     /// <summary>
     /// Starts the database container asynchronously.
@@ -112,8 +110,6 @@ public abstract class DatabaseFixture : IAsyncLifetime
     /// <returns>A task representing the asynchronous operation.</returns>
     protected abstract Task SeedTestDataAsync(System.Data.Common.DbConnection connection);
 
-    // ─── Helper: Batch Insert ─────────────────────────────────────────────────
-
     /// <summary>
     /// Executes an asynchronous operation with retry logic for transient failures.
     /// </summary>
@@ -146,7 +142,7 @@ public abstract class DatabaseFixture : IAsyncLifetime
     /// </summary>
     /// <param name="filename">The filename of the DDL script to read.</param>
     /// <returns>The content of the DDL script file.</returns>
-    /// <exception cref="FileNotFoundException">The specified DDL script file could not be found</exception>
+    /// <exception cref="FileNotFoundException">The specified DDL script file could not be found.</exception>
     protected static string ReadDdlFile(string filename)
     {
         // Try to read from the DDL directory relative to test assembly

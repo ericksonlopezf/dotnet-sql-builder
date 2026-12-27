@@ -20,7 +20,7 @@ public static class CustomExtensions
 public class Dummy_Ext
 {
     public int Id { get; set; }
-        public bool Contains(int a, int b) => false;
+    public bool Contains(int a, int b) => false;
     public string Name { get; set; } = string.Empty;
 }
 
@@ -60,9 +60,9 @@ public class SqlExpressionVisitorCoverageTests
         var sb = new StringBuilder();
         var parameters = new EricksonLopez.SqlBuilder.ParameterManager();
         var parser = new EricksonLopez.SqlBuilder.SqlExpressionVisitor(sb, parameters, null);
-        
+
         parser.Parse(methodCall!);
-        
+
         // Normally, string.Compare("a", "b") is evaluated locally and outputs a parameter with value 0.
         // If the logical mutant on Contains is active, it treats it as Enumerable.Contains, 
         // iterates the string "a" as characters, and outputs "IN (@p0)" which would fail this assertion.
@@ -114,7 +114,7 @@ public class SqlExpressionVisitorCoverageTests
         var (sql, pm) = Parse(x => Sql.Any(x.Id, new[] { 1, 2 }));
         sql.Should().Be("id = ANY(@p0)");
 
-        
+
     }
 
     [Fact]
@@ -123,7 +123,7 @@ public class SqlExpressionVisitorCoverageTests
         var (sql, pm) = Parse(x => Sql.All(x.Id, new[] { 1, 2 }));
         sql.Should().Be("id = ALL(@p0)");
 
-        
+
     }
 
     [Fact]
@@ -159,7 +159,12 @@ public class SqlExpressionVisitorCoverageTests
         pm.GetParameters()["p0"].Should().Be("%Erick");
     }
 
-    private string? GetNullString() => null; [Fact] public void Parse_MemberExpressionNull_GeneratesNULL() { var sb = new StringBuilder(); var pm = new ParameterManager(); var parser = new SqlExpressionVisitor(sb, pm, null); string? localNull = null; Expression<Func<string?>> expr = () => localNull; parser.Parse(expr.Body); sb.ToString().Should().Be("NULL"); } [Fact] public void Parse_MethodCallExpressionNull_GeneratesNULL() { var sb = new StringBuilder(); var pm = new ParameterManager(); var parser = new SqlExpressionVisitor(sb, pm, null); Expression<Func<string?>> expr = () => GetNullString(); parser.Parse(expr.Body); sb.ToString().Should().Be("NULL"); } [Fact] public void Evaluate_ConvertChecked_IsEvaluated() { var sb = new StringBuilder(); var pm = new ParameterManager(); var parser = new SqlExpressionVisitor(sb, pm, null); var convertExpr = Expression.ConvertChecked(Expression.Constant("test"), typeof(string)); var param = Expression.Parameter(typeof(Dummy), "x"); var method = typeof(Sql).GetMethod("ILike")!; var body = Expression.Call(method, Expression.Property(param, "Name"), convertExpr); var lambda = Expression.Lambda<Func<Dummy, bool>>(body, param); parser.Parse(lambda.Body); sb.ToString().Should().Be("name ILIKE @p0"); pm.GetParameters()["p0"].Should().Be("test"); } [Fact] public void Parse_IsNotNulL_UsesIsNotNull() { int? val = null; var (sql, pm) = Parse(x => x.NullableId != val); sql.Should().Be("(nullable_id IS NOT NULL)"); } [Fact] public void Parse_IsNullConstantOrExpression_RightIsNull_UsesIsNull()
+    private string? GetNullString() => null; [Fact] public void Parse_MemberExpressionNull_GeneratesNULL() { var sb = new StringBuilder(); var pm = new ParameterManager(); var parser = new SqlExpressionVisitor(sb, pm, null); string? localNull = null; Expression<Func<string?>> expr = () => localNull; parser.Parse(expr.Body); sb.ToString().Should().Be("NULL"); }
+    [Fact] public void Parse_MethodCallExpressionNull_GeneratesNULL() { var sb = new StringBuilder(); var pm = new ParameterManager(); var parser = new SqlExpressionVisitor(sb, pm, null); Expression<Func<string?>> expr = () => GetNullString(); parser.Parse(expr.Body); sb.ToString().Should().Be("NULL"); }
+    [Fact] public void Evaluate_ConvertChecked_IsEvaluated() { var sb = new StringBuilder(); var pm = new ParameterManager(); var parser = new SqlExpressionVisitor(sb, pm, null); var convertExpr = Expression.ConvertChecked(Expression.Constant("test"), typeof(string)); var param = Expression.Parameter(typeof(Dummy), "x"); var method = typeof(Sql).GetMethod("ILike")!; var body = Expression.Call(method, Expression.Property(param, "Name"), convertExpr); var lambda = Expression.Lambda<Func<Dummy, bool>>(body, param); parser.Parse(lambda.Body); sb.ToString().Should().Be("name ILIKE @p0"); pm.GetParameters()["p0"].Should().Be("test"); }
+    [Fact] public void Parse_IsNotNulL_UsesIsNotNull() { int? val = null; var (sql, pm) = Parse(x => x.NullableId != val); sql.Should().Be("(nullable_id IS NOT NULL)"); }
+    [Fact]
+    public void Parse_IsNullConstantOrExpression_RightIsNull_UsesIsNull()
     {
         int? val = null;
         var (sql, pm) = Parse(x => x.NullableId == val);
@@ -206,7 +211,9 @@ public class SqlExpressionVisitorCoverageTests
     {
         // Kills the mutant where `EndsWith` condition is mutated to `|| methodCall.Object != null`
         // x.Name.ToLower() has Object != null and type string.
+#pragma warning disable CA1862, CA1304, CA1311 // Intentionally testing expression tree with .ToLower()
         Action act = () => Parse(x => x.Name.ToLower() == "a");
+#pragma warning restore CA1862, CA1304, CA1311
         act.Should().Throw<NotSupportedException>();
     }
 
@@ -249,10 +256,10 @@ public class SqlExpressionVisitorCoverageTests
     {
         var (sql1, _) = Parse(x => (x.Id & 1) == 1);
         sql1.Should().Be("((id & @p0) = @p1)");
-        
+
         var (sql2, _) = Parse(x => (x.Id | 1) == 1);
         sql2.Should().Be("((id | @p0) = @p1)");
-        
+
         var (sql3, _) = Parse(x => (x.Id ^ 1) == 1);
         sql3.Should().Be("((id ^ @p0) = @p1)");
     }
@@ -263,15 +270,15 @@ public class SqlExpressionVisitorCoverageTests
         var sb = new StringBuilder();
         var pm = new ParameterManager();
         var parser = new SqlExpressionVisitor(sb, pm, null);
-        
+
         var convertExpr = Expression.Convert(Expression.Constant("test"), typeof(string));
         var param = Expression.Parameter(typeof(Dummy), "x");
         var method = typeof(Sql).GetMethod("ILike")!;
         var body = Expression.Call(method, Expression.Property(param, "Name"), convertExpr);
         var lambda = Expression.Lambda<Func<Dummy, bool>>(body, param);
-        
+
         parser.Parse(lambda.Body);
-        
+
         sb.ToString().Should().Be("name ILIKE @p0");
         pm.GetParameters()["p0"].Should().Be("test");
     }
@@ -282,14 +289,14 @@ public class SqlExpressionVisitorCoverageTests
         var sb = new StringBuilder();
         var pm = new ParameterManager();
         var parser = new SqlExpressionVisitor(sb, pm, null);
-        
+
         var param = Expression.Parameter(typeof(Dummy), "x");
         var negateChecked = Expression.NegateChecked(Expression.Property(param, "Id"));
         var body = Expression.Equal(negateChecked, Expression.Constant(-1));
         var lambda = Expression.Lambda<Func<Dummy, bool>>(body, param);
-        
+
         parser.Parse(lambda.Body);
-        
+
         sb.ToString().Should().Be("(-(id) = @p0)");
     }
 
@@ -302,7 +309,7 @@ public class SqlExpressionVisitorCoverageTests
 
         var arrayExpr = Expression.NewArrayInit(typeof(int), Expression.Constant(1), Expression.Constant(2));
         var param = Expression.Parameter(typeof(Dummy), "x");
-        
+
         var method = typeof(Sql).GetMethod("Any")!.MakeGenericMethod(typeof(int));
         var body = Expression.Call(method, Expression.Property(param, "Id"), arrayExpr);
         var lambda = Expression.Lambda<Func<Dummy, bool>>(body, param);
@@ -399,12 +406,12 @@ public class SqlExpressionVisitorCoverageTests
         var sb = new StringBuilder();
         var pm = new ParameterManager();
         var parser = new SqlExpressionVisitor(sb, pm, null);
-        
+
         var convertExpr = Expression.Convert(Expression.Constant(null, typeof(int?)), typeof(int?));
         var param = Expression.Parameter(typeof(Dummy), "x");
         var body = Expression.Equal(Expression.Property(param, "NullableId"), convertExpr);
         var lambda = Expression.Lambda<Func<Dummy, bool>>(body, param);
-        
+
         parser.Parse(lambda.Body);
         sb.ToString().Should().Be("(nullable_id IS NULL)");
     }

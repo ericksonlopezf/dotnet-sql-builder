@@ -26,7 +26,7 @@ internal static class SqlNamingHelper
                 extraSpaces++;
             }
         }
-        
+
         if (extraSpaces == 0)
         {
             return input.ToLowerInvariant();
@@ -72,23 +72,69 @@ internal static class SqlNamingHelper
     /// </summary>
     /// <param name="identifier">The identifier to inspect.</param>
     /// <returns><see langword="true"/> if the identifier is a reserved keyword; otherwise, <see langword="false"/>.</returns>
-    public static bool IsReservedKeyword(string identifier) => !string.IsNullOrEmpty(identifier) && ReservedKeywords.Contains(identifier);
+    public static bool IsReservedKeyword(string identifier) => identifier is not null && IsReservedKeyword(identifier.AsSpan());
+
+    /// <summary>
+    /// Determines whether the specified identifier span is a reserved SQL or PostgreSQL keyword without heap allocation.
+    /// </summary>
+    /// <param name="identifier">The identifier span to inspect.</param>
+    /// <returns><see langword="true"/> if the identifier is a reserved keyword; otherwise, <see langword="false"/>.</returns>
+    public static bool IsReservedKeyword(ReadOnlySpan<char> identifier)
+        => !identifier.IsEmpty && ReservedKeywords.GetAlternateLookup<ReadOnlySpan<char>>().Contains(identifier);
 
     /// <summary>
     /// Validates that an identifier does not contain illegal characters or SQL injection tokens.
     /// </summary>
     /// <param name="identifier">The identifier to validate.</param>
     /// <param name="paramName">The name of the parameter associated with the identifier.</param>
-    /// <exception cref="ArgumentException"><paramref name="identifier"/> is null, whitespace, or contains invalid characters</exception>
+    /// <exception cref="ArgumentException"><paramref name="identifier"/> is null, whitespace, or contains invalid characters.</exception>
     public static void ValidateIdentifier(string identifier, string paramName)
     {
-        if (string.IsNullOrWhiteSpace(identifier))
+        if (identifier is null)
             throw new ArgumentException("Identifier cannot be null or whitespace.", paramName);
 
+        ValidateIdentifier(identifier.AsSpan(), paramName);
+    }
+
+    /// <summary>
+    /// Validates that an identifier span does not contain illegal characters or SQL injection tokens without heap allocation.
+    /// </summary>
+    /// <param name="identifier">The identifier span to validate.</param>
+    /// <param name="paramName">The name of the parameter associated with the identifier.</param>
+    /// <exception cref="ArgumentException"><paramref name="identifier"/> is empty, whitespace, or contains invalid characters.</exception>
+    public static void ValidateIdentifier(ReadOnlySpan<char> identifier, string paramName)
+    {
+        if (identifier.IsWhiteSpace())
+            throw new ArgumentException("Identifier cannot be null or whitespace.", paramName);
+
+        bool atSegmentStart = true;
         for (int i = 0; i < identifier.Length; i++)
         {
             char c = identifier[i];
-            if (char.IsWhiteSpace(c) || c is ';' or '\'' or '"' or '`' or '/' or '\\' or '-' or '\0' or '(' or ')' or '=')
+            if (c == '.')
+            {
+                if (atSegmentStart || i == identifier.Length - 1)
+                {
+                    throw new ArgumentException($"Identifier '{identifier}' contains invalid characters.", paramName);
+                }
+
+                atSegmentStart = true;
+                continue;
+            }
+
+            bool isAsciiLetterOrUnderscore = (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z') || c == '_';
+            bool isAsciiDigit = c >= '0' && c <= '9';
+
+            if (atSegmentStart)
+            {
+                if (!isAsciiLetterOrUnderscore)
+                {
+                    throw new ArgumentException($"Identifier '{identifier}' contains invalid characters.", paramName);
+                }
+
+                atSegmentStart = false;
+            }
+            else if (!isAsciiLetterOrUnderscore && !isAsciiDigit)
             {
                 throw new ArgumentException($"Identifier '{identifier}' contains invalid characters.", paramName);
             }
@@ -100,13 +146,13 @@ internal static class SqlNamingHelper
     /// </summary>
     /// <param name="op">The SQL operator string to validate.</param>
     /// <param name="paramName">The name of the parameter associated with the operator.</param>
-    /// <exception cref="ArgumentException"><paramref name="op"/> is null, whitespace, or unsupported</exception>
+    /// <exception cref="ArgumentException"><paramref name="op"/> is null, whitespace, or unsupported.</exception>
     public static void ValidateOperator(string op, string paramName)
     {
         if (string.IsNullOrWhiteSpace(op))
             throw new ArgumentException("Operator cannot be null or whitespace.", paramName);
 
-        if (!AllowedOperators.Contains(op.Trim()))
+        if (!AllowedOperators.GetAlternateLookup<ReadOnlySpan<char>>().Contains(op.AsSpan().Trim()))
             throw new ArgumentException($"Operator '{op}' is not supported or contains invalid characters.", paramName);
     }
 }

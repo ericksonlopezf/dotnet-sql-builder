@@ -1,31 +1,31 @@
 // Copyright © Erickson Lopez. MIT License.
-using EricksonLopez.SqlBuilder.Abstractions.Nodes;
 using System;
 using System.Collections.Generic;
 using AwesomeAssertions;
+using EricksonLopez.SqlBuilder.Abstractions.Nodes;
 using EricksonLopez.SqlBuilder.Annotations;
 using Xunit;
 
 namespace EricksonLopez.SqlBuilder.UnitTests;
 
-    public partial class SortEntity : EricksonLopez.SqlBuilder.Annotations.ISqlEntity
-    {
-        public int Id { get; set; }
-        public string Name { get; set; } = string.Empty;
+public partial class SortEntity : EricksonLopez.SqlBuilder.Annotations.ISqlEntity
+{
+    public int Id { get; set; }
+    public string Name { get; set; } = string.Empty;
 
-        public static readonly IReadOnlyDictionary<string, string> PropertyMap = new Dictionary<string, string>(System.StringComparer.OrdinalIgnoreCase)
+    public static readonly IReadOnlyDictionary<string, string> PropertyMap = new Dictionary<string, string>(System.StringComparer.OrdinalIgnoreCase)
         {
             { "Id", "id" },
             { "Name", "name" }
         };
-        public string GetTableName() => "sort_entity";
-        public string[] GetColumnNames() => new[] { "id", "name" };
-        public string[] GetIndexedColumns() => System.Array.Empty<string>();
-        public object?[] GetValues() => new object?[] { Id, Name };
-        public string[] GetAllColumnNames() => GetColumnNames();
-        public object?[] GetAllValues() => GetValues();
-        public IReadOnlyDictionary<string, string> GetPropertyMap() => PropertyMap;
-    }
+    public string GetTableName() => "sort_entity";
+    public string[] GetColumnNames() => new[] { "id", "name" };
+    public string[] GetIndexedColumns() => System.Array.Empty<string>();
+    public object?[] GetValues() => new object?[] { Id, Name };
+    public string[] GetAllColumnNames() => GetColumnNames();
+    public object?[] GetAllValues() => GetValues();
+    public IReadOnlyDictionary<string, string> GetPropertyMap() => PropertyMap;
+}
 
 public class DynamicSortingExtensionsTests
 {

@@ -18,7 +18,7 @@ namespace EricksonLopez.SqlBuilder.Analyzers.Tests
     public class AnalyzerEdgeCasesTests
     {
         [Fact]
-        public async Task CodeFixProviders_MetadataAndFixAll()
+        public async Task CodeFixProviders_Metadata_SupportsFixAll()
         {
             var selectStarFix = new SelectStarCodeFix();
             Assert.Contains("SQL0003", selectStarFix.FixableDiagnosticIds);
@@ -107,7 +107,7 @@ namespace EricksonLopez.SqlBuilder.Analyzers.Tests
         }
 
         [Fact]
-        public async Task CartesianJoinAnalyzer_EdgeCases()
+        public async Task CartesianJoinAnalyzer_EdgeCases_BehaveAsExpected()
         {
             var code = @"
 namespace EricksonLopez.SqlBuilder
@@ -152,7 +152,7 @@ namespace TestNamespace
         }
 
         [Fact]
-        public async Task DialectSpecificOverloadAnalyzer_EdgeCases()
+        public async Task DialectSpecificOverloadAnalyzer_EdgeCases_BehaveAsExpected()
         {
             var code = @"
 namespace EricksonLopez.SqlBuilder
@@ -234,7 +234,7 @@ namespace TestNamespace
         }
 
         [Fact]
-        public async Task JoinConditionAnalyzer_EdgeCases()
+        public async Task JoinConditionAnalyzer_EdgeCases_BehaveAsExpected()
         {
             var code = @"
 namespace EricksonLopez.SqlBuilder
@@ -727,7 +727,7 @@ namespace TestNamespace
         }
 
         [Fact]
-        public async Task RetryInsideTransactionAnalyzer_EdgeCases()
+        public async Task RetryInsideTransactionAnalyzer_EdgeCases_BehaveAsExpected()
         {
             var code = @"
 namespace Polly

@@ -18,7 +18,7 @@ public class SqlExpressionVisitorMutantsTests
         public int Id { get; set; }
         public string Name { get; set; } = string.Empty;
     }
-    
+
     private class OtherClass
     {
         public static bool ILike(string a, string b) => true;
@@ -49,17 +49,17 @@ public class SqlExpressionVisitorMutantsTests
     }
 
     [Fact]
-    public void UnsupportedBinaryOperator_ThrowsNotSupportedException()
+    public void UnsupportedBinaryOperator_ValidInput_ThrowsNotSupportedException()
     {
         var param = Expression.Parameter(typeof(Dummy), "x");
         var assign = Expression.Assign(Expression.Property(param, "Id"), Expression.Constant(1));
         var lambda = Expression.Lambda(assign, param);
-        
+
         var visitor = new SqlExpressionVisitor(_sql, _parameters);
         Action act = () => visitor.Parse(lambda);
         act.Should().Throw<NotSupportedException>();
     }
-    
+
     [Fact]
     public void FallbackEvaluation_ForUnrecognizedMethods_Called()
     {
@@ -160,7 +160,7 @@ public class SqlExpressionVisitorMutantsTests
     public void HandleIn_WithInvalidArguments_EvaluatesNormally()
     {
         var visitor = new SqlExpressionVisitor(_sql, _parameters);
-        Expression<Func<Dummy, bool>> expr = x => string.Equals("foo", "test", StringComparison.Ordinal) == true; 
+        Expression<Func<Dummy, bool>> expr = x => string.Equals("foo", "test", StringComparison.Ordinal) == true;
         visitor.Parse(expr);
         _sql.ToString().Should().Be("(@p = @p)");
     }
@@ -169,19 +169,19 @@ public class SqlExpressionVisitorMutantsTests
     public void EscapeLikePattern_NullString_DoesNotThrow()
     {
         var visitor = new SqlExpressionVisitor(_sql, _parameters);
-        Expression<Func<Dummy, bool>> expr1 = x => "foo".StartsWith((string)null) == true;
+        Expression<Func<Dummy, bool>> expr1 = x => "foo".StartsWith((string)null!) == true;
         visitor.Parse(expr1);
         _addedParams.Should().Contain("%");
         _addedParams.Clear();
         _sql.Clear();
 
-        Expression<Func<Dummy, bool>> expr2 = x => "foo".EndsWith((string)null) == true;
+        Expression<Func<Dummy, bool>> expr2 = x => "foo".EndsWith((string)null!) == true;
         visitor.Parse(expr2);
         _addedParams.Should().Contain("%");
         _addedParams.Clear();
         _sql.Clear();
 
-        Expression<Func<Dummy, bool>> expr3 = x => "foo".Contains((string)null) == true;
+        Expression<Func<Dummy, bool>> expr3 = x => "foo".Contains((string)null!) == true;
         visitor.Parse(expr3);
         _addedParams.Should().Contain("%%");
         _addedParams.Clear();

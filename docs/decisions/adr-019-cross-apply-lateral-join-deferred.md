@@ -1,7 +1,7 @@
-﻿# ADR-019: CROSS APPLY / LATERAL JOIN Deferred
+# ADR-019: CROSS APPLY / LATERAL JOIN Support
 
 ## Status
-Accepted (implemented in v1.0; superseded deferral via ADR-036 / P2-F002)
+Accepted (Implemented in v1.0; extended with `Sql.Outer<T>` outer-reference resolution in ADR-036)
 
 ## Date
 2026-08-12 (Revised 2026-09-14)
@@ -10,9 +10,9 @@ Accepted (implemented in v1.0; superseded deferral via ADR-036 / P2-F002)
 `CROSS APPLY` (SQL Server) and `LATERAL JOIN` (PostgreSQL, MySQL 8.0.14+) allow joining a table-valued function or a subquery that references columns from the outer query.
 
 ## Decision
-Originally deferred to v1.3, this feature was prioritized and **fully implemented in v1.0** via `SelectQuery<T>.LateralJoin` and `SelectQuery<T>.LateralLeftJoin` (incorporating automatic outer reference resolution as formalized in [ADR-036](./adr-036-lateral-join-outer-reference-resolution.md) and feature specification P2-F002).
+This capability is **fully implemented in v1.0** via `SelectQuery<T>.LateralJoin`, `SelectQuery<T>.LateralLeftJoin`, `CrossApply`, and `OuterApply` (incorporating automatic outer reference resolution as formalized in [ADR-036](./adr-036-lateral-join-outer-reference-resolution.md)).
 
-**Current workaround:**
+**Raw SQL escape hatch (alternative):**
 ```csharp
 // PostgreSQL LATERAL:
 query.JoinRaw("CROSS JOIN LATERAL (SELECT * FROM unnest(@ids) AS id) AS t",
@@ -22,7 +22,7 @@ query.JoinRaw("CROSS JOIN LATERAL (SELECT * FROM unnest(@ids) AS id) AS t",
 query.JoinRaw("CROSS APPLY GetTopOrdersForCustomer(c.id) AS o");
 ```
 
-**Planned API (v1.3):**
+**Implemented Typed API:**
 ```csharp
 // LATERAL (PostgreSQL, MySQL)
 query.LateralJoin(
@@ -41,23 +41,19 @@ query.CrossApply(
 **Dialect mapping:**
 | Syntax | SQL Server | PostgreSQL | MySQL 8+ | SQLite | Oracle |
 |--------|-----------|-----------|---------|--------|--------|
-| CROSS APPLY | âœ… native | â†’ CROSS JOIN LATERAL | â†’ CROSS JOIN LATERAL | âŒ | âœ… (12c+) |
-| OUTER APPLY | âœ… native | â†’ LEFT JOIN LATERAL | â†’ LEFT JOIN LATERAL | âŒ | âœ… (12c+) |
+| CROSS APPLY | ✅ native | → CROSS JOIN LATERAL | → CROSS JOIN LATERAL | ❌ | ✅ (12c+) |
+| OUTER APPLY | ✅ native | → LEFT JOIN LATERAL | → LEFT JOIN LATERAL | ❌ | ✅ (12c+) |
 
 ## Consequences
 
-### Positive (when implemented)
-- âœ… Type-safe lateral/apply joins
-- âœ… Dialect translation (CROSS APPLY â†” LATERAL)
+### Positive
+- ✅ Type-safe lateral/apply joins
+- ✅ Dialect translation (CROSS APPLY ↔ LATERAL)
 
-### Negative (while deferred)
-- âŒ Users must use `JoinRaw()` â€” no compile-time validation of outer column references
-- âŒ No AST node for LATERAL exists today
-
-## Reconsideration Criteria
-If a user scenario requires LATERAL/APPLY that cannot be expressed via `JoinRaw`, reprioritize.
+### Trade-Offs
+- ❌ SQLite does not support `LATERAL` / `APPLY` subqueries natively (throws `NotSupportedException` on SQLite compilation)
 
 ## References
-- [FEATURE_MATRIX.md Â§4 â€” Complete Feature Discovery](../master-feature-matrix.md)
-- `src/EricksonLopez.SqlBuilder/SelectQuery.cs` â€” `JoinRaw()`
+- [FEATURE_MATRIX.md §4 — Complete Feature Discovery](../master-feature-matrix.md)
+- `src/EricksonLopez.SqlBuilder/SelectQuery.cs` — `JoinRaw()`
 - [ADR-009: Dialect Isolation](./adr-009-dialect-isolation-separate-packages.md)

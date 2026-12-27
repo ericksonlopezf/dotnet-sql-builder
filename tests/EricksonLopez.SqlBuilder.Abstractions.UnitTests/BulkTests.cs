@@ -50,31 +50,31 @@ public class BulkTests
         options.BatchSize.Should().Be(0);
         options.TimeoutSeconds.Should().Be(30);
     }
-    
+
     [Fact]
     public void BulkOptions_Properties_CanBeSet()
     {
         // Arrange
         var options = new BulkOptions();
-        
+
         // Act
         options.ReturnIdentities = true;
         options.BatchSize = 100;
         options.TimeoutSeconds = 60;
-        
+
         // Assert
         options.ReturnIdentities.Should().BeTrue();
         options.BatchSize.Should().Be(100);
         options.TimeoutSeconds.Should().Be(60);
     }
-    
+
     [Fact]
     public void BulkOptions_Default_ReturnsNewInstance()
     {
         // Arrange & Act
         var options1 = BulkOptions.Default;
         var options2 = BulkOptions.Default;
-        
+
         // Assert
         options1.Should().NotBeNull();
         options2.Should().NotBeNull();
@@ -85,7 +85,7 @@ public class BulkTests
     public void BulkSqlResult_Constructor_SetsBatches()
     {
         // Arrange
-        var batches = new List<SqlResult> { new SqlResult("SELECT 1", null) };
+        var batches = new List<SqlResult> { new SqlResult("SELECT 1", new Dictionary<string, object?>()) };
 
         // Act
         var result = new BulkSqlResult(batches);

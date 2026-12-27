@@ -40,10 +40,6 @@ public class ExistsWhereTests
         public string[] GetIndexedColumns() => System.Array.Empty<string>();
     }
 
-    // ──────────────────────────────────────────────────────────────────────────
-    // AST structure tests
-    // ──────────────────────────────────────────────────────────────────────────
-
     [Fact]
     public void WhereExists_AddsExistsWhereNode_WithIsNotFalse_AndIsOrFalse()
     {
@@ -103,10 +99,6 @@ public class ExistsWhereTests
         original.Nodes.OfType<ExistsWhereNode>().Should().BeEmpty();
         modified.Nodes.OfType<ExistsWhereNode>().Should().HaveCount(1);
     }
-
-    // ──────────────────────────────────────────────────────────────────────────
-    // SQL output tests using PostgreSQL compiler
-    // ──────────────────────────────────────────────────────────────────────────
 
     [Fact]
     public void WhereExists_Build_PostgreSql_EmitsExistsSql()

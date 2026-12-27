@@ -8,13 +8,13 @@ using System.Threading;
 using System.Threading.Tasks;
 using EricksonLopez.SqlBuilder.Annotations;
 
-#nullable disable
-#pragma warning disable CA1010
+#nullable enable
 namespace EricksonLopez.SqlBuilder.PostgreSql.UnitTests.Mocks
 {
     [ExcludeFromCodeCoverage]
     public class MockDbConnection : DbConnection
     {
+        [AllowNull]
         public override string ConnectionString { get => ""; set { } }
         public override string Database => "TestDb";
         public override string DataSource => "Memory";
@@ -48,6 +48,7 @@ namespace EricksonLopez.SqlBuilder.PostgreSql.UnitTests.Mocks
             DbConnection = connection;
         }
 
+        [AllowNull]
         public override string CommandText { get; set; } = "";
         public override int CommandTimeout { get; set; }
         public override CommandType CommandType { get; set; }
@@ -64,7 +65,7 @@ namespace EricksonLopez.SqlBuilder.PostgreSql.UnitTests.Mocks
 
         protected override DbParameter CreateDbParameter() => new MockDbParameter();
         protected override DbDataReader ExecuteDbDataReader(CommandBehavior behavior) => throw new NotImplementedException();
-        
+
         public override Task<int> ExecuteNonQueryAsync(CancellationToken cancellationToken)
         {
             cancellationToken.ThrowIfCancellationRequested();
@@ -73,7 +74,7 @@ namespace EricksonLopez.SqlBuilder.PostgreSql.UnitTests.Mocks
     }
 
     [ExcludeFromCodeCoverage]
-    public class MockDbParameterCollection : DbParameterCollection
+    internal sealed class MockDbParameterCollection : DbParameterCollection
     {
         private readonly List<DbParameter> _parameters = new();
         public override int Count => _parameters.Count;
@@ -109,8 +110,10 @@ namespace EricksonLopez.SqlBuilder.PostgreSql.UnitTests.Mocks
         public override DbType DbType { get; set; }
         public override ParameterDirection Direction { get; set; }
         public override bool IsNullable { get; set; }
+        [AllowNull]
         public override string ParameterName { get; set; } = "";
         public override int Size { get; set; }
+        [AllowNull]
         public override string SourceColumn { get; set; } = "";
         public override bool SourceColumnNullMapping { get; set; }
         public override object? Value { get; set; }

@@ -46,7 +46,7 @@ public class DiagnosticActivityScopeTests
     }
 
     [Fact]
-    public void Dispose_UnregistersListener()
+    public void Dispose_ValidInput_UnregistersListener()
     {
         var scope = DiagnosticActivityScope.Start("DisposalTestScope");
         scope.Dispose();

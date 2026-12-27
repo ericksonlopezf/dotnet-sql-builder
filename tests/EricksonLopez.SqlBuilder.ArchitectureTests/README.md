@@ -1,6 +1,6 @@
 # EricksonLopez.SqlBuilder.ArchitectureTests
 
-Architecture and structural boundary tests for the `EricksonLopez.SqlBuilder` solution using ArchUnitNET.
+Architecture and structural boundary tests for the `EricksonLopez.SqlBuilder` solution using `ArchUnitNET` and zero-dependency BCL `System.Reflection` / `System.Reflection.Metadata` assertions.
 
 ## Scope
 - Enforces strict architectural layering and boundaries (e.g., Core has zero dependencies on Dapper, DI, or specific Dialects).

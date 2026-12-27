@@ -20,8 +20,8 @@ namespace EricksonLopez.SqlBuilder.SqlServer;
 /// <para>
 /// The merge is implemented in two stages:
 /// <list type="number">
-///   <item>Bulk-copies the entities into a temporary staging table using <see cref="SqlBulkCopy"/>.</item>
-///   <item>Executes a <c>MERGE INTO target USING staging ON (key) WHEN MATCHED THEN UPDATE ... WHEN NOT MATCHED THEN INSERT ...</c> statement.</item>
+///   <item><description>Bulk-copies the entities into a temporary staging table using <see cref="SqlBulkCopy"/>.</description></item>
+///   <item><description>Executes a <c>MERGE INTO target USING staging ON (key) WHEN MATCHED THEN UPDATE ... WHEN NOT MATCHED THEN INSERT ...</c> statement.</description></item>
 /// </list>
 /// </para>
 /// <para>
@@ -44,7 +44,7 @@ public static class SqlBulkMergeStrategy
     /// <returns>
     /// A task representing the asynchronous operation. The task result contains a <see cref="BulkInsertResult{T}"/> with the total number of rows affected (inserted + updated).
     /// </returns>
-    /// <exception cref="ArgumentNullException"><paramref name="connection"/> or <paramref name="entities"/> is <see langword="null"/></exception>
+    /// <exception cref="ArgumentNullException"><paramref name="connection"/> or <paramref name="entities"/> is <see langword="null"/>.</exception>
     [ExcludeFromCodeCoverage(Justification = "Requires live SQL Server; covered by integration tests.")]
     public static async Task<BulkInsertResult<T>> BulkMergeAsync<T>(
         SqlConnection connection,
@@ -63,40 +63,45 @@ public static class SqlBulkMergeStrategy
 
         var tableName = T.TableName;
         var columns = T.GetColumns().ToArray(); // materialize before first await (CS4007)
-        var stagingTable = $"#staging_{tableName}_{Guid.NewGuid():N}";
+        var stagingTable = BuildSafeStagingTableName(tableName);
 
         // Step 1: Create staging table with same schema
         var createStagingSql = BuildCreateStagingTableSql(tableName, stagingTable);
         await ExecuteCommandAsync(connection, createStagingSql, transaction, options.TimeoutSeconds, cancellationToken)
             .ConfigureAwait(false);
 
-        // Step 2: Bulk-copy entities into staging table
-        using var bulkCopy = new SqlBulkCopy(connection, SqlBulkCopyOptions.Default, transaction)
+        try
         {
-            DestinationTableName = stagingTable,
-            BatchSize = options.BatchSize,
-            BulkCopyTimeout = options.TimeoutSeconds,
-            EnableStreaming = true
-        };
+            // Step 2: Bulk-copy entities into staging table preserving explicit primary keys on IDENTITY columns
+            using var bulkCopy = new SqlBulkCopy(connection, SqlBulkCopyOptions.KeepIdentity, transaction)
+            {
+                DestinationTableName = FormatStagingIdentifier(stagingTable),
+                BatchSize = options.BatchSize,
+                BulkCopyTimeout = options.TimeoutSeconds,
+                EnableStreaming = true
+            };
 
-        using var reader = new EntityDataReader<T>(list);
-        for (int i = 0; i < columns.Length; i++)
-        {
-            var col = columns[i];
-            bulkCopy.ColumnMappings.Add(col.Name, col.Name);
+            using var reader = new EntityDataReader<T>(list);
+            for (int i = 0; i < columns.Length; i++)
+            {
+                var col = columns[i];
+                bulkCopy.ColumnMappings.Add(col.Name, col.Name);
+            }
+            await bulkCopy.WriteToServerAsync(reader, cancellationToken).ConfigureAwait(false);
+
+            // Step 3: Execute MERGE from staging into target
+            var mergeSql = BuildMergeSql<T>(tableName, stagingTable, columns);
+            int rowsAffected = await ExecuteNonQueryAsync(connection, mergeSql, transaction, options.TimeoutSeconds, cancellationToken)
+                .ConfigureAwait(false);
+
+            return BulkInsertResult<T>.WithoutIdentities(rowsAffected);
         }
-        await bulkCopy.WriteToServerAsync(reader, cancellationToken).ConfigureAwait(false);
-
-        // Step 3: Execute MERGE from staging into target
-        var mergeSql = BuildMergeSql<T>(tableName, stagingTable, columns);
-        int rowsAffected = await ExecuteNonQueryAsync(connection, mergeSql, transaction, options.TimeoutSeconds, cancellationToken)
-            .ConfigureAwait(false);
-
-        // Step 4: Drop staging table
-        await ExecuteCommandAsync(connection, $"DROP TABLE IF EXISTS {stagingTable}", transaction, options.TimeoutSeconds, cancellationToken)
-            .ConfigureAwait(false);
-
-        return BulkInsertResult<T>.WithoutIdentities(rowsAffected);
+        finally
+        {
+            // Step 4: Drop staging table reliably even on exceptions
+            await ExecuteCommandAsync(connection, $"DROP TABLE IF EXISTS {FormatStagingIdentifier(stagingTable)}", transaction, options.TimeoutSeconds, CancellationToken.None)
+                .ConfigureAwait(false);
+        }
     }
 
     /// <summary>
@@ -111,7 +116,7 @@ public static class SqlBulkMergeStrategy
     /// <returns>
     /// A task representing the asynchronous operation. The task result contains a <see cref="BulkInsertResult{T}"/> with the total number of rows affected.
     /// </returns>
-    /// <exception cref="InvalidOperationException"><paramref name="connection"/> is not a <see cref="SqlConnection"/></exception>
+    /// <exception cref="InvalidOperationException"><paramref name="connection"/> is not a <see cref="SqlConnection"/>.</exception>
     [ExcludeFromCodeCoverage(Justification = "Requires live SQL Server; covered by integration tests.")]
     public static Task<BulkInsertResult<T>> BulkMergeAsync<T>(
         IDbConnection connection,
@@ -126,10 +131,40 @@ public static class SqlBulkMergeStrategy
         return BulkMergeAsync<T>(sqlConn, entities, options, transaction as SqlTransaction, cancellationToken);
     }
 
-    // ─── Helpers ──────────────────────────────────────────────────────────────
+    internal static string BuildSafeStagingTableName(string tableName)
+    {
+        var sb = new StringBuilder(64);
+        sb.Append("#staging_");
+        for (int i = 0; i < tableName.Length && sb.Length < 48; i++)
+        {
+            char c = tableName[i];
+            if ((c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') || c == '_')
+            {
+                sb.Append(c);
+            }
+        }
+        sb.Append('_').Append(Guid.NewGuid().ToString("N"));
+        return sb.ToString();
+    }
+
+    private static string EscapeBracketContent(string identifier) => identifier.Replace("]", "]]");
+
+    private static string FormatStagingIdentifier(string stagingTable)
+    {
+        for (int i = 0; i < stagingTable.Length; i++)
+        {
+            char c = stagingTable[i];
+            bool ok = (i == 0 && c == '#') || (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') || c == '_';
+            if (!ok)
+            {
+                return $"[{EscapeBracketContent(stagingTable)}]";
+            }
+        }
+        return stagingTable;
+    }
 
     internal static string BuildCreateStagingTableSql(string targetTable, string stagingTable)
-        => $"SELECT TOP 0 * INTO {stagingTable} FROM [{targetTable}]";
+        => $"SELECT TOP 0 * INTO {FormatStagingIdentifier(stagingTable)} FROM [{EscapeBracketContent(targetTable)}]";
 
     internal static string BuildMergeSql<T>(
         string targetTable,
@@ -138,8 +173,8 @@ public static class SqlBulkMergeStrategy
         where T : IStaticEntityMetadata<T>
     {
         var sb = new StringBuilder(512);
-        sb.Append("MERGE INTO [").Append(targetTable).Append("] AS target ");
-        sb.Append("USING ").Append(stagingTable).AppendLine(" AS source");
+        sb.Append("MERGE INTO [").Append(EscapeBracketContent(targetTable)).Append("] AS target ");
+        sb.Append("USING ").Append(FormatStagingIdentifier(stagingTable)).AppendLine(" AS source");
         sb.Append("ON (");
 
         bool firstKey = true;
@@ -149,9 +184,15 @@ public static class SqlBulkMergeStrategy
             if (col.HasFlag(ColumnFlags.PrimaryKey))
             {
                 if (!firstKey) sb.Append(" AND ");
-                sb.Append("target.[").Append(col.Name).Append("] = source.[").Append(col.Name).Append(']');
+                var escapedKey = EscapeBracketContent(col.Name);
+                sb.Append("target.[").Append(escapedKey).Append("] = source.[").Append(escapedKey).Append(']');
                 firstKey = false;
             }
+        }
+
+        if (firstKey)
+        {
+            throw new InvalidOperationException($"Cannot build MERGE statement for '{targetTable}' because no PrimaryKey column is defined.");
         }
 
         sb.AppendLine(")");
@@ -163,7 +204,8 @@ public static class SqlBulkMergeStrategy
             if (!col.HasFlag(ColumnFlags.PrimaryKey) && !col.HasFlag(ColumnFlags.Identity))
             {
                 if (!firstSet) sb.Append(',');
-                sb.Append("    target.[").Append(col.Name).Append("] = source.[").Append(col.Name).AppendLine("]");
+                var escapedCol = EscapeBracketContent(col.Name);
+                sb.Append("    target.[").Append(escapedCol).Append("] = source.[").Append(escapedCol).AppendLine("]");
                 firstSet = false;
             }
         }
@@ -176,7 +218,7 @@ public static class SqlBulkMergeStrategy
             if (!col.HasFlag(ColumnFlags.Identity))
             {
                 if (!firstCol) sb.Append(", ");
-                sb.Append('[').Append(col.Name).Append(']');
+                sb.Append('[').Append(EscapeBracketContent(col.Name)).Append(']');
                 firstCol = false;
             }
         }
@@ -189,7 +231,7 @@ public static class SqlBulkMergeStrategy
             if (!col.HasFlag(ColumnFlags.Identity))
             {
                 if (!firstCol) sb.Append(", ");
-                sb.Append("source.[").Append(col.Name).Append(']');
+                sb.Append("source.[").Append(EscapeBracketContent(col.Name)).Append(']');
                 firstCol = false;
             }
         }

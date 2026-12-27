@@ -10,19 +10,22 @@ using Microsoft.CodeAnalysis.Diagnostics;
 namespace EricksonLopez.SqlBuilder.Analyzers
 {
     /// <summary>
-    /// Analyzes WHERE clauses to warn if filtering by an unindexed column.
+    /// Analyzes ordering clauses (<c>OrderBy</c>, <c>OrderByDescending</c>, <c>ThenBy</c>, and <c>ThenByDescending</c>)
+    /// to warn when sorting by a property not decorated with <c>[Indexed]</c>.
     /// </summary>
     [DiagnosticAnalyzer(LanguageNames.CSharp)]
     public class MissingIndexAnalyzer : DiagnosticAnalyzer
     {
-        /// <summary>Gets the diagnostic identifier emitted when a WHERE clause filters on a column that lacks a database index.</summary>
+        /// <summary>Gets the diagnostic identifier emitted when an ORDER BY or THEN BY clause sorts on a property without an <c>[Indexed]</c> attribute.</summary>
         public const string DiagnosticId = "ESQL007";
         private static readonly LocalizableString Title = "OrderBy on unindexed column";
         private static readonly LocalizableString MessageFormat = "The property '{0}' does not have the [Indexed] attribute. Sorting by this column can cause a full table scan and affect performance.";
         private static readonly LocalizableString Description = "Avoid sorting by columns that are not indexed in the database.";
         private const string Category = "Performance";
 
-        private static readonly DiagnosticDescriptor Rule = new DiagnosticDescriptor(DiagnosticId, Title, MessageFormat, Category, DiagnosticSeverity.Warning, isEnabledByDefault: true, description: Description);
+        private static readonly DiagnosticDescriptor Rule = new DiagnosticDescriptor(
+            DiagnosticId, Title, MessageFormat, Category, DiagnosticSeverity.Warning, isEnabledByDefault: true, description: Description,
+            helpLinkUri: "https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/docs/analyzers.md#esql007--missing-index-hint");
 
         /// <inheritdoc />
         public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics => ImmutableArray.Create(Rule);
@@ -38,7 +41,7 @@ namespace EricksonLopez.SqlBuilder.Analyzers
         private void AnalyzeNode(SyntaxNodeAnalysisContext context)
         {
             var invocation = (InvocationExpressionSyntax)context.Node;
-            
+
             if (invocation.Expression is MemberAccessExpressionSyntax memberAccess)
             {
                 var methodName = memberAccess.Name.Identifier.Text;
@@ -47,7 +50,7 @@ namespace EricksonLopez.SqlBuilder.Analyzers
                     if (invocation.ArgumentList.Arguments.Count > 0)
                     {
                         var arg = invocation.ArgumentList.Arguments[0].Expression;
-                        
+
                         // Look for the lambda expression: x => x.Property
                         if (arg is SimpleLambdaExpressionSyntax lambda && lambda.Body is MemberAccessExpressionSyntax lambdaBody)
                         {
@@ -55,7 +58,7 @@ namespace EricksonLopez.SqlBuilder.Analyzers
                             if (symbolInfo.Symbol is IPropertySymbol propertySymbol)
                             {
                                 bool isIndexed = propertySymbol.GetAttributes().Any(a => a.AttributeClass?.Name == "IndexedAttribute");
-                                
+
                                 if (!isIndexed)
                                 {
                                     var diagnostic = Diagnostic.Create(Rule, arg.GetLocation(), propertySymbol.Name);

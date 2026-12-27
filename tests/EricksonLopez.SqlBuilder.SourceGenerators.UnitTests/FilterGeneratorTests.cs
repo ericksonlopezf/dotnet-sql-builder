@@ -7,7 +7,7 @@ using Xunit;
 
 namespace EricksonLopez.SqlBuilder.SourceGenerators.Tests
 {
-    
+
     public class FilterGeneratorTests : GeneratorTestBase
     {
         [Fact]
@@ -80,7 +80,7 @@ public partial class GlobalConfig
 ";
             return VerifyGeneratedSourceAsync<FilterGenerator>(source);
         }
-        
+
         [Fact]
         public Task Generator_Handles_Structs()
         {

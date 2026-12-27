@@ -33,7 +33,7 @@ namespace EricksonLopez.SqlBuilder.SourceGenerators.Tests
             Assert.Equal(p1.GetHashCode(), p2.GetHashCode());
             Assert.NotEqual(p1.GetHashCode(), p3.GetHashCode());
         }
-        
+
         [Fact]
         public void SqlEntityPropertyModel_Equals_WorksCorrectly()
         {
@@ -127,7 +127,7 @@ namespace EricksonLopez.SqlBuilder.SourceGenerators.Tests
         }
 
         [Fact]
-        public void SqlEntityModel_ObjectMethods()
+        public void SqlEntityModel_ObjectMethods_ImplementValueEqualityAndToString()
         {
             var p1 = new SqlEntityPropertyModel("Id", "int", true, false, false, "GetInt32", "");
             var m1 = new SqlEntityModel("users", "User", "Ns", false, false, true, new List<SqlEntityPropertyModel> { p1 });
@@ -150,7 +150,7 @@ namespace EricksonLopez.SqlBuilder.SourceGenerators.Tests
         }
 
         [Fact]
-        public void FilterModel_ObjectMethods()
+        public void FilterModel_ObjectMethods_ImplementValueEqualityAndToString()
         {
             var p1 = new PropertyModel("Id", "int", true, false);
             var m1 = new FilterModel("User", "Ns", new List<PropertyModel> { p1 });
@@ -171,7 +171,7 @@ namespace EricksonLopez.SqlBuilder.SourceGenerators.Tests
         }
 
         [Fact]
-        public void PropertyModel_ObjectMethods()
+        public void PropertyModel_ObjectMethods_ImplementValueEqualityAndToString()
         {
             var p1 = new PropertyModel("Id", "int", true, false);
             var p2 = new PropertyModel("Id", "int", true, false);
@@ -189,9 +189,9 @@ namespace EricksonLopez.SqlBuilder.SourceGenerators.Tests
             Assert.False(p3 == p1);
             Assert.True(p3 != p1);
         }
-        
+
         [Fact]
-        public void SqlEntityPropertyModel_ObjectMethods()
+        public void SqlEntityPropertyModel_ObjectMethods_ImplementValueEqualityAndToString()
         {
             var p1 = new SqlEntityPropertyModel("Id", "int", true, false, false, "GetInt32", "");
             var p2 = new SqlEntityPropertyModel("Id", "int", true, false, false, "GetInt32", "");

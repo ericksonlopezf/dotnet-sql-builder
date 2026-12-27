@@ -165,7 +165,7 @@ public class MySqlCompilerTests
 
         result.Sql.Trim().Should().Be("SELECT * FROM `users` WHERE status = 1 AND (id = @p0)");
     }
-    
+
     [Fact]
     public void Compile_NonAstQuery_ReturnsEmptyResult()
     {
@@ -173,7 +173,7 @@ public class MySqlCompilerTests
         var result = _compiler.Compile(query);
         result.Sql.Trim().Should().Be("");
     }
-    
+
     [Fact]
     public void Visit_UnknownNode_DoesNothing()
     {
@@ -185,7 +185,7 @@ public class MySqlCompilerTests
             new FromNode("users", null),
             unknownNode
         }.ToImmutableList());
-        
+
         var result = _compiler.Compile((ISqlQuery)query);
         result.Sql.Trim().Should().Be("SELECT * FROM `users`");
     }
@@ -203,7 +203,7 @@ public class MySqlCompilerTests
     public void Compile_UnknownQueryType_DoesNotThrow()
     {
         var query = Substitute.For<IAstQuery>();
-        query.Nodes.Returns(new ISqlNode[] { 
+        query.Nodes.Returns(new ISqlNode[] {
             new LimitOffsetNode(10, null),
             new LimitOffsetNode(null, 20)
         }.ToImmutableList());
@@ -225,13 +225,13 @@ public class MySqlCompilerTests
     public void Compile_ReturningNode_ThrowsNotSupportedException()
     {
         var query = Substitute.For<IAstQuery>();
-        query.Nodes.Returns(new ISqlNode[] 
-        { 
+        query.Nodes.Returns(new ISqlNode[]
+        {
             new InsertNode("users", Array.Empty<string>()),
-            new ReturningNode(Array.Empty<string>()) 
+            new ReturningNode(Array.Empty<string>())
         }.ToImmutableList());
         Action act = () => _compiler.Compile((ISqlQuery)query);
-        
+
         act.Should().Throw<NotSupportedException>()
            .WithMessage("*RETURNING clause is not natively supported in MySQL 8.x*");
     }
@@ -248,7 +248,7 @@ public class MySqlCompilerTests
         query.Nodes.Returns(new ISqlNode[] { new FromNode("users"), node }.ToImmutableList());
 
         Action act = () => _compiler.Compile((ISqlQuery)query);
-        
+
         act.Should().Throw<NotSupportedException>()
            .WithMessage("*MySQL does not support the FILTER (WHERE ...) clause on window functions*");
     }
