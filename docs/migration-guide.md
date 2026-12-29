@@ -136,6 +136,6 @@ When transitioning legacy code to the current `EricksonLopez.SqlBuilder` archite
 2. **Standardized Paged Result**:
    - Leverage `EricksonLopez.SqlBuilder.Pagination` which provides standardized `.ToPagedListAsync()` and keyset cursor pagination directly over `SelectQuery` ASTs.
 3. **Mandatory Guarded Deletions**:
-   - Unconstrained deletions without a `Where` clause are flagged by analyzer `ESQL002` (and rejected at runtime unless explicitly opted into) to prevent unintended table truncation.
+   - Unconstrained deletions without a `Where` clause are flagged by analyzer `ESQL001` (and rejected at runtime unless explicitly opted into) to prevent unintended table truncation.
 4. **Compile-Time Source Generators & NativeAOT**:
    - Annotate entities with `[SqlEntity]` to unlock compile-time metadata generation and zero-reflection `AotQueryExecutor` support.

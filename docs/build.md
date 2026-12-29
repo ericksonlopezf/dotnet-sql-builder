@@ -62,18 +62,17 @@ All packages share these metadata properties:
 
 ## Strong Naming
 
-Strong naming is **conditional** — assemblies are signed only when the private key file is present at build time:
+Strong naming is enabled across the solution via Standard 2A (`Directory.Build.props`):
 
 ```xml
-<SignAssembly Condition="Exists('$(MSBuildThisFileDirectory)EricksonLopez.snk')">true</SignAssembly>
-<AssemblyOriginatorKeyFile Condition="Exists('$(MSBuildThisFileDirectory)EricksonLopez.snk')">
-    $(MSBuildThisFileDirectory)EricksonLopez.snk
-</AssemblyOriginatorKeyFile>
+<SignAssembly Condition="'$(STRYKER_MUTATION_RUN)' != 'true'">true</SignAssembly>
+<PublicSign>false</PublicSign>
+<AssemblyOriginatorKeyFile>$(MSBuildThisFileDirectory)EricksonLopez.snk</AssemblyOriginatorKeyFile>
 ```
 
-- The `.snk` file is **not committed** to the repository (it is in `.gitignore`) — it is stored as an encrypted secret in GitHub Actions
-- Local development builds without the key file are unsigned
-- CI/CD release builds are signed when the key is injected from the secret store
+- `EricksonLopez.snk` (596 bytes, PublicKeyToken `f3a287785b2818a1`) is **committed** at the repository root so local builds, IDE tooling, and CI builds all produce consistently strong-named assemblies (`PublicSign=false`)
+- `STRYKER_MUTATION_RUN=true` disables signing during mutation runs to prevent StrongName verification overhead
+- CI workflows (`dotnet-build-test.yml`, `publish.yml`) retain an optional `SNK_KEY` secret override if an external key rotation is injected at release time
 - The public key token can be inspected with `sn.exe -p EricksonLopez.snk public.snk` and `sn.exe -tp public.snk`
 
 ---

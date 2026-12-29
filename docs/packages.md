@@ -149,16 +149,17 @@ This repository uses **Central Package Management (CPM)** via [`Directory.Packag
 
 | Package | Pinned Version | Consumed By |
 |---|---|---|
-| `Dapper` | `2.1.89` | `SqlBuilder.Dapper` |
-| `Npgsql` | `10.0.3` | `SqlBuilder.PostgreSql`, `SqlBuilder.Testing` |
+| `Dapper` | `2.1.100` | `SqlBuilder.Dapper` |
+| `Dapper.AOT` | `1.0.51` | `SqlBuilder.Dapper.Aot` |
+| `Npgsql` | `10.0.4` | `SqlBuilder.PostgreSql`, `SqlBuilder.Testing` |
 | `Microsoft.Data.SqlClient` | `7.1.2` | `SqlBuilder.SqlServer`, `SqlBuilder.Testing` |
 | `Microsoft.Data.Sqlite` | `10.0.16` | `SqlBuilder.Sqlite`, `SqlBuilder.Testing` |
-| `MySqlConnector` | `2.6.2` | `SqlBuilder.MySql`, `SqlBuilder.Testing` |
-| `Oracle.ManagedDataAccess.Core` | `23.26.300` | `SqlBuilder.Oracle`, `SqlBuilder.Testing` |
-| `OpenTelemetry.Api` | `1.17.0` | `SqlBuilder.OpenTelemetry` |
-| `System.Collections.Immutable` | `10.0.11` | Core AST (`SqlBuilder`) |
-| `BenchmarkDotNet` | `0.14.0` | Benchmarks only |
-| `Testcontainers.*` | `4.13.0` | Integration tests & `SqlBuilder.Testing` |
+| `MySqlConnector` | `3.1.0` | `SqlBuilder.MySql`, `SqlBuilder.MariaDb`, `SqlBuilder.Testing` |
+| `Oracle.ManagedDataAccess.Core` | `23.26.401` | `SqlBuilder.Oracle`, `SqlBuilder.Testing` |
+| `OpenTelemetry.Api` | `1.22.0` | `SqlBuilder.OpenTelemetry` |
+| `System.Collections.Immutable` | `10.0.16` | Core AST (`SqlBuilder`) |
+| `BenchmarkDotNet` | `0.15.8` | Benchmarks only |
+| `Testcontainers` / `Testcontainers.*` | `4.13.0` / `4.17.0` | Integration tests & `SqlBuilder.Testing` |
 | `xunit` | `2.9.3` | Test projects & `SqlBuilder.Testing` |
 | `AwesomeAssertions` | `9.6.0` | Test projects & `SqlBuilder.Testing` |
 | `Verify.Xunit` | `31.12.5` | Snapshot tests & `SqlBuilder.Testing` |

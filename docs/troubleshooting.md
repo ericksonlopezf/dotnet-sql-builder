@@ -11,9 +11,10 @@ The Roslyn diagnostic analyzer `EricksonLopez.SqlBuilder.Analyzers` guards again
 | Rule ID | Severity | Cause | Recommended Resolution |
 | :--- | :---: | :--- | :--- |
 | **`ESQL001`** | `Error` | `DELETE` query without a `WHERE` clause | Add `.Where(x => ...)` or explicitly invoke `.WhereAll()` if full table truncation is intended. |
+| **`ESQL002`** | `Error` | Raw string concatenation or interpolation in SQL | Convert to `FormattableString` (`Sql.Raw($"...")`) or strongly-typed `.Where(...)` predicates. |
 | **`ESQL003`** | `Error` | `UPDATE` query without a `WHERE` clause | Add `.Where(x => ...)` or explicitly invoke `.WhereAll()`. |
-| **`ESQL012`** | `Error` | Retry policy detected inside Unit of Work | Apply resilience policies outside the `BeginUnitOfWorkAsync` boundary to avoid dirty state. |
-| **`ESQL015`** | `Warning` | Unparameterized string concatenation in raw SQL | Use `FormattableString` or typed parameters instead of string concatenation. |
+| **`ESQL011`** | `Warning` | Dynamic `string` passed to `Sql.Raw(string)` | Prefer `Sql.Raw(FormattableString)` or strongly-typed AST builders so parameters are bound safely. |
+| **`ESQL012`** | `Warning` | Retry policy detected inside active transaction | Apply resilience policies outside the transaction boundary to avoid dirty state. |
 
 ---
 

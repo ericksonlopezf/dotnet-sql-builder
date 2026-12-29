@@ -111,30 +111,30 @@
 
 | Rule | Feature | Status |
 |------|---------|--------|
-| ESQL001 | DELETE without WHERE → Error | ✅ Implemented |
-| ESQL002 | Raw SQL string concatenation → Error | ✅ Implemented |
-| ESQL003 | UPDATE without WHERE → Error | ✅ Implemented |
-| ESQL004 | Query performance concern → Warning | ✅ Implemented |
-| ESQL005 | Dapper compiler misconfiguration → Warning | ✅ Implemented |
-| ESQL006 | Missing ON condition in JOIN → Warning | ✅ Implemented |
-| ESQL007 | Potential missing index hint → Info | ✅ Implemented |
-| ESQL008 | Large OFFSET value → Warning | ✅ Implemented |
-| ESQL009 | LIKE without wildcards → Info | ✅ Implemented |
-| ESQL010 | LIKE leading wildcard → Warning | ✅ Implemented |
-| ESQL011 | `Sql.Raw(string)` unsafe overload → Warning | ✅ Implemented |
-| ESQL012 | Retry pipeline inside transaction → Warning | ✅ Implemented |
-| ESQL020 | Dialect-specific API + incompatible compiler → Warning | ✅ Implemented |
-| ESQL021 | `[SqlEntity]` without Source Generator → Warning | ✅ Implemented |
-| ESQL022 | Type mapping registration issue → Warning | ✅ Implemented |
-| ESQL023 | Synchronous SQL call on UI thread → Warning | ✅ Implemented |
-| ESQL024 | Cartesian product (missing join condition) → Warning | ✅ Implemented |
-| ESQL025 | SqlKata API detected (migration code fix) → Info | ✅ Implemented |
-| ESQL026 | Deprecated generic `Sql.Merge<T>()` detected → **Error** (v2.0) | ✅ Implemented |
-| ELSB004 | Dynamic SQL identifier without allowlist → Warning | ✅ Implemented |
-| ELSB006 | Batch size exceeds provider parameter limit → Warning | ✅ Implemented |
-| SQL003 | `SELECT *` usage → Warning | ✅ Implemented (legacy prefix) |
-| SQL004 | Redundant WHERE condition → Warning | ✅ Implemented (legacy prefix) |
-| SQL009 | Missing column reference → Warning | ✅ Implemented (legacy prefix) |
+| ESQL001 | DELETE without WHERE → Error (`Usage`, CodeFix) | ✅ Implemented |
+| ESQL002 | Raw SQL string concatenation → Error (`Security`, CodeFix) | ✅ Implemented |
+| ESQL003 | UPDATE without WHERE → Error (`Usage`, CodeFix) | ✅ Implemented |
+| ESQL004 | Query performance concern → Warning (`Performance`) | ✅ Implemented |
+| ESQL005 | Dapper compiler misconfiguration (`Info`) / Non-partial `[SqlEntity]` (`Error`) | ✅ Implemented |
+| ESQL006 | Missing ON condition in JOIN → Warning (`Correctness`) | ✅ Implemented |
+| ESQL007 | Potential missing index hint → Warning (`Performance`) | ✅ Implemented |
+| ESQL008 | Large OFFSET value → Warning (`Performance`) | ✅ Implemented |
+| ESQL009 | LIKE without wildcards → Warning (`Performance`) | ✅ Implemented |
+| ESQL010 | LIKE leading wildcard → Warning (`Performance`) | ✅ Implemented |
+| ESQL011 | `Sql.Raw(string)` unsafe overload → Warning (`Security`, no CodeFix) | ✅ Implemented |
+| ESQL012 | Retry pipeline inside transaction → Warning (`Usage`) | ✅ Implemented |
+| ESQL020 | Dialect-specific API + incompatible compiler → Warning (`Correctness`) | ✅ Implemented |
+| ESQL021 | `[SqlEntity]` without Source Generator → Warning (`Usage`) | ✅ Implemented |
+| ESQL022 | Type mapping registration issue → Info (`Usage`) | ✅ Implemented |
+| ESQL023 | Synchronous SQL call on UI thread → Warning (`Performance`) | ✅ Implemented |
+| ESQL024 | Cartesian product (missing join condition) → Warning (`Correctness`) | ✅ Implemented |
+| ESQL025 | SqlKata API detected → Info (`Migration`, CodeFix) | ✅ Implemented |
+| ESQL026 | Deprecated generic `Sql.Merge<T>()` detected → Error (`Design`) | ✅ Implemented |
+| ELSB004 | Dynamic SQL identifier without allowlist → Warning (`Security`) | ✅ Implemented |
+| ELSB006 | Batch size exceeds provider parameter limit → Warning (`Performance`) | ✅ Implemented |
+| SQL0003 | `SELECT *` usage → Warning (`Performance`, CodeFix, legacy prefix) | ✅ Implemented |
+| SQL0004 | Redundant WHERE condition → Info (`Maintainability`, legacy prefix) | ✅ Implemented |
+| SQL0009 | Missing column reference → Warning (`Usage`, legacy prefix) | ✅ Implemented |
 
 ---
 

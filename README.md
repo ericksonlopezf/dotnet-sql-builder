@@ -699,30 +699,30 @@ var activeUser = await connection.QueryFirstOrDefaultAsync<User>(cmd);
 
 | Rule ID | Severity | Category | Description | CodeFix Available |
 |---|:---:|---|---|:---:|
-| **`ESQL001`** | **Error** | SQL Safety | `DELETE` query without a `WHERE` clause (prevents accidental full-table wipe) | ✅ (`.Where()` stub) |
+| **`ESQL001`** | **Error** | Usage | `DELETE` query without a `WHERE` clause (prevents accidental full-table wipe) | ✅ (`.Where()` stub) |
 | **`ESQL002`** | **Error** | Security | Unsafe raw string concatenation detected (SQL injection vector) | ✅ (Parameterized conversion) |
-| **`ESQL003`** | **Error** | SQL Safety | `UPDATE` query without a `WHERE` clause (prevents full-table overwrite) | ✅ (`.Where()` stub) |
+| **`ESQL003`** | **Error** | Usage | `UPDATE` query without a `WHERE` clause (prevents full-table overwrite) | ✅ (`.Where()` stub) |
 | **`ESQL004`** | **Warning** | Performance | Query performance hazard (e.g. non-sargable predicate) | ❌ |
-| **`ESQL005`** | **Info** | Usage | Dapper compiler registration missing or invalid | ❌ |
+| **`ESQL005`** | **Info** / **Error** | Usage | Dapper compiler registration missing or invalid (`Info` analyzer); `[SqlEntity]` class must be `partial` (`Error` generator) | ❌ |
 | **`ESQL006`** | **Warning** | Correctness | Missing `ON` condition in `JOIN` clause | ❌ |
 | **`ESQL007`** | **Warning** | Performance | Potential missing index on filtered column | ❌ |
 | **`ESQL008`** | **Warning** | Performance | Large `OFFSET` detected; Keyset pagination recommended | ❌ |
 | **`ESQL009`** | **Warning** | Performance | Use of `LIKE` without wildcards (prefer `=` / `Equals`) | ❌ |
 | **`ESQL010`** | **Warning** | Performance | Leading wildcard in `LIKE '%...'` predicate (non-sargable scan) | ❌ |
-| **`ESQL011`** | **Warning** | Security | Unsafe overload `Sql.Raw(string)` used instead of `FormattableString` | ✅ (Interpolation fix) |
-| **`ESQL012`** | **Warning** | Correctness | Retry policy configured inside active `IUnitOfWork` (data corruption risk) | ❌ |
-| **`ESQL020`** | **Warning** | Compatibility | Dialect-specific API called with incompatible `ISqlCompiler` | ❌ |
-| **`ESQL021`** | **Warning** | AOT Safety | `[SqlEntity]` model declared without Source Generator configured | ❌ |
+| **`ESQL011`** | **Warning** | Security | Unsafe overload `Sql.Raw(string)` used instead of `FormattableString` | ❌ |
+| **`ESQL012`** | **Warning** | Usage | Retry policy configured inside active `IUnitOfWork` (data corruption risk) | ❌ |
+| **`ESQL020`** | **Warning** | Correctness | Dialect-specific API called with incompatible `ISqlCompiler` | ❌ |
+| **`ESQL021`** | **Warning** | Usage | `[SqlEntity]` model declared without Source Generator configured | ❌ |
 | **`ESQL022`** | **Info** | Usage | Invalid type mapping registration | ❌ |
 | **`ESQL023`** | **Warning** | Performance | Synchronous SQL execution detected on UI thread | ❌ |
 | **`ESQL024`** | **Warning** | Correctness | Cartesian join detected due to missing join predicates | ❌ |
 | **`ESQL025`** | **Info** | Migration | SqlKata API detected — automated migration code fix available | ✅ (SqlBuilder conversion) |
-| **`ESQL026`** | **Error** | Correctness | Deprecated generic `MergeQuery<T>` detected (use dialect-specific UPSERT) | ❌ |
+| **`ESQL026`** | **Error** | Design | Deprecated generic `MergeQuery<T>` detected (use dialect-specific UPSERT) | ❌ |
 | **`ELSB004`** | **Warning** | Security | Dynamically constructed SQL table or column identifier passed without allowlist check | ❌ |
-| **`ELSB006`** | **Warning** | Performance | Batch size exceeds database provider parameter limits | ❌ |
+| **`ELSB006`** | **Warning** | Performance | Batch size exceeds database provider parameter limits (SQLite: `32,766`; SQL Server: `2,100`) | ❌ |
 | **`SQL0003`** | **Warning** | Performance | Legacy `SELECT *` projection detected (use explicit column list) | ✅ (Explicit projection) |
 | **`SQL0004`** | **Info** | Maintainability | Redundant or contradictory `WHERE` condition detected | ❌ |
-| **`SQL0009`** | **Warning** | Correctness | Referenced property has no mapped database column | ❌ |
+| **`SQL0009`** | **Warning** | Usage | Referenced property has no mapped database column | ❌ |
 
 ---
 
@@ -849,22 +849,22 @@ The repository enforces strict mutation quality thresholds via [Stryker.NET](htt
 
 ## ⚡ Performance Benchmarks
 
-> **Measured BenchmarkDotNet Report:** [`BenchmarkDotNet.Artifacts/results/EricksonLopez.SqlBuilder.Benchmarks.SelectBenchmarks-report-github.md`](https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/BenchmarkDotNet.Artifacts/results/EricksonLopez.SqlBuilder.Benchmarks.SelectBenchmarks-report-github.md) (.NET 10.0.11, X64 RyuJIT AVX-512, BenchmarkDotNet v0.14.0) and [`benchmarks/results/baseline.json`](https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/benchmarks/results/baseline.json) (.NET 10.0 Release, CI regression gate baseline).  
-> *Actual numbers vary by runtime version, CPU model, and OS. Run the benchmark suite locally for environment-specific measurements.*
+> **Measured BenchmarkDotNet Reports:** [`benchmarks/results/results/`](https://github.com/ericksonlopezf/dotnet-sql-builder/tree/main/benchmarks/results/results) (`7` reports under BenchmarkDotNet v0.15.8, .NET 10.0.16, AMD EPYC 7763 X64 AVX2, Ubuntu 24.04) and [`benchmarks/results/baseline.json`](https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/benchmarks/results/baseline.json) (.NET 10.0 Release regression baseline).  
+> *Actual numbers vary by runtime version, CPU model, and OS. In `BulkOperationBenchmarks`, `SqlBuilder_BulkInsert [BatchSize=1000]` is explicitly recorded as `NA` (Benchmarks with issues) due to SQLite/provider parameter-limit failure in the CI run.*
 
 ### Query Compilation & Materialization Benchmarks
 
 | Benchmark Method | Mean Latency | Allocated Memory | Notes / Source |
 |---|---:|---:|---|
-| `ZeroAlloc_ColumnSelection_Stackalloc` | **5.82 ns** | **0 B** | Stack-allocated column mask (`baseline.json`) |
-| `ZeroAlloc_EscapeIdentifier_Span` | **28.06 ns** | **0 B** | `ReadOnlySpan<char>` identifier escaping (`baseline.json`) |
-| `SourceGen_GetColumnNames` | **9.38 ns** | 64 B | Compile-time `[SqlEntity]` column metadata (`baseline.json`) |
-| `SourceGen_GetValues` | **26.87 ns** | 136 B | Compile-time `[SqlEntity]` value extraction (`baseline.json`) |
-| `RawQuery_FormattableString_Compile` | **502.96 ns** | 1,392 B | `SqlInterpolatedStringHandler` (`baseline.json`) |
-| `SqlBuilder_SimpleSelect` (`SelectBenchmarks`) | **544.00 ns** | 1,966 B (1.92 KB) | `BenchmarkDotNet.Artifacts/results` (.NET 10.0.11) |
-| `SqlBuilder_ComplexSelect` (`SelectBenchmarks`) | **1,305.30 ns** | 3,738 B (3.65 KB) | `BenchmarkDotNet.Artifacts/results` (.NET 10.0.11) |
-| `SqlBuilder_GroupBy` (`SelectBenchmarks`) | **1,567.20 ns** | 2,478 B (2.42 KB) | `BenchmarkDotNet.Artifacts/results` (.NET 10.0.11) |
-| `Expression_AstVisitor_Evaluation` | **8.76 ns** | 32 B | Recursive AST closure evaluation vs `133,844.91 ns` cold `Compile()` (`baseline.json`) |
+| `ZeroAlloc_ColumnSelection_Stackalloc` | **4.01 ns** | **0 B** | Stack-allocated column mask (`AotExecutionBenchmarks`, .NET 10.0.16) |
+| `ZeroAlloc_EscapeIdentifier_Span` | **24.70 ns** | **0 B** | `ReadOnlySpan<char>` identifier escaping (`AotExecutionBenchmarks`, .NET 10.0.16) |
+| `SourceGen_GetColumnNames` | **7.28 ns** | 64 B | Compile-time `[SqlEntity]` column metadata (`AotExecutionBenchmarks`, .NET 10.0.16) |
+| `SourceGen_GetValues` | **26.56 ns** | 136 B | Compile-time `[SqlEntity]` value extraction (`AotExecutionBenchmarks`, .NET 10.0.16) |
+| `RawQuery_FormattableString_Compile` | **396.41 ns** | 1,328 B | `SqlInterpolatedStringHandler` (`AotExecutionBenchmarks`, .NET 10.0.16) |
+| `SqlBuilder_SimpleSelect` (`SelectBenchmarks`) | **1,273.00 ns (1.273 μs)** | 1,976 B (1.93 KB) | `SelectBenchmarks` (BDN v0.15.8, .NET 10.0.16) |
+| `SqlBuilder_ComplexSelect` (`SelectBenchmarks`) | **2,643.00 ns (2.643 μs)** | 3,635 B (3.55 KB) | `SelectBenchmarks` (BDN v0.15.8, .NET 10.0.16) |
+| `SqlBuilder_GroupBy` (`SelectBenchmarks`) | **1,807.00 ns (1.807 μs)** | 2,488 B (2.43 KB) | `SelectBenchmarks` (BDN v0.15.8, .NET 10.0.16) |
+| `Expression_AstVisitor_Evaluation` | **12.46 ns** | 32 B | Recursive AST closure evaluation vs `94,933.07 ns` cold `Compile()` (`SqlExpressionVisitorBenchmarks`, .NET 10.0.16) |
 
 *Ultra-low allocations during query compilation are achieved via `StringBuilderPool` object pooling, `ReadOnlySpan<char>` escaping, `stackalloc` masks, and immutable AST node sharing (`ADR-014`, `ADR-048`).*
 
@@ -892,8 +892,8 @@ dotnet run --project benchmarks/EricksonLopez.SqlBuilder.Benchmarks/EricksonLope
 | `EricksonLopez.SqlBuilder.Sqlite` | — | ✅ | ✅ | ✅ | `Microsoft.Data.Sqlite` |
 | `EricksonLopez.SqlBuilder.Oracle` | — | ✅ | ⚠️ * | ⚠️ * | `Oracle.ManagedDataAccess.Core` |
 | `EricksonLopez.SqlBuilder.Aot` | — | ✅ | ✅ | ✅ | Standard `System.Data.Common` |
-| `EricksonLopez.SqlBuilder.Dapper` | — | ✅ | ⚠️ | ⚠️ | `Dapper` |
-| `EricksonLopez.SqlBuilder.Dapper.Aot` | — | ✅ | ✅ | ✅ | `Dapper.AOT` |
+| `EricksonLopez.SqlBuilder.Dapper` | — | ✅ | ⚠️ (`EX-AOT-PARTIAL`) | ⚠️ | `Dapper`, `Pagination` |
+| `EricksonLopez.SqlBuilder.Dapper.Aot` | — | ✅ | ✅ | ✅ | `SqlBuilder.Aot` (`System.Data.Common`) |
 | `EricksonLopez.SqlBuilder.Pagination` | — | ✅ | ✅ | ✅ | `EricksonLopez.Pagination` |
 | `EricksonLopez.SqlBuilder.OpenTelemetry` | — | ✅ | ✅ | ✅ | `OpenTelemetry.Api` |
 | `EricksonLopez.SqlBuilder.Analyzers` | ✅ | — | ✅ | ✅ | Roslyn 5.9.0 SDK |

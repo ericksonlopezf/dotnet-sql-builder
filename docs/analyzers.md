@@ -6,34 +6,36 @@
 
 ## Rule Summary Catalog
 
-The package ships with 24 compile-time analyzers categorized across safety, security, performance, usage, and migration:
+The package ships with 22 Roslyn analyzers emitting 24 diagnostic rules (plus `ESQL005` generator parity) categorized across usage, security, performance, correctness, design, maintainability, and migration:
 
 | Rule ID | Analyzer Class | Severity | Category | Description |
 |---|---|---|---|---|
-| [**ESQL001**](#esql001--delete-without-where) | `DeleteWithoutWhereAnalyzer` | Error | Safety | `DELETE` statement compiled without a `WHERE` clause (prevents accidental full-table deletion) |
+| [**ESQL001**](#esql001--delete-without-where) | `DeleteWithoutWhereAnalyzer` | Error | Usage | `DELETE` statement compiled without a `WHERE` clause (prevents accidental full-table deletion) |
 | [**ESQL002**](#esql002--raw-sql-string-concatenation) | `UnsafeStringConcatenationAnalyzer` | Error | Security | Raw string concatenation or interpolation in SQL construction (SQL injection vector) |
-| [**ESQL003**](#esql003--update-without-where) | `DeleteWithoutWhereAnalyzer` | Error | Safety | `UPDATE` statement compiled without a `WHERE` clause (prevents accidental full-table update) |
+| [**ESQL003**](#esql003--update-without-where) | `DeleteWithoutWhereAnalyzer` | Error | Usage | `UPDATE` statement compiled without a `WHERE` clause (prevents accidental full-table update) |
 | [**ESQL004**](#esql004--query-performance-concern) | `QueryPerformanceAnalyzer` | Warning | Performance | Query construction pattern flags potential execution performance bottlenecks |
-| [**ESQL005**](#esql005--dapper-compiler-misconfiguration) | `DapperCompilerAnalyzer` | Warning | Usage | Dapper integration configured with mismatched dialect compiler |
-| [**ESQL006**](#esql006--missing-on-condition-in-join) | `JoinConditionAnalyzer` | Warning | Safety | Missing `ON` condition or incompatible join key types in `JOIN` expression |
-| [**ESQL007**](#esql007--missing-index-hint) | `MissingIndexAnalyzer` | Info | Performance | Query filter on unindexed property may lead to table scans |
+| [**ESQL005**](#esql005--dapper-compiler-misconfiguration) | `DapperCompilerAnalyzer` / `SqlEntityGenerator` | Info / Error | Usage | Dapper integration configured with mismatched dialect compiler (`Info`); `[SqlEntity]` class must be `partial` (`Error`) |
+| [**ESQL006**](#esql006--missing-on-condition-in-join) | `JoinConditionAnalyzer` | Warning | Correctness | Missing `ON` condition or incompatible join key types in `JOIN` expression |
+| [**ESQL007**](#esql007--missing-index-hint) | `MissingIndexAnalyzer` | Warning | Performance | Query filter or sort on unindexed property may lead to table scans |
 | [**ESQL008**](#esql008--large-offset-pagination) | `LargeOffsetAnalyzer` | Warning | Performance | Large `.Offset(n)` value detected; keyset/seek pagination recommended |
-| [**ESQL009**](#esql009--like-without-wildcards) | `LikeWildcardAnalyzer` | Info | Performance | `LIKE` predicate without `%` or `_` wildcards; exact equality (`=`) is preferred |
+| [**ESQL009**](#esql009--like-without-wildcards) | `LikeWildcardAnalyzer` | Warning | Performance | `LIKE` predicate without `%` or `_` wildcards; exact equality (`=`) is preferred |
 | [**ESQL010**](#esql010--like-leading-wildcard) | `LikeWildcardAnalyzer` | Warning | Performance | `LIKE '%...'` leading wildcard prevents B-tree index seek (non-sargable) |
-| [**ESQL011**](#esql011--sqlraw-unsafe-string-overload) | `RawStringOverloadAnalyzer` | Warning | Security | `Sql.Raw(string)` called with dynamic non-constant variable; use `FormattableString` |
-| [**ESQL012**](#esql012--retry-pipeline-inside-transaction) | `RetryInsideTransactionAnalyzer` | Warning | Correctness | Polly resilience retry pipeline executes inside active transaction (corruption risk) |
+| [**ESQL011**](#esql011--sqlraw-unsafe-string-overload) | `RawStringOverloadAnalyzer` | Warning | Security | `Sql.Raw(string)` called with dynamic non-constant variable; use `FormattableString` (no CodeFix) |
+| [**ESQL012**](#esql012--retry-pipeline-inside-transaction) | `RetryInsideTransactionAnalyzer` | Warning | Usage | Polly resilience retry pipeline executes inside active transaction (corruption risk) |
 | [**ESQL020**](#esql020--dialect-specific-api--incompatible-compiler) | `DialectSpecificOverloadAnalyzer` | Warning | Correctness | Dialect-specific API called with incompatible compiler (e.g. `CrossApply` on MySQL) |
 | [**ESQL021**](#esql021--sqlentity-without-source-generator) | `MissingSourceGeneratorAnalyzer` | Warning | Usage | `[SqlEntity]` model defined without `SourceGenerators` analyzer configured in project |
-| [**ESQL022**](#esql022--type-mapping-registration) | `TypeMapRegistrationAnalyzer` | Warning | Usage | Type mapping registration issue in custom type handlers |
+| [**ESQL022**](#esql022--type-mapping-registration) | `TypeMapRegistrationAnalyzer` | Info | Usage | Type mapping registration issue in custom type handlers |
 | [**ESQL023**](#esql023--synchronous-sql-call-on-ui-thread) | `SyncOnUiThreadAnalyzer` | Warning | Performance | Synchronous SQL execution detected on a UI synchronization context |
-| [**ESQL024**](#esql024--cartesian-join-detection) | `CartesianJoinAnalyzer` | Warning | Safety | Cartesian product detected (join operation without join predicate) |
+| [**ESQL024**](#esql024--cartesian-join-detection) | `CartesianJoinAnalyzer` | Warning | Correctness | Cartesian product detected (join operation without join predicate) |
 | [**ESQL025**](#esql025--sqlkata-migration-hint) | `SqlKataMigrationAnalyzer` | Info | Migration | SqlKata API detected — automated code fix available to migrate to SqlBuilder |
-| [**ESQL026**](#esql026--deprecated-generic-sqlmerget) | `MergeQueryAnalyzer` | Error | Correctness | Deprecated generic `Sql.Merge<T>()` detected; use dialect-native upserts (ADR-025) |
+| [**ESQL026**](#esql026--deprecated-generic-sqlmerget) | `MergeQueryAnalyzer` | Error | Design | Deprecated generic `Sql.Merge<T>()` detected; use dialect-native upserts (ADR-025) |
 | [**ELSB004**](#elsb004--dynamic-sql-identifier-without-allowlist) | `DynamicIdentifierAnalyzer` | Warning | Security | Dynamically constructed SQL table or column identifier passed without allowlist check |
-| [**ELSB006**](#elsb006--batch-size-exceeds-parameter-ceiling) | `BatchSizeExceedsMaxAnalyzer` | Warning | Performance | Batch size exceeds database provider parameter limits (e.g. SQL Server 2,100 limit) |
+| [**ELSB006**](#elsb006--batch-size-exceeds-parameter-ceiling) | `BatchSizeExceedsMaxAnalyzer` | Warning | Performance | Batch size exceeds database provider parameter limits (SQL Server: 2,100; SQLite: 32,766) |
 | [**SQL0003**](#sql0003--select--usage) | `SelectStarAnalyzer` | Warning | Performance | Unprojected `SELECT *` query; explicit column projection recommended |
-| [**SQL0004**](#sql0004--redundant-where-condition) | `RedundantWhereAnalyzer` | Warning | Correctness | Redundant or contradictory `WHERE` predicate condition detected |
-| [**SQL0009**](#sql0009--missing-column-reference) | `MissingColumnAnalyzer` | Warning | Correctness | Referenced property has no mapped database column |
+| [**SQL0004**](#sql0004--redundant-where-condition) | `RedundantWhereAnalyzer` | Info | Maintainability | Redundant or contradictory `WHERE` predicate condition detected |
+| [**SQL0009**](#sql0009--missing-column-reference) | `MissingColumnAnalyzer` | Warning | Usage | Referenced property has no mapped database column |
+
+> **Code Fix Providers:** Four automated IDE `CodeFixProvider` implementations ship in the package: `DeleteWithoutWhereCodeFix` (`ESQL001`/`ESQL003`), `UnsafeStringConcatenationCodeFix` (`ESQL002`), `SqlKataMigrationCodeFixProvider` (`ESQL025`), and `SelectStarCodeFix` (`SQL0003`). `ESQL011` and all other diagnostics do not have automated code fixes.
 
 > **Note on Rule Numbering:** The diagnostic range `ESQL013` through `ESQL019` is reserved for future dialect capability and transaction analyzer specifications.
 
@@ -56,7 +58,7 @@ The analyzer suite uses three diagnostic prefixes:
 ### ESQL001 — DELETE without WHERE
 
 - **Severity:** Error
-- **Category:** Safety
+- **Category:** Usage
 - **Diagnostic ID:** `ESQL001`
 - **Trigger:** A `DeleteQuery<T>` reaches `.Build()` without calling `.Where()`, `.WhereExists()`, or `.WhereAll()`.
 
@@ -108,7 +110,7 @@ var query = Sql.Raw($"SELECT * FROM users WHERE name = {userInput}");
 ### ESQL003 — UPDATE without WHERE
 
 - **Severity:** Error
-- **Category:** Safety
+- **Category:** Usage
 - **Diagnostic ID:** `ESQL003`
 - **Trigger:** `UpdateQuery<T>` compiled without a `.Where()` or `.WhereAll()` clause.
 
@@ -197,7 +199,7 @@ var query = Sql.From<Order>()
 
 ### ESQL009 — LIKE without Wildcards
 
-- **Severity:** Info
+- **Severity:** Warning
 - **Category:** Performance
 - **Diagnostic ID:** `ESQL009`
 - **Trigger:** `LIKE` condition without `%` or `_` wildcards.
@@ -250,7 +252,7 @@ var query = Sql.Raw($"SELECT * FROM audit WHERE event = {eventCode}");
 ### ESQL012 — Retry Pipeline Inside Transaction
 
 - **Severity:** Warning
-- **Category:** Correctness
+- **Category:** Usage
 - **Diagnostic ID:** `ESQL012`
 - **Trigger:** Executing a Polly resilience retry pipeline inside the scope of an active transaction or `IUnitOfWork`.
 
@@ -339,7 +341,7 @@ await pipeline.ExecuteAsync(async token =>
 ### ESQL026 — Deprecated Generic `Sql.Merge<T>()`
 
 - **Severity:** Error
-- **Category:** Correctness
+- **Category:** Design
 - **Diagnostic ID:** `ESQL026`
 - **Trigger:** Invocation of `Sql.Merge<T>()` or `MergeQuery<T>`.
 - **Rationale:** Per [ADR-025](decisions/adr-025-no-generic-merge-abstraction.md), generic cross-dialect `MERGE` abstractions are unsafe. Use dialect-native upserts (`.OnConflict().DoUpdate()` for PostgreSQL/SQLite, or `SqlBulkCopy` / `OracleBulkCopyStrategy`).
@@ -360,7 +362,7 @@ await pipeline.ExecuteAsync(async token =>
 - **Severity:** Warning
 - **Category:** Performance
 - **Diagnostic ID:** `ELSB006`
-- **Trigger:** Setting batch sizes in `BulkBuilder` or `BulkInsertAsync` where `BatchSize * ColumnsCount` exceeds the engine parameter limit (SQL Server: 2,100 parameters; SQLite: 999 parameters).
+- **Trigger:** Setting batch sizes in `BulkBuilder` or `BulkInsertAsync` where `BatchSize * ColumnsCount` exceeds the engine parameter limit (SQL Server: 2,100 parameters; SQLite: 32,766 parameters).
 
 ---
 

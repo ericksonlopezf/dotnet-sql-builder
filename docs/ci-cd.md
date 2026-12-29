@@ -164,7 +164,7 @@ flowchart TD
 
 | Secret Name | Description | Workflows Using Secret |
 |---|---|---|
-| `SNK_KEY` | Base64-encoded RSA private key for Strong Name assembly signing | `ci.yml`, `dotnet-build-test.yml`, `publish.yml`, `aot-smoke-test.yml`, `benchmarks.yml` |
+| `SNK_KEY` | Optional base64-encoded RSA override key for Strong Name signing (falls back to committed `EricksonLopez.snk`, `PKT=f3a287785b2818a1`) | `ci.yml`, `dotnet-build-test.yml`, `publish.yml`, `aot-smoke-test.yml`, `benchmarks.yml` |
 | `CODECOV_TOKEN` | Authentication token for uploading coverage reports to Codecov | `dotnet-build-test.yml`, `publish.yml` |
 | `SONAR_TOKEN` | SonarCloud authentication token for quality gate reporting | `dotnet-build-test.yml` |
 | `GITHUB_TOKEN` | Built-in token used for release creation, PR dispatch, and workflow management | `release-please.yml`, `publish.yml`, `dotnet-build-test.yml` |

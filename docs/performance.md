@@ -3,17 +3,37 @@
 EricksonLopez.SqlBuilder is designed for high-performance SQL generation with a focus on minimal allocations and Native AOT compatibility.
 
 > [!NOTE]
-> **Measured BenchmarkDotNet Evidence**: The measurements below come directly from [`BenchmarkDotNet.Artifacts/results/EricksonLopez.SqlBuilder.Benchmarks.SelectBenchmarks-report-github.md`](../BenchmarkDotNet.Artifacts/results/EricksonLopez.SqlBuilder.Benchmarks.SelectBenchmarks-report-github.md) (.NET 10.0.11, BenchmarkDotNet v0.14.0) and the CI regression gate baseline [`benchmarks/results/baseline.json`](../benchmarks/results/baseline.json) (.NET 10.0 Release, generated `2026-12-13`). Actual numbers vary by hardware, OS, and runtime version.
+> **Measured BenchmarkDotNet Evidence**: The measurements below come from the `7` reports under [`benchmarks/results/results/`](../benchmarks/results/results) (BenchmarkDotNet v0.15.8, .NET 10.0.16, AMD EPYC 7763 64-Core, Ubuntu 24.04) and the CI regression gate baseline [`benchmarks/results/baseline.json`](../benchmarks/results/baseline.json). Actual numbers vary by hardware, OS, and runtime version.
 
 ## Measured BenchmarkDotNet Results
 
-### SelectBenchmarks Report (`.NET 10.0.11`, `BenchmarkDotNet v0.14.0`)
+### SelectBenchmarks Report (`.NET 10.0.16`, `BenchmarkDotNet v0.15.8`)
 
 | Method | Mean | Error | StdDev | Gen0 | Allocated |
 |---|---:|---:|---:|---:|---:|
-| `SqlBuilder_SimpleSelect` | **544.0 ns** | 28.80 ns | 1.58 ns | 0.0381 | 1.92 KB |
-| `SqlBuilder_ComplexSelect` | **1,305.3 ns** | 4,479.81 ns | 245.55 ns | 0.0687 | 3.65 KB |
-| `SqlBuilder_GroupBy` | **1,567.2 ns** | 14,110.14 ns | 773.42 ns | 0.0458 | 2.42 KB |
+| `SqlBuilder_SimpleSelect` | **1.273 μs** | 0.0253 μs | 0.0443 μs | 0.1144 | 1.93 KB |
+| `SqlBuilder_ComplexSelect` | **2.643 μs** | 0.0528 μs | 0.1235 μs | 0.2174 | 3.55 KB |
+| `SqlBuilder_GroupBy` | **1.807 μs** | 0.0361 μs | 0.0956 μs | 0.1488 | 2.43 KB |
+
+### BulkOperationBenchmarks Highlight (`BatchSize = 10 / 100 / 1000`)
+
+| Method | BatchSize=10 | BatchSize=100 | BatchSize=1000 |
+|---|---:|---:|---:|
+| `SqlBuilder_BulkInsert` | `6.183 μs / 12.86 KB` | `55.411 μs / 118.38 KB` | **`NA`** (`Benchmarks with issues`) |
+| `SqlBuilder_BulkUpdate` | `3.822 μs / 5.67 KB` | `13.513 μs / 26.68 KB` | `109.048 μs / 263.43 KB` |
+| `SqlBuilder_BulkDelete` | `2.711 μs / 4.45 KB` | `12.237 μs / 25.45 KB` | `110.380 μs / 262.11 KB` |
+
+### AotExecutionBenchmarks & Expression Visitor Highlights (`.NET 10.0.16`, `BenchmarkDotNet v0.15.8`)
+
+| Method | Mean Latency | Allocated Memory | Suite |
+|---|---:|---:|---|
+| `ZeroAlloc_ColumnSelection_Stackalloc` | **4.0058 ns** | **0 B** | `AotExecutionBenchmarks` |
+| `ZeroAlloc_EscapeIdentifier_Span` | **24.6964 ns** | **0 B** | `AotExecutionBenchmarks` |
+| `SourceGen_GetColumnNames` | **7.2773 ns** | 64 B | `AotExecutionBenchmarks` |
+| `SourceGen_GetValues` | **26.5579 ns** | 136 B | `AotExecutionBenchmarks` |
+| `RawQuery_FormattableString_Compile` | **396.4105 ns** | 1,328 B | `AotExecutionBenchmarks` |
+| `Expression_AstVisitor_Evaluation` | **12.4610 ns** | 32 B | `SqlExpressionVisitorBenchmarks` |
+| `Expression_Compile_Cold` (Comparison) | **94,933.0708 ns** | 5,338 B | `SqlExpressionVisitorBenchmarks` |
 
 ### CI Regression Gate Baselines (`benchmarks/results/baseline.json`)
 

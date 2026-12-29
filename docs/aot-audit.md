@@ -1,18 +1,19 @@
 # AOT Audit Report — EricksonLopez.SqlBuilder
 
-> **Purpose:** Documents the NativeAOT compatibility scope, verified limitations,
-> and the concrete path to full AOT for each component.
-> Aligned with [ADR-013](decisions/adr-013-aot-guarantees.md).
-> Last audit: 2026-08-14
+> **Purpose:** Documents the NativeAOT compatibility scope, verified limitations (`EX-AOT-PARTIAL`),
+> and the CI Native AOT gate across the `16` packable `v3.0.0` packages.
+> Aligned with [ADR-013](decisions/adr-013-aot-guarantees.md) and `.github/workflows/aot-smoke-test.yml`.
 
 ---
 
 ## Executive Summary
 
-EricksonLopez.SqlBuilder is **conditionally NativeAOT compatible**. The core query building,
-AST compilation, and Source-Generator-backed entity metadata paths are fully AOT-safe.
-The Dapper `QueryAsync<T>` reflection mapper is the only non-AOT path, and a fully AOT-safe
-alternative (`QueryAotAsync<T>`) is provided.
+EricksonLopez.SqlBuilder is **NativeAOT-first** across core query building, dialect compilation (`SqlServer`, `PostgreSql`, `MySql`, `MariaDb`, `Sqlite`), Source-Generator-backed entity metadata, `SqlBuilder.Aot`, `SqlBuilder.Dapper.Aot`, `SqlBuilder.Pagination`, and `SqlBuilder.OpenTelemetry`.
+
+Three packages carry explicit **`EX-AOT-PARTIAL`** boundaries:
+1. **`EricksonLopez.SqlBuilder.Dapper`**: standard `QueryAsync<T>` delegates to Dapper reflection; use `QueryAotAsync<T>`, `EricksonLopez.SqlBuilder.Aot`, or `EricksonLopez.SqlBuilder.Dapper.Aot` for Native AOT.
+2. **`EricksonLopez.SqlBuilder.Oracle`**: AST generation is AOT-safe, while `Oracle.ManagedDataAccess.Core` uses internal reflection outside library control.
+3. **`EricksonLopez.SqlBuilder.Testing`**: test harness dependency stack (`xUnit`, `Bogus`, `Testcontainers`) is not intended for Native AOT production publishing.
 
 ---
 
@@ -20,46 +21,41 @@ alternative (`QueryAotAsync<T>`) is provided.
 
 | Component | Package | AOT Status | Mechanism | Notes |
 |-----------|---------|-----------|-----------|-------|
-| `SelectQuery<T>` / `InsertQuery<T>` / etc. | Core | ✅ Fully AOT | No reflection; `record` with `ImmutableArray` | |
-| `SqlCompilerBase` / visitors | Core | ✅ Fully AOT | No reflection in compilation | |
-| `SqlExpressionVisitor` | Core | ⚠️ First-call | `Expression.Compile()` on first WHERE | Cached after; not strict AOT |
+| `SelectQuery<T>` / `InsertQuery<T>` / `UpdateQuery<T>` / `DeleteQuery<T>` | Core | ✅ Fully AOT | Immutable `record` AST with `ImmutableArray` | |
+| `SqlCompilerBase` / dialect visitors | Core + Dialects | ✅ Fully AOT | Zero reflection in compilation | |
+| `SqlExpressionVisitor` | Core | ✅ Fully AOT | Direct AST closure traversal | Eliminates `Expression.Compile()` overhead |
 | `SqlEntityCache<T>` (with `[SqlEntity]`) | Core + SrcGen | ✅ Fully AOT | Static generic initialization from SrcGen metadata | |
-| `SqlEntityCache<T>` (without `[SqlEntity]`) | Core | ⚠️ Fallback | `typeof(T).Name` reflection fallback | Produces silent empty ColumnNames |
-| `[SqlEntity]` Source Generator output | SrcGen | ✅ Fully AOT | Compile-time code generation | |
+| `SqlEntityCache<T>` (without `[SqlEntity]`) | Core | ⚠️ `[RequiresDynamicCode]` | Reflection fallback guarded explicitly | Use `[SqlEntity]` for strict AOT |
+| `[SqlEntity]` Source Generator output | SrcGen | ✅ Fully AOT | Compile-time `GetReaderParser()`, `IStaticEntityMetadata<T>`, `IBulkSerializer<T>` | |
 | `AotSqlRendererBase.RenderInsert<T>()` | Core | ✅ Fully AOT | `IStaticEntityMetadata<T>` from SrcGen | |
 | `AotSqlRendererBase.RenderUpdate<T>()` | Core | ✅ Fully AOT | `IStaticEntityMetadata<T>` from SrcGen | |
 | `BulkBuilder<T>` (AOT path) | Core + SrcGen | ✅ Fully AOT | `IBulkSerializer<T>` from SrcGen | |
-| `QueryAotAsync<T>(Func<IDataReader, T>)` | Dapper | ✅ Fully AOT | User-supplied mapper delegate | |
-| `QueryAsync<T>` (standard Dapper) | Dapper | ❌ Not AOT | Dapper reflection mapper | Use `QueryAotAsync<T>` instead |
-| `DapperExtensions.RegisterCompiler<T>()` | Dapper | ✅ Fully AOT | `ConcurrentDictionary<Type, ISqlCompiler>` | Type lookup; no emit |
-| `ParameterManager` | Core | ✅ Fully AOT | Dictionary; no reflection | |
-| `SqlResilienceExtensions` | Dapper.Resilience | ✅ Fully AOT | Delegates to Dapper `ExecuteAsync` | |
-| `UnitOfWork` | Dapper.UnitOfWork | ✅ Fully AOT | Standard `IDbTransaction` usage | |
-| Roslyn Analyzers | Analyzers | ✅ Compile-time | Roslyn analysis; runs at build, not runtime | |
-| `WindowBuilder<T>` | Core | ✅ Fully AOT | Expression tree to string (compile-time safe) | |
-| `SqlBuilderInstrumentation` | OpenTelemetry | ✅ Fully AOT | `ActivitySource` - no reflection | |
+| `AotQueryExecutor` / `QueryAotAsync<T>` | `SqlBuilder.Aot` / `Dapper` | ✅ Fully AOT | Generated `GetReaderParser()` / `Func<IDataReader, T>` | |
+| `AotDapperExtensions` | `SqlBuilder.Dapper.Aot` | ✅ Fully AOT | Reflection-free `IDbConnection` extensions | |
+| `QueryAsync<T>` (standard Dapper) | `SqlBuilder.Dapper` | ⚠️ `EX-AOT-PARTIAL` | Dapper reflection mapper | Use `SqlBuilder.Aot` or `Dapper.Aot` |
+| `OracleCompiler` / `OracleBulkCopyStrategy` | `SqlBuilder.Oracle` | ⚠️ `EX-AOT-PARTIAL` | `Oracle.ManagedDataAccess.Core` internals | AST compilation itself is AOT-safe |
+| `ParameterManager` | Core | ✅ Fully AOT | Dictionary / spans; no reflection | |
+| `SqlBuilderPaginationExtensions` | `SqlBuilder.Pagination` | ✅ Fully AOT | Typed cursor/keyset pagination | |
+| Roslyn Analyzers | Analyzers | ✅ Build-Time Tool | Roslyn analysis; `netstandard2.0` compile-time | |
+| `SqlBuilderInstrumentation` | OpenTelemetry | ✅ Fully AOT | `ActivitySource` — zero reflection | |
+| `SnapshotAssert` / `QueryAssert` | `SqlBuilder.Testing` | ⚠️ `EX-AOT-PARTIAL` | xUnit / Verify / Testcontainers harness | Test-only package |
 
 ---
 
-## NativeAOT Test Requirements (Per ADR-013)
+## NativeAOT CI Verification (`aot-smoke-test.yml`)
 
-Each release must pass:
+Native AOT compilation and execution are enforced continuously in CI via `.github/workflows/aot-smoke-test.yml` using `tests/EricksonLopez.SqlBuilder.AotSmokeTest`:
 
 ```bash
-# 1. NativeAOT publish of Core + SourceGenerators
-dotnet publish src/EricksonLopez.SqlBuilder.Benchmarks \
-  -c Release -r win-x64 --self-contained \
-  -p:PublishAot=true -p:UseMonoRuntime=false
+# Publish and execute the Native AOT smoke test binary
+dotnet publish tests/EricksonLopez.SqlBuilder.AotSmokeTest/EricksonLopez.SqlBuilder.AotSmokeTest.csproj \
+  -c Release -r linux-x64 --self-contained \
+  -p:TreatWarningsAsErrors=true
 
-# 2. Verify BulkBuilder<T> compiles in NativeAOT
-# (BenchmarkDotNet CategoryA includes bulk benchmark — run under NativeAOT)
-
-# 3. Verify QueryAotAsync<T> executes in NativeAOT integration test
-# (test project: EricksonLopez.SqlBuilder.Integration.NativeAot.Tests)
+./aot-output/EricksonLopez.SqlBuilder.AotSmokeTest
 ```
 
-> **Note:** Tests for NativeAOT are currently not part of the CI pipeline. Adding them is P1
-> for the next release cycle. See TD-002 for `IsAotCompatible` metadata gap.
+`DOTNET_EnableAotCompilationWarningsAsErrors=true` ensures zero `IL2026` / `IL3050` warnings reach `main`.
 
 ---
 
@@ -68,29 +64,25 @@ dotnet publish src/EricksonLopez.SqlBuilder.Benchmarks \
 ### Scenario 1: Pure Query Building (No Execution)
 
 ```csharp
-// ✅ Fully NativeAOT safe — no execution, no Dapper, no reflection
+// ✅ Fully NativeAOT safe — zero reflection
 var query = Sql.From<Order>()
-    .Where(o => o.Total > 100m)   // ⚠️ first call compiles expression (cached)
+    .Where(o => o.Total > 100m)
     .OrderBy(o => o.CreatedAt)
     .Limit(20);
 
 var result = query.Build(new SqlServerCompiler());
-// result.Sql and result.Parameters are ready
 ```
 
 ### Scenario 2: AOT Execution with Source Generators
 
 ```csharp
-// ✅ Fully NativeAOT safe
-
-// Query + Execution:
-await connection.QueryAotAsync<Order>(
+// ✅ Fully NativeAOT safe using generated GetReaderParser()
+var rows = await connection.QueryAotAsync(
     Sql.From<Order>().Where(o => o.Active),
-    Order.FromReader,   // <- Source Generator emits this
+    Order.GetReaderParser(),
     compiler);
 
-// Entity (type declarations must follow top-level statements):
-[SqlEntity]
+[SqlEntity("orders")]
 public partial class Order
 {
     public int Id { get; set; }
@@ -98,10 +90,10 @@ public partial class Order
 }
 ```
 
-### Scenario 3: Standard Dapper (Not NativeAOT)
+### Scenario 3: Standard Dapper (Reflection Fallback)
 
 ```csharp
-// ❌ Not NativeAOT — uses Dapper reflection mapper
+// ⚠️ Not NativeAOT — uses standard Dapper reflection mapper (EX-AOT-PARTIAL)
 var orders = await connection.QueryAsync<Order>(
     Sql.From<Order>().Where(o => o.Active),
     compiler);
@@ -119,39 +111,4 @@ var result = new BulkBuilder<Order>()
 
 ---
 
-## Known AOT Gaps (Technical Debt)
-
-| Gap | Severity | Status |
-|-----|---------|--------|
-| `Expression.Compile()` on first WHERE (TD-005) | ⚠️ Medium | Documented; not fixed |
-| `SqlEntityCache<T>` fallback reflection (TD-003) | ⚠️ Medium | Needs `[RequiresDynamicCode]` guard |
-| `IsAotCompatible = true` not in `.csproj` (TD-002) | ⚠️ Medium | Needs packaging fix |
-| Dapper `QueryAsync<T>` (permanent limitation) | ❌ By Design | Use `QueryAotAsync<T>` |
-
----
-
-## v2.0 Full AOT Target
-
-The Source Generator will emit a full `IDataReader` mapper for each `[SqlEntity]`:
-
-```csharp
-// Generated by SourceGenerator (v2.0+):
-public static Order FromReader(IDataReader reader)
-{
-    var parser = new Parser();
-    return parser.Parse(reader);
-}
-```
-
-This eliminates the need for users to pass the mapper manually:
-```csharp
-// v2.0 (automatic — no user mapper needed):
-await connection.QueryAotAsync<Order>(query, compiler);
-```
-
-And enables setting `IsAotCompatible = true` on the Dapper package itself.
-
----
-
-*This document must be updated after each change to Source Generator output, compiler visitor logic,
-or Dapper extension method signatures.*
+*This document must be updated after each change to Source Generator output, compiler visitor logic, or `EX-AOT-PARTIAL` package boundaries.*

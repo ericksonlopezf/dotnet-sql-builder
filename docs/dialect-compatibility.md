@@ -18,7 +18,7 @@
 | **PostgreSQL** | `EricksonLopez.SqlBuilder.PostgreSql` | `PostgreSqlCompiler` | `"identifier"` | `@p0`, `@p1` (or `$1`, `$2` native) | 65,535 parameters |
 | **MySQL** | `EricksonLopez.SqlBuilder.MySql` | `MySqlCompiler` | `` `identifier` `` | `@p0`, `@p1` | 65,535 parameters |
 | **MariaDB** | `EricksonLopez.SqlBuilder.MariaDb` | `MariaDbCompiler` | `` `identifier` `` | `@p0`, `@p1` | 65,535 parameters |
-| **SQLite** | `EricksonLopez.SqlBuilder.Sqlite` | `SqliteCompiler` | `"identifier"` | `@p0`, `@p1` | 999 parameters |
+| **SQLite** | `EricksonLopez.SqlBuilder.Sqlite` | `SqliteCompiler` | `"identifier"` | `@p0`, `@p1` | 32,766 parameters |
 | **Oracle** | `EricksonLopez.SqlBuilder.Oracle` | `OracleCompiler` | `"IDENTIFIER"` (UPPERCASE) | `:p0`, `:p1` | 65,535 parameters |
 
 ---
