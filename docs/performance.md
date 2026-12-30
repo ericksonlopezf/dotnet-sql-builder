@@ -3,7 +3,7 @@
 EricksonLopez.SqlBuilder is designed for high-performance SQL generation with a focus on minimal allocations and Native AOT compatibility.
 
 > [!NOTE]
-> **Measured BenchmarkDotNet Evidence**: The measurements below come from the `7` reports under [`benchmarks/results/results/`](../benchmarks/results/results) (BenchmarkDotNet v0.15.8, .NET 10.0.16, AMD EPYC 7763 64-Core, Ubuntu 24.04) and the CI regression gate baseline [`benchmarks/results/baseline.json`](../benchmarks/results/baseline.json). Actual numbers vary by hardware, OS, and runtime version.
+> **Measured BenchmarkDotNet Evidence**: The measurements below come from the `7` reports under [`benchmarks/results/results/`](../benchmarks/results/results) (BenchmarkDotNet v0.15.8, .NET 10.0.16, AMD EPYC 7763 64-Core, Linux Ubuntu 26.04.1 LTS (Resolute Raccoon)) and the CI regression gate baseline [`benchmarks/results/baseline.json`](../benchmarks/results/baseline.json). Actual numbers vary by hardware, OS, and runtime version.
 
 ## Measured BenchmarkDotNet Results
 

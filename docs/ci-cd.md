@@ -64,7 +64,7 @@ flowchart TD
         TEST_PUB --> PACK["dotnet pack (All 16 Packages)"]
         PACK --> SIGN["Strong Name Signing (EricksonLopez.snk)"]
         SIGN --> SIGSTORE["Sigstore Provenance Attestation (actions/attest-build-provenance)"]
-        SIGSTORE --> OIDC["NuGet.org OIDC Trusted Publishing (NuGet/login@v1)"]
+        SIGSTORE --> OIDC["NuGet.org OIDC Trusted Publishing (NuGet/login@v1.2.0)"]
         OIDC --> GH_REL["Create GitHub Release with .nupkg assets"]
     end
 ```
@@ -110,7 +110,7 @@ flowchart TD
 - **Jobs**:
   1. `mutation-gate-check`: Evaluates the Stryker mutation gate on `main` via `scripts/verify-mutation-gate.js`.
   2. `stryker-gate`: Conditional job running `mutation-testing.yml` if mutation evaluation requires fresh execution.
-  3. `publish`: Packs all 16 ecosystem packages into `./nupkgs`, generates Sigstore build provenance attestation (`actions/attest-build-provenance@v2`), obtains an ephemeral OIDC token via `NuGet/login@v1`, pushes packages to NuGet.org with `--skip-duplicate`, and drafts a GitHub release.
+  3. `publish`: Packs all 16 ecosystem packages into `./nupkgs`, generates Sigstore build provenance attestation (`actions/attest-build-provenance@v4.2.2`), obtains an ephemeral OIDC token via `NuGet/login@v1.2.0`, pushes packages to NuGet.org with `--skip-duplicate`, and drafts a GitHub release.
 
 ### 5. Release Please (`release-please.yml`)
 - **Trigger**: Push to `main`.
@@ -173,8 +173,8 @@ flowchart TD
 
 ## 6. Supply Chain Security Invariants
 
-1. **Ephemeral OIDC Publishing**: No static NuGet API tokens are stored in repository secrets. Publishing uses GitHub OpenID Connect federated credentials via `NuGet/login@v1`.
-2. **Sigstore Build Provenance**: All `.nupkg` binaries receive cryptographic provenance attestations via `actions/attest-build-provenance@v2`, tying artifacts directly to the exact commit SHA and workflow run.
+1. **Ephemeral OIDC Publishing**: No static NuGet API tokens are stored in repository secrets. Publishing uses GitHub OpenID Connect federated credentials via `NuGet/login@v1.2.0`.
+2. **Sigstore Build Provenance**: All `.nupkg` binaries receive cryptographic provenance attestations via `actions/attest-build-provenance@v4.2.2`, tying artifacts directly to the exact commit SHA and workflow run.
 3. **Strong Name Signing**: Assemblies are signed using RSA key `EricksonLopez.snk` with public key token declared centrally in `Directory.Build.props`.
 4. **Deterministic Compilation**: Builds in CI enforce `<ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>` and `<Deterministic>true</Deterministic>`, guaranteeing bit-for-bit reproducible assemblies.
 5. **SourceLink Debugging**: Embedded SourceLink metadata enables consumers to inspect source code and step into library frames with verified commit hashes.

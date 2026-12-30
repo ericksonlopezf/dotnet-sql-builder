@@ -12,7 +12,7 @@
 EricksonLopez.SqlBuilder.Abstractions          (runtime deps: EricksonLopez.Result)
         │
         ▼
-EricksonLopez.SqlBuilder                       (core AST + compilers + Pagination.Abstractions + Logging.Abstractions + ObjectPool)
+EricksonLopez.SqlBuilder                       (core AST + compilers + Logging.Abstractions + ObjectPool)
         │
         ├──► EricksonLopez.SqlBuilder.SqlServer
         ├──► EricksonLopez.SqlBuilder.PostgreSql
@@ -25,9 +25,9 @@ EricksonLopez.SqlBuilder                       (core AST + compilers + Paginatio
         ├──► EricksonLopez.SqlBuilder.OpenTelemetry (requires OpenTelemetry.Api)
         ├──► EricksonLopez.SqlBuilder.Testing      (xUnit, Verify.Xunit, Testcontainers, Bogus)
         │
-        ├──► EricksonLopez.SqlBuilder.Dapper       (requires Dapper, Microsoft.Extensions.Resilience)
+        ├──► EricksonLopez.SqlBuilder.Dapper       (requires Dapper, EricksonLopez.Pagination, Logging.Abstractions)
         │
-        └──► EricksonLopez.SqlBuilder.Dapper.Aot   (NativeAOT Dapper.AOT integration)
+        └──► EricksonLopez.SqlBuilder.Dapper.Aot   (NativeAOT execution extensions over SqlBuilder.Aot)
 
 EricksonLopez.SqlBuilder.SourceGenerators      (build-time only; netstandard2.0; no runtime dep)
 EricksonLopez.SqlBuilder.Analyzers             (build-time only; netstandard2.0; Roslyn)
@@ -50,7 +50,7 @@ EricksonLopez.SqlBuilder.Benchmarks            (internal; not shipped to NuGet)
 ### `EricksonLopez.SqlBuilder` (Core)
 
 - **Role:** AST query builders, expression visitor, base compiler, parameter management
-- **Runtime deps:** `EricksonLopez.SqlBuilder.Abstractions`, `EricksonLopez.Pagination.Abstractions`, `System.Collections.Immutable`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool`
+- **Runtime deps:** `EricksonLopez.SqlBuilder.Abstractions`, `Microsoft.Extensions.Logging.Abstractions`, `Microsoft.Extensions.ObjectPool`
 - **Key types:** `SelectQuery<T>`, `InsertQuery<T>`, `UpdateQuery<T>`, `DeleteQuery<T>`, `RawQuery`, `SqlCompilerBase`, `SqlCompilerVisitor`, `SqlExpressionVisitor`, `AotSqlRendererBase`, `BulkBuilder<T>`, `WindowBuilder<T>`, `Sql` (entry point)
 - **AOT:** ✅ Core + SrcGen path (`SqlExpressionVisitor` evaluates expressions directly via AST without `Expression.Compile()`)
 

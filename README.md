@@ -849,7 +849,7 @@ The repository enforces strict mutation quality thresholds via [Stryker.NET](htt
 
 ## ⚡ Performance Benchmarks
 
-> **Measured BenchmarkDotNet Reports:** [`benchmarks/results/results/`](https://github.com/ericksonlopezf/dotnet-sql-builder/tree/main/benchmarks/results/results) (`7` reports under BenchmarkDotNet v0.15.8, .NET 10.0.16, AMD EPYC 7763 X64 AVX2, Ubuntu 24.04) and [`benchmarks/results/baseline.json`](https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/benchmarks/results/baseline.json) (.NET 10.0 Release regression baseline).  
+> **Measured BenchmarkDotNet Reports:** [`benchmarks/results/results/`](https://github.com/ericksonlopezf/dotnet-sql-builder/tree/main/benchmarks/results/results) (`7` reports under BenchmarkDotNet v0.15.8, .NET 10.0.16, AMD EPYC 7763, Linux Ubuntu 26.04.1 LTS (Resolute Raccoon)) and [`benchmarks/results/baseline.json`](https://github.com/ericksonlopezf/dotnet-sql-builder/blob/main/benchmarks/results/baseline.json) (.NET 10.0 Release regression baseline).  
 > *Actual numbers vary by runtime version, CPU model, and OS. In `BulkOperationBenchmarks`, `SqlBuilder_BulkInsert [BatchSize=1000]` is explicitly recorded as `NA` (Benchmarks with issues) due to SQLite/provider parameter-limit failure in the CI run.*
 
 ### Query Compilation & Materialization Benchmarks
