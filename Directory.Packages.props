@@ -78,8 +78,8 @@
     <PackageVersion Include="System.Security.Cryptography.Pkcs" Version="10.0.16" />
     <PackageVersion Include="System.IO.FileSystem.AccessControl" Version="5.0.0" />
     <!-- Testing Utilities -->
-    <PackageVersion Include="FsCheck" Version="3.6.0" />
-    <PackageVersion Include="FsCheck.Xunit" Version="3.6.0" />
+    <PackageVersion Include="FsCheck" Version="3.6.1" />
+    <PackageVersion Include="FsCheck.Xunit" Version="3.6.1" />
     <PackageVersion Include="Microsoft.Extensions.ObjectPool" Version="10.0.16" />
   </ItemGroup>
 </Project>
